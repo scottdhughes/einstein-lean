@@ -1,0 +1,99 @@
+# Ten papers of Einstein in Lean 4
+
+The displayed equations of ten papers by Albert Einstein, from 1905 to 1918, as first printed, stated in Lean 4 with
+Mathlib and proved. There are 526 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
+the E = mc² paper. Each statement's docstring names its passage and quotes the print where there is one (in
+Einstein's German), says what is stated (the formula as printed, the formula corrected where the print is wrong, or
+the formula under a hypothesis that the print leaves tacit) and names what of the passage is not formalized;
+statements marked unprinted go beyond the print. Approximations are stated as derivatives or with explicit error
+bounds; the retarded and Newtonian potential integrals are stated for the closed form of a homogeneous sphere; a few
+displays are stated in a special case or in part. For some misprints a
+statement or theorem also shows the printed form false at an explicit witness.
+
+## The papers
+
+| Paper | Lean directory | Namespace | Statements |
+|---|---|---|---|
+| *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), 891–921 | `Elektrodynamik1905` | `Einstein1905.Elektrodynamik` | 70 |
+| *Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?*, Annalen der Physik 18 (1905), 639–641 | `Traegheit1905.lean` | (one file) | 9 indexed theorems |
+| *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 31 |
+| *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
+| *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 38 |
+| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 14 |
+| *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 255 |
+| *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
+| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 27 |
+| *Über Gravitationswellen*, Sitzungsberichte 1918, 154–167 | `Gravitationswellen1918` | `Einstein1918.Gravitationswellen` | 52 |
+
+The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
+
+## Layout
+
+Each directory under `EinsteinFormal/` is split into numbered legs. A leg is one group of files with the same number:
+`StatementsN.lean` (the statements, each a `def X : Prop` with a docstring naming the passage), `ProofsN.lean` (each
+statement proved by one `theorem x : X`) and, where the leg needs new definitions, `DefsN.lean`. The first leg of
+`Nov1915` has no number (`Defs.lean`, `Statements.lean`, `Proofs.lean`). To read a result, open the statement in the
+`Statements` file; its proof is in the `Proofs` file with the same number. [`STATEMENTS.md`](STATEMENTS.md) lists every
+statement with its theorem, file and the start of its docstring.
+
+## Building and checking
+
+Toolchain: Lean `v4.35.0` (`lean-toolchain`) and Mathlib `v4.35.0` (commit
+`56a005855ea17e0b0958f73ec801ae140b0a1679`, pinned in `lake-manifest.json`). With
+[elan](https://github.com/leanprover/elan) installed:
+
+```sh
+lake exe cache get                    # download Mathlib's prebuilt files
+lake build
+python3 scripts/lean_audit.py --lean
+```
+
+`scripts/lean_audit.py` (Python 3 standard library only) checks that each statement is proved by exactly one theorem
+and that `STATEMENTS.md` is up to date; with `--lean` it also runs `lake build`, checks every theorem against its
+statement, and runs [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the
+library. The result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is
+no `sorry`.
+
+## Errata and deviations
+
+A Lean theorem cannot prove a false formula, so where the print has a misprint or an argument slip, or leaves a premise
+or a convention unstated, the Lean statement departs from it.
+<!-- errata-counts: generated, do not edit -->
+
+[`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) lists every such place, with the declarations
+that state it where there are any: 89 errata (misprints, and claims false in a case they cover) and 40
+deviations (a premise the paper does not give or gives elsewhere, a convention left unstated, a derivation
+omitted, a point of wording, or a notation that is correct as written).
+Slips in German words and equation numbering are not counted.
+
+| Paper | Errata | Deviations |
+|---|---|---|
+| Zur Elektrodynamik bewegter Körper (1905) | 9 | 10 |
+| Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905) | 0 | 0 |
+| Zur allgemeinen Relativitätstheorie (4 November 1915) | 6 | 1 |
+| Nachtrag (11 November 1915) | 1 | 2 |
+| Erklärung der Perihelbewegung des Merkur (18 November 1915) | 11 | 2 |
+| Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
+| Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
+| Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
+| Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917) | 2 | 8 |
+| Über Gravitationswellen (1918) | 14 | 4 |
+| **Total** | **89** | **40** |
+
+<!-- /errata-counts -->
+
+Three of them:
+
+- *Näherungsweise Integration* (1916), p. 695: the mean radiation over all directions, ⅔ ΣJ⃛², is not fixed by the two
+  reasons the paper gives for it. The mean of (20) is (7 ΣJ⃛² + (ΣJ⃛_αα)²)/15, and the total (21) exceeds the total of
+  that mean by ϰ/80π [ΣJ⃛² − ⅓ (ΣJ⃛_αα)²], which for ϰ > 0 is positive unless J⃛ is a multiple of the identity
+  (`EqMean695`, `EqTotal695`).
+- *Näherungsweise Integration* (1916), Nachtrag, p. 696: the claim that the ten equations of the plane-wave Ansatz
+  with √g = 1 (to first order, Σ α_αα = 0) leave only α₂₂, α₃₃ and α₂₃ is false; the wave types a, b and c also survive. It holds for a representative modulo those three
+  coordinate waves, or with α_μ4 = 0 added (`EqTen696`, `nachtrag_representative`, `nachtrag_gauge4`).
+- *Die Grundlage* (1916), p. 819, (70a): α = ϰM/4π, where the print has ϰM/8π; stated for the field of a homogeneous
+  sphere outside it (`EqAlpha70a`).
+
+## License
+
+Apache License 2.0; see [`LICENSE`](LICENSE). Copyright 2026 Scott D. Hughes.
