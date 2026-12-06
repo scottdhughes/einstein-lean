@@ -1,7 +1,7 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the ten papers as first printed, and why. An **erratum** is a
-defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
+This record lists where the Lean statements depart from the fifteen papers as first printed, and why. An **erratum** is
+a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
 Lean states: the claim is not refuted in any case the passage covers and Lean adds a premise that the paper does not
@@ -16,8 +16,8 @@ Locations are page numbers of the first printings listed in each section, with t
 one. Quotations are Einstein's German. The record counts entries, not occurrences: one entry per finding; where one
 passage has two separate defects they are entries a and b, a misprint repeated in the next line counts once, and a
 slip that is only a consequence of another is listed with it. Slips in a German word and points of equation numbering
-(13 entries) are left out, since no Lean statement depends on them. That leaves 84 misprint and 45
-argument-slip entries; 6 of them are marked "not stated in Lean" (prose, an inline formula, a term of a display or an
+(25 entries) are left out, since no Lean statement depends on them. That leaves 93 misprint and 53
+argument-slip entries; 8 of them are marked "not stated in Lean" (prose, an inline formula, a term of a display or an
 inference that is not formalized); for these the Effect column names any related declaration.
 
 No erratum touches the soundness of the formalization: every declaration of the library depends only on the
@@ -41,17 +41,26 @@ unprinted go beyond the print.
 
 | Source | Errata | Deviations |
 |---|---|---|
-| Zur Elektrodynamik bewegter Körper (1905) | 9 | 10 |
+| Zur Elektrodynamik bewegter Körper (1905) | 9 | 9 |
 | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905) | 0 | 0 |
+| Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911) † | 0 | 0 |
 | Zur allgemeinen Relativitätstheorie (4 November 1915) | 6 | 1 |
 | Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
+| Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
 | Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917) | 2 | 8 |
 | Über Gravitationswellen (1918) | 14 | 4 |
-| **Total** | **89** | **40** |
+| Prinzipielles zur allgemeinen Relativitätstheorie (1918) † | 1 | 1 |
+| Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
+| Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
+| **Total** | **101** | **45** |
+
+The five papers marked † were added in release v1.1. The other ten account for 89 errata and 39
+deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
+added papers for 12 and 6.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -62,7 +71,7 @@ unprinted go beyond the print.
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
 | M1 | p. 905 | notation | arctg w_y/w_x: Latin subscripts for w_eta/w_xi | [`Eq905U`](../EinsteinFormal/Elektrodynamik1905/Statements13.lean) | intended symbol used |
-| M2 | p. 909 | wrong value | phi for psi in the three rows of p. 909 | [`Eq909Inverse`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean), [`Eq909Even`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean), [`Eq909One`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean) | corrected form stated |
+| M2 | p. 909 | notation | phi for psi in the three rows of p. 909 | [`Eq909Inverse`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean), [`Eq909Even`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean), [`Eq909One`](../EinsteinFormal/Elektrodynamik1905/Statements15.lean) | intended symbol used |
 | M3a | p. 912 | wrong value | 'v = −∞' for v = −V in 'für v = −∞; ν = ∞' | [`Eq912DopplerZero`](../EinsteinFormal/Elektrodynamik1905/Statements16.lean) | corrected form stated |
 | M3b | p. 912 | wrong value | ν for ν′ in the same line | [`Eq912DopplerZero`](../EinsteinFormal/Elektrodynamik1905/Statements16.lean) | corrected form stated |
 | M4 | p. 915 | wrong value | last denominator of ν‴ (1 − v/V)² for 1 − (v/V)² | [`nu3_printed_false`](../EinsteinFormal/Elektrodynamik1905/Proofs17.lean) | printed form shown false |
@@ -83,7 +92,6 @@ unprinted go beyond the print.
 | S8 | p. 917 | derivation omitted | the charge theorem 'leicht gefolgert' with no derivation | [`Eq917Charge`](../EinsteinFormal/Elektrodynamik1905/Statements18.lean), [`continuity`](../EinsteinFormal/Elektrodynamik1905/Proofs18.lean) | proved for a body at rest in k, with the continuity equation; arbitrary motion not formalized |
 | S9 | p. 918 | derivation omitted | the transformation of the equations of motion is not displayed | [`Eq918Chain`](../EinsteinFormal/Elektrodynamik1905/Statements19.lean) | step proved |
 | S10 | pp. 917–918 | premise stated elsewhere | the law in k is a premise and its condition x′ = v is load-bearing; p. 918 states the premise | [`ConditionalLaw`](../EinsteinFormal/Elektrodynamik1905/Proofs19.lean), [`eqA_of_conditional_law`](../EinsteinFormal/Elektrodynamik1905/Proofs19.lean), [`rest_needs_velocity`](../EinsteinFormal/Elektrodynamik1905/Proofs19.lean) | premise stated at the step |
-| S11 | p. 919 | premise stated elsewhere | mass × acceleration of K = force of k: a convention the print states (p. 919) | [`transMass_K_force`](../EinsteinFormal/Elektrodynamik1905/Proofs19.lean), [`Eq919Mass`](../EinsteinFormal/Elektrodynamik1905/Statements19.lean) | convention stated; the alternative force convention derived |
 | S12 | p. 921 | convention unstated | the radius of curvature is signed | [`curvRadius`](../EinsteinFormal/Elektrodynamik1905/Defs19.lean), [`Eq921Radius`](../EinsteinFormal/Elektrodynamik1905/Statements19.lean) | sign convention stated |
 
 ## Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905)
@@ -92,6 +100,18 @@ unprinted go beyond the print.
 
 None: no misprint and no argument slip was found. The statements and proofs are in
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean).
+
+## Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911)
+
+*Annalen der Physik* (4) 35 (1911), 898–908. Lean namespace `Einstein1911.Schwerkraft`, directory `EinsteinFormal/Schwerkraft1911`.
+
+### Errata
+
+None.
+
+### Deviations
+
+None.
 
 ## Zur allgemeinen Relativitätstheorie (4 November 1915)
 
@@ -188,7 +208,7 @@ None.
 | M11 | p. 799 | notation | (41): ∂z_σ for ∂x_σ | [`Eq41`](../EinsteinFormal/Grundlage1916/Statements27.lean) | intended symbol used |
 | M12 | p. 800 | notation | R^ϱ_μστ for B^ϱ_μστ twice in the prose | [`EqFlatNecessary`](../EinsteinFormal/Grundlage1916/Statements28.lean) | intended symbol used |
 | M13 | p. 801 | ill-formed | (44): one ∂ for ∂² in S_μν | [`Eq44`](../EinsteinFormal/Grundlage1916/Statements28.lean) | well-formed reading stated |
-| M14 | p. 802 | wrong value | (46): dx_ν/ds dx_ν/ds for dx_μ/ds dx_ν/ds | [`printed46_false`](../EinsteinFormal/Grundlage1916/Proofs29.lean) | printed form shown false |
+| M14 | p. 802 | ill-formed | (46): dx_ν/ds dx_ν/ds for dx_μ/ds dx_ν/ds | [`Eq46`](../EinsteinFormal/Grundlage1916/Statements29.lean), [`printed46_false`](../EinsteinFormal/Grundlage1916/Proofs29.lean) | corrected form stated; the print read as a double sum shown false |
 | M15 | p. 804 | wrong value | the bracket: ∂g^αλ for ∂g_αλ | [`EqDeltaGGam`](../EinsteinFormal/Grundlage1916/Statements31.lean) | corrected form stated; printed form shown false |
 | M16 | p. 805 | wrong value | δH with − for + before Γ^α_μβ δg^μβ_α | [`EqDeltaH805`](../EinsteinFormal/Grundlage1916/Statements31.lean) | corrected form stated; printed form shown false |
 | M17 | p. 806 | ill-formed | (50): α both free and summed | [`Eq50`](../EinsteinFormal/Grundlage1916/Statements31.lean) | well-formed reading stated |
@@ -222,7 +242,7 @@ None.
 | S8 | p. 795 | wording | the footnote's factor order against its array | [`EqFootnote`](../EinsteinFormal/Grundlage1916/Statements26.lean) | contextual reading stated |
 | S9 | p. 800 | wording | 'nicht Konstanten sein' for every new system | [`EqFlatNecessary`](../EinsteinFormal/Grundlage1916/Statements28.lean) | contextual reading stated |
 | S11 | pp. 803–804 | premise stated elsewhere | 'keinen Tensor zweiten Ranges' omits c g_μν; p. 803's condition (constant g a solution) excludes it | [`EqCosmoTerm`](../EinsteinFormal/Grundlage1916/Statements30.lean) | literal reading shown false |
-| S12 | p. 808 | wording | 'die Tensorgleichung': the left side of (52) alone is no mixed tensor | [`EqTensorGl`](../EinsteinFormal/Grundlage1916/Statements32.lean) | contextual reading stated |
+| S12 | p. 807 | wording | 'die Tensorgleichung': the left side of (52) alone is no mixed tensor | [`EqTensorGl`](../EinsteinFormal/Grundlage1916/Statements32.lean) | contextual reading stated |
 
 ## Näherungsweise Integration der Feldgleichungen der Gravitation (1916)
 
@@ -257,6 +277,24 @@ None.
 | M4 | p. 690 | notation, no change of value | (9): γ′_νμ for γ′_μν | [`Eq9`](../EinsteinFormal/Naeherung1916/Statements45.lean) | stated for the static homogeneous sphere with γ′_μν; the transposition for a general symmetric source not stated |
 | M12 | p. 693 | notation, no change of value | rows b); c): each pair counted once | [`EqRows693`](../EinsteinFormal/Naeherung1916/Statements46.lean) | pair counts made explicit; printed rows hold |
 
+## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)
+
+*Sitzungsberichte* 1916, 1111–1116. Lean namespace `Einstein1916.Hamilton`, directory `EinsteinFormal/Hamilton1916`.
+
+### Errata
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| M1 | p. 1111 | notation | q^μν_στ (= ∂²q^μν/∂x_σ∂x_τ): q for g, twice | [`h2nd`](../EinsteinFormal/Hamilton1916/Defs51.lean), [`Eq2`](../EinsteinFormal/Hamilton1916/Statements51.lean) | intended symbol used |
+| M2 | p. 1112 | notation | 'g_μν und q_(σ)': q_(σ) for q_(ϱ) | not stated in Lean | none (not formalized) |
+| M4 | p. 1112 | notation | 'die Koeffizienten der q^μν_στ': q for g | [`Eq2`](../EinsteinFormal/Hamilton1916/Statements51.lean) | intended symbol used |
+| M6 | p. 1113 | notation | 'nach den q^μν': q for g | not stated in Lean | none (not formalized) |
+| M11 | p. 1116 | wrong value | (22): − for + before ½ g^μν_σ 𝔗_μν | [`Eq22`](../EinsteinFormal/Hamilton1916/Statements51b.lean) | corrected form stated; the printed one holds only where g^μν_σ 𝔗_μν = 0 and fails for an explicit field |
+
+### Deviations
+
+None.
+
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917)
 
 *Sitzungsberichte* 1917, 142–152. Lean namespace `Einstein1917.Kosmologie`, directory `EinsteinFormal/Kosmologie1917`.
@@ -272,7 +310,7 @@ None.
 
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
-| S1 | p. 142 | wording | 'die mittlere Dichte ρ … rascher als 1/r²' read as ρr² → 0: necessary for the mean density inside radius r (M(r)/r → 0 for any nonnegative density); for the density at radius r only liminf ρr² = 0 in general and ρr² → 0 if it is nonincreasing beyond some radius; not sufficient | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean) | liminf ρr² = 0 proved necessary for every density, ρr² → 0 for densities nonincreasing beyond some radius; non-sufficiency proved; the mean-density form not formalized |
+| S1 | pp. 142–143 | premise absent | 'die mittlere Dichte ρ … rascher als 1/r²' read as ρr² → 0 (ρ a local mean by footnote 1): necessary if ρ is nonincreasing beyond some radius; for every nonnegative density only liminf ρr² = 0; not sufficient | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean) | for φ to have a finite limit: ρr² → 0 proved necessary for nonnegative densities nonincreasing beyond some radius, liminf ρr² = 0 for every nonnegative density; non-sufficiency proved |
 | S2 | p. 149 | wording | 'nur dann in Ruhe' holds for a region; not a particle | [`EqMotion149`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`rest_point_not_region`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | regional reading proved; one resting particle does not force it |
 | S3 | p. 149 | convention unstated | (8) is not implied by x₄-independence | [`Eq8`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`shear_stationary`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | time-reversal criterion stated; x₄-independence alone shown insufficient |
 | S4 | p. 149 | derivation omitted | constant curvature: no argument printed | not stated in Lean | none: the inference is not formalized; constant curvature is computed for the chosen metric in [`EqCurv150`](../EinsteinFormal/Kosmologie1917/Statements49.lean) |
@@ -313,6 +351,60 @@ None.
 | S3 | p. 167 | premise absent | 'Verlust an materieller Energie' as a rate needs the field energy's rate of change small; small field energy does not give it | [`EqLoss167`](../EinsteinFormal/Gravitationswellen1918/Statements44.lean), [`loss_witness`](../EinsteinFormal/Gravitationswellen1918/Proofs44.lean) | flux over an interval equals the loss of total energy; with field energy ≤ η × material energy at both ends the material loss is within η(‖E_m(s₀)‖ + ‖E_m(s₁)‖); the rate claim fails for conserved arrays not shown to come from a metric |
 | S4 | p. 167 | premise absent | '(im Gegensatz zu den Gleichungen (35))' needs total energy ≠ 0 | [`EqNichts167`](../EinsteinFormal/Gravitationswellen1918/Statements44.lean), [`vanish35_zero_energy`](../EinsteinFormal/Gravitationswellen1918/Proofs44.lean), [`dissolving_violates35`](../EinsteinFormal/Gravitationswellen1918/Proofs44.lean) | under (35) vanishing forces zero total energy; zero-energy conserved arrays given (not from a metric) |
 
+## Prinzipielles zur allgemeinen Relativitätstheorie (1918)
+
+*Annalen der Physik* (4) 55 (1918), 241–244. Lean namespace `Einstein1918.Prinzipielles`, directory `EinsteinFormal/Prinzipielles1918`.
+
+### Errata
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| S1 | p. 243 | false as stated | 'singularitätenfreies Raum-Zeit-Kontinuum … scheint es nach (2) nicht zu geben': de Sitter's world, regular at every point of ℝ⁴, solves (2) with T_μν = 0 and λ = 3/R² | [`EqVac243`](../EinsteinFormal/Prinzipielles1918/Statements57.lean) | printed claim shown false: a regular solution of (2) with T_μν = 0 on all of ℝ⁴, for every λ > 0 |
+
+### Deviations
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| S2 | pp. 243–244 | wording | 'müssen die Gleichungen (1) durch ein Zusatzglied … ergänzt werden' rests on a density constant in time, a static world, which 'nahezu konstante Größe in der Welt' can be read to state; a flat dust world with density the same along each slice x₄ = const solves (1) | [`EqMuss244`](../EinsteinFormal/Prinzipielles1918/Statements57.lean), [`field1_gE_false`](../EinsteinFormal/Prinzipielles1918/Proofs57b.lean), [`rhoDust_lt`](../EinsteinFormal/Prinzipielles1918/Proofs57b.lean) | for the static ansatz of 1917 (1) holds at no point; a flat dust solution of (1) without the λ-term, density positive and the same on each slice x₄ = const, falling in time |
+
+## Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918)
+
+*Sitzungsberichte* 1918, 270–272. Lean namespace `Einstein1918.DeSitter`, directory `EinsteinFormal/DeSitter1918`.
+
+### Errata
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| M1 | p. 270 | notation | (2) and p. 271 write the third coordinate Θ (dΘ² in (2)), the line after (2) names it θ: one coordinate | [`Eq2`](../EinsteinFormal/DeSitter1918/Statements56.lean) | one coordinate stated |
+| M2 | p. 271 | wrong value | g = −R⁴ sin⁴(r/R) sin²ψ cos²(r/R) lacks the factor c² that (2) gives; the zeros are the same | [`EqDet271`](../EinsteinFormal/DeSitter1918/Statements56.lean) | corrected form stated; the printed one holds only where c² = 1 or g = 0 |
+| S1 | pp. 271–272 | false as stated | 'Bis zum Beweise des Gegenteils … eine echte Singularität … bei keiner Wahl der Koordinaten': at every point of r = πR/2 another chart is regular, and (1) with λ = 3/R² holds there for T = 0 only; so also p. 272's matter on the surface | [`EqEcht`](../EinsteinFormal/DeSitter1918/Statements56.lean), [`eqEcht_surface`](../EinsteinFormal/DeSitter1918/Proofs56b.lean) | printed claim shown false: a regular chart at every point of the surface (cos ψ ≠ 0 in the statement, the remaining points by a further theorem), where (1) holds only with T = 0 |
+
+### Deviations
+
+None.
+
+## Der Energiesatz in der allgemeinen Relativitätstheorie (1918)
+
+*Sitzungsberichte* 1918, 448–459. Lean namespace `Einstein1918.Energiesatz`, directory `EinsteinFormal/Energiesatz1918`.
+
+### Errata
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| M3 | p. 456 | notation | (17): '(𝔗^ν_o =)', the lower index a round o for σ | [`Eq17`](../EinsteinFormal/Energiesatz1918/Statements52.lean) | intended symbol used |
+| M7 | p. 458 | wrong value | (24): 𝔉₃ cos nx₂ for 𝔉₃ cos nx₃ | [`Eq24`](../EinsteinFormal/Energiesatz1918/Statements54.lean), [`Eq24pr`](../EinsteinFormal/Energiesatz1918/Statements54.lean) | corrected form stated; printed form shown false |
+| S6 | p. 459 | false as stated | 'Auch bei dieser Koordinatenwahl trägt das Gravitationsfeld … nichts zur Energie der Welt bei': in the Nachtrag's chart J₄ = 0, and the field's share is −ρ₀V (−(3/2)ρ₀V without the λ-term) | [`NachLast459`](../EinsteinFormal/Energiesatz1918/Statements52.lean), [`EqNachE459`](../EinsteinFormal/Energiesatz1918/Statements52.lean) | printed claim shown false in the Nachtrag's chart, with J₄ the integral of 𝔘⁴₄ over that chart |
+
+### Deviations
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| S1 | p. 451 | derivation omitted | 'es läßt sich nach den Methoden der speziellen Relativitätstheorie dartun, daß (J_σ) ein Vierervektor ist': asserted without the derivation (p. 457 refers to it as proved) | [`EqVec451`](../EinsteinFormal/Energiesatz1918/Statements55.lean) | proved for a conserved C¹ array that vanishes where r > R + c|t| (some R, 0 ≤ c < 1) and Lorentz transformations keeping the direction of time; that the complex of § 2 is such an array is not stated |
+| S2 | p. 451 | convention unstated | (6) J_σ = E₀ dx_σ/ds holds with the velocity lowered by the Galilean g_σα; with the components dx_i/ds as they stand it holds for i = 1, 2, 3 only where E₀ dx_i/ds = 0 | [`Eq6`](../EinsteinFormal/Energiesatz1918/Statements55.lean) | lowered form stated; with the components as they stand J′_i = E₀u′_i holds only where E₀u′_i = 0; a conserved array and a Lorentz transformation with E₀u′₁ ≠ 0 exhibited (the array is not derived from a metric) |
+| S3 | p. 455 | premise stated elsewhere | 'der Wert der Gesamtenergie ist … von der Koordinatenwahl unabhängig', read chart by chart, fails for the world of § 4: two charts that both meet the »Randbedingung« give J₄ = ρ₀V and 0; footnote 2 of p. 453 states the condition, one »Randbedingung«-preserving transition | [`Eq453main`](../EinsteinFormal/Energiesatz1918/Statements53.lean), [`EqFn453`](../EinsteinFormal/Energiesatz1918/Statements53.lean) | chart-by-chart reading shown false (J₄ = ρ₀V and 0); footnote 2's transition form stated |
+| S4 | p. 457 | wording | 'Die Gravitation liefert also … keinen Beitrag': true with the λ-term counted with the field, as (16) counts it; (𝔱⁴₄)₂ alone gives −½ρ₀V | [`Eq21`](../EinsteinFormal/Energiesatz1918/Statements52.lean) | contextual reading stated: with the λ-term in 𝔱 the field gives 0, (𝔱⁴₄)₂ alone −½ρ₀V |
+| S5 | p. 458 | premise stated elsewhere | 'sie liefert mit Rücksicht auf (22) den Wert −M': (22) displays g₄₄ only; the value uses the spatial components as well, those of the field of a mass point, which the sentence before (22) names: g₁₁ = g₂₂ = g₃₃ = −1 − ϰM/4πr in the first approximation ((11a) of Über Gravitationswellen) | [`EqSurf25`](../EinsteinFormal/Energiesatz1918/Statements54.lean) | for ϰ, M > 0: −M computed as the limit over cubes for the mass-point field of (11a); with (22) and Galilean spatial components every 𝔉_α is 0 where r > ϰM/4π |
+
 ## How the Lean proofs differ from the papers
 
 The Lean proofs do not follow the papers' derivations step by step. Each displayed equation is a separate statement
@@ -320,13 +412,32 @@ whose hypotheses are explicit: smoothness of the fields, the open set on which t
 the range of a parameter. Conventions the papers leave tacit, such as summation over repeated indices and the index
 order of a sum, are written out. These hypotheses are explained in each statement's docstring and are not listed here
 one by one; only differences from the printed text that the print gets wrong, or states elsewhere or not at all, are
-listed above. The proofs use Mathlib's analysis and linear algebra on `Fin 4 → ℝ`; a statement about a field holds
+listed above. Where a paper works to first order and says so, the Lean statement gives the first-order form (the value
+where the field vanishes plus the parameter times the derivative there, or an explicit error bound); these readings are
+not listed either. The proofs use Mathlib's analysis and linear algebra on `Fin 4 → ℝ`; a statement about a field holds
 for every field satisfying its hypotheses, and a statement that a printed formula is false gives one explicit field or
 value at which it fails.
 
 ## Scope
 
-Stated in Lean: the displayed equations of the ten papers, and the prose claims named in the docstrings, 526
+Stated in Lean: the displayed equations of the fifteen papers, and the prose claims named in the docstrings, 600
 statements in all (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Not stated: the physics the equations are
 meant to describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above.
+
+## Changes since release v1.0
+
+Release v1.1 adds the five papers marked † in the table above. For the other ten papers this record differs from the
+record of release v1.0 in five entries; no Lean file of those papers changed.
+
+- *Zur Elektrodynamik bewegter Körper*, p. 919: the entry on the definition of the two masses (mass × acceleration in
+  the system at rest = force in the system moving with the electron) is withdrawn. The print states that convention
+  in the sentence itself and adds that another definition gives other values, and the Lean statement `Eq919Mass`
+  states the print, so there is no departure to list.
+- The same paper, p. 909, M2: listed as notation, where v1.0 had wrong value. The three rows are true of φ, since
+  φ(v) = 1; the argument needs them of ψ.
+- *Die Grundlage*, (46), M14: listed as ill-formed, where v1.0 had wrong value. The print has ν three times and μ
+  once, which the summation convention does not read.
+- *Die Grundlage*, S12: "die Tensorgleichung" is on p. 807; v1.0 gave p. 808.
+- *Kosmologische Betrachtungen*, S1: reworded and listed as premise absent, where v1.0 had wording. Footnote 1 makes
+  ρ a local mean density, so the mean density inside the radius r is not a reading of the sentence.

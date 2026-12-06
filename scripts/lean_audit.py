@@ -15,7 +15,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # One directory per paper (or group of papers); file names are unique across them.
 DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodynamik1905", "Grundlage1916",
                                                               "Gravitationswellen1918", "Naeherung1916",
-                                                              "Kosmologie1917")]
+                                                              "Kosmologie1917", "Energiesatz1918", "Hamilton1916",
+                                                              "DeSitter1918", "Prinzipielles1918",
+                                                              "Schwerkraft1911")]
 PAPERS = {
     "Einstein1905.Elektrodynamik": "Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)",
     "Einstein1915.Nov4": "Zur allgemeinen Relativitätstheorie (4 November 1915)",
@@ -27,6 +29,13 @@ PAPERS = {
     "Einstein1916.Naeherung": "Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)",
     "Einstein1917.Kosmologie":
         "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)",
+    "Einstein1918.Energiesatz": "Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)",
+    "Einstein1916.Hamilton": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)",
+    "Einstein1918.DeSitter":
+        "Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (Sitzungsberichte 1918)",
+    "Einstein1918.Prinzipielles": "Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)",
+    "Einstein1911.Schwerkraft":
+        "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",
@@ -42,7 +51,7 @@ def fail(msg):
 
 
 def leg_of(fname):
-    m = re.search(r"(\d*)\.lean$", fname)
+    m = re.search(r"(\d*)[a-z]?\.lean$", fname)
     return int(m.group(1) or 1)
 
 
@@ -65,7 +74,7 @@ def read(path):
 def statements():
     """[(leg, namespace, Prop, docstring, file)] from Statements*.lean, in file order."""
     out = []
-    for d, f in lean_files(r"Statements\d*\.lean$"):
+    for d, f in lean_files(r"Statements\d*[a-z]?\.lean$"):
         text = read(os.path.join(d, f))
         ns = namespace(text)
         for m in re.finditer(r"(?:/--((?:(?!-/).)*)-/\s*)?^def (\w+) : Prop", text, re.S | re.M):
@@ -76,7 +85,7 @@ def statements():
 def proofs(stmts):
     """{(namespace, Prop): (theorem, file)}; checks one theorem per statement."""
     found = {}
-    for d, f in lean_files(r"Proofs\d*\.lean$"):
+    for d, f in lean_files(r"Proofs\d*[a-z]?\.lean$"):
         text = read(os.path.join(d, f))
         ns = namespace(text)
         for m in re.finditer(r"^theorem (\w+) : (\w+) :=", text, re.M):
