@@ -561,7 +561,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
-Namespace `Einstein1917.Kosmologie`, 27 statements.
+Namespace `Einstein1917.Kosmologie`, 29 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -592,6 +592,8 @@ Namespace `Einstein1917.Kosmologie`, 27 statements.
 | 50 | `EqVol152` | `eqVol152` (Proofs50.lean) | Statements50.lean | p. 152, "und dessen Volumen 2π²R³": for R > 0, (i) √(det γ) = R/√(R² − ρ²) on the ball and (ii) the integral of √(det γ) over the ball ρ² &lt; R², doubled for the two … |
 | 50 | `Eq15` | `eq15` (Proofs50.lean) | Statements50.lean | (15), p. 152, "Die Gesamtmasse M der Welt ist nach unserer Auffassung endlich, und zwar gleich": for ϰ, ρ, R > 0 and (14): (i) the first two members after M agree, ρ · … |
 | 50 | `EqEnd152` | `eqEnd152` (Proofs50.lean) | Statements50.lean | p. 152, "Jedenfalls ist diese Auffassung logisch widerspruchsfrei" and "daß eine positive Krümmung des Raumes durch die in demselben befindliche Materie auch dann … |
+| 59 | `EqShells143` | `eqShells143` (Proofs59.lean) | Statements59.lean | pp. 142–143, "Dann folgt aus der Poissonschen Gleichung, daß die mittlere Dichte ρ rascher als 1/r² mit wachsender Entfernung r vom Mittelpunkt zu null herabsinken muß, … |
+| 59 | `EqShells143Mean` | `eqShells143Mean` (Proofs59b.lean) | Statements59b.lean | pp. 142–143, "daß die mittlere Dichte ρ rascher als 1/r² … zu null herabsinken muß, damit φ im Unendlichen einem Limes zustrebe", read as "a finite limit of φ requires ρ … |
 
 ## Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)
 

@@ -1,7 +1,7 @@
 # Fifteen papers of Einstein in Lean 4
 
 The displayed equations of fifteen papers by Albert Einstein, from 1905 to 1918, as first printed, stated in Lean 4 with
-Mathlib and proved. There are 600 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
+Mathlib and proved. There are 602 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
 the E = mc² paper. Each statement's docstring names its passage and quotes the print where there is one (in
 Einstein's German), says what is stated (the formula as printed, the formula corrected where the print is wrong, or
 the formula under a hypothesis that the print leaves tacit) and names what of the passage is not formalized;
@@ -24,7 +24,7 @@ statement or theorem also shows the printed form false at an explicit witness.
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 255 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 12 |
-| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 27 |
+| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 29 |
 | *Über Gravitationswellen*, Sitzungsberichte 1918, 154–167 | `Gravitationswellen1918` | `Einstein1918.Gravitationswellen` | 52 |
 | *Prinzipielles zur allgemeinen Relativitätstheorie*, Annalen der Physik 55 (1918), 241–244 † | `Prinzipielles1918` | `Einstein1918.Prinzipielles` | 7 |
 | *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen*, Sitzungsberichte 1918, 270–272 † | `DeSitter1918` | `Einstein1918.DeSitter` | 4 |
@@ -33,7 +33,8 @@ statement or theorem also shows the printed form false at an explicit witness.
 The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
 
 Release `v1.0` holds the ten papers without a mark (526 statements). Release `v1.1` adds the five papers marked †
-(74 statements) and leaves the Lean files of those ten papers unchanged.
+(74 statements) and leaves the Lean files of those ten papers unchanged. Release `v1.2` adds two statements on one
+sentence of the 1917 paper (pp. 142–143, legs 59 and 59b: six files) and changes no other Lean file.
 
 ## Layout
 

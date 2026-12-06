@@ -4,7 +4,7 @@ This record lists where the Lean statements depart from the fifteen papers as fi
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
-Lean states: the claim is not refuted in any case the passage covers and Lean adds a premise that the paper does not
+Lean states: the claim is not refuted in any case that the passage is shown to cover and Lean adds a premise that the paper does not
 give or gives elsewhere, a convention (an orientation, a sign, a normalization, the meaning of
 "statisch") is left unstated, a step is asserted without derivation, only a literal reading of a phrase fails and the
 context gives one that holds, or a notation that is correct as written is changed (four entries: a summed index
@@ -123,7 +123,7 @@ None.
 |---|---|---|---|---|---|
 | M1 | p. 780 | ill-formed | (5a): Σ without index; Σ_στ; a dash in α₁−α_{l−1} | [`Eq5_5a`](../EinsteinFormal/Nov1915/Statements2.lean) | well-formed reading stated |
 | M2 | p. 780 | ill-formed | (6): Σ_σ for Σ_s | [`Eq6`](../EinsteinFormal/Nov1915/Statements.lean) | well-formed reading stated |
-| M3 | p. 782 | ill-formed | (14): K_ν for K_σ in the display, and again in the next line of prose | not stated in Lean | none: the force term is not formalized; its zero-force case is [`Eq14a`](../EinsteinFormal/Nov1915/Statements2.lean) |
+| M3 | pp. 782–783 | ill-formed | (14): K_ν for K_σ in the display and in the prose line after it, and again in the prose of the next page ('so verschwindet K_ν') | not stated in Lean | none: the force term is not formalized; its zero-force case is [`Eq14a`](../EinsteinFormal/Nov1915/Statements2.lean) |
 | M4 | p. 783 | ill-formed | (14a): T^α_τ for T^α_σ | [`Eq14a`](../EinsteinFormal/Nov1915/Statements2.lean) | well-formed reading stated |
 | M5 | p. 785 | wrong value | (20b): t^λ_σ for κ t^λ_σ | [`Eq20b`](../EinsteinFormal/Nov1915/Statements3.lean), [`Nov25.Eq8a`](../EinsteinFormal/Nov1915/Statements5.lean) | corrected form stated |
 | M16 | p. 782 | notation | (13b) lacks the Σ_ρ that (13a) prints for the like term; the contraction over l is left unwritten throughout (13)–(13b) and the 25 November paper writes it | [`Eq12_13`](../EinsteinFormal/Nov1915/Statements.lean) | the sums over l and ρ written out |
@@ -310,7 +310,7 @@ None.
 
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
-| S1 | pp. 142–143 | premise absent | 'die mittlere Dichte ρ … rascher als 1/r²' read as ρr² → 0 (ρ a local mean by footnote 1): necessary if ρ is nonincreasing beyond some radius; for every nonnegative density only liminf ρr² = 0; not sufficient | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean) | for φ to have a finite limit: ρr² → 0 proved necessary for nonnegative densities nonincreasing beyond some radius, liminf ρr² = 0 for every nonnegative density; non-sufficiency proved |
+| S1 | pp. 142–143 | premise absent | 'die mittlere Dichte ρ … rascher als 1/r²' read as: a finite limit of φ requires ρr² → 0 (ρ a local mean over stars by footnote 1): true if ρ is nonincreasing beyond some radius; for every nonnegative density a finite limit gives only liminf ρr² = 0; ρr² → 0 is not sufficient for one; for a continuous function ρ the requirement fails: one positive density with φ finite at infinity has ρr² at least 1/10 at every radius within r^{3/4} of shell radii r at arbitrarily large r (its mean over balls of radius r^{19/20} times r² tends to 0: footnote 1 does not fix the size of the region); that density is not shown to be the mean of a system of stars: for this reason the row is not classed as false | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean), [`EqShells143`](../EinsteinFormal/Kosmologie1917/Statements59.lean), [`EqShells143Mean`](../EinsteinFormal/Kosmologie1917/Statements59b.lean), [`eqMean_wide_ball`](../EinsteinFormal/Kosmologie1917/Proofs59b.lean) | for φ to have a finite limit: ρr² → 0 proved necessary for nonnegative densities nonincreasing beyond some radius, liminf ρr² = 0 for every nonnegative density; non-sufficiency proved; for a continuous function ρ the requirement is refuted: one positive continuous density with φ finite at infinity proved to have ρ(s)s² ≥ 1/10 at every radius s within r^(3/4) of shell radii r at arbitrarily large r, and its mean over balls of radius r^(19/20), times r², to tend to 0 (the area of the spherical caps in that mean is not formalized); no system of stars is formalized, and the density is not shown to be the mean of one |
 | S2 | p. 149 | wording | 'nur dann in Ruhe' holds for a region; not a particle | [`EqMotion149`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`rest_point_not_region`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | regional reading proved; one resting particle does not force it |
 | S3 | p. 149 | convention unstated | (8) is not implied by x₄-independence | [`Eq8`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`shear_stationary`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | time-reversal criterion stated; x₄-independence alone shown insufficient |
 | S4 | p. 149 | derivation omitted | constant curvature: no argument printed | not stated in Lean | none: the inference is not formalized; constant curvature is computed for the chosen metric in [`EqCurv150`](../EinsteinFormal/Kosmologie1917/Statements49.lean) |
@@ -420,7 +420,7 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean: the displayed equations of the fifteen papers, and the prose claims named in the docstrings, 600
+Stated in Lean: the displayed equations of the fifteen papers, and the prose claims named in the docstrings, 602
 statements in all (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Not stated: the physics the equations are
 meant to describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above.
@@ -441,3 +441,21 @@ record of release v1.0 in five entries; no Lean file of those papers changed.
 - *Die Grundlage*, S12: "die Tensorgleichung" is on p. 807; v1.0 gave p. 808.
 - *Kosmologische Betrachtungen*, S1: reworded and listed as premise absent, where v1.0 had wording. Footnote 1 makes
   ρ a local mean density, so the mean density inside the radius r is not a reading of the sentence.
+
+## Changes since release v1.1
+
+Release v1.2 adds two statements on one sentence of *Kosmologische Betrachtungen* (pp. 142–143, "rascher als 1/r²"),
+`EqShells143` and `EqShells143Mean`, with their definitions and proofs (six files). No other Lean file changed. Two
+entries of this record changed:
+
+- *Kosmologische Betrachtungen*, S1: the finding and the effect now name what the two statements and
+  `eqMean_wide_ball` show. Read for a continuous function ρ, "a finite limit of φ requires ρr² → 0" is false as
+  stated: each statement gives a positive continuous density with φ finite at infinity for which ρr² does not tend
+  to 0. For the second density ρ(s)s² ≥ 1/10 holds at every radius s within r^(3/4) of shell radii r at arbitrarily
+  large r, while its mean over balls of radius r^(19/20), times r², tends to 0 (`eqMean_wide_ball`); footnote 1
+  does not fix the size of the region of the mean. The entry stays premise absent for another reason: the ρ of the
+  passage is a mean over stars, no system of stars is formalized, and these densities are not shown to be the mean
+  of one, so the refuting case is not shown to be one that the passage covers. A density nonincreasing beyond some
+  radius is a premise that completes the argument.
+- *Zur allgemeinen Relativitätstheorie* (4 November 1915), M3: the entry now gives both pages, 782 and 783, and
+  names the second place ("so verschwindet K_ν", p. 783).
