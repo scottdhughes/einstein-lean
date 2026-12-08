@@ -716,4 +716,19 @@ Namespace `Einstein1911.Schwerkraft`, 15 statements.
 | 58 | `Eq908Exact` | `eq908Exact` (Proofs58c.lean) | Statements58.lean | Unprinted: beyond first order the rule −(1/c)∂c/∂n′ and the integrand of (4) differ (their first orders agree: `Eq907Nach3`). For kM > 0, c₀ > 0 and a ray outside the … |
 | 58 | `Eq908Numbers` | `eq908Numbers` (Proofs58c.lean) | Statements58.lean | p. 908, "eine Ablenkung vom Betrage 4·10⁻⁶ = 0,83 Bogensekunden" and "etwa ¹/₁₀₀". (i) 4·10⁻⁶ radians are 4·10⁻⁶·180·3600/π seconds of arc, between 0,825 and 0,826. (ii) … |
 
+## Über die Krümmung des Raumes & Bemerkung / Notiz (Z. Phys. 10, 11, 16, 1922–1923)
+
+Namespace `Einstein1922.Friedmann`, 8 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 60 | `EqFriedmannMetric` | `eqFriedmannMetric` (Proofs60.lean) | Statements60.lean | Closed FLRW metric `gFLRW R` (Friedmann 1922, eq. `(D)`) is symmetric, has determinant `−R(t)⁶ sin⁴ χ sin² θ ≠ 0` on the chart domain with `R(t) ≠ 0`, and has explicit … |
+| 60 | `EqFriedmannFieldEquations` | `eqFriedmannFieldEquations` (Proofs60.lean) | Statements60.lean | Exact reduction of the 16-component cosmological Einstein field equations `E_{μν} + λ g_{μν} = −κ T_{μν}` for the closed FLRW metric `gFLRW R` and comoving dust … |
+| 60 | `EqFriedmannConservation` | `eqFriedmannConservation` (Proofs60.lean) | Statements60.lean | Exact covariant conservation of Friedmann's comoving dust tensor `T^μ_ν = diag(0, 0, 0, ρ(t))`: `∇_μ T^μ_ν = 0` for `ν ∈ {0, 1, 2}`, and … |
+| 60 | `EqFriedmannBianchiMass` | `eqFriedmannBianchiMass` (Proofs60.lean) | Statements60.lean | Contracted Bianchi / mass integral of Friedmann (1922): if `R` is `C²` with `R > 0`, `ρ` is `C¹`, and Friedmann's `(4)` and `(5)` hold on `(a, b)` with `κ ≠ 0`, then … |
+| 60 | `EqFriedmannStaticLimit` | `eqFriedmannStaticLimit` (Proofs60.lean) | Statements60.lean | Static specialization of Friedmann (1922) recovering Einstein's (1917) cylindrical static universe (`Kosmologie1917.Rel14`: `λ = κ ρ / 2 = 1 / R₀²`). |
+| 60 | `EqFriedmannDeSitter` | `eqFriedmannDeSitter` (Proofs60.lean) | Statements60.lean | Explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field equations … |
+| 60 | `EqEinstein1922Error` | `eqEinstein1922Error` (Proofs60.lean) | Statements60.lean | Explicit Lean refutation witness of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann* (Z. Phys. 11, 326), confirming Einstein (1923), *Notiz* (Z. Phys. 16, … |
+| 60 | `EqFriedmannCycloid` | `eqFriedmannCycloid` (Proofs60.lean) | Statements60.lean | Exact closed-form parametric cycloid solution of Friedmann's `λ = 0` matter-dominated closed universe (Friedmann 1922, § 3, periodic world): `R(η) = a (1 − cos η)`, … |
+
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

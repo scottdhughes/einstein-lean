@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.2.1"
+RELEASE_VERSION = "1.3.0"
 
 PAPERS_META = [
     {
@@ -216,6 +216,19 @@ PAPERS_META = [
         "errata_heading": "Der Energiesatz in der allgemeinen Relativitätstheorie (1918)",
         "topic": "Variational & Energy",
     },
+    {
+        "id": "friedmann-1922",
+        "namespace": "Einstein1922.Friedmann",
+        "short_title": "Friedmann & Einstein (1922–23)",
+        "title": "Über die Krümmung des Raumes & Bemerkung / Notiz",
+        "year": 1922,
+        "date_sort": "1922-06-29",
+        "citation": "Z. Phys. 10 (1922), 377–386; 11 (1922), 326; 16 (1923), 228",
+        "dir": "Friedmann1922",
+        "release": "v1.3",
+        "errata_heading": "Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923)",
+        "topic": "Cosmology",
+    },
 ]
 
 TRAEGHEIT_THEOREMS = [
@@ -242,6 +255,7 @@ DIRS = [
     "DeSitter1918",
     "Prinzipielles1918",
     "Schwerkraft1911",
+    "Friedmann1922",
 ]
 
 

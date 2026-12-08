@@ -17,7 +17,7 @@ DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodyn
                                                               "Gravitationswellen1918", "Naeherung1916",
                                                               "Kosmologie1917", "Energiesatz1918", "Hamilton1916",
                                                               "DeSitter1918", "Prinzipielles1918",
-                                                              "Schwerkraft1911")]
+                                                              "Schwerkraft1911", "Friedmann1922")]
 PAPERS = {
     "Einstein1905.Elektrodynamik": "Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)",
     "Einstein1915.Nov4": "Zur allgemeinen Relativitätstheorie (4 November 1915)",
@@ -36,6 +36,8 @@ PAPERS = {
     "Einstein1918.Prinzipielles": "Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)",
     "Einstein1911.Schwerkraft":
         "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)",
+    "Einstein1922.Friedmann":
+        "Über die Krümmung des Raumes & Bemerkung / Notiz (Z. Phys. 10, 11, 16, 1922–1923)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

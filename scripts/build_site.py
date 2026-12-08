@@ -130,6 +130,42 @@ FLAGSHIP_HIGHLIGHTS = [
             "derives both the printed √ϰ/8πR and the corrected √(2ϰ)/8πR needed for (28) to match (9)."
         ),
     },
+    {
+        "title": "1922 Friedmann–Einstein Non-Stationary Universe",
+        "tag": "Erratum · Retracted 1923",
+        "paper_id": "friedmann-1922",
+        "finding_id": "friedmann-1922:E:S1",
+        "statement_id": "Einstein1922.Friedmann.EqEinstein1922Error",
+        "summary": (
+            "In his 1922 Bemerkung (Z. Phys. 11, 326), Einstein argued Div T = 0 forces ∂ρ/∂x₄ = 0 "
+            "and R' = 0. Lean proves ∇_μ T^μ_3 = (ρR³)'/R³ and constructs an expanding positive-density "
+            "closed universe solving all 16 field equations, confirming Einstein's 1923 Notiz retraction."
+        ),
+    },
+    {
+        "title": "1916 Grundlage Footnote on B_μν + λ g_μν B",
+        "tag": "Erratum · Witness λ = −¼",
+        "paper_id": "grundlage-1916",
+        "finding_id": "grundlage-1916:E:S10",
+        "statement_id": "Einstein1916.Grundlage.EqFootnoteLam",
+        "summary": (
+            "The footnote on p. 802 claims no other linear combination of Ricci and trace terms "
+            "yields a distinct curvature relation; Lean explicitly refutes the footnote's second "
+            "sentence at λ = −¼."
+        ),
+    },
+    {
+        "title": "1916 Grundlage Uniqueness & the λ g_μν Term",
+        "tag": "Deviation · Cosmology Seed",
+        "paper_id": "grundlage-1916",
+        "finding_id": "grundlage-1916:D:S11",
+        "statement_id": "Einstein1916.Grundlage.EqCosmoTerm",
+        "summary": (
+            "The uniqueness remark 'keinen Tensor zweiten Ranges' on p. 802 omits c g_μν—the exact "
+            "cosmological term Einstein introduced in 1917—which is excluded only by p. 803's "
+            "condition that constant Minkowski metrics solve the vacuum equations."
+        ),
+    },
 ]
 
 INDEX_HTML = r"""<!DOCTYPE html>
@@ -137,8 +173,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Fifteen Papers (1905–1918)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 603 Lean 4 statements, 9 E=mc² theorems, 101 errata, and 45 deviations across fifteen foundational papers by Albert Einstein (1905–1918)." />
+  <title>Annotated Einstein in Lean 4 — Sixteen Historical Works (1905–1923)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 620 Lean 4 statements, 9 E=mc² theorems, 102 errata, and 45 deviations across sixteen foundational relativity works (1905–1923)." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -148,13 +184,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1918 · v1.2.1</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1923 · v1.3.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">612</span></button>
-        <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">146</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">629</span></button>
+        <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
         <button class="nav-tab" data-tab="audit">Audit</button>
       </nav>
@@ -176,11 +212,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Fifteen Papers of Albert Einstein,<br />Verified Line by Line</h1>
+        <h1>Foundational Relativity Papers (1905–1923),<br />Verified Line by Line</h1>
         <p class="masthead-lead">
-          Every displayed equation from <em>Zur Elektrodynamik bewegter Körper</em> (1905) through
-          <em>Der Energiesatz in der allgemeinen Relativitätstheorie</em> (1918), as first printed—stated
-          in Lean 4, checked against the original text, and proved with explicit witnesses where the print fails.
+          Every displayed equation across fifteen papers by Albert Einstein (1905–1918) plus the
+          Friedmann–Einstein expanding-universe exchange (1922–1923), as first printed—stated
+          in Lean 4, bridged to Mathlib smooth manifolds, and proved with explicit witnesses where the print fails.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>
@@ -197,9 +233,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>The Fifteen Papers (1905–1918)</h2>
+          <h2>Sixteen Formalized Works (1905–1923)</h2>
         </div>
-        <span class="section-note">Select any paper to inspect its formal statements or errata ledger</span>
+        <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
       </div>
       <div class="table-wrap">
         <table class="papers-table" id="papers-table">
@@ -229,14 +265,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
         <select id="stmt-paper-filter" class="select-input">
-          <option value="">All 15 papers</option>
+          <option value="">All 16 works</option>
         </select>
         <select id="stmt-flag-filter" class="select-input">
           <option value="">All statements</option>
           <option value="has-errata">Linked to erratum / deviation</option>
           <option value="has-witness">Linked to refutation witness</option>
           <option value="v1.1">Added in v1.1 (5 papers)</option>
-          <option value="v1.2">Added in v1.2 (leg 59/59b)</option>
+          <option value="v1.2">Added in v1.2 (legs 59/59b/59c)</option>
+          <option value="v1.3">Added in v1.3 (legs 20b/29b/38b/60)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -266,11 +303,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="err-search" class="search-input" placeholder="Search errata, pages, symbols, Lean declarations, or effects… (press /)" />
         <select id="err-paper-filter" class="select-input">
-          <option value="">All 15 papers</option>
+          <option value="">All 16 works</option>
         </select>
         <select id="err-cat-filter" class="select-input">
-          <option value="">All findings (146)</option>
-          <option value="erratum">Errata only (101)</option>
+          <option value="">All findings (147)</option>
+          <option value="erratum">Errata only (102)</option>
           <option value="deviation">Deviations only (45)</option>
         </select>
         <select id="err-kind-filter" class="select-input">
@@ -329,8 +366,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 192 Lean files</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 209 Lean files under <code>EinsteinFormal/</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
+            <li><strong>Reusable GR core:</strong> 4 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>TangentSpace</code> / <code>mfderiv</code> bridge, and paper equivalence lemmas)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
           </ul>
           <pre class="code-block"><code>lake exe cache get
@@ -340,14 +378,14 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.2.1)</h3>
+          <h3>EinsteinBench (v1.3.0)</h3>
           <p>
             Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.2.1.jsonl</code>):</strong> 612 targets (603 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.2.1.jsonl</code>):</strong> 146 findings (101 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.3.0.jsonl</code>):</strong> 629 targets (620 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.3.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -1532,6 +1570,7 @@ APP_JS = r"""(function () {
       if (flag === "has-witness" && !s.errata_ids.some((id) => findingMap[id]?.has_refutation_witness)) return false;
       if (flag === "v1.1" && paperMap[s.paper_id]?.release !== "v1.1") return false;
       if (flag === "v1.2" && s.leg !== 59) return false;
+      if (flag === "v1.3" && !(s.leg === 60 || /Statements(20b|29b|38b)\.lean$/.test(s.statement_file))) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -1742,8 +1781,9 @@ APP_JS = r"""(function () {
       "gravitationswellen-1918": { x: 872, y: 265 },
       "kosmologie-1917":         { x: 872, y: 405 },
       "energiesatz-1918":        { x: 872, y: 550 },
-      "desitter-1918":           { x: 1108, y: 340 },
-      "prinzipielles-1918":      { x: 1108, y: 495 },
+      "desitter-1918":           { x: 1108, y: 205 },
+      "prinzipielles-1918":      { x: 1108, y: 360 },
+      "friedmann-1922":          { x: 1108, y: 515 },
     };
 
     const sel = state.selectedGraphPaper;
@@ -1772,7 +1812,7 @@ APP_JS = r"""(function () {
       { x: 358, label: "NOV 1915" },
       { x: 615, label: "1916 CORE" },
       { x: 872, label: "1916 – 1918 WAVES & ENERGY" },
-      { x: 1108, label: "1918 DEBATES" },
+      { x: 1108, label: "1918 – 1923 COSMOLOGY" },
     ]
       .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
       .join("");
@@ -1990,10 +2030,10 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
 
     if verify:
         s = corpus["summary"]
-        assert s["papers"] == 15, f"Expected 15 papers, got {s['papers']}"
-        assert s["prop_statements"] == 603, f"Expected 603 Prop statements, got {s['prop_statements']}"
+        assert s["papers"] == 16, f"Expected 16 papers, got {s['papers']}"
+        assert s["prop_statements"] == 620, f"Expected 620 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
-        assert s["errata"] == 101, f"Expected 101 errata, got {s['errata']}"
+        assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}

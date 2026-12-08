@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the fifteen papers as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the sixteen historical works as first printed, and why. An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -16,7 +16,7 @@ Locations are page numbers of the first printings listed in each section, with t
 one. Quotations are Einstein's German. The record counts entries, not occurrences: one entry per finding; where one
 passage has two separate defects they are entries a and b, a misprint repeated in the next line counts once, and a
 slip that is only a consequence of another is listed with it. Slips in a German word and points of equation numbering
-(25 entries) are left out, since no Lean statement depends on them. That leaves 93 misprint and 53
+(25 entries) are left out, since no Lean statement depends on them. That leaves 93 misprint and 54
 argument-slip entries; 8 of them are marked "not stated in Lean" (prose, an inline formula, a term of a display or an
 inference that is not formalized); for these the Effect column names any related declaration.
 
@@ -57,11 +57,12 @@ unprinted go beyond the print.
 | Prinzipielles zur allgemeinen Relativitätstheorie (1918) † | 1 | 1 |
 | Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
-| **Total** | **101** | **45** |
+| Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
+| **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1. The other ten account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-added papers for 12 and 6.
+v1.1 papers for 12 and 6, and the 1922–1923 exchange for 1 erratum and 0 deviations.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -406,6 +407,16 @@ None.
 | S4 | p. 457 | wording | 'Die Gravitation liefert also … keinen Beitrag': true with the λ-term counted with the field, as (16) counts it; (𝔱⁴₄)₂ alone gives −½ρ₀V | [`Eq21`](../EinsteinFormal/Energiesatz1918/Statements52.lean) | contextual reading stated: with the λ-term in 𝔱 the field gives 0, (𝔱⁴₄)₂ alone −½ρ₀V |
 | S5 | p. 458 | premise stated elsewhere | 'sie liefert mit Rücksicht auf (22) den Wert −M': (22) displays g₄₄ only; the value uses the spatial components as well, those of the field of a mass point, which the sentence before (22) names: g₁₁ = g₂₂ = g₃₃ = −1 − ϰM/4πr in the first approximation ((11a) of Über Gravitationswellen) | [`EqSurf25`](../EinsteinFormal/Energiesatz1918/Statements54.lean) | for ϰ, M > 0: −M computed as the limit over cubes for the mass-point field of (11a); with (22) and Galilean spatial components every 𝔉_α is 0 where r > ϰM/4π |
 
+## Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923)
+
+A. Friedmann, *Zeitschrift für Physik* **10** (1922), 377–386; A. Einstein, *Bemerkung zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, *Zeitschrift für Physik* **11** (1922), 326; A. Einstein, *Notiz zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, *Zeitschrift für Physik* **16** (1923), 228. Lean namespace `Einstein1922.Friedmann`, directory `EinsteinFormal/Friedmann1922`.
+
+### Errata
+
+| # | Location | Kind | Finding | Lean | Effect |
+|---|---|---|---|---|---|
+| S1 | Z. Phys. 11 (1922), p. 326 | false as stated | Einstein argues that the vanishing divergence `Div T = 0` applied to Friedmann's comoving dust tensor forces `∂ρ/∂x₄ = 0` and hence a static universe `R'(t) = 0`, declaring Friedmann's non-stationary solutions suspect (*„Die in der zitierten Arbeit enthaltenen Resultate bezüglich einer nichtstationären Welt schienen mir verdächtig“*); retracted by Einstein in Z. Phys. 16 (1923), p. 228 | [`EqEinstein1922Error`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannConservation`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannFieldEquations`](../EinsteinFormal/Friedmann1922/Statements60.lean) | `EqFriedmannConservation` proves `∇_μ T^μ_3 = ρ' + 3(R'/R)ρ = (ρR³)'/R³` (comoving mass conservation, not `ρ' = 0`); `EqEinstein1922Error` exhibited an expanding positive-density closed universe `(R, ρ)` for every `κ > 0` and `λ ∈ ℝ` with `R'(0) ≠ 0` and `ρ'(0) ≠ 0` solving all 16 field equations and `∇_μ T^μ_ν = 0`, so Einstein's 1922 claim is shown false |
+
 ## How the Lean proofs differ from the papers
 
 The Lean proofs do not follow the papers' derivations step by step. Each displayed equation is a separate statement
@@ -421,7 +432,7 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean: the displayed equations of the fifteen papers, and the prose claims named in the docstrings, 603
+Stated in Lean: the displayed equations of the sixteen works, and the prose claims named in the docstrings, 620
 statements in all (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Not stated: the physics the equations are
 meant to describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above.
@@ -472,3 +483,32 @@ Release v1.2.1 changes no Lean file, and adds or withdraws no entry. It corrects
   passage is not stated in Lean.
 - The section on release v1.2 above: it now names the two import lines in `EinsteinFormal.lean` that the release
   added besides its six new files.
+
+## Changes since release v1.2.1
+
+Release v1.3.0 adds 18 strictly proof-isolated `Prop` statements (bringing the corpus from 602 to 620 `Prop`
+statements + 9 `Traegheit1905` theorems = 629 targets), four reusable GR core modules (`EinsteinFormal/Core/`),
+and one new historical erratum (bringing the catalogue to 102 errata and 45 deviations):
+
+- **Discrete point-star system for 1917 S1 (`Kosmologie1917` leg `59c`, 1 statement):** adds `EqStars143`
+  (`Defs59c.lean`, `Statements59c.lean`, `Proofs59c.lean`), an explicit countable configuration of equal-mass point
+  stars in cubic-lattice shells refuting the `ρr² → 0` decay claim at the discrete footnote-1 level on cubes of side
+  `2^(11n)` while satisfying `ρ̄r² → 0` on wider cubes of side `2^(14n)`.
+
+- **Phase 3 mathematical gap closures (9 statements):**
+  - `Nov1915` leg `20b` (`PlanarMotion`, `HalfOrbitUnique`, `GlobalOrbitExists`): proves central-force planarity,
+    uniqueness of the perihelion–aphelion orbit arc, and global `2L`-periodic continuation across all revolutions.
+  - `Grundlage1916` leg `29b` (`EqGeodesicInDirection`, `Eq25RouteUnconditional`, `EqNoRelationsDiffeo`): proves
+    globally `C²` local geodesic existence in every timelike direction, an unconditional geodesic route to `(25)`,
+    and a genuine local diffeomorphism (`OpenPartialHomeomorph` with `C^∞` inverse) upgrading `EqNoRelations`.
+  - `Grundlage1916` leg `38b` (`EqSphericalWave`, `EqBallPotIntegral`, `EqRetardedBallPot`): derives `ballPot` from
+    the genuine 3D Lebesgue integral (Newton's Shell Theorem) and proves the exact 3D Kirchhoff retarded-potential
+    integral solves the wave equation `(Δ − ∂²/∂t²) u = g(t)` inside the ball and `0` outside.
+- **Phase 4 reusable GR core & Mathlib manifold bridge (`EinsteinFormal/Core/`):** `CoordinateGR`, `LinearizedGR`,
+  `ManifoldBridge` (bridging Einstein's `(11)` chart-overlap transformation law and `ds²/dλ²` to Mathlib's
+  `IsManifold`, `TangentSpace`, and `mfderiv`), and `PaperBridge`.
+- **Phase 5 Friedmann (1922) & Einstein (1922–1923) exchange (`Friedmann1922`, leg 60, 8 statements):** derives
+  Friedmann's `(4)` and `(5)` from all 16 cosmological field equations for closed FLRW spacetime, proves exact
+  covariant conservation `∇_μ T^μ_3 = (ρR³)'/R³`, recovers Einstein's 1917 static universe, de Sitter's closed
+  slicing, and Friedmann's `λ = 0` cycloid, and exhibits a formal counterexample (`EqEinstein1922Error`, erratum S1)
+  refuting Einstein's published 1922 *Bemerkung* claim and confirming his 1923 *Notiz* retraction.

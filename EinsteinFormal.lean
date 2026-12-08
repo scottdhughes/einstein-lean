@@ -75,3 +75,4 @@ import EinsteinFormal.Core.CoordinateGR
 import EinsteinFormal.Core.LinearizedGR
 import EinsteinFormal.Core.ManifoldBridge
 import EinsteinFormal.Core.PaperBridge
+import EinsteinFormal.Friedmann1922.Proofs60

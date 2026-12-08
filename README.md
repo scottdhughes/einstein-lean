@@ -1,14 +1,17 @@
-# Fifteen papers of Einstein in Lean 4
+# Foundational relativity papers in Lean 4 (1905–1923)
 
-The displayed equations of fifteen papers by Albert Einstein, from 1905 to 1918, as first printed, stated in Lean 4 with
-Mathlib and proved. There are 603 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
-the E = mc² paper. Each statement's docstring names its passage, quotes the print where there is one (in
-Einstein's German) and says what is stated (the formula as printed, the formula corrected where the print is wrong, or
-the formula under a hypothesis that the print leaves tacit); what of the passage is not formalized is named there or
-in the header of the file. Statements marked unprinted go beyond the print. Approximations are stated as derivatives
-or with explicit error bounds; the retarded and Newtonian potential integrals are not formalized, and the classical
-closed form for a homogeneous sphere stands for them as an input; a few displays are stated in a special case or in
-part. For some misprints a statement or theorem also shows the printed form false at an explicit witness.
+The displayed equations of fifteen papers by Albert Einstein (1905–1918) plus the Friedmann–Einstein
+cosmological exchange (1922–1923), as first printed, stated in Lean 4 with Mathlib and proved. There are
+620 strictly proof-isolated `Prop` statements, each proved by exactly one theorem, plus 9 indexed theorems of
+the *E = mc²* paper (629 targets in all) and a 4-module reusable GR core (`EinsteinFormal/Core/`) bridged to
+Mathlib's smooth manifolds (`IsManifold`, `TangentSpace`, `mfderiv`). Each statement's docstring names its
+passage, quotes the print where there is one (in German) and says what is stated (the formula as printed,
+the formula corrected where the print is wrong, or the formula under a hypothesis that the print leaves
+tacit); what of the passage is not formalized is named there or in the header of the file. Statements marked
+unprinted go beyond the print. Approximations are stated as derivatives or with explicit error bounds; the
+static Newtonian and retarded 3D ball potential integrals are derived from genuine 3D Lebesgue integration in
+`Grundlage1916` leg `38b`. For some misprints and argument slips a statement or theorem also shows the printed
+form false at an explicit witness.
 
 ## The papers
 
@@ -19,9 +22,9 @@ part. For some misprints a statement or theorem also shows the printed form fals
 | *Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes*, Annalen der Physik 35 (1911), 898–908 † | `Schwerkraft1911` | `Einstein1911.Schwerkraft` | 15 |
 | *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 31 |
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
-| *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 38 |
+| *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
 | *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 14 |
-| *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 255 |
+| *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 261 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 12 |
 | *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 30 |
@@ -29,6 +32,7 @@ part. For some misprints a statement or theorem also shows the printed form fals
 | *Prinzipielles zur allgemeinen Relativitätstheorie*, Annalen der Physik 55 (1918), 241–244 † | `Prinzipielles1918` | `Einstein1918.Prinzipielles` | 7 |
 | *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen*, Sitzungsberichte 1918, 270–272 † | `DeSitter1918` | `Einstein1918.DeSitter` | 4 |
 | *Der Energiesatz in der allgemeinen Relativitätstheorie*, Sitzungsberichte 1918, 448–459 † | `Energiesatz1918` | `Einstein1918.Energiesatz` | 36 |
+| *Über die Krümmung des Raumes* (Friedmann 1922) & *Bemerkung / Notiz* (Einstein 1922–1923), Z. Phys. 10, 11, 16 ‡ | `Friedmann1922` | `Einstein1922.Friedmann` | 8 |
 
 The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
 CPAE in the docstrings is *The Collected Papers of Albert Einstein* (Princeton University Press), cited by volume and
@@ -40,10 +44,13 @@ sentence of the 1917 paper (pp. 142–143; six new files, numbered 59 and 59b, a
 `EinsteinFormal.lean`) and changes no other Lean file. Release `v1.2.1` changes no Lean file. It corrects wording: in
 this README (what the docstrings and the audit script do, the potential integrals, the namespace of the E = mc² file,
 what CPAE is), in the statement index (a note on its last column; underscores that GitHub showed as italics in six
-rows are escaped) and in the record, as listed in its last section. Leg `59c` (post-`v1.2.1`) adds
-`EqStars143` (`Defs59c.lean`, `Statements59c.lean`, `Proofs59c.lean`), an explicit infinite discrete system of
-equal-mass point stars in ℝ³ answering Einstein's 1917 pp. 142–143 footnote 1 directly at the discrete
-level.
+rows are escaped) and in the record, as listed in its last section. Release `v1.3.0` adds 18 `Prop` statements
+(bringing the corpus from 602 to 620): leg `59c` (`EqStars143`, an explicit infinite discrete system of equal-mass
+point stars on cubic-lattice shells in ℝ³ answering Einstein's 1917 pp. 142–143 footnote 1 directly at the discrete
+level), 9 statements closing Phase 3 mathematical gaps (`Nov1915` leg `20b`, `Grundlage1916` legs `29b` and `38b`),
+4 reusable GR core and Mathlib smooth-manifold bridge modules (`EinsteinFormal/Core/`), and 8 statements in
+`Friedmann1922` leg `60` (marked ‡, formalizing Friedmann's 1922 non-stationary cosmology and refuting Einstein's 1922
+*Bemerkung* error).
 
 ## Layout
 
@@ -69,7 +76,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 603 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 620 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -80,7 +87,7 @@ or a convention unstated, the Lean statement departs from it.
 <!-- errata-counts: generated, do not edit -->
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) lists every such place, with the declarations
-that state it where there are any: 101 errata (misprints, and claims false in a case they cover) and 45
+that state it where there are any: 102 errata (misprints, and claims false in a case they cover) and 45
 deviations (a premise the paper does not give or gives elsewhere, a convention left unstated, a derivation
 omitted, a point of wording, or a notation that is correct as written).
 Slips in German words and equation numbering are not counted.
@@ -102,11 +109,13 @@ Slips in German words and equation numbering are not counted.
 | Prinzipielles zur allgemeinen Relativitätstheorie (1918) † | 1 | 1 |
 | Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
-| **Total** | **101** | **45** |
+| Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
+| **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1. The other ten account for 89 errata and 39
-deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-added papers for 12 and 6.
+The five papers marked † were added in release v1.1; the 1922–1923 cosmological exchange marked ‡ was added in release
+v1.3.0. The original ten papers account for 89 errata and 39 deviations (release v1.0 listed 40 deviations; one entry
+is withdrawn, see the record's last section), the five v1.1 papers for 12 and 6, and the 1922–1923 exchange for 1
+erratum and 0 deviations.
 
 <!-- /errata-counts -->
 
@@ -125,11 +134,11 @@ Three of them:
 ## Web explorer and benchmark
 
 - **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
-  all 15 papers, 612 statements/theorems, 146 errata and deviations, and the cross-paper dependency graph
+  all 16 works, 629 statements/theorems, 147 errata and deviations, and the cross-paper dependency graph
   (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
   `python3 scripts/build_site.py --out _site --verify`).
-- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—612 physics
-  proving targets (603 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 146 formal-referee
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—629 physics
+  proving targets (620 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
   findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)).
 
 ## License
