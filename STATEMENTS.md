@@ -136,7 +136,7 @@ Namespace `Einstein1915.Nov11`, 6 statements.
 
 ## Erklärung der Perihelbewegung des Merkur (18 November 1915)
 
-Namespace `Einstein1915.Nov18`, 38 statements.
+Namespace `Einstein1915.Nov18`, 41 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -178,6 +178,9 @@ Namespace `Einstein1915.Nov18`, 38 statements.
 | 20 | `HalfOrbitExists` | `halfOrbitExists` (Proofs20.lean) | Statements20.lean | p. 838, the arc behind the first display: for α > 0 and roots 0 ≤ α₁ &lt; α₂ of P with α(α₁ + α₂) ≤ ¼ (the hypotheses of `EqPhi`), there is an arc x = X(φ) of (11) with … |
 | 20 | `OrbitExists` | `orbitExists` (Proofs20.lean) | Statements20.lean | p. 838, the orbit behind (13): for every parameter set admitted by `Eq12` and `Eq13` (α > 0, a > 0, 0 &lt; e &lt; 1, the reciprocal extreme distances 1/(a(1 + e)) and … |
 | 20 | `AdvanceOfOrbit` | `advanceOfOrbit` (Proofs20.lean) | Statements20.lean | p. 838, "Bei einem ganzen Umlauf rückt also das Perihel um ε = 3πα/(a(1 − e²)) im Sinne der Bahnbewegung vor", for an actual orbit: under the hypotheses of `OrbitExists` … |
+| 20 | `PlanarMotion` | `planarMotion` (Proofs20b.lean) | Statements20b.lean | p. 835, "in der Bahnebene" (closing the planarity hypothesis of `Polar` in `Statements9.lean`): under any central acceleration d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3), the 3D … |
+| 20 | `HalfOrbitUnique` | `halfOrbitUnique` (Proofs20b.lean) | Statements20b.lean | p. 838, uniqueness of the half-orbit of (11) (closing the uniqueness gap noted in `Statements20.lean`): under the hypotheses of `HalfOrbitExists`, any two strictly … |
+| 20 | `GlobalOrbitExists` | `globalOrbitExists` (Proofs20b.lean) | Statements20b.lean | p. 838, global multi-revolution continuation of the orbit of (11) (closing the continuation gap noted in `Statements20.lean`): under the hypotheses of `OrbitExists` and … |
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
@@ -202,7 +205,7 @@ Namespace `Einstein1915.Nov25`, 14 statements.
 
 ## Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)
 
-Namespace `Einstein1916.Grundlage`, 255 statements.
+Namespace `Einstein1916.Grundlage`, 261 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -370,6 +373,9 @@ Namespace `Einstein1916.Grundlage`, 255 statements.
 | 29 | `EqFootnoteSecond` | `eqFootnoteSecond` (Proofs29.lean) | Statements29.lean | Footnote 1) of p. 802, "Erst zwischen den zweiten (und ersten) Ableitungen bestehen gemäß § 12 die Beziehungen B^ϱ_{μστ} = 0": every B^ϱ_{μστ} of the constant field (4) … |
 | 29 | `EqGammaZero` | `eqGammaZero` (Proofs29.lean) | Statements29.lean | p. 802, "Verschwinden die Γ^τ_{μν}, so bewegt sich der Punkt geradlinig und gleichförmig": for a C² curve x satisfying (46) at every s, with every Γ^τ_{μν} zero at every … |
 | 29 | `EqDeviation` | `eqDeviation` (Proofs29.lean) | Statements29.lean | p. 802, "diese Größen bedingen also die Abweichung der Bewegung von der Gleichförmigkeit": by (46) the deviation d²x_τ/ds² of a motion through y with dx/ds = u is … |
+| 29 | `EqGeodesicInDirection` | `eqGeodesicInDirection` (Proofs29b.lean) | Statements29b.lean | p. 793, "Da man von einem Punkt des Kontinuums aus in beliebiger Richtung eine geodätische Linie ziehen kann" (discharging the geodesic-existence premise of … |
+| 29 | `Eq25RouteUnconditional` | `eq25RouteUnconditional` (Proofs29b.lean) | Statements29b.lean | pp. 792–793, Einstein's geodesic route to the tensor law (25) (`Eq25Route`) without taking geodesic existence as a hypothesis: for `g` `C²`, symmetric, and nondegenerate … |
+| 29 | `EqNoRelationsDiffeo` | `eqNoRelationsDiffeo` (Proofs29b.lean) | Statements29b.lean | p. 802, local invertibility of `EqNoRelations` via the inverse function theorem (closing the IFT gap noted in `Statements29.lean`): for every `y`, nonsingular `M`, and … |
 | 30 | `EqSpecial` | `eqSpecial` (Proofs30.lean) | Statements30.lean | p. 803, "Ein Spezialfall, in welchem die gesuchten Feldgleichungen jedenfalls erfüllt sein müssen, ist der der ursprünglichen Relativitätstheorie, in dem die g_{μν} … |
 | 30 | `EqVanishRegion` | `eqVanishRegion` (Proofs30.lean) | Statements30.lean | p. 803, "Dies sei der Fall in einem gewissen endlichen Gebiete in bezug auf ein bestimmtes Koordinatensystem K₀. In bezug auf dies System verschwinden sämtliche … |
 | 30 | `EqTooStrong` | `eqTooStrong` (Proofs30.lean) | Statements30.lean | p. 803, "Die gesuchten Gleichungen des materiefreien Gravitationsfeldes müssen also jedenfalls erfüllt sein, wenn alle B^ϱ_{μστ} verschwinden. Aber diese Bedingung ist … |
@@ -461,6 +467,9 @@ Namespace `Einstein1916.Grundlage`, 255 statements.
 | 38 | `Eq75` | `eq75` (Proofs38.lean) | Statements38.lean | p. 822, (75), "Die Bahnellipse eines Planeten erfährt in Richtung der Bahnbewegung eine langsame Drehung vom Betrage ε = 24π³ a²/(T²c²(1 − e²)) pro Umlauf. In dieser … |
 | 38 | `EqCentral70` | `eqCentral70` (Proofs38.lean) | Statements38.lean | For (75)'s "Bahnellipse", whose plane 18 November takes as given: for (70) and every α, wherever r ≠ 0, for every velocity w, the space part of the right side of (7) of … |
 | 38 | `EqPlanar70` | `eqPlanar70` (Proofs38.lean) | Statements38.lean | The plane of the orbit: (i) a motion under (7) for (70) (d²x_ν/ds² the right side of (7) for ν = 1, 2, 3) with r ≠ 0 along it, which starts in the plane x₃ = 0 with its … |
+| 38 | `EqSphericalWave` | `eqSphericalWave` (Proofs38b.lean) | Statements38b.lean | Exact 3+1D homogeneous wave equation for outgoing (`s = -1`) and incoming (`s = 1`) spherical waves `u(x) = f(x₄ + s r) / r`: for every `C²` profile `f : ℝ → ℝ` and … |
+| 38 | `EqBallPotIntegral` | `eqBallPotIntegral` (Proofs38b.lean) | Statements38b.lean | pp. 818–820, (68a) and (70a), deriving `ballPot` from the genuine 3D Lebesgue Newtonian potential integral (Newton's Shell Theorem): for every `C ρ₀ R : ℝ` with … |
+| 38 | `EqRetardedBallPot` | `eqRetardedBallPot` (Proofs38b.lean) | Statements38b.lean | Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of radius `R > 0` (discharging the retarded-integral caveat … |
 
 ## Über Gravitationswellen (Sitzungsberichte 1918)
 

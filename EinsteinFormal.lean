@@ -11,6 +11,7 @@ import EinsteinFormal.Nov1915.Proofs9
 import EinsteinFormal.Nov1915.Proofs10
 import EinsteinFormal.Nov1915.Proofs11
 import EinsteinFormal.Nov1915.Proofs20
+import EinsteinFormal.Nov1915.Proofs20b
 import EinsteinFormal.Grundlage1916.Proofs21
 import EinsteinFormal.Grundlage1916.Proofs22
 import EinsteinFormal.Grundlage1916.Proofs23
@@ -20,6 +21,7 @@ import EinsteinFormal.Grundlage1916.Proofs26
 import EinsteinFormal.Grundlage1916.Proofs27
 import EinsteinFormal.Grundlage1916.Proofs28
 import EinsteinFormal.Grundlage1916.Proofs29
+import EinsteinFormal.Grundlage1916.Proofs29b
 import EinsteinFormal.Grundlage1916.Proofs30
 import EinsteinFormal.Grundlage1916.Proofs31
 import EinsteinFormal.Grundlage1916.Proofs32
@@ -29,6 +31,7 @@ import EinsteinFormal.Grundlage1916.Proofs35
 import EinsteinFormal.Grundlage1916.Proofs36
 import EinsteinFormal.Grundlage1916.Proofs37
 import EinsteinFormal.Grundlage1916.Proofs38
+import EinsteinFormal.Grundlage1916.Proofs38b
 import EinsteinFormal.Gravitationswellen1918.Proofs39
 import EinsteinFormal.Gravitationswellen1918.Proofs40
 import EinsteinFormal.Gravitationswellen1918.Proofs41
