@@ -12,16 +12,16 @@
   "tracks": {
     "proving": {
       "file": "einstein_proving_v1.2.1.jsonl",
-      "count": 611,
-      "prop_statements_isolated": 602,
+      "count": 612,
+      "prop_statements_isolated": 603,
       "indexed_theorems": 9,
       "difficulty_buckets": {
         "long": 156,
         "medium": 353,
         "short": 88,
-        "very_long": 14
+        "very_long": 15
       },
-      "sha256": "1aa4db29cd39d3e66262b5ad92216b97d0b614501e10eb1791ec34a53b019741"
+      "sha256": "18b033aec4ca5858fb05813025ceab577fa26ab388070f2f55f93fe1d9edf338"
     },
     "referee": {
       "file": "einstein_referee_v1.2.1.jsonl",
@@ -48,7 +48,7 @@
         "wording": 12,
         "wrong value": 41
       },
-      "sha256": "b0c5535cb7f16b384ddb598b29e38d4d6bb17e48ff2916fffbe5f5bd7ddc91d9"
+      "sha256": "51d0e217bc507b6e293c2e11715c8f32f154811da6acd3d9a3431be49d5504be"
     }
   }
 }

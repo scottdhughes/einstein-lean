@@ -1,7 +1,7 @@
 # Fifteen papers of Einstein in Lean 4
 
 The displayed equations of fifteen papers by Albert Einstein, from 1905 to 1918, as first printed, stated in Lean 4 with
-Mathlib and proved. There are 602 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
+Mathlib and proved. There are 603 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
 the E = mc² paper. Each statement's docstring names its passage, quotes the print where there is one (in
 Einstein's German) and says what is stated (the formula as printed, the formula corrected where the print is wrong, or
 the formula under a hypothesis that the print leaves tacit); what of the passage is not formalized is named there or
@@ -24,7 +24,7 @@ part. For some misprints a statement or theorem also shows the printed form fals
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 255 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 12 |
-| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 29 |
+| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 30 |
 | *Über Gravitationswellen*, Sitzungsberichte 1918, 154–167 | `Gravitationswellen1918` | `Einstein1918.Gravitationswellen` | 52 |
 | *Prinzipielles zur allgemeinen Relativitätstheorie*, Annalen der Physik 55 (1918), 241–244 † | `Prinzipielles1918` | `Einstein1918.Prinzipielles` | 7 |
 | *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen*, Sitzungsberichte 1918, 270–272 † | `DeSitter1918` | `Einstein1918.DeSitter` | 4 |
@@ -40,7 +40,10 @@ sentence of the 1917 paper (pp. 142–143; six new files, numbered 59 and 59b, a
 `EinsteinFormal.lean`) and changes no other Lean file. Release `v1.2.1` changes no Lean file. It corrects wording: in
 this README (what the docstrings and the audit script do, the potential integrals, the namespace of the E = mc² file,
 what CPAE is), in the statement index (a note on its last column; underscores that GitHub showed as italics in six
-rows are escaped) and in the record, as listed in its last section.
+rows are escaped) and in the record, as listed in its last section. Leg `59c` (post-`v1.2.1`) adds
+`EqStars143` (`Defs59c.lean`, `Statements59c.lean`, `Proofs59c.lean`), an explicit infinite discrete system of
+equal-mass point stars in ℝ³ answering Einstein's 1917 pp. 142–143 footnote 1 directly at the discrete
+level.
 
 ## Layout
 
@@ -66,7 +69,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 602 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 603 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -122,11 +125,11 @@ Three of them:
 ## Web explorer and benchmark
 
 - **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
-  all 15 papers, 611 statements/theorems, 146 errata and deviations, and the cross-paper dependency graph
+  all 15 papers, 612 statements/theorems, 146 errata and deviations, and the cross-paper dependency graph
   (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
   `python3 scripts/build_site.py --out _site --verify`).
-- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—611 physics
-  proving targets (602 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 146 formal-referee
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—612 physics
+  proving targets (603 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 146 formal-referee
   findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)).
 
 ## License

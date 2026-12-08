@@ -315,7 +315,7 @@ def _extract_decl_block(lines: List[str], start_idx: int) -> Tuple[str, int]:
 
 
 def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]]:
-    """Extract all 602 Prop statements + 9 Traegheit theorems and pair with proofs."""
+    """Extract all Prop statements + 9 Traegheit theorems and pair with proofs."""
     ns_to_paper = {p["namespace"]: p for p in PAPERS_META}
 
     # Index all theorems in Proofs*.lean

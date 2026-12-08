@@ -56,5 +56,5 @@ jobs:
       - name: Fetch prebuilt Mathlib oleans
         run: lake exe cache get
 
-      - name: Run full Lean audit (build + 602 statement checks + axiom audit)
+      - name: Run full Lean audit (build + all statement checks + axiom audit)
         run: python3 scripts/lean_audit.py --lean

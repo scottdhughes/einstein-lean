@@ -6,7 +6,7 @@ A machine-checkable Lean 4 benchmark exported directly from the fifteen formaliz
 Unlike competition-math benchmarks where every statement is guaranteed to be true, **EinsteinBench** captures
 two sides of formalizing real theoretical physics:
 
-1. **Track 1 — Physics Theorem Proving (`einstein_proving_v1.2.1.jsonl`, 611 targets):**
+1. **Track 1 — Physics Theorem Proving (`einstein_proving_v1.2.1.jsonl`, 612 targets):**
    Prove the displayed equations and prose claims across special relativity, coordinate Riemannian geometry,
    general relativity, linearized gravity, variational principles, and cosmology in Lean 4 + Mathlib (`v4.35.0`).
 2. **Track 2 — Formal Referee (`einstein_referee_v1.2.1.jsonl`, 146 findings):**
@@ -22,7 +22,7 @@ two sides of formalizing real theoretical physics:
 Across the entire library, **zero** `Defs*.lean` or `Statements*.lean` files import any `Proofs*.lean` module
 or `Traegheit1905.lean`. Consequently:
 
-* All **602 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
+* All **603 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
   (e.g., `EinsteinFormal.Naeherung1916.Statements47`), which exposes the required definitions and exact target `Prop`
   with zero access to any proving theorem in `Proofs*.lean`.
 * The **9 indexed theorems** of `EinsteinFormal/Traegheit1905.lean` (`proof_isolated: false`, where definitions and
@@ -40,8 +40,8 @@ or `Traegheit1905.lean`. Consequently:
 | `short` (≤ 40 lines) | 88 | Direct algebraic / coordinate verifications |
 | `medium` (41–100 lines) | 353 | Multi-step calculus, Lorentz/tensor identities, expansions |
 | `long` (101–250 lines) | 156 | Full tensor calculus, conservation laws, retarded/quadrupole bounds |
-| `very_long` (> 250 lines) | 14 | Deep constructions (e.g., `EqShells143Mean` at 1,098 lines, `EqVec451`, Hamilton/Energiesatz) |
-| **Total** | **611** | **602 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
+| `very_long` (> 250 lines) | 15 | Deep constructions (e.g., `EqStars143` at 1,909 lines, `EqShells143Mean` at 1,098 lines, `EqVec451`, Hamilton/Energiesatz) |
+| **Total** | **612** | **603 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
 
 *(Amortized proof LOC divides each `Proofs*.lean` file's total line count across the statements proved in that file—taking the maximum with the wrapper theorem's own line count—so helper-lemma-heavy proofs are not misclassified as short.)*
 

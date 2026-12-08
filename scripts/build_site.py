@@ -106,16 +106,17 @@ FLAGSHIP_HIGHLIGHTS = [
         ),
     },
     {
-        "title": "1917 Cosmology: Continuous Shell Counterexample",
-        "tag": "v1.2 · Premise Absent",
+        "title": "1917 Cosmology: Discrete Star-System Counterexample",
+        "tag": "Leg 59c · Discrete Stars",
         "paper_id": "kosmologie-1917",
         "finding_id": "kosmologie-1917:D:S1",
-        "statement_id": "Einstein1917.Kosmologie.EqShells143Mean",
+        "statement_id": "Einstein1917.Kosmologie.EqStars143",
         "summary": (
-            "Einstein claims Poisson's equation forces ρ to drop faster than 1/r² for φ to have a "
-            "finite limit at infinity. Lean proves this holds for eventually nonincreasing ρ, but "
-            "constructs a positive continuous density with finite φ(∞) and ρr² ≥ 1/10 on arbitrarily "
-            "wide shells of width ~r⁴/⁵."
+            "Einstein claims Poisson's equation forces the local star-average density ρ to drop faster "
+            "than 1/r² for φ to have a finite limit at infinity. Leg 59c constructs an explicit infinite "
+            "discrete system of equal-mass point stars in cubic-lattice shells whose exact discrete cube "
+            "mean satisfies ρ̄r² ≥ 1/2 while both the 3D discrete Newtonian potential and radial Gauss "
+            "potential converge at infinity (and wider cubes of side 2^(14n) give ρ̄r² → 0)."
         ),
     },
     {
@@ -137,7 +138,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated Einstein in Lean 4 — Fifteen Papers (1905–1918)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 602 Lean 4 statements, 9 E=mc² theorems, 101 errata, and 45 deviations across fifteen foundational papers by Albert Einstein (1905–1918)." />
+  <meta name="description" content="Interactive monochrome archival explorer of 603 Lean 4 statements, 9 E=mc² theorems, 101 errata, and 45 deviations across fifteen foundational papers by Albert Einstein (1905–1918)." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -152,7 +153,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">611</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">612</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">146</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
         <button class="nav-tab" data-tab="audit">Audit</button>
@@ -345,7 +346,7 @@ python3 scripts/lean_audit.py --lean</code></pre>
             (<code>scripts/grade_benchmark.py</code>):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.2.1.jsonl</code>):</strong> 611 targets (602 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.2.1.jsonl</code>):</strong> 612 targets (603 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
             <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.2.1.jsonl</code>):</strong> 146 findings (101 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
@@ -1990,7 +1991,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
     if verify:
         s = corpus["summary"]
         assert s["papers"] == 15, f"Expected 15 papers, got {s['papers']}"
-        assert s["prop_statements"] == 602, f"Expected 602 Prop statements, got {s['prop_statements']}"
+        assert s["prop_statements"] == 603, f"Expected 603 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 101, f"Expected 101 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"

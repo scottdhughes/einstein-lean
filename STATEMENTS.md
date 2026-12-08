@@ -563,7 +563,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
-Namespace `Einstein1917.Kosmologie`, 29 statements.
+Namespace `Einstein1917.Kosmologie`, 30 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -596,6 +596,7 @@ Namespace `Einstein1917.Kosmologie`, 29 statements.
 | 50 | `EqEnd152` | `eqEnd152` (Proofs50.lean) | Statements50.lean | p. 152, "Jedenfalls ist diese Auffassung logisch widerspruchsfrei" and "daß eine positive Krümmung des Raumes durch die in demselben befindliche Materie auch dann … |
 | 59 | `EqShells143` | `eqShells143` (Proofs59.lean) | Statements59.lean | pp. 142–143, "Dann folgt aus der Poissonschen Gleichung, daß die mittlere Dichte ρ rascher als 1/r² mit wachsender Entfernung r vom Mittelpunkt zu null herabsinken muß, … |
 | 59 | `EqShells143Mean` | `eqShells143Mean` (Proofs59b.lean) | Statements59b.lean | pp. 142–143, "daß die mittlere Dichte ρ rascher als 1/r² … zu null herabsinken muß, damit φ im Unendlichen einem Limes zustrebe", read as "a finite limit of φ requires ρ … |
+| 59 | `EqStars143` | `eqStars143` (Proofs59c.lean) | Statements59c.lean | pp. 142–143 and footnote 1 of p. 143: an explicit discrete system of point stars of equal mass `m > 0` refuting the unqualified implication "finite potential limit at … |
 
 ## Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)
 
