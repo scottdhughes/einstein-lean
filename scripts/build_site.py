@@ -1,0 +1,2037 @@
+"""Generate the interactive 'Annotated Einstein' static web explorer.
+
+Python 3 standard library only. Reads live metadata directly from the Lean 4
+sources and docs/ERRATA-AND-DEVIATIONS.md via scripts/corpus_parser.py.
+
+Usage:
+    python3 scripts/build_site.py                  # builds into _site/
+    python3 scripts/build_site.py --out _site --verify
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from corpus_parser import ROOT, load_corpus  # noqa: E402
+
+FLAGSHIP_HIGHLIGHTS = [
+    {
+        "title": "1916 Gravitational-Wave Directional Mean",
+        "tag": "Erratum · Refuted",
+        "paper_id": "naeherung-1916",
+        "finding_id": "naeherung-1916:E:S4",
+        "statement_id": "Einstein1916.Naeherung.EqMean695",
+        "summary": (
+            "Einstein asserts the directional average of (20) is ⅔ ΣJ⃛² from rotational invariance "
+            "and radial symmetry. Lean proves those two conditions do not fix it: the true average is "
+            "(7 ΣJ⃛² + (ΣJ⃛_αα)²)/15, and total (21) exceeds the true total by ϰ/80π · [ΣJ⃛² − ⅓(ΣJ⃛_αα)²]."
+        ),
+    },
+    {
+        "title": "1916 Nachtrag Count of Plane-Wave Constants",
+        "tag": "Erratum · Refuted",
+        "paper_id": "naeherung-1916",
+        "finding_id": "naeherung-1916:E:S6",
+        "statement_id": "Einstein1916.Naeherung.EqTen696",
+        "summary": (
+            "The Nachtrag claims √g = 1 leaves only α₂₂, α₃₃, α₂₃. Lean proves the first-order "
+            "solution space has dimension five—coordinate wave types a, b, c survive—and proves the "
+            "claim holds modulo those waves or with α_μ4 = 0 added."
+        ),
+    },
+    {
+        "title": "1916 Grundlage (70a): Factor of Two in α",
+        "tag": "Erratum · Wrong Value",
+        "paper_id": "grundlage-1916",
+        "finding_id": "grundlage-1916:E:M28",
+        "statement_id": "Einstein1916.Grundlage.EqAlpha70a",
+        "summary": (
+            "The Annalen first printing gives α = ϰM/8π instead of ϰM/4π, halving the light-deflection "
+            "constant in (74). Lean states and proves α = ϰM/4π outside a homogeneous sphere."
+        ),
+    },
+    {
+        "title": "1916 Radiation Units: 1/c⁴ vs 1/c³",
+        "tag": "Erratum · Dimensional Slip",
+        "paper_id": "naeherung-1916",
+        "finding_id": "naeherung-1916:E:M15",
+        "statement_id": "Einstein1916.Naeherung.EqUnits695",
+        "summary": (
+            "Converting (21) to seconds and erg, p. 695 prints 1/c⁴ where dimensional conversion "
+            "from Einstein's c = 1 units requires 1/c³—off by a factor of c (~3×10¹⁰)."
+        ),
+    },
+    {
+        "title": "1918 de Sitter Horizon: Not a True Singularity",
+        "tag": "Erratum · Refuted",
+        "paper_id": "desitter-1918",
+        "finding_id": "desitter-1918:E:S1",
+        "statement_id": "Einstein1918.DeSitter.EqEcht",
+        "summary": (
+            "Einstein argues r = πR/2 is a genuine singularity requiring surface matter. Lean exhibits "
+            "a regular chart at every point of r = πR/2 where the field equations with λ = 3/R² hold "
+            "for T = 0 only."
+        ),
+    },
+    {
+        "title": "1918 Prinzipielles: Vacuum Solution with λ > 0",
+        "tag": "Erratum · Refuted",
+        "paper_id": "prinzipielles-1918",
+        "finding_id": "prinzipielles-1918:E:S1",
+        "statement_id": "Einstein1918.Prinzipielles.EqVac243",
+        "summary": (
+            "Responding to Mach's principle, Einstein states there appears to be no singularity-free "
+            "vacuum solution of the λ-modified field equations. Lean constructs de Sitter's regular "
+            "solution on all of ℝ⁴ with T_μν = 0 for every λ > 0."
+        ),
+    },
+    {
+        "title": "1918 Energiesatz Nachtrag: Field Energy Share",
+        "tag": "Erratum · Refuted",
+        "paper_id": "energiesatz-1918",
+        "finding_id": "energiesatz-1918:E:S6",
+        "statement_id": "Einstein1918.Energiesatz.NachLast459",
+        "summary": (
+            "The Nachtrag claims the gravitational field contributes nothing to the total energy in "
+            "the alternative coordinates. Lean proves J₄ = 0 in that chart and the field share is "
+            "−ρ₀V (or −(3/2)ρ₀V without the λ-term)."
+        ),
+    },
+    {
+        "title": "1917 Cosmology: Continuous Shell Counterexample",
+        "tag": "v1.2 · Premise Absent",
+        "paper_id": "kosmologie-1917",
+        "finding_id": "kosmologie-1917:D:S1",
+        "statement_id": "Einstein1917.Kosmologie.EqShells143Mean",
+        "summary": (
+            "Einstein claims Poisson's equation forces ρ to drop faster than 1/r² for φ to have a "
+            "finite limit at infinity. Lean proves this holds for eventually nonincreasing ρ, but "
+            "constructs a positive continuous density with finite φ(∞) and ρr² ≥ 1/10 on arbitrarily "
+            "wide shells of width ~r⁴/⁵."
+        ),
+    },
+    {
+        "title": "1918 Quadrupole Flux Chain: Equation (29)",
+        "tag": "Erratum · Factor of √2",
+        "paper_id": "gravitationswellen-1918",
+        "finding_id": "gravitationswellen-1918:E:M12b",
+        "statement_id": "Einstein1918.Gravitationswellen.Eq29",
+        "summary": (
+            "Tracing Einstein's famous factor-of-two slip from (16) → (27) → (29) → (30): Lean "
+            "derives both the printed √ϰ/8πR and the corrected √(2ϰ)/8πR needed for (28) to match (9)."
+        ),
+    },
+]
+
+INDEX_HTML = r"""<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annotated Einstein in Lean 4 — Fifteen Papers (1905–1918)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 602 Lean 4 statements, 9 E=mc² theorems, 101 errata, and 45 deviations across fifteen foundational papers by Albert Einstein (1905–1918)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <span class="brand-mark">G<sub>μν</sub></span>
+        <div class="brand-text">
+          <div class="brand-title">Annotated Einstein</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1918 · v1.2.1</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary views">
+        <button class="nav-tab active" data-tab="overview">Overview</button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">611</span></button>
+        <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">146</span></button>
+        <button class="nav-tab" data-tab="graph">Graph</button>
+        <button class="nav-tab" data-tab="audit">Audit</button>
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" title="Switch light / dark monochrome" aria-label="Toggle theme">◐</button>
+        <a id="repo-link" class="gh-btn" href="https://github.com/scottdhughes/einstein-lean" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel active">
+      <header class="masthead">
+        <div class="masthead-meta">
+          <span>FORMALIZED HISTORICAL PHYSICS</span>
+          <span class="meta-sep">/</span>
+          <span>LEAN v4.35.0 + MATHLIB</span>
+          <span class="meta-sep">/</span>
+          <span>0 SORRY · STANDARD AXIOMS</span>
+        </div>
+        <h1>Fifteen Papers of Albert Einstein,<br />Verified Line by Line</h1>
+        <p class="masthead-lead">
+          Every displayed equation from <em>Zur Elektrodynamik bewegter Körper</em> (1905) through
+          <em>Der Energiesatz in der allgemeinen Relativitätstheorie</em> (1918), as first printed—stated
+          in Lean 4, checked against the original text, and proved with explicit witnesses where the print fails.
+        </p>
+        <div class="kpi-strip" id="kpi-grid"></div>
+      </header>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 · SELECTED DISCOVERIES</div>
+          <h2>Flagship Findings</h2>
+        </div>
+        <span class="section-note">Misprints, dimensional slips, and argument refutations proved with Lean witnesses</span>
+      </div>
+      <div class="highlights-grid" id="highlights-grid"></div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 · COMPLETE CORPUS</div>
+          <h2>The Fifteen Papers (1905–1918)</h2>
+        </div>
+        <span class="section-note">Select any paper to inspect its formal statements or errata ledger</span>
+      </div>
+      <div class="table-wrap">
+        <table class="papers-table" id="papers-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Paper &amp; First Printing</th>
+              <th>Rel.</th>
+              <th class="num">Stmts</th>
+              <th class="num">Errata</th>
+              <th class="num">Dev.</th>
+              <th class="num">LOC</th>
+              <th class="actions-col">Explore</th>
+            </tr>
+          </thead>
+          <tbody id="papers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STATEMENTS TAB -->
+    <section id="tab-statements" class="tab-panel">
+      <div class="page-head">
+        <div class="section-kicker">FORMAL ARCHIVE</div>
+        <h2>Statements &amp; Proofs</h2>
+      </div>
+      <div class="controls-bar">
+        <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
+        <select id="stmt-paper-filter" class="select-input">
+          <option value="">All 15 papers</option>
+        </select>
+        <select id="stmt-flag-filter" class="select-input">
+          <option value="">All statements</option>
+          <option value="has-errata">Linked to erratum / deviation</option>
+          <option value="has-witness">Linked to refutation witness</option>
+          <option value="v1.1">Added in v1.1 (5 papers)</option>
+          <option value="v1.2">Added in v1.2 (leg 59/59b)</option>
+        </select>
+        <select id="stmt-sort" class="select-input">
+          <option value="order">Chronological &amp; leg order</option>
+          <option value="proof-desc">Longest proof first</option>
+          <option value="name">Alphabetical</option>
+        </select>
+      </div>
+      <div class="results-meta">
+        <span id="stmt-count-label">Showing 0 statements</span>
+        <button id="stmt-reset" class="link-btn hidden">Reset filters</button>
+      </div>
+      <div class="split-frame">
+        <div class="list-pane" id="stmt-list"></div>
+        <aside class="detail-pane" id="stmt-detail">
+          <div class="empty-detail">Select a statement to inspect its German quotation, Lean 4 definition, proof provenance, and linked errata.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ERRATA TAB -->
+    <section id="tab-errata" class="tab-panel">
+      <div class="page-head">
+        <div class="section-kicker">TEXTUAL &amp; LOGICAL AUDIT</div>
+        <h2>Errata &amp; Deviations Ledger</h2>
+      </div>
+      <div class="ratio-bar-wrap" id="err-ratio-bar"></div>
+      <div class="controls-bar">
+        <input type="search" id="err-search" class="search-input" placeholder="Search errata, pages, symbols, Lean declarations, or effects… (press /)" />
+        <select id="err-paper-filter" class="select-input">
+          <option value="">All 15 papers</option>
+        </select>
+        <select id="err-cat-filter" class="select-input">
+          <option value="">All findings (146)</option>
+          <option value="erratum">Errata only (101)</option>
+          <option value="deviation">Deviations only (45)</option>
+        </select>
+        <select id="err-kind-filter" class="select-input">
+          <option value="">All kinds</option>
+        </select>
+        <label class="checkbox-pill">
+          <input type="checkbox" id="err-witness-only" />
+          <span>Witness only</span>
+        </label>
+      </div>
+      <div class="kind-bars" id="err-kind-bars"></div>
+      <div class="results-meta">
+        <span id="err-count-label">Showing 0 entries</span>
+        <button id="err-reset" class="link-btn hidden">Reset filters</button>
+      </div>
+      <div class="errata-list" id="err-list"></div>
+    </section>
+
+    <!-- DEPENDENCY GRAPH TAB -->
+    <section id="tab-graph" class="tab-panel">
+      <div class="page-head">
+        <div class="section-kicker">ARCHITECTURE</div>
+        <h2>Cross-Paper Import Graph</h2>
+      </div>
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg id="dep-svg" viewBox="0 0 1220 640" role="img" aria-label="Cross-paper dependency graph"></svg>
+          <div class="graph-legend">
+            <span><i class="swatch swatch-selected"></i> Selected</span>
+            <span><i class="swatch swatch-upstream"></i> Imports from (upstream)</span>
+            <span><i class="swatch swatch-downstream"></i> Imported by (downstream)</span>
+            <span class="legend-note">Arrow <code>A → B</code> means <code>A</code> imports modules from <code>B</code></span>
+          </div>
+        </div>
+        <aside class="graph-sidebar" id="graph-sidebar">
+          <div class="empty-detail">Select any node to inspect its module imports and dependents.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AUDIT & BENCHMARK TAB -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="page-head">
+        <div class="section-kicker">REPRODUCIBILITY &amp; EVALUATION</div>
+        <h2>Audit &amp; EinsteinBench</h2>
+      </div>
+      <div class="audit-grid">
+        <div class="card">
+          <div class="card-kicker">KERNEL VERIFICATION</div>
+          <h3>Verification &amp; Axiom Policy</h3>
+          <p>
+            Every statement in <code>EinsteinFormal/*/Statements*.lean</code> is a standalone <code>def X : Prop</code>
+            proved by exactly one <code>theorem x : X</code> in the corresponding <code>Proofs*.lean</code> file.
+            <code>scripts/Axioms.lean</code> executes <code>Lean.collectAxioms</code> across every constant in the library.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
+            <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 192 Lean files</li>
+            <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
+            <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
+          </ul>
+          <pre class="code-block"><code>lake exe cache get
+lake build
+python3 scripts/lean_audit.py --lean</code></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">BENCHMARK SUITE</div>
+          <h3>EinsteinBench (v1.2.1)</h3>
+          <p>
+            Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
+            (<code>scripts/grade_benchmark.py</code>):
+          </p>
+          <ul class="clean-list">
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.2.1.jsonl</code>):</strong> 611 targets (602 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.2.1.jsonl</code>):</strong> 146 findings (101 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
+          </ul>
+          <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
+python3 scripts/grade_benchmark.py --self-test
+python3 scripts/grade_benchmark.py --track proving --submissions preds.jsonl</code></pre>
+        </div>
+
+        <div class="card full-span">
+          <div class="card-kicker">STATIC GENERATION</div>
+          <h3>Regenerate This Explorer Locally</h3>
+          <p>
+            Generated directly from <code>EinsteinFormal/</code> and <code>docs/ERRATA-AND-DEVIATIONS.md</code>
+            using Python 3's standard library alone—no bundler, Node runtime, or external CDN required.
+          </p>
+          <pre class="code-block"><code>python3 scripts/build_site.py --out _site --verify
+python3 -m http.server --directory _site 8000</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><code>scottdhughes/einstein-lean</code> · Apache-2.0 · Monochrome Edition</span>
+      <span id="footer-stats"></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+"""
+
+STYLE_CSS = r""":root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f7f7f8;
+  --surface-hover: #f1f1f3;
+  --ink: #0a0a0a;
+  --ink-2: #3f3f46;
+  --ink-muted: #71717a;
+  --ink-faint: #a1a1aa;
+  --inv-bg: #0a0a0a;
+  --inv-fg: #ffffff;
+  --border: #e4e4e7;
+  --border-strong: #18181b;
+  --border-mid: #a1a1aa;
+  --code-bg: #f8f8f9;
+  --dot-color: #d4d4d8;
+  --font-serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #09090b;
+  --surface: #0e0e11;
+  --surface-subtle: #141418;
+  --surface-hover: #1c1c21;
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --ink-muted: #a1a1aa;
+  --ink-faint: #71717a;
+  --inv-bg: #fafafa;
+  --inv-fg: #09090b;
+  --border: #27272a;
+  --border-strong: #fafafa;
+  --border-mid: #52525b;
+  --code-bg: #111114;
+  --dot-color: #27272a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 0.08em 0.34em;
+  border-radius: 3px;
+}
+
+/* Top bar — crisp single-row editorial navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.brand-mark sub { font-size: 0.64em; position: relative; top: 0.24em; }
+.brand-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.2rem;
+  align-self: stretch;
+}
+.nav-tab {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.nav-tab::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.nav-tab:hover { color: var(--ink); }
+.nav-tab:focus:not(:focus-visible) { outline: none; }
+.nav-tab:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -2px; }
+.nav-tab.active { color: var(--ink); font-weight: 600; }
+.nav-tab.active::after { background: var(--ink); }
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nav-tab.active .tab-count { color: var(--ink); }
+
+.topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+.icon-btn, .gh-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  height: 32px;
+  padding: 0 0.68rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.icon-btn { width: 32px; padding: 0; font-size: 0.92rem; }
+.icon-btn:hover, .gh-btn:hover { border-color: var(--border-strong); background: var(--surface-subtle); text-decoration: none; }
+
+@media (max-width: 960px) {
+  .topbar-inner { padding: 0 1rem; gap: 0.65rem; }
+  .brand-sub { display: none; }
+  .nav-tab { padding: 0 0.48rem; font-size: 0.82rem; }
+  .nav-tab::after { left: 0.35rem; right: 0.35rem; }
+}
+@media (max-width: 660px) {
+  .topbar-inner { padding: 0.6rem 1rem; flex-wrap: wrap; row-gap: 0.4rem; }
+  .nav-tabs { order: 3; width: 100%; overflow-x: auto; border-top: 1px solid var(--border); padding-top: 0.35rem; margin-top: 0.15rem; }
+  .nav-tab { padding: 0.45rem 0.6rem; }
+}
+
+/* Main container */
+.container { max-width: 1320px; margin: 0 auto; padding: 2.25rem 1.5rem 4rem; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* Masthead / Hero — architectural monochrome monograph header */
+.masthead {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.75rem;
+}
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.11em;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+.meta-sep { color: var(--ink-faint); }
+.masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.8vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.1rem;
+  max-width: 30ch;
+}
+.masthead-lead {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0 0 2rem;
+}
+
+/* Swiss 6-cell hairline KPI strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 2px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+@media (max-width: 980px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.kpi-cell {
+  padding: 1.15rem 1.1rem 1.1rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: -1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.15s ease;
+}
+.kpi-cell:hover { background: var(--surface-subtle); }
+.kpi-val {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.kpi-val.emphasis { font-weight: 700; }
+.kpi-label {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.45rem;
+  line-height: 1.3;
+}
+
+/* Section & page headers */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin: 2.75rem 0 1.25rem;
+}
+.section-kicker, .card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+.section-head h2, .page-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+  line-height: 1.15;
+}
+.page-head {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 1.25rem;
+}
+.section-note { font-size: 0.82rem; color: var(--ink-muted); }
+
+/* Flagship Findings — numbered Swiss editorial grid */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.highlight-card {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.35rem 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: background 0.15s ease;
+}
+.highlight-card:hover { background: var(--surface-subtle); }
+.highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.highlight-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+.highlight-tag {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+.highlight-tag.solid {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+.highlight-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.28;
+  margin: 0.1rem 0 0;
+}
+.highlight-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+  flex: 1;
+}
+.highlight-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.55rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Monochrome triple-dot overbar (replaces missing U+20DB glyph cleanly) */
+.dddot {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.18em;
+  margin-right: -0.04em;
+}
+.dddot::before {
+  content: "···";
+  position: absolute;
+  top: -0.5em;
+  left: 52%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  letter-spacing: -0.09em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Buttons & Badges — pure black / white / gray hierarchy */
+.pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.pill-btn:hover {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+  text-decoration: none;
+}
+.pill-btn.primary {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+.pill-btn.primary:hover { opacity: 0.85; }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-mid);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0;
+}
+.link-btn:hover { text-decoration-color: var(--ink); }
+.hidden { display: none !important; }
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.badge-err {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+.badge-dev {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px dashed var(--border-strong);
+}
+.badge-ok {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border-color: var(--border-mid);
+}
+.badge-neutral {
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  border-color: var(--border);
+}
+
+/* Fifteen Papers Ledger Table */
+.table-wrap {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+.papers-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.papers-table th {
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.papers-table td {
+  padding: 0.72rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.papers-table tr:last-child td { border-bottom: none; }
+.papers-table tr:hover td { background: var(--surface-subtle); }
+.papers-table .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.81rem; }
+.papers-table .actions-col { white-space: nowrap; }
+.paper-title-cell {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.paper-title-cell:hover { text-decoration: underline; }
+.paper-cite { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.12rem; }
+.paper-cite code { font-size: 0.72rem; background: none; border: none; padding: 0; color: var(--ink-muted); }
+.bar-track {
+  width: 56px;
+  height: 3px;
+  background: var(--border);
+  margin-left: auto;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; background: var(--ink); }
+
+/* Controls & Search */
+.controls-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.search-input {
+  flex: 1 1 280px;
+  height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border-mid);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease;
+}
+.search-input:focus, .select-input:focus {
+  outline: none;
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.select-input {
+  height: 38px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.83rem;
+}
+.checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-pill input { accent-color: var(--ink); }
+
+.results-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Split frame for Statements (unified hairline IDE-like reader) */
+.split-frame {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(400px, 1.4fr);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  align-items: start;
+}
+@media (max-width: 920px) { .split-frame { grid-template-columns: 1fr; } }
+
+.list-pane {
+  border-right: 1px solid var(--border);
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+}
+@media (max-width: 920px) { .list-pane { border-right: none; border-bottom: 1px solid var(--border); max-height: 360px; } }
+
+.stmt-row {
+  position: relative;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.stmt-row:last-child { border-bottom: none; }
+.stmt-row:hover { background: var(--surface-subtle); }
+.stmt-row.selected {
+  background: var(--surface-hover);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.stmt-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.22rem;
+}
+.stmt-name { font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; color: var(--ink); }
+.stmt-paper-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); margin-bottom: 0.22rem; }
+.stmt-snippet {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail-pane {
+  position: sticky;
+  top: 64px;
+  padding: 1.5rem 1.65rem;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.empty-detail { color: var(--ink-muted); font-size: 0.88rem; padding: 2rem 1rem; text-align: center; }
+
+.detail-title {
+  font-family: var(--font-mono);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.55rem;
+  word-break: break-word;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.detail-doc {
+  background: var(--surface-subtle);
+  border-left: 2px solid var(--border-strong);
+  padding: 0.95rem 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink);
+  margin-bottom: 1.15rem;
+  white-space: pre-wrap;
+}
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  padding: 0.45rem 0.85rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 0.95rem 1.05rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 0 0 1.15rem;
+  color: var(--ink);
+}
+.code-block code { background: none; border: none; padding: 0; font-size: inherit; }
+/* Monochrome typographic syntax highlighting */
+.kw { color: var(--ink); font-weight: 700; }
+.ty { color: var(--ink-2); text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--border-mid); text-underline-offset: 2px; }
+
+.linked-box {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1rem;
+  margin-top: 1.1rem;
+}
+.linked-box h4 {
+  font-family: var(--font-mono);
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+/* Errata proportional bar & chips */
+.ratio-bar-wrap { margin-bottom: 1rem; }
+.ratio-track {
+  display: flex;
+  height: 8px;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background: var(--surface);
+}
+.ratio-err { background: var(--inv-bg); }
+.ratio-dev {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--surface-subtle),
+    var(--surface-subtle) 4px,
+    var(--border-mid) 4px,
+    var(--border-mid) 5px
+  );
+}
+.ratio-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+.kind-bars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+.kind-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.kind-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+.kind-chip.active {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+
+.errata-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.err-card {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--ink);
+  border-right: 1px solid var(--border);
+  padding: 1rem 1.2rem;
+  transition: background 0.12s ease;
+}
+.err-card:hover { background: var(--surface-subtle); }
+.err-card.deviation { border-left: 3px solid var(--border-mid); }
+.err-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.err-code { font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; }
+.err-loc { font-size: 0.8rem; color: var(--ink-muted); margin-left: auto; }
+.err-finding { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.5; margin: 0 0 0.45rem; color: var(--ink); }
+.err-effect { font-size: 0.83rem; color: var(--ink-2); margin: 0 0 0.65rem; }
+.err-decls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Architectural Dependency Graph */
+.graph-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 0.9fr);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  align-items: stretch;
+}
+@media (max-width: 980px) { .graph-layout { grid-template-columns: 1fr; } }
+
+.graph-canvas-wrap {
+  border-right: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 980px) { .graph-canvas-wrap { border-right: none; border-bottom: 1px solid var(--border); } }
+#dep-svg { width: 100%; height: auto; display: block; }
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  margin: 0.75rem -1rem -0.75rem;
+  padding: 0.7rem 1rem;
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: -2px;
+}
+.swatch-selected { background: var(--inv-bg); border: 1px solid var(--inv-bg); }
+.swatch-upstream { background: #52525b; border: 1px solid #52525b; }
+.swatch-downstream { background: var(--surface-subtle); border: 1.5px dashed var(--border-strong); }
+
+.graph-sidebar {
+  padding: 1.4rem;
+  background: var(--surface);
+}
+
+/* Audit Grid */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.card {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.6rem;
+}
+.card.full-span { grid-column: 1 / -1; }
+.card h3 { font-family: var(--font-serif); font-weight: 600; margin: 0 0 0.7rem; font-size: 1.18rem; }
+.card p { font-size: 0.88rem; color: var(--ink-2); }
+.clean-list { padding-left: 1.15rem; margin: 0.7rem 0 1.1rem; font-size: 0.87rem; color: var(--ink-2); }
+.clean-list li { margin-bottom: 0.4rem; }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+"""
+
+APP_JS = r"""(function () {
+  "use strict";
+
+  const state = {
+    data: null,
+    activeTab: "overview",
+    selectedStmtId: null,
+    selectedGraphPaper: "grundlage-1916",
+    stmtFilters: { q: "", paper: "", flag: "", sort: "order" },
+    errFilters: { q: "", paper: "", cat: "", kind: "", witnessOnly: false },
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtText(str) {
+    let s = esc(str);
+    // Render combining triple-dot (U+20DB, e.g. J⃛) cleanly without missing-glyph boxes
+    s = s.replace(/([^\s&;])\u20db/g, '<span class="dddot">$1</span>');
+    // Render Markdown links like [`Eq14a`](../EinsteinFormal/Nov1915/Statements2.lean)
+    const repoUrl = state.data?.repo_url || "https://github.com/scottdhughes/einstein-lean";
+    s = s.replace(/\[`([^`]+)`\]\(\.\.\/([^)]+)\)/g, (_, name, path) => {
+      return `<a href="${esc(ghLink(repoUrl, path))}" target="_blank" rel="noopener"><code>${name}</code></a>`;
+    });
+    // Render inline code spans
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    return s;
+  }
+
+  function highlightLean(code) {
+    let s = esc(code);
+    s = s.replace(
+      /\b(def|theorem|lemma|∀|∃|fun|let|in|if|then|else|by|sorry|Prop)\b/g,
+      '<span class="kw">$1</span>'
+    );
+    s = s.replace(
+      /\b(ℝ|ℂ|ℕ|ℤ|Pt|Sp|Matrix|Fin|Set|IsOpen|ContDiffOn|ContDiff|ContinuousOn|DifferentiableAt|Tendsto)\b/g,
+      '<span class="ty">$1</span>'
+    );
+    return s;
+  }
+
+  function ghLink(repoUrl, file, line, endLine) {
+    if (!file) return repoUrl;
+    const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
+    return `${repoUrl}/blob/main/${file}${anchor}`;
+  }
+
+  function setTab(tab, pushHash = true) {
+    state.activeTab = tab;
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
+    document.querySelectorAll(".tab-panel").forEach((sec) => {
+      sec.classList.toggle("active", sec.id === `tab-${tab}`);
+    });
+    if (tab === "graph") renderGraph();
+    if (pushHash) {
+      history.replaceState(null, "", `#${tab}`);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  function openPaperStatements(paperId) {
+    state.stmtFilters.paper = paperId;
+    $("stmt-paper-filter").value = paperId;
+    setTab("statements");
+    renderStatements();
+  }
+
+  function openPaperErrata(paperId) {
+    state.errFilters.paper = paperId;
+    $("err-paper-filter").value = paperId;
+    setTab("errata");
+    renderErrata();
+  }
+
+  function openStatement(stmtId) {
+    const s = state.data.statements.find((x) => x.id === stmtId);
+    if (!s) return;
+    state.selectedStmtId = s.id;
+    state.stmtFilters.q = "";
+    state.stmtFilters.paper = "";
+    state.stmtFilters.flag = "";
+    $("stmt-search").value = "";
+    $("stmt-paper-filter").value = "";
+    $("stmt-flag-filter").value = "";
+    setTab("statements", false);
+    history.replaceState(null, "", `#statement/${encodeURIComponent(s.id)}`);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    renderStatements();
+    renderStatementDetail(s);
+    const row = document.querySelector(`.stmt-row[data-id="${CSS.escape(s.id)}"]`);
+    if (row) row.scrollIntoView({ block: "nearest" });
+  }
+
+  function openFinding(findingId) {
+    const f = state.data.findings.find((x) => x.id === findingId);
+    if (!f) return;
+    state.errFilters = { q: f.code, paper: f.paper_id, cat: f.category, kind: "", witnessOnly: false };
+    $("err-search").value = f.code;
+    $("err-paper-filter").value = f.paper_id;
+    $("err-cat-filter").value = f.category;
+    $("err-kind-filter").value = "";
+    $("err-witness-only").checked = false;
+    setTab("errata", false);
+    history.replaceState(null, "", `#erratum/${encodeURIComponent(f.id)}`);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    renderErrata();
+  }
+
+  function renderOverview() {
+    const { summary, papers, highlights, version } = state.data;
+    $("brand-sub").textContent = `Lean 4 · 1905–1918 · v${version}`;
+    $("count-statements").textContent = summary.total_targets;
+    $("count-errata").textContent = summary.total_findings;
+    $("footer-stats").textContent = `${summary.lean_files} Lean files · ${summary.total_loc.toLocaleString()} LOC · 0 sorry`;
+
+    const kpis = [
+      { val: summary.papers, label: "Einstein papers (1905–1918)", emphasis: false },
+      { val: `${summary.prop_statements} + ${summary.indexed_theorems}`, label: "Prop statements + E=mc² theorems", emphasis: true },
+      { val: summary.errata, label: "Printed errata catalogued", emphasis: true },
+      { val: summary.deviations, label: "Argument & premise deviations", emphasis: false },
+      { val: summary.refutation_witnesses, label: "Lean refutation witnesses", emphasis: false },
+      { val: summary.total_loc.toLocaleString(), label: "Verified lines of Lean 4", emphasis: false },
+    ];
+    $("kpi-grid").innerHTML = kpis
+      .map(
+        (k) => `
+        <div class="kpi-cell">
+          <div class="kpi-val ${k.emphasis ? "emphasis" : ""}">${esc(k.val)}</div>
+          <div class="kpi-label">${esc(k.label)}</div>
+        </div>`
+      )
+      .join("");
+
+    $("highlights-grid").innerHTML = highlights
+      .map((h, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const isSolid = h.tag.toLowerCase().includes("refuted");
+        return `
+        <article class="highlight-card">
+          <div class="highlight-top">
+            <span class="highlight-num">${num}</span>
+            <span class="highlight-tag ${isSolid ? "solid" : ""}">${esc(h.tag)}</span>
+          </div>
+          <h3>${fmtText(h.title)}</h3>
+          <p>${fmtText(h.summary)}</p>
+          <div class="highlight-actions">
+            <button class="pill-btn primary" data-open-stmt="${esc(h.statement_id)}">Inspect Prop →</button>
+            <button class="pill-btn" data-open-finding="${esc(h.finding_id)}">Erratum</button>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    $("highlights-grid").querySelectorAll("[data-open-stmt]").forEach((btn) => {
+      btn.addEventListener("click", () => openStatement(btn.dataset.openStmt));
+    });
+    $("highlights-grid").querySelectorAll("[data-open-finding]").forEach((btn) => {
+      btn.addEventListener("click", () => openFinding(btn.dataset.openFinding));
+    });
+
+    const maxStmts = Math.max(...papers.map((p) => p.statement_count), 1);
+    const maxLoc = Math.max(...papers.map((p) => p.loc), 1);
+
+    $("papers-tbody").innerHTML = papers
+      .map((p) => {
+        const stmtPct = Math.max(4, Math.round((p.statement_count / maxStmts) * 100));
+        const locPct = Math.max(3, Math.round((p.loc / maxLoc) * 100));
+        return `
+        <tr>
+          <td class="num" style="text-align:left"><strong>${p.year}</strong></td>
+          <td>
+            <div class="paper-title-cell" data-paper-stmts="${esc(p.id)}">${esc(p.title)}</div>
+            <div class="paper-cite">${esc(p.citation)} · <code>${esc(p.namespace)}</code></div>
+          </td>
+          <td><span class="badge badge-neutral">${esc(p.release)}</span></td>
+          <td class="num">
+            <strong>${p.statement_count}</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:${stmtPct}%"></div></div>
+          </td>
+          <td class="num">${p.errata_count ? `<span class="badge badge-err">${p.errata_count}</span>` : `<span style="color:var(--ink-faint)">0</span>`}</td>
+          <td class="num">${p.deviation_count ? `<span class="badge badge-dev">${p.deviation_count}</span>` : `<span style="color:var(--ink-faint)">0</span>`}</td>
+          <td class="num">
+            ${p.loc.toLocaleString()}
+            <div class="bar-track"><div class="bar-fill" style="width:${locPct}%;opacity:0.45"></div></div>
+          </td>
+          <td class="actions-col">
+            <button class="pill-btn" data-paper-stmts="${esc(p.id)}">Statements</button>
+            ${p.errata_count + p.deviation_count > 0 ? `<button class="pill-btn" data-paper-err="${esc(p.id)}">Errata</button>` : ""}
+          </td>
+        </tr>`;
+      })
+      .join("");
+
+    $("papers-tbody").querySelectorAll("[data-paper-stmts]").forEach((el) => {
+      el.addEventListener("click", () => openPaperStatements(el.dataset.paperStmts));
+    });
+    $("papers-tbody").querySelectorAll("[data-paper-err]").forEach((el) => {
+      el.addEventListener("click", () => openPaperErrata(el.dataset.paperErr));
+    });
+  }
+
+  function populateSelects() {
+    const { papers, findings, summary } = state.data;
+    const opts = papers
+      .map((p) => `<option value="${esc(p.id)}">${p.year} — ${esc(p.short_title)} (${p.statement_count})</option>`)
+      .join("");
+    $("stmt-paper-filter").insertAdjacentHTML("beforeend", opts);
+    $("err-paper-filter").insertAdjacentHTML("beforeend", opts);
+
+    const errPct = ((summary.errata / summary.total_findings) * 100).toFixed(1);
+    const devPct = ((summary.deviations / summary.total_findings) * 100).toFixed(1);
+    $("err-ratio-bar").innerHTML = `
+      <div class="ratio-track">
+        <div class="ratio-err" style="width:${errPct}%" title="${summary.errata} Errata (${errPct}%)"></div>
+        <div class="ratio-dev" style="width:${devPct}%" title="${summary.deviations} Deviations (${devPct}%)"></div>
+      </div>
+      <div class="ratio-legend">
+        <span>■ ${summary.errata} Errata (${errPct}%) · ${summary.refutation_witnesses} with explicit Lean refutation witnesses</span>
+        <span>▨ ${summary.deviations} Deviations (${devPct}%)</span>
+      </div>`;
+
+    const kindCounts = {};
+    findings.forEach((f) => {
+      kindCounts[f.kind] = (kindCounts[f.kind] || 0) + 1;
+    });
+    const sortedKinds = Object.entries(kindCounts).sort((a, b) => b[1] - a[1]);
+    $("err-kind-filter").insertAdjacentHTML(
+      "beforeend",
+      sortedKinds.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join("")
+    );
+    $("err-kind-bars").innerHTML = sortedKinds
+      .map(([k, n]) => `<button class="kind-chip" data-kind="${esc(k)}">${esc(k)} · ${n}</button>`)
+      .join("");
+    $("err-kind-bars").querySelectorAll(".kind-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const k = chip.dataset.kind;
+        state.errFilters.kind = state.errFilters.kind === k ? "" : k;
+        $("err-kind-filter").value = state.errFilters.kind;
+        renderErrata();
+      });
+    });
+  }
+
+  function renderStatements() {
+    const { statements, papers, findings } = state.data;
+    const paperMap = Object.fromEntries(papers.map((p) => [p.id, p]));
+    const findingMap = Object.fromEntries(findings.map((f) => [f.id, f]));
+    const { q, paper, flag, sort } = state.stmtFilters;
+    const ql = q.trim().toLowerCase();
+
+    let rows = statements.filter((s) => {
+      if (paper && s.paper_id !== paper) return false;
+      if (flag === "has-errata" && s.errata_ids.length === 0) return false;
+      if (flag === "has-witness" && !s.errata_ids.some((id) => findingMap[id]?.has_refutation_witness)) return false;
+      if (flag === "v1.1" && paperMap[s.paper_id]?.release !== "v1.1") return false;
+      if (flag === "v1.2" && s.leg !== 59) return false;
+      if (ql) {
+        const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      return true;
+    });
+
+    if (sort === "proof-desc") {
+      rows = [...rows].sort((a, b) => (b.amortized_proof_loc || b.proof_loc) - (a.amortized_proof_loc || a.proof_loc));
+    } else if (sort === "name") {
+      rows = [...rows].sort((a, b) => a.statement.localeCompare(b.statement));
+    }
+
+    const activeFilter = Boolean(ql || paper || flag);
+    $("stmt-reset").classList.toggle("hidden", !activeFilter);
+    $("stmt-count-label").textContent = `${rows.length} of ${statements.length} statements`;
+
+    if (rows.length === 0) {
+      $("stmt-list").innerHTML = `<div class="empty-detail">No statements match the current filter.</div>`;
+      return;
+    }
+
+    if (!state.selectedStmtId || !rows.some((r) => r.id === state.selectedStmtId)) {
+      state.selectedStmtId = rows[0].id;
+    }
+
+    $("stmt-list").innerHTML = rows
+      .map((s) => {
+        const p = paperMap[s.paper_id];
+        const errCount = s.errata_ids.filter((id) => findingMap[id]?.category === "erratum").length;
+        const devCount = s.errata_ids.filter((id) => findingMap[id]?.category === "deviation").length;
+        return `
+          <div class="stmt-row ${s.id === state.selectedStmtId ? "selected" : ""}" data-id="${esc(s.id)}">
+            <div class="stmt-row-head">
+              <span class="stmt-name">${esc(s.statement)}</span>
+              <div style="display:flex;gap:0.25rem;align-items:center">
+                ${errCount ? `<span class="badge badge-err">${errCount}E</span>` : ""}
+                ${devCount ? `<span class="badge badge-dev">${devCount}D</span>` : ""}
+                <span class="badge badge-neutral" title="Amortized proof LOC">~${s.amortized_proof_loc}L</span>
+              </div>
+            </div>
+            <div class="stmt-paper-tag">${p.year} · ${esc(p.short_title)} · ${s.leg ? `Leg ${s.leg}` : "E=mc²"}</div>
+            <div class="stmt-snippet">${esc(s.docstring || "(No docstring)")}</div>
+          </div>`;
+      })
+      .join("");
+
+    $("stmt-list").querySelectorAll(".stmt-row").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.selectedStmtId = el.dataset.id;
+        $("stmt-list").querySelectorAll(".stmt-row").forEach((r) => r.classList.toggle("selected", r === el));
+        const s = statements.find((x) => x.id === state.selectedStmtId);
+        if (s) {
+          history.replaceState(null, "", `#statement/${encodeURIComponent(s.id)}`);
+          renderStatementDetail(s);
+        }
+      });
+    });
+
+    const cur = rows.find((r) => r.id === state.selectedStmtId) || rows[0];
+    renderStatementDetail(cur);
+  }
+
+  function renderStatementDetail(s) {
+    const { papers, findings, repo_url } = state.data;
+    const p = papers.find((x) => x.id === s.paper_id);
+    const linked = s.errata_ids.map((id) => findings.find((f) => f.id === id)).filter(Boolean);
+    const stmtUrl = ghLink(repo_url, s.statement_file, s.statement_line, s.statement_end_line);
+    const proofUrl = ghLink(repo_url, s.proof_file, s.proof_line, s.proof_end_line);
+
+    $("stmt-detail").innerHTML = `
+      <h3 class="detail-title">${esc(s.id)}</h3>
+      <div class="detail-meta">
+        <span class="badge badge-ok">✓ Proved · 0 sorry</span>
+        <span class="badge badge-neutral">${esc(p.short_title)}</span>
+        ${s.leg ? `<span class="badge badge-neutral">Leg ${s.leg}</span>` : ""}
+        <a href="${esc(stmtUrl)}" target="_blank" rel="noopener">Statement source ↗</a>
+        <a href="${esc(proofUrl)}" target="_blank" rel="noopener">Proof: <code>${esc(s.theorem)}</code> (${s.proof_loc}L / ${s.proof_file_loc}L file) ↗</a>
+        <button class="link-btn" id="copy-permalink">Copy link</button>
+      </div>
+      <div class="detail-doc">${fmtText(s.docstring || "No docstring recorded.")}</div>
+      <div class="code-header">
+        <span>${esc(s.statement_file)}:${s.statement_line}–${s.statement_end_line}</span>
+        <button class="pill-btn" id="copy-lean-btn">Copy Lean</button>
+      </div>
+      <pre class="code-block"><code>${highlightLean(s.lean_code)}</code></pre>
+      ${
+        linked.length
+          ? `<div class="linked-box">
+              <h4>Linked Errata &amp; Deviations (${linked.length})</h4>
+              ${linked
+                .map(
+                  (f) => `
+                  <div class="err-card ${f.category}" style="border-top:1px solid var(--border);margin-bottom:0.55rem">
+                    <div class="err-card-top">
+                      <span class="badge ${f.category === "erratum" ? "badge-err" : "badge-dev"}">${esc(f.category)}</span>
+                      <span class="err-code">${esc(f.code)}</span>
+                      <span class="badge badge-neutral">${esc(f.kind)}</span>
+                      ${f.has_refutation_witness ? `<span class="badge badge-err">Witness</span>` : ""}
+                      <span class="err-loc">${esc(f.location)}</span>
+                    </div>
+                    <p class="err-finding">${fmtText(f.finding)}</p>
+                    <p class="err-effect"><strong>Lean effect:</strong> ${fmtText(f.effect)}</p>
+                  </div>`
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+    `;
+
+    $("copy-lean-btn")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(s.lean_code);
+      $("copy-lean-btn").textContent = "Copied";
+      setTimeout(() => { if ($("copy-lean-btn")) $("copy-lean-btn").textContent = "Copy Lean"; }, 1200);
+    });
+    $("copy-permalink")?.addEventListener("click", () => {
+      const url = `${location.origin}${location.pathname}#statement/${encodeURIComponent(s.id)}`;
+      navigator.clipboard?.writeText(url);
+      $("copy-permalink").textContent = "Copied";
+      setTimeout(() => { if ($("copy-permalink")) $("copy-permalink").textContent = "Copy link"; }, 1200);
+    });
+  }
+
+  function renderErrata() {
+    const { findings, papers, repo_url } = state.data;
+    const paperMap = Object.fromEntries(papers.map((p) => [p.id, p]));
+    const { q, paper, cat, kind, witnessOnly } = state.errFilters;
+    const ql = q.trim().toLowerCase();
+
+    $("err-kind-bars").querySelectorAll(".kind-chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.kind === kind);
+    });
+
+    const rows = findings.filter((f) => {
+      if (paper && f.paper_id !== paper) return false;
+      if (cat && f.category !== cat) return false;
+      if (kind && f.kind !== kind) return false;
+      if (witnessOnly && !f.has_refutation_witness) return false;
+      if (ql) {
+        const decls = f.lean_decls.map((d) => d.name).join(" ");
+        const hay = `${f.code} ${f.location} ${f.kind} ${f.finding} ${f.effect} ${decls} ${f.paper_title}`.toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      return true;
+    });
+
+    const activeFilter = Boolean(ql || paper || cat || kind || witnessOnly);
+    $("err-reset").classList.toggle("hidden", !activeFilter);
+    $("err-count-label").textContent = `${rows.length} of ${findings.length} entries`;
+
+    if (rows.length === 0) {
+      $("err-list").innerHTML = `<div class="empty-detail">No errata or deviations match the current filter.</div>`;
+      return;
+    }
+
+    $("err-list").innerHTML = rows
+      .map((f) => {
+        const p = paperMap[f.paper_id];
+        const declBadges = f.lean_decls.length
+          ? f.lean_decls
+              .map((d) => {
+                const matchStmt = f.statement_ids.find((sid) => sid.endsWith("." + d.name.split(".").pop()));
+                if (matchStmt) {
+                  return `<button class="pill-btn" data-jump-stmt="${esc(matchStmt)}">${esc(d.name)} →</button>`;
+                }
+                return `<a class="pill-btn" href="${esc(ghLink(repo_url, d.file))}" target="_blank" rel="noopener">${esc(d.name)} ↗</a>`;
+              })
+              .join("")
+          : `<span class="badge badge-neutral">Not stated in Lean</span>`;
+        return `
+          <article class="err-card ${f.category}">
+            <div class="err-card-top">
+              <span class="badge ${f.category === "erratum" ? "badge-err" : "badge-dev"}">${esc(f.category)}</span>
+              <span class="err-code">${esc(f.code)}</span>
+              <span class="badge badge-neutral">${esc(f.kind)}</span>
+              ${f.has_refutation_witness ? `<span class="badge badge-err">Witness</span>` : ""}
+              <span class="err-loc"><strong>${p.year} ${esc(p.short_title)}</strong> · ${esc(f.location)}</span>
+            </div>
+            <p class="err-finding">${fmtText(f.finding)}</p>
+            <p class="err-effect"><strong>Lean effect:</strong> ${fmtText(f.effect)}</p>
+            <div class="err-decls">${declBadges}</div>
+          </article>`;
+      })
+      .join("");
+
+    $("err-list").querySelectorAll("[data-jump-stmt]").forEach((btn) => {
+      btn.addEventListener("click", () => openStatement(btn.dataset.jumpStmt));
+    });
+  }
+
+  function renderGraph() {
+    const svg = $("dep-svg");
+    const { papers, dependencies } = state.data;
+    const isDark = document.documentElement.dataset.theme === "dark";
+
+    const pos = {
+      "traegheit-1905":          { x: 112, y: 125 },
+      "elektrodynamik-1905":     { x: 112, y: 275 },
+      "schwerkraft-1911":        { x: 112, y: 455 },
+      "nov4-1915":               { x: 358, y: 140 },
+      "nov11-1915":              { x: 358, y: 280 },
+      "nov18-1915":              { x: 358, y: 420 },
+      "nov25-1915":              { x: 358, y: 555 },
+      "grundlage-1916":          { x: 615, y: 265 },
+      "hamilton-1916":           { x: 615, y: 525 },
+      "naeherung-1916":          { x: 872, y: 120 },
+      "gravitationswellen-1918": { x: 872, y: 265 },
+      "kosmologie-1917":         { x: 872, y: 405 },
+      "energiesatz-1918":        { x: 872, y: 550 },
+      "desitter-1918":           { x: 1108, y: 340 },
+      "prinzipielles-1918":      { x: 1108, y: 495 },
+    };
+
+    const sel = state.selectedGraphPaper;
+    const upstream = new Set(dependencies.filter((e) => e.from === sel).map((e) => e.to));
+    const downstream = new Set(dependencies.filter((e) => e.to === sel).map((e) => e.from));
+
+    const ink = isDark ? "#fafafa" : "#0a0a0a";
+    const mid = isDark ? "#a1a1aa" : "#52525b";
+    const muted = isDark ? "#3f3f46" : "#d4d4d8";
+
+    const defs = `
+      <defs>
+        <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${muted}"/>
+        </marker>
+        <marker id="arr-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${ink}"/>
+        </marker>
+        <marker id="arr-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${mid}"/>
+        </marker>
+      </defs>`;
+
+    const colLabels = [
+      { x: 112, label: "1905 – 1911" },
+      { x: 358, label: "NOV 1915" },
+      { x: 615, label: "1916 CORE" },
+      { x: 872, label: "1916 – 1918 WAVES & ENERGY" },
+      { x: 1108, label: "1918 DEBATES" },
+    ]
+      .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
+      .join("");
+
+    const edgePaths = dependencies
+      .map((e) => {
+        const a = pos[e.from];
+        const b = pos[e.to];
+        if (!a || !b) return "";
+        const isUp = e.from === sel;
+        const isDown = e.to === sel;
+        const stroke = isUp ? ink : isDown ? mid : muted;
+        const dash = isDown ? 'stroke-dasharray="5 4"' : "";
+        const opacity = isUp ? 0.95 : isDown ? 0.85 : 0.45;
+        const width = isUp ? Math.min(3.5, 1.6 + e.weight * 0.35) : isDown ? 1.8 : 1.1;
+        const marker = isUp ? "url(#arr-up)" : isDown ? "url(#arr-down)" : "url(#arr-muted)";
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const cx = (a.x + b.x) / 2 - dy * 0.14;
+        const cy = (a.y + b.y) / 2 + dx * 0.08;
+        const tx = b.x - cx;
+        const ty = b.y - cy;
+        const hw = 98;
+        const hh = 29;
+        const scale = Math.max(Math.abs(tx) / hw, Math.abs(ty) / hh, 1);
+        const ex = b.x - tx / scale;
+        const ey = b.y - ty / scale;
+        return `<path d="M ${a.x} ${a.y} Q ${cx} ${cy} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dash} opacity="${opacity}" marker-end="${marker}" />`;
+      })
+      .join("");
+
+    const nodes = papers
+      .map((p) => {
+        const pt = pos[p.id];
+        if (!pt) return "";
+        const isSel = p.id === sel;
+        const isUp = upstream.has(p.id);
+        const isDown = downstream.has(p.id);
+
+        let fill = "var(--surface)";
+        let stroke = "var(--border)";
+        let sw = 1.25;
+        let dash = "";
+        let textFill = "var(--ink)";
+        let subFill = "var(--ink-muted)";
+
+        if (isSel) {
+          fill = "var(--inv-bg)";
+          stroke = "var(--inv-bg)";
+          sw = 2;
+          textFill = "var(--inv-fg)";
+          subFill = isDark ? "rgba(9,9,11,0.72)" : "rgba(255,255,255,0.75)";
+        } else if (isUp) {
+          fill = isDark ? "#3f3f46" : "#52525b";
+          stroke = fill;
+          sw = 1.5;
+          textFill = "#ffffff";
+          subFill = "rgba(255,255,255,0.78)";
+        } else if (isDown) {
+          fill = "var(--surface-subtle)";
+          stroke = "var(--border-strong)";
+          sw = 1.6;
+          dash = 'stroke-dasharray="4 3"';
+          textFill = "var(--ink)";
+          subFill = "var(--ink-muted)";
+        }
+
+        const w = 188;
+        const h = 50;
+        return `
+          <g class="g-node" data-pid="${esc(p.id)}" style="cursor:pointer" transform="translate(${pt.x - w / 2}, ${pt.y - h / 2})">
+            <rect width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash} />
+            <text x="${w / 2}" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="${textFill}">${esc(p.short_title)}</text>
+            <text x="${w / 2}" y="37" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="${subFill}">${p.statement_count} stmts · ${p.errata_count} err</text>
+          </g>`;
+      })
+      .join("");
+
+    svg.innerHTML = defs + colLabels + edgePaths + nodes;
+    svg.querySelectorAll(".g-node").forEach((g) => {
+      g.addEventListener("click", () => {
+        state.selectedGraphPaper = g.dataset.pid;
+        renderGraph();
+      });
+    });
+
+    const p = papers.find((x) => x.id === sel);
+    if (!p) return;
+    const upEdges = dependencies.filter((e) => e.from === sel);
+    const downEdges = dependencies.filter((e) => e.to === sel);
+    const pTitle = (id) => papers.find((x) => x.id === id)?.short_title || id;
+
+    $("graph-sidebar").innerHTML = `
+      <div class="card-kicker">${p.year} · ${esc(p.release)}</div>
+      <h3 style="font-family:var(--font-serif);font-weight:600;font-size:1.2rem;margin:0 0 0.35rem;line-height:1.25">${esc(p.title)}</h3>
+      <p style="font-size:0.81rem;color:var(--ink-muted);margin:0 0 1rem">${esc(p.citation)}<br/><code>${esc(p.namespace)}</code> · ${p.loc.toLocaleString()} LOC</p>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:1.15rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+        <button class="pill-btn primary" id="gs-open-stmts">${p.statement_count} statements →</button>
+        ${p.errata_count + p.deviation_count > 0 ? `<button class="pill-btn" id="gs-open-err">${p.errata_count + p.deviation_count} findings</button>` : ""}
+      </div>
+      <div class="card-kicker">IMPORTS FROM (${upEdges.length})</div>
+      ${
+        upEdges.length
+          ? `<ul class="clean-list">${upEdges.map((e) => `<li><strong>${esc(pTitle(e.to))}</strong> <span style="color:var(--ink-muted)">(${e.weight} mod${e.weight > 1 ? "s" : ""})</span></li>`).join("")}</ul>`
+          : `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0.35rem 0 1rem">Self-contained (Mathlib only).</p>`
+      }
+      <div class="card-kicker" style="margin-top:0.9rem">IMPORTED BY (${downEdges.length})</div>
+      ${
+        downEdges.length
+          ? `<ul class="clean-list">${downEdges.map((e) => `<li><strong>${esc(pTitle(e.from))}</strong> <span style="color:var(--ink-muted)">(${e.weight} mod${e.weight > 1 ? "s" : ""})</span></li>`).join("")}</ul>`
+          : `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0.35rem 0 0">Leaf paper (not imported by other papers).</p>`
+      }
+    `;
+    $("gs-open-stmts")?.addEventListener("click", () => openPaperStatements(p.id));
+    $("gs-open-err")?.addEventListener("click", () => openPaperErrata(p.id));
+  }
+
+  function applyHashRoute() {
+    const hash = decodeURIComponent(location.hash || "");
+    if (hash.startsWith("#statement/")) {
+      openStatement(hash.slice("#statement/".length));
+    } else if (hash.startsWith("#erratum/")) {
+      openFinding(hash.slice("#erratum/".length));
+    } else if (hash.startsWith("#paper/")) {
+      openPaperStatements(hash.slice("#paper/".length));
+    } else if (["#overview", "#statements", "#errata", "#graph", "#audit"].includes(hash)) {
+      setTab(hash.slice(1), false);
+    }
+  }
+
+  function wireEvents() {
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+    $("brand-home").addEventListener("click", () => setTab("overview"));
+
+    $("theme-toggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("ae-theme", next);
+      if (state.activeTab === "graph") renderGraph();
+    });
+    const saved = localStorage.getItem("ae-theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+
+    // Keyboard shortcuts: / focuses search, 1-5 switch tabs
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === "/") {
+        e.preventDefault();
+        if (state.activeTab === "errata") $("err-search").focus();
+        else { setTab("statements"); $("stmt-search").focus(); }
+      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const tabs = ["overview", "statements", "errata", "graph", "audit"];
+        setTab(tabs[Number(e.key) - 1]);
+      }
+    });
+
+    $("stmt-search").addEventListener("input", (e) => { state.stmtFilters.q = e.target.value; renderStatements(); });
+    $("stmt-paper-filter").addEventListener("change", (e) => { state.stmtFilters.paper = e.target.value; renderStatements(); });
+    $("stmt-flag-filter").addEventListener("change", (e) => { state.stmtFilters.flag = e.target.value; renderStatements(); });
+    $("stmt-sort").addEventListener("change", (e) => { state.stmtFilters.sort = e.target.value; renderStatements(); });
+    $("stmt-reset").addEventListener("click", () => {
+      state.stmtFilters = { q: "", paper: "", flag: "", sort: "order" };
+      $("stmt-search").value = "";
+      $("stmt-paper-filter").value = "";
+      $("stmt-flag-filter").value = "";
+      $("stmt-sort").value = "order";
+      renderStatements();
+    });
+
+    $("err-search").addEventListener("input", (e) => { state.errFilters.q = e.target.value; renderErrata(); });
+    $("err-paper-filter").addEventListener("change", (e) => { state.errFilters.paper = e.target.value; renderErrata(); });
+    $("err-cat-filter").addEventListener("change", (e) => { state.errFilters.cat = e.target.value; renderErrata(); });
+    $("err-kind-filter").addEventListener("change", (e) => { state.errFilters.kind = e.target.value; renderErrata(); });
+    $("err-witness-only").addEventListener("change", (e) => { state.errFilters.witnessOnly = e.target.checked; renderErrata(); });
+    $("err-reset").addEventListener("click", () => {
+      state.errFilters = { q: "", paper: "", cat: "", kind: "", witnessOnly: false };
+      $("err-search").value = "";
+      $("err-paper-filter").value = "";
+      $("err-cat-filter").value = "";
+      $("err-kind-filter").value = "";
+      $("err-witness-only").checked = false;
+      renderErrata();
+    });
+
+    window.addEventListener("hashchange", applyHashRoute);
+  }
+
+  async function init() {
+    wireEvents();
+    const resp = await fetch("data.json");
+    state.data = await resp.json();
+    $("repo-link").href = state.data.repo_url;
+    populateSelects();
+    renderOverview();
+    renderStatements();
+    renderErrata();
+    applyHashRoute();
+  }
+
+  init().catch((err) => {
+    console.error(err);
+    document.querySelector(".container").innerHTML =
+      `<div class="card"><h3>Failed to load corpus data</h3><p>${esc(err.message)}. Serve <code>_site/</code> over HTTP (e.g. <code>python3 -m http.server --directory _site 8000</code>).</p></div>`;
+  });
+})();
+"""
+
+
+def build_site(out_dir: str, verify: bool = False) -> dict:
+    corpus = load_corpus(ROOT)
+    corpus["highlights"] = FLAGSHIP_HIGHLIGHTS
+
+    if verify:
+        s = corpus["summary"]
+        assert s["papers"] == 15, f"Expected 15 papers, got {s['papers']}"
+        assert s["prop_statements"] == 602, f"Expected 602 Prop statements, got {s['prop_statements']}"
+        assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
+        assert s["errata"] == 101, f"Expected 101 errata, got {s['errata']}"
+        assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
+        stmt_ids = {x["id"] for x in corpus["statements"]}
+        find_ids = {x["id"] for x in corpus["findings"]}
+        paper_ids = {x["id"] for x in corpus["papers"]}
+        for h in FLAGSHIP_HIGHLIGHTS:
+            assert h["paper_id"] in paper_ids, f"Highlight paper missing: {h['paper_id']}"
+            assert h["statement_id"] in stmt_ids, f"Highlight statement missing: {h['statement_id']}"
+            assert h["finding_id"] in find_ids, f"Highlight finding missing: {h['finding_id']}"
+        missing_thms = [x["id"] for x in corpus["statements"] if not x["theorem"]]
+        assert not missing_thms, f"Statements missing theorem pairing: {missing_thms[:5]}"
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(INDEX_HTML, encoding="utf-8")
+    (out / "style.css").write_text(STYLE_CSS, encoding="utf-8")
+    (out / "app.js").write_text(APP_JS, encoding="utf-8")
+    (out / "data.json").write_text(
+        json.dumps(corpus, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    return corpus
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build the Annotated Einstein static web explorer.")
+    ap.add_argument("--out", default=os.path.join(ROOT, "_site"), help="Output directory (default: _site)")
+    ap.add_argument("--verify", action="store_true", help="Assert exact corpus counts and highlight integrity")
+    args = ap.parse_args()
+
+    corpus = build_site(args.out, verify=args.verify)
+    s = corpus["summary"]
+    size_kb = os.path.getsize(os.path.join(args.out, "data.json")) / 1024
+    print(
+        f"Built Annotated Einstein site in {args.out}: "
+        f"{s['papers']} papers, {s['total_targets']} statements, {s['total_findings']} errata/deviations, "
+        f"data.json={size_kb:.1f} KB"
+    )
+
+
+if __name__ == "__main__":
+    main()

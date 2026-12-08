@@ -1,0 +1,60 @@
+name: Audit & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metadata-and-exports:
+    name: Index, Site & Benchmark Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check statement index and theorem pairing
+        run: python3 scripts/lean_audit.py
+
+      - name: Build and verify Annotated Einstein static site
+        run: python3 scripts/build_site.py --out _site --verify
+
+      - name: Verify EinsteinBench JSONL exports are up to date
+        run: python3 scripts/export_benchmark.py --check
+
+      - name: Check benchmark grader syntax and CLI
+        run: python3 scripts/grade_benchmark.py --self-test
+
+  lean-audit:
+    name: Lean Build, Statement Check & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Mathlib & Lake packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            ~/.elan/toolchains
+          key: lean-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Fetch prebuilt Mathlib oleans
+        run: lake exe cache get
+
+      - name: Run full Lean audit (build + 602 statement checks + axiom audit)
+        run: python3 scripts/lean_audit.py --lean

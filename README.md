@@ -119,6 +119,16 @@ Three of them:
 - *Die Grundlage* (1916), p. 819, (70a): α = ϰM/4π, where the print has ϰM/8π; stated for the field of a homogeneous
   sphere outside it (`EqAlpha70a`).
 
+## Web explorer and benchmark
+
+- **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
+  all 15 papers, 611 statements/theorems, 146 errata and deviations, and the cross-paper dependency graph
+  (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
+  `python3 scripts/build_site.py --out _site --verify`).
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—611 physics
+  proving targets (602 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 146 formal-referee
+  findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)).
+
 ## License
 
 Apache License 2.0; see [`LICENSE`](LICENSE). Copyright 2026 Scott D. Hughes.

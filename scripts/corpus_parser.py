@@ -1,0 +1,722 @@
+"""Shared parser for the EinsteinFormal Lean 4 corpus and errata catalogue.
+
+Python 3 standard library only. Extracts structured metadata directly from:
+  - EinsteinFormal/<dir>/Statements*.lean, Proofs*.lean, Defs*.lean
+  - EinsteinFormal/Traegheit1905.lean
+  - docs/ERRATA-AND-DEVIATIONS.md
+
+Used by scripts/build_site.py and scripts/export_benchmark.py so the static site
+and benchmark exports stay strictly synchronized with the Lean source files.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field, asdict
+from typing import Dict, List, Optional, Tuple
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_URL = "https://github.com/scottdhughes/einstein-lean"
+RELEASE_VERSION = "1.2.1"
+
+PAPERS_META = [
+    {
+        "id": "elektrodynamik-1905",
+        "namespace": "Einstein1905.Elektrodynamik",
+        "short_title": "Elektrodynamik (1905)",
+        "title": "Zur Elektrodynamik bewegter Körper",
+        "year": 1905,
+        "date_sort": "1905-06-30",
+        "citation": "Annalen der Physik 17 (1905), 891–921",
+        "dir": "Elektrodynamik1905",
+        "release": "v1.0",
+        "errata_heading": "Zur Elektrodynamik bewegter Körper (1905)",
+        "topic": "Special Relativity",
+    },
+    {
+        "id": "traegheit-1905",
+        "namespace": "Einstein1905.Traegheit",
+        "short_title": "Trägheit / E = mc² (1905)",
+        "title": "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?",
+        "year": 1905,
+        "date_sort": "1905-09-27",
+        "citation": "Annalen der Physik 18 (1905), 639–641",
+        "dir": "Traegheit1905.lean",
+        "release": "v1.0",
+        "errata_heading": "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905)",
+        "topic": "Special Relativity",
+    },
+    {
+        "id": "schwerkraft-1911",
+        "namespace": "Einstein1911.Schwerkraft",
+        "short_title": "Schwerkraft & Licht (1911)",
+        "title": "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes",
+        "year": 1911,
+        "date_sort": "1911-06-21",
+        "citation": "Annalen der Physik 35 (1911), 898–908",
+        "dir": "Schwerkraft1911",
+        "release": "v1.1",
+        "errata_heading": "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911)",
+        "topic": "Equivalence & Light",
+    },
+    {
+        "id": "nov4-1915",
+        "namespace": "Einstein1915.Nov4",
+        "short_title": "Nov 4 (1915)",
+        "title": "Zur allgemeinen Relativitätstheorie",
+        "year": 1915,
+        "date_sort": "1915-11-04",
+        "citation": "Sitzungsberichte 1915, 778–786 (4 Nov 1915)",
+        "dir": "Nov1915",
+        "release": "v1.0",
+        "errata_heading": "Zur allgemeinen Relativitätstheorie (4 November 1915)",
+        "topic": "Field Equations",
+    },
+    {
+        "id": "nov11-1915",
+        "namespace": "Einstein1915.Nov11",
+        "short_title": "Nov 11 Nachtrag (1915)",
+        "title": "Zur allgemeinen Relativitätstheorie, Nachtrag",
+        "year": 1915,
+        "date_sort": "1915-11-11",
+        "citation": "Sitzungsberichte 1915, 799–801 (11 Nov 1915)",
+        "dir": "Nov1915",
+        "release": "v1.0",
+        "errata_heading": "Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915)",
+        "topic": "Field Equations",
+    },
+    {
+        "id": "nov18-1915",
+        "namespace": "Einstein1915.Nov18",
+        "short_title": "Merkur Perihel (1915)",
+        "title": "Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie",
+        "year": 1915,
+        "date_sort": "1915-11-18",
+        "citation": "Sitzungsberichte 1915, 831–839 (18 Nov 1915)",
+        "dir": "Nov1915",
+        "release": "v1.0",
+        "errata_heading": "Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie (18 November 1915)",
+        "topic": "Mercury & Light",
+    },
+    {
+        "id": "nov25-1915",
+        "namespace": "Einstein1915.Nov25",
+        "short_title": "Feldgleichungen (1915)",
+        "title": "Die Feldgleichungen der Gravitation",
+        "year": 1915,
+        "date_sort": "1915-11-25",
+        "citation": "Sitzungsberichte 1915, 844–847 (25 Nov 1915)",
+        "dir": "Nov1915",
+        "release": "v1.0",
+        "errata_heading": "Die Feldgleichungen der Gravitation (25 November 1915)",
+        "topic": "Field Equations",
+    },
+    {
+        "id": "grundlage-1916",
+        "namespace": "Einstein1916.Grundlage",
+        "short_title": "Grundlage (1916)",
+        "title": "Die Grundlage der allgemeinen Relativitätstheorie",
+        "year": 1916,
+        "date_sort": "1916-03-20",
+        "citation": "Annalen der Physik 49 (1916), 769–822",
+        "dir": "Grundlage1916",
+        "release": "v1.0",
+        "errata_heading": "Die Grundlage der allgemeinen Relativitätstheorie (1916)",
+        "topic": "Foundations of GR",
+    },
+    {
+        "id": "naeherung-1916",
+        "namespace": "Einstein1916.Naeherung",
+        "short_title": "Näherung / Waves (1916)",
+        "title": "Näherungsweise Integration der Feldgleichungen der Gravitation",
+        "year": 1916,
+        "date_sort": "1916-06-22",
+        "citation": "Sitzungsberichte 1916, 688–696",
+        "dir": "Naeherung1916",
+        "release": "v1.0",
+        "errata_heading": "Näherungsweise Integration der Feldgleichungen der Gravitation (1916)",
+        "topic": "Gravitational Waves",
+    },
+    {
+        "id": "hamilton-1916",
+        "namespace": "Einstein1916.Hamilton",
+        "short_title": "Hamiltonsches Prinzip (1916)",
+        "title": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie",
+        "year": 1916,
+        "date_sort": "1916-10-26",
+        "citation": "Sitzungsberichte 1916, 1111–1116",
+        "dir": "Hamilton1916",
+        "release": "v1.1",
+        "errata_heading": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)",
+        "topic": "Variational & Energy",
+    },
+    {
+        "id": "kosmologie-1917",
+        "namespace": "Einstein1917.Kosmologie",
+        "short_title": "Kosmologie (1917)",
+        "title": "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie",
+        "year": 1917,
+        "date_sort": "1917-02-08",
+        "citation": "Sitzungsberichte 1917, 142–152",
+        "dir": "Kosmologie1917",
+        "release": "v1.0 + v1.2",
+        "errata_heading": "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917)",
+        "topic": "Cosmology",
+    },
+    {
+        "id": "gravitationswellen-1918",
+        "namespace": "Einstein1918.Gravitationswellen",
+        "short_title": "Gravitationswellen (1918)",
+        "title": "Über Gravitationswellen",
+        "year": 1918,
+        "date_sort": "1918-01-31",
+        "citation": "Sitzungsberichte 1918, 154–167",
+        "dir": "Gravitationswellen1918",
+        "release": "v1.0",
+        "errata_heading": "Über Gravitationswellen (1918)",
+        "topic": "Gravitational Waves",
+    },
+    {
+        "id": "prinzipielles-1918",
+        "namespace": "Einstein1918.Prinzipielles",
+        "short_title": "Prinzipielles (1918)",
+        "title": "Prinzipielles zur allgemeinen Relativitätstheorie",
+        "year": 1918,
+        "date_sort": "1918-03-01",
+        "citation": "Annalen der Physik 55 (1918), 241–244",
+        "dir": "Prinzipielles1918",
+        "release": "v1.1",
+        "errata_heading": "Prinzipielles zur allgemeinen Relativitätstheorie (1918)",
+        "topic": "Cosmology",
+    },
+    {
+        "id": "desitter-1918",
+        "namespace": "Einstein1918.DeSitter",
+        "short_title": "Kritisches / de Sitter (1918)",
+        "title": "Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen",
+        "year": 1918,
+        "date_sort": "1918-03-07",
+        "citation": "Sitzungsberichte 1918, 270–272",
+        "dir": "DeSitter1918",
+        "release": "v1.1",
+        "errata_heading": "Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918)",
+        "topic": "Cosmology",
+    },
+    {
+        "id": "energiesatz-1918",
+        "namespace": "Einstein1918.Energiesatz",
+        "short_title": "Energiesatz (1918)",
+        "title": "Der Energiesatz in der allgemeinen Relativitätstheorie",
+        "year": 1918,
+        "date_sort": "1918-05-16",
+        "citation": "Sitzungsberichte 1918, 448–459",
+        "dir": "Energiesatz1918",
+        "release": "v1.1",
+        "errata_heading": "Der Energiesatz in der allgemeinen Relativitätstheorie (1918)",
+        "topic": "Variational & Energy",
+    },
+]
+
+TRAEGHEIT_THEOREMS = [
+    "energy_ratio_section8",
+    "two_complexes",
+    "balance_difference",
+    "kinetic_difference",
+    "second_order",
+    "second_order_isBigO",
+    "coeff_eq_zero_of_isBigO",
+    "mass_decrease",
+    "traegheit",
+]
+
+DIRS = [
+    "Nov1915",
+    "Elektrodynamik1905",
+    "Grundlage1916",
+    "Gravitationswellen1918",
+    "Naeherung1916",
+    "Kosmologie1917",
+    "Energiesatz1918",
+    "Hamilton1916",
+    "DeSitter1918",
+    "Prinzipielles1918",
+    "Schwerkraft1911",
+]
+
+
+def _read(path: str) -> str:
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def _leg_of(fname: str) -> int:
+    m = re.search(r"(\d*)[a-z]?\.lean$", fname)
+    return int(m.group(1) or 1)
+
+
+def _namespace_of(text: str) -> str:
+    m = re.search(r"^namespace (\S+)", text, re.M)
+    return m.group(1) if m else ""
+
+
+def _imports_of(text: str) -> List[str]:
+    return re.findall(r"^import (\S+)", text, re.M)
+
+
+def _module_of_relpath(relpath: str) -> str:
+    return relpath[:-5].replace("/", ".")
+
+
+def _line_number(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def _extract_module_doc(text: str) -> str:
+    m = re.search(r"/-!\s*(.*?)-/", text, re.S)
+    return m.group(1).strip() if m else ""
+
+
+def _extract_not_formalized(mod_doc: str) -> str:
+    m = re.search(r"(Not formalized(?:\s+here)?:.*)", mod_doc, re.S)
+    if not m:
+        return ""
+    return " ".join(m.group(1).split())
+
+
+def _extract_decl_block(lines: List[str], start_idx: int) -> Tuple[str, int]:
+    """Return (block_text, end_line_1based) for a top-level declaration starting at start_idx (0-based)."""
+    end_idx = start_idx + 1
+    in_block_comment = False
+    while end_idx < len(lines):
+        ln = lines[end_idx]
+        stripped = ln.strip()
+        if in_block_comment:
+            if "-/" in ln:
+                in_block_comment = False
+            end_idx += 1
+            continue
+        if stripped.startswith("/--") or stripped.startswith("/-!"):
+            break
+        if stripped.startswith("/-"):
+            if "-/" not in ln:
+                in_block_comment = True
+            end_idx += 1
+            continue
+        if re.match(
+            r"^(?:def |theorem |lemma |noncomputable |private |protected |abbrev |structure |inductive |section |end |namespace |#)",
+            ln,
+        ):
+            break
+        end_idx += 1
+    while end_idx > start_idx + 1 and not lines[end_idx - 1].strip():
+        end_idx -= 1
+    return "\n".join(lines[start_idx:end_idx]), end_idx
+
+
+def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]]:
+    """Extract all 602 Prop statements + 9 Traegheit theorems and pair with proofs."""
+    ns_to_paper = {p["namespace"]: p for p in PAPERS_META}
+
+    # Index all theorems in Proofs*.lean
+    proof_map: Dict[Tuple[str, str], dict] = {}
+    for d in DIRS:
+        dpath = os.path.join(root, "EinsteinFormal", d)
+        for fname in sorted(os.listdir(dpath)):
+            if not re.match(r"Proofs\d*[a-z]?\.lean$", fname):
+                continue
+            fpath = os.path.join(dpath, fname)
+            relpath = f"EinsteinFormal/{d}/{fname}"
+            text = _read(fpath)
+            lines = text.splitlines()
+            file_loc = len(lines)
+            ns = _namespace_of(text)
+            for m in re.finditer(r"^theorem (\w+) : (\w+) :=", text, re.M):
+                thm_name, prop_name = m.group(1), m.group(2)
+                start_line = _line_number(text, m.start())
+                block, end_line = _extract_decl_block(lines, start_line - 1)
+                proof_map[(ns, prop_name)] = {
+                    "theorem": thm_name,
+                    "proof_file": relpath,
+                    "proof_module": _module_of_relpath(relpath),
+                    "proof_line": start_line,
+                    "proof_end_line": end_line,
+                    "proof_loc": end_line - start_line + 1,
+                    "proof_file_loc": file_loc,
+                }
+
+    # Extract all Statements*.lean
+    stmt_files: List[Tuple[int, str, str]] = []
+    for d in DIRS:
+        dpath = os.path.join(root, "EinsteinFormal", d)
+        for fname in os.listdir(dpath):
+            if re.match(r"Statements\d*[a-z]?\.lean$", fname):
+                stmt_files.append((_leg_of(fname), d, fname))
+    stmt_files.sort(key=lambda x: (x[0], x[2]))
+
+    statements: List[dict] = []
+    leg_docs: Dict[str, dict] = {}
+
+    for leg, d, fname in stmt_files:
+        fpath = os.path.join(root, "EinsteinFormal", d, fname)
+        relpath = f"EinsteinFormal/{d}/{fname}"
+        text = _read(fpath)
+        lines = text.splitlines()
+        ns = _namespace_of(text)
+        paper = ns_to_paper[ns]
+        mod_doc = _extract_module_doc(text)
+        imports = _imports_of(text)
+        leg_docs[relpath] = {
+            "file": relpath,
+            "module": _module_of_relpath(relpath),
+            "leg": leg,
+            "namespace": ns,
+            "paper_id": paper["id"],
+            "not_formalized": _extract_not_formalized(mod_doc),
+            "imports": imports,
+        }
+
+        for m in re.finditer(r"(?:/--((?:(?!-/).)*)-/\s*)?^def (\w+) : Prop", text, re.S | re.M):
+            doc_raw = m.group(1) or ""
+            doc = " ".join(doc_raw.split())
+            prop_name = m.group(2)
+            def_pos = text.find(f"def {prop_name} : Prop", m.start())
+            start_line = _line_number(text, def_pos)
+            decl_code, end_line = _extract_decl_block(lines, start_line - 1)
+            pinfo = proof_map.get((ns, prop_name), {})
+            statements.append(
+                {
+                    "id": f"{ns}.{prop_name}",
+                    "kind": "prop_statement",
+                    "paper_id": paper["id"],
+                    "paper_title": paper["title"],
+                    "year": paper["year"],
+                    "namespace": ns,
+                    "leg": leg,
+                    "statement": prop_name,
+                    "theorem": pinfo.get("theorem", ""),
+                    "statement_file": relpath,
+                    "statement_module": _module_of_relpath(relpath),
+                    "statement_line": start_line,
+                    "statement_end_line": end_line,
+                    "proof_file": pinfo.get("proof_file", ""),
+                    "proof_module": pinfo.get("proof_module", ""),
+                    "proof_line": pinfo.get("proof_line", 0),
+                    "proof_end_line": pinfo.get("proof_end_line", 0),
+                    "proof_loc": pinfo.get("proof_loc", 0),
+                    "proof_file_loc": pinfo.get("proof_file_loc", 0),
+                    "docstring": doc,
+                    "lean_code": decl_code,
+                    "imports": imports,
+                    "errata_ids": [],
+                }
+            )
+
+    # Extract the 9 indexed theorems of Traegheit1905.lean
+    tr_rel = "EinsteinFormal/Traegheit1905.lean"
+    tr_text = _read(os.path.join(root, tr_rel))
+    tr_lines = tr_text.splitlines()
+    tr_ns = _namespace_of(tr_text)
+    tr_paper = ns_to_paper[tr_ns]
+    tr_imports = _imports_of(tr_text)
+    for tname in TRAEGHEIT_THEOREMS:
+        pat = re.compile(
+            rf"(?:/--((?:(?!-/).)*)-/\s*)?^(?:theorem|lemma) ({re.escape(tname)})(?![\w'])",
+            re.S | re.M,
+        )
+        m = pat.search(tr_text)
+        if not m:
+            raise ValueError(f"Could not find {tname} in {tr_rel}")
+        doc = " ".join((m.group(1) or "").split())
+        decl_pos = tr_text.find(f" {tname}", m.start())
+        start_line = _line_number(tr_text, decl_pos)
+        full_block, end_line = _extract_decl_block(tr_lines, start_line - 1)
+        # Split signature before `:= by` or `:=`
+        sig_split = re.split(r":=\s*(?:by\b)?", full_block, maxsplit=1)
+        sig_code = sig_split[0].rstrip() + " := by sorry"
+        proof_loc = full_block.count("\n") + 1
+        statements.append(
+            {
+                "id": f"{tr_ns}.{tname}",
+                "kind": "indexed_theorem",
+                "paper_id": tr_paper["id"],
+                "paper_title": tr_paper["title"],
+                "year": tr_paper["year"],
+                "namespace": tr_ns,
+                "leg": 0,
+                "statement": tname,
+                "theorem": tname,
+                "statement_file": tr_rel,
+                "statement_module": _module_of_relpath(tr_rel),
+                "statement_line": start_line,
+                "statement_end_line": end_line,
+                "proof_file": tr_rel,
+                "proof_module": _module_of_relpath(tr_rel),
+                "proof_line": start_line,
+                "proof_end_line": end_line,
+                "proof_loc": proof_loc,
+                "proof_file_loc": len(tr_lines),
+                "docstring": doc,
+                "lean_code": sig_code,
+                "imports": tr_imports,
+                "errata_ids": [],
+            }
+        )
+
+    # Compute amortized proof LOC (helper lemmas in Proofs*.lean share credit across the file's theorems)
+    pf_counts: Dict[str, int] = {}
+    for s in statements:
+        pf = s["proof_file"]
+        pf_counts[pf] = pf_counts.get(pf, 0) + 1
+    for s in statements:
+        cnt = max(pf_counts.get(s["proof_file"], 1), 1)
+        s["proof_file_statements"] = cnt
+        s["amortized_proof_loc"] = max(s["proof_loc"], round(s["proof_file_loc"] / cnt))
+
+    return statements, leg_docs
+
+
+def _split_markdown_row(line: str) -> List[str]:
+    """Split a 6-column Markdown table row, preserving escaped `\\|` and unescaped `|` in column 6."""
+    inner = line.strip()
+    if inner.startswith("|"):
+        inner = inner[1:]
+    if inner.endswith("|"):
+        inner = inner[:-1]
+    parts = re.split(r"(?<!\\)\|", inner)
+    parts = [p.replace(r"\|", "|").strip() for p in parts]
+    if len(parts) > 6:
+        parts = parts[:5] + ["|".join(parts[5:])]
+    if len(parts) != 6:
+        raise ValueError(f"Expected 6 columns, got {len(parts)} in row: {line!r}")
+    return parts
+
+
+def _gold_verdict(category: str, kind: str) -> str:
+    if kind == "false as stated" or kind == "wrong value":
+        return "false_as_printed"
+    if kind == "ill-formed":
+        return "ill_formed"
+    if kind in ("premise absent", "premise stated elsewhere", "convention unstated", "derivation omitted"):
+        return "needs_premise_or_convention"
+    return "notation_or_wording"
+
+
+def _has_refutation_witness(effect: str, lean_decls: List[dict]) -> bool:
+    eff = effect.lower()
+    if any(tok in eff for tok in ("shown false", "refuted", "exhibited", "fails for")):
+        return True
+    if any("_false" in d["name"].lower() or "unrepairable" in d["name"].lower() for d in lean_decls):
+        return True
+    return False
+
+
+def _parse_errata(root: str) -> List[dict]:
+    """Parse all 101 errata and 45 deviations from docs/ERRATA-AND-DEVIATIONS.md."""
+    heading_to_paper = {p["errata_heading"]: p for p in PAPERS_META}
+    md_path = os.path.join(root, "docs", "ERRATA-AND-DEVIATIONS.md")
+    text = _read(md_path)
+
+    findings: List[dict] = []
+    cur_paper: Optional[dict] = None
+    cur_cat: Optional[str] = None
+
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            cur_paper = heading_to_paper.get(heading)
+            cur_cat = None
+        elif cur_paper is not None and line.startswith("### Errata"):
+            cur_cat = "erratum"
+        elif cur_paper is not None and line.startswith("### Deviations"):
+            cur_cat = "deviation"
+        elif cur_paper is not None and cur_cat is not None and line.startswith("| "):
+            if line.startswith("| # ") or line.startswith("|---"):
+                continue
+            code, location, kind, finding, lean_cell, effect = _split_markdown_row(line)
+            lean_decls = []
+            for m in re.finditer(r"\[`([^`]+)`\]\(\.\./([^)]+)\)", lean_cell):
+                name, relpath = m.group(1), m.group(2)
+                abs_path = os.path.join(root, relpath)
+                if not os.path.exists(abs_path):
+                    raise FileNotFoundError(f"Errata link target missing: {relpath} (line {line_no})")
+                lean_decls.append({"name": name, "file": relpath})
+            stated_in_lean = "not stated in lean" not in lean_cell.lower()
+            fid = f"{cur_paper['id']}:{cur_cat[0].upper()}:{code}"
+            findings.append(
+                {
+                    "id": fid,
+                    "code": code,
+                    "paper_id": cur_paper["id"],
+                    "paper_title": cur_paper["title"],
+                    "namespace": cur_paper["namespace"],
+                    "year": cur_paper["year"],
+                    "category": cur_cat,
+                    "kind": kind,
+                    "gold_verdict": _gold_verdict(cur_cat, kind),
+                    "location": location,
+                    "finding": finding,
+                    "effect": effect,
+                    "lean_decls": lean_decls,
+                    "stated_in_lean": stated_in_lean,
+                    "has_refutation_witness": _has_refutation_witness(effect, lean_decls),
+                    "source_line": line_no,
+                }
+            )
+    return findings
+
+
+def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dict], dict]:
+    """Compute per-paper LOC/file counts and paper-to-paper dependency edges."""
+    ns_to_paper = {p["namespace"]: p for p in PAPERS_META}
+    module_to_paper: Dict[str, str] = {}
+    file_imports: List[Tuple[str, str, List[str]]] = []
+
+    per_paper_files: Dict[str, int] = {p["id"]: 0 for p in PAPERS_META}
+    per_paper_loc: Dict[str, int] = {p["id"]: 0 for p in PAPERS_META}
+
+    all_files: List[Tuple[str, str]] = []
+    # Root + Traegheit
+    tr_rel = "EinsteinFormal/Traegheit1905.lean"
+    all_files.append((tr_rel, os.path.join(root, tr_rel)))
+    for d in DIRS:
+        dpath = os.path.join(root, "EinsteinFormal", d)
+        for fname in sorted(os.listdir(dpath)):
+            if fname.endswith(".lean"):
+                rel = f"EinsteinFormal/{d}/{fname}"
+                all_files.append((rel, os.path.join(dpath, fname)))
+
+    total_loc = 0
+    for rel, fpath in all_files:
+        text = _read(fpath)
+        loc = text.count("\n") + (0 if text.endswith("\n") else 1)
+        total_loc += loc
+        ns = _namespace_of(text)
+        paper = ns_to_paper.get(ns)
+        if not paper:
+            continue
+        pid = paper["id"]
+        mod = _module_of_relpath(rel)
+        module_to_paper[mod] = pid
+        per_paper_files[pid] += 1
+        per_paper_loc[pid] += loc
+        imps = [imp for imp in _imports_of(text) if imp.startswith("EinsteinFormal.")]
+        file_imports.append((pid, mod, imps))
+
+    # Include EinsteinFormal.lean in total_loc
+    root_lean = _read(os.path.join(root, "EinsteinFormal.lean"))
+    total_loc += root_lean.count("\n") + (0 if root_lean.endswith("\n") else 1)
+
+    edge_map: Dict[Tuple[str, str], set] = {}
+    for src_pid, src_mod, imps in file_imports:
+        for imp in imps:
+            dst_pid = module_to_paper.get(imp)
+            if dst_pid and dst_pid != src_pid:
+                edge_map.setdefault((src_pid, dst_pid), set()).add(imp)
+
+    edges = [
+        {"from": src, "to": dst, "weight": len(mods), "modules": sorted(mods)}
+        for (src, dst), mods in sorted(edge_map.items())
+    ]
+
+    metrics = {
+        pid: {"files": per_paper_files[pid], "loc": per_paper_loc[pid]}
+        for pid in per_paper_files
+    }
+    totals = {
+        "lean_files": len(all_files),
+        "total_loc": total_loc,
+    }
+    return metrics, edges, totals
+
+
+def load_corpus(root: str = ROOT) -> dict:
+    """Load the entire EinsteinFormal corpus into a single verified dictionary."""
+    statements, leg_docs = _parse_statements_and_proofs(root)
+    findings = _parse_errata(root)
+    metrics, edges, totals = _compute_file_metrics_and_deps(root)
+
+    # Cross-link statements <-> findings
+    stmt_by_file_and_name: Dict[Tuple[str, str], dict] = {}
+    stmt_by_ns_and_name: Dict[Tuple[str, str], dict] = {}
+    for s in statements:
+        stmt_by_file_and_name[(s["statement_file"], s["statement"])] = s
+        stmt_by_ns_and_name[(s["namespace"], s["statement"])] = s
+
+    for f in findings:
+        linked_stmt_ids = []
+        for d in f["lean_decls"]:
+            # Exact match on statement file + name
+            s = stmt_by_file_and_name.get((d["file"], d["name"]))
+            if not s:
+                # Handle qualified names like Nov25.Eq8a
+                short = d["name"].split(".")[-1]
+                s = stmt_by_file_and_name.get((d["file"], short))
+            if not s:
+                s = stmt_by_ns_and_name.get((f["namespace"], d["name"]))
+            if s:
+                if f["id"] not in s["errata_ids"]:
+                    s["errata_ids"].append(f["id"])
+                if s["id"] not in linked_stmt_ids:
+                    linked_stmt_ids.append(s["id"])
+        f["statement_ids"] = linked_stmt_ids
+
+    # Build enriched paper list
+    papers = []
+    for p in PAPERS_META:
+        pid = p["id"]
+        p_stmts = [s for s in statements if s["paper_id"] == pid]
+        p_errata = [f for f in findings if f["paper_id"] == pid and f["category"] == "erratum"]
+        p_devs = [f for f in findings if f["paper_id"] == pid and f["category"] == "deviation"]
+        p_entry = dict(p)
+        p_entry.update(
+            {
+                "statement_count": len(p_stmts),
+                "prop_statement_count": sum(1 for s in p_stmts if s["kind"] == "prop_statement"),
+                "errata_count": len(p_errata),
+                "deviation_count": len(p_devs),
+                "files": metrics[pid]["files"],
+                "loc": metrics[pid]["loc"],
+                "depends_on": sorted({e["to"] for e in edges if e["from"] == pid}),
+                "depended_by": sorted({e["from"] for e in edges if e["to"] == pid}),
+            }
+        )
+        papers.append(p_entry)
+
+    prop_count = sum(1 for s in statements if s["kind"] == "prop_statement")
+    thm_count = sum(1 for s in statements if s["kind"] == "indexed_theorem")
+    errata_count = sum(1 for f in findings if f["category"] == "erratum")
+    dev_count = sum(1 for f in findings if f["category"] == "deviation")
+
+    return {
+        "version": RELEASE_VERSION,
+        "repo_url": REPO_URL,
+        "summary": {
+            "papers": len(papers),
+            "prop_statements": prop_count,
+            "indexed_theorems": thm_count,
+            "total_targets": len(statements),
+            "errata": errata_count,
+            "deviations": dev_count,
+            "total_findings": len(findings),
+            "refutation_witnesses": sum(1 for f in findings if f["has_refutation_witness"]),
+            "lean_files": totals["lean_files"],
+            "total_loc": totals["total_loc"],
+        },
+        "papers": papers,
+        "statements": statements,
+        "findings": findings,
+        "dependencies": edges,
+        "legs": list(leg_docs.values()),
+    }
+
+
+if __name__ == "__main__":
+    data = load_corpus()
+    s = data["summary"]
+    print(
+        f"Loaded v{data['version']}: {s['papers']} papers, {s['prop_statements']} Prop statements + "
+        f"{s['indexed_theorems']} Traegheit theorems, {s['errata']} errata + {s['deviations']} deviations "
+        f"({s['refutation_witnesses']} with refutation witnesses), {s['lean_files']} files, "
+        f"{s['total_loc']} LOC, {len(data['dependencies'])} cross-paper edges."
+    )
