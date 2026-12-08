@@ -71,3 +71,7 @@ import EinsteinFormal.Schwerkraft1911.Proofs58e
 import EinsteinFormal.Schwerkraft1911.Proofs58
 import EinsteinFormal.Hamilton1916.Proofs51
 import EinsteinFormal.Hamilton1916.Proofs51b
+import EinsteinFormal.Core.CoordinateGR
+import EinsteinFormal.Core.LinearizedGR
+import EinsteinFormal.Core.ManifoldBridge
+import EinsteinFormal.Core.PaperBridge
