@@ -22,7 +22,8 @@ inference that is not formalized); for these the Effect column names any related
 
 No erratum touches the soundness of the formalization: every declaration of the library depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound` (checked by [`scripts/Axioms.lean`](../scripts/Axioms.lean)).
-An erratum only means that the Lean statement of that passage is not the printed text.
+An entry only means that the Lean statement of that passage is not the printed text, or that the passage is not
+stated in Lean.
 
 **Kinds.** A misprint has a *wrong value* (the print has a coherent reading, and it is false), is *ill-formed* (free
 and summed indices clash, so the print has no reading), or is *notation* (a letter, index or glyph whose intended
@@ -376,8 +377,8 @@ None.
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
 | M1 | p. 270 | notation | (2) and p. 271 write the third coordinate Θ (dΘ² in (2)), the line after (2) names it θ: one coordinate | [`Eq2`](../EinsteinFormal/DeSitter1918/Statements56.lean) | one coordinate stated |
-| M2 | p. 271 | wrong value | g = −R⁴ sin⁴(r/R) sin²ψ cos²(r/R) lacks the factor c² that (2) gives; the zeros are the same | [`EqDet271`](../EinsteinFormal/DeSitter1918/Statements56.lean) | corrected form stated; the printed one holds only where c² = 1 or g = 0 |
-| S1 | pp. 271–272 | false as stated | 'Bis zum Beweise des Gegenteils … eine echte Singularität … bei keiner Wahl der Koordinaten': at every point of r = πR/2 another chart is regular, and (1) with λ = 3/R² holds there for T = 0 only; so also p. 272's matter on the surface | [`EqEcht`](../EinsteinFormal/DeSitter1918/Statements56.lean), [`eqEcht_surface`](../EinsteinFormal/DeSitter1918/Proofs56b.lean) | printed claim shown false: a regular chart at every point of the surface (cos ψ ≠ 0 in the statement, the remaining points by a further theorem), where (1) holds only with T = 0 |
+| M2 | p. 271 | wrong value | g = −R⁴ sin⁴(r/R) sin²ψ cos²(r/R) lacks the factor c² that (2) gives; for c ≠ 0 the zeros are the same | [`EqDet271`](../EinsteinFormal/DeSitter1918/Statements56.lean) | corrected form stated; the printed one holds only where c² = 1 or g = 0 |
+| S1 | pp. 271–272 | false as stated | 'Bis zum Beweise des Gegenteils … eine echte Singularität … bei keiner Wahl der Koordinaten': at every point of r = πR/2 another chart is regular, and for ϰ ≠ 0 (1) with λ = 3/R² holds there for T = 0 only; so also p. 272's matter on the surface | [`EqEcht`](../EinsteinFormal/DeSitter1918/Statements56.lean), [`eqEcht_surface`](../EinsteinFormal/DeSitter1918/Proofs56b.lean) | printed claim shown false: a regular chart at every point of the surface (cos ψ ≠ 0 in the statement, the remaining points by a further theorem), where (1) holds, for ϰ ≠ 0, only with T = 0 |
 
 ### Deviations
 
@@ -445,8 +446,8 @@ record of release v1.0 in five entries; no Lean file of those papers changed.
 ## Changes since release v1.1
 
 Release v1.2 adds two statements on one sentence of *Kosmologische Betrachtungen* (pp. 142–143, "rascher als 1/r²"),
-`EqShells143` and `EqShells143Mean`, with their definitions and proofs (six files). No other Lean file changed. Two
-entries of this record changed:
+`EqShells143` and `EqShells143Mean`, with their definitions and proofs (six new files, and two import lines in
+`EinsteinFormal.lean`). No other Lean file changed. Two entries of this record changed:
 
 - *Kosmologische Betrachtungen*, S1: the finding and the effect now name what the two statements and
   `eqMean_wide_ball` show. Read for a continuous function ρ, "a finite limit of φ requires ρr² → 0" is false as
@@ -459,3 +460,15 @@ entries of this record changed:
   radius is a premise that completes the argument.
 - *Zur allgemeinen Relativitätstheorie* (4 November 1915), M3: the entry now gives both pages, 782 and 783, and
   names the second place ("so verschwindet K_ν", p. 783).
+
+## Changes since release v1.2
+
+Release v1.2.1 changes no Lean file, and adds or withdraws no entry. It corrects wording in this record:
+
+- *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung*, M2: "the zeros are the same" holds for c ≠ 0, as in
+  `EqDet271`.
+- The same paper, S1: (1) with λ = 3/R² holds on the surface for T = 0 only when ϰ ≠ 0, as in `EqEcht`.
+- The opening section: an entry means that the Lean statement of the passage is not the printed text, or that the
+  passage is not stated in Lean.
+- The section on release v1.2 above: it now names the two import lines in `EinsteinFormal.lean` that the release
+  added besides its six new files.

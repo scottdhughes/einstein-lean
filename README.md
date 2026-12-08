@@ -2,20 +2,20 @@
 
 The displayed equations of fifteen papers by Albert Einstein, from 1905 to 1918, as first printed, stated in Lean 4 with
 Mathlib and proved. There are 602 statements, each a `def … : Prop` proved by exactly one theorem, plus the theorems of
-the E = mc² paper. Each statement's docstring names its passage and quotes the print where there is one (in
-Einstein's German), says what is stated (the formula as printed, the formula corrected where the print is wrong, or
-the formula under a hypothesis that the print leaves tacit) and names what of the passage is not formalized;
-statements marked unprinted go beyond the print. Approximations are stated as derivatives or with explicit error
-bounds; the retarded and Newtonian potential integrals are stated for the closed form of a homogeneous sphere; a few
-displays are stated in a special case or in part. For some misprints a
-statement or theorem also shows the printed form false at an explicit witness.
+the E = mc² paper. Each statement's docstring names its passage, quotes the print where there is one (in
+Einstein's German) and says what is stated (the formula as printed, the formula corrected where the print is wrong, or
+the formula under a hypothesis that the print leaves tacit); what of the passage is not formalized is named there or
+in the header of the file. Statements marked unprinted go beyond the print. Approximations are stated as derivatives
+or with explicit error bounds; the retarded and Newtonian potential integrals are not formalized, and the classical
+closed form for a homogeneous sphere stands for them as an input; a few displays are stated in a special case or in
+part. For some misprints a statement or theorem also shows the printed form false at an explicit witness.
 
 ## The papers
 
 | Paper | Lean directory | Namespace | Statements |
 |---|---|---|---|
 | *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), 891–921 | `Elektrodynamik1905` | `Einstein1905.Elektrodynamik` | 70 |
-| *Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?*, Annalen der Physik 18 (1905), 639–641 | `Traegheit1905.lean` | (one file) | 9 indexed theorems |
+| *Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?*, Annalen der Physik 18 (1905), 639–641 | `Traegheit1905.lean` | `Einstein1905.Traegheit` | 9 indexed theorems |
 | *Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes*, Annalen der Physik 35 (1911), 898–908 † | `Schwerkraft1911` | `Einstein1911.Schwerkraft` | 15 |
 | *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 31 |
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
@@ -31,10 +31,16 @@ statement or theorem also shows the printed form false at an explicit witness.
 | *Der Energiesatz in der allgemeinen Relativitätstheorie*, Sitzungsberichte 1918, 448–459 † | `Energiesatz1918` | `Einstein1918.Energiesatz` | 36 |
 
 The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
+CPAE in the docstrings is *The Collected Papers of Albert Einstein* (Princeton University Press), cited by volume and
+document number; "the CPAE translation" is its English translation supplement.
 
 Release `v1.0` holds the ten papers without a mark (526 statements). Release `v1.1` adds the five papers marked †
 (74 statements) and leaves the Lean files of those ten papers unchanged. Release `v1.2` adds two statements on one
-sentence of the 1917 paper (pp. 142–143, legs 59 and 59b: six files) and changes no other Lean file.
+sentence of the 1917 paper (pp. 142–143; six new files, numbered 59 and 59b, and two import lines in
+`EinsteinFormal.lean`) and changes no other Lean file. Release `v1.2.1` changes no Lean file. It corrects wording: in
+this README (what the docstrings and the audit script do, the potential integrals, the namespace of the E = mc² file,
+what CPAE is), in the statement index (a note on its last column; underscores that GitHub showed as italics in six
+rows are escaped) and in the record, as listed in its last section.
 
 ## Layout
 
@@ -58,11 +64,11 @@ lake build
 python3 scripts/lean_audit.py --lean
 ```
 
-`scripts/lean_audit.py` (Python 3 standard library only) checks that each statement is proved by exactly one theorem
-and that `STATEMENTS.md` is up to date; with `--lean` it also runs `lake build`, checks every theorem against its
-statement, and runs [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the
-library. The result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is
-no `sorry`.
+`scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
+exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
+has Lean check each of the 602 theorems against its statement (`example : X := x`), and runs
+[`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
+result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
 ## Errata and deviations
 

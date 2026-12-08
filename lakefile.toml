@@ -1,5 +1,5 @@
 name = "einstein_formal"
-version = "1.2.0"
+version = "1.2.1"
 defaultTargets = ["EinsteinFormal"]
 
 [leanOptions]
