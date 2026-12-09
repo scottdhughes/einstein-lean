@@ -1,0 +1,106 @@
+import EinsteinFormal.Schwarzschild1916.Defs61b
+
+/-!
+# Statements for Eddington–Finkelstein (1924) and Kruskal–Szekeres (1960) black-hole horizons, leg 61b
+
+Strictly proof-isolated statement file (imports only `Defs61b`). Each statement is a `Prop`, proved in `Proofs61b`:
+
+* `EqEddingtonFinkelsteinRegular`: proves that the Schwarzschild horizon `r = α` is a pure coordinate singularity:
+  (1) `efCoordMapExt` pulls `gEF α` back identically to `gSchw α` on the exterior `r > α` (and `efJac` matches
+      the true Jacobian `pderiv (efCoordMapExt α · a) μ x`);
+  (2) `gEF α` is symmetric, has non-vanishing determinant `−r⁴ sin² θ` and explicit inverse `gEFInv α` across
+      all `r > 0`, `sin θ ≠ 0` (specifically including `r = α`);
+  (3) `gEF α` satisfies all 16 vacuum Einstein field equations `R_{μν} = 0`, `R = 0`, `G_{μν} = 0` directly at
+      every point of `efChart` — including smoothly ON the event horizon `r = α`.
+* `EqHorizonTrappedSurface`: proves the one-way membrane and causal-trapping geometry of the event horizon `r = α`:
+  (1) exact radial null-ray conditions (`v = const` ingoing rays and `2 ṙ = (1 − α/r) v̇` outgoing rays, which
+      freeze at `ṙ = 0` on the horizon `r = α`);
+  (2) no-escape theorem: every future-directed causal vector (`efLineElem ≥ 0`, `v̇ > 0`) satisfies `ṙ ≤ 0` on the
+      horizon `r = α` (and `ṙ < 0` if strictly timelike) and strictly `ṙ < 0` throughout the interior `0 < r < α`;
+  (3) exact finite proper-time free fall across the horizon: `infallRadius α τ₀` satisfies `r(τ₀ − 2α/3) = α`,
+      `r(τ) → 0` as `τ → τ₀⁻`, `dr/dτ = −√(α/r)`, and unit timelike line element `efLineElem = 1` for every `τ < τ₀`.
+* `EqKruskalSzekeres`: proves the Kruskal (1960) / Szekeres (1960) maximal analytic extension:
+  (1) for every `α > 0`, `kruskalImplicit α` is strictly increasing on `(0, ∞)` with range `(-1, ∞)`, so every
+      `(X, T)` in the maximal domain `T² − X² < 1` determines a unique `r > 0` solving `(r/α − 1) e^{r/α} = X² − T²`;
+  (2) `gKruskal α r θ` is regular everywhere on `r > 0, sin θ ≠ 0` (`kruskalFactor α r > 0`,
+      `det = −F(r)² r⁴ sin² θ ≠ 0`), including at the bifurcation 2-sphere `X = T = 0` (`r = α`, `F(α) = 4 α² e⁻¹`);
+  (3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) both satisfy
+      `X² − T² = kruskalImplicit α r`, have true Jacobians `kruskalJacI` / `kruskalJacII`, and pull `gKruskal`
+      back identically to `gSchw α`.
+-/
+
+namespace Einstein1916.Schwarzschild
+
+open Matrix Filter Topology
+open EinsteinFormal.Core
+
+/-- Eddington (1924) / Finkelstein (1958): the event horizon `r = α` is a pure coordinate singularity.
+`gEF α` matches `gSchw α` via pullback on `r > α`, remains smooth and invertible with `det = −r⁴ sin² θ ≠ 0`
+at every `r > 0` (including `r = α`), and satisfies all 16 vacuum Einstein field equations `R_{μν} = 0`, `R = 0`,
+`G_{μν} = 0` directly across the horizon `r = α`. -/
+def EqEddingtonFinkelsteinRegular : Prop :=
+  (∀ α : ℝ, ∀ x : Point 4, 0 < α → α < x 0 →
+    (∀ a μ : Fin 4, pderiv (fun z => efCoordMapExt α z a) μ x = efJac α x a μ) ∧
+    (efJac α x)ᵀ * gEF α (efCoordMapExt α x) * efJac α x = gSchw α x) ∧
+  (∀ α : ℝ, ∀ y : Point 4,
+    (∀ μ ν : Fin 4, gEF α y μ ν = gEF α y ν μ) ∧
+    (gEF α y).det = -(y 0 ^ 4 * Real.sin (y 1) ^ 2) ∧
+    (efChart y →
+      (gEF α y).det ≠ 0 ∧
+      invMetric (gEF α) y = gEFInv α y ∧
+      (∀ μ ν : Fin 4, ricci (gEF α) y μ ν = 0) ∧
+      ricciScalar (gEF α) y = 0 ∧
+      (∀ μ ν : Fin 4, einsteinTensor (gEF α) y μ ν = 0)))
+
+/-- Event horizon as a one-way membrane and trapped region inside `r < α`:
+(1) exact radial null-ray split (`v̇ = 0` or `2 ṙ = (1 − α/r) v̇`), freezing outgoing light at `r = α`;
+(2) causal trapping: for any future-directed (`u 3 > 0`) causal vector (`efLineElem α y u ≥ 0`), `u 0 ≤ 0` at
+    `r = α` (strictly `< 0` if timelike `efLineElem > 0`), and strictly `u 0 < 0` for all `0 < r < α`;
+(3) finite proper-time free-fall trajectory crossing `r = α` at `τ₀ − 2α/3` and reaching `r = 0` at `τ₀` with
+    unit proper-time velocity `efLineElem = 1` smoothly across `r = α`. -/
+def EqHorizonTrappedSurface : Prop :=
+  (∀ α : ℝ, ∀ y : Point 4, ∀ u : Fin 4 → ℝ,
+    u 1 = 0 → u 2 = 0 →
+    (efLineElem α y u = 0 ↔ u 3 = 0 ∨ 2 * u 0 = (1 - α / y 0) * u 3)) ∧
+  (∀ α : ℝ, ∀ y : Point 4, ∀ u : Fin 4 → ℝ,
+    0 < α → 0 < y 0 → 0 < u 3 → 0 ≤ efLineElem α y u →
+    (y 0 = α → u 0 ≤ 0 ∧ (0 < efLineElem α y u → u 0 < 0)) ∧
+    (y 0 < α → u 0 < 0)) ∧
+  (∀ α τ₀ : ℝ, 0 < α →
+    infallRadius α τ₀ (τ₀ - (2 / 3) * α) = α ∧
+    Tendsto (infallRadius α τ₀) (𝓝[<] τ₀) (𝓝 0) ∧
+    (∀ τ : ℝ, τ < τ₀ →
+      let r := infallRadius α τ₀ τ
+      0 < r ∧
+      HasDerivAt (infallRadius α τ₀) (-Real.sqrt (α / r)) τ ∧
+      ∀ θ φ v : ℝ,
+        efLineElem α ![r, θ, φ, v] ![-Real.sqrt (α / r), 0, 0, (1 + Real.sqrt (α / r))⁻¹] = 1))
+
+/-- Kruskal (1960) & Szekeres (1960) maximal analytic extension of the Schwarzschild spacetime:
+(1) `kruskalImplicit α` gives a strictly increasing bijection `(0, ∞) → (-1, ∞)`, uniquely assigning `r > 0`
+    to every `(X, T)` with `T² − X² < 1`;
+(2) `gKruskal α r θ` is regular for all `r > 0`, `sin θ ≠ 0` (including at `X = T = 0`, `r = α`,
+    `kruskalFactor α α = 4 α² e⁻¹`);
+(3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) satisfy
+    `X² − T² = kruskalImplicit α r`, have true Jacobians `kruskalJacI` / `kruskalJacII`, and pull
+    `gKruskal` back identically to `gSchw α`. -/
+def EqKruskalSzekeres : Prop :=
+  (∀ α : ℝ, 0 < α →
+    StrictMonoOn (kruskalImplicit α) (Set.Ioi 0) ∧
+    kruskalImplicit α α = 0 ∧
+    (∀ X T : ℝ, T ^ 2 - X ^ 2 < 1 → ∃! r : ℝ, 0 < r ∧ kruskalImplicit α r = X ^ 2 - T ^ 2)) ∧
+  (∀ α r θ : ℝ, 0 < α → 0 < r →
+    0 < kruskalFactor α r ∧
+    kruskalFactor α α = 4 * α ^ 2 * (Real.exp 1)⁻¹ ∧
+    (gKruskal α r θ).det = -(kruskalFactor α r ^ 2 * r ^ 4 * Real.sin θ ^ 2) ∧
+    (Real.sin θ ≠ 0 → (gKruskal α r θ).det ≠ 0)) ∧
+  (∀ α : ℝ, ∀ x : Point 4, 0 < α → α < x 0 →
+    kruskalMapI α x 0 ^ 2 - kruskalMapI α x 3 ^ 2 = kruskalImplicit α (x 0) ∧
+    (∀ a μ : Fin 4, pderiv (fun z => kruskalMapI α z a) μ x = kruskalJacI α x a μ) ∧
+    (kruskalJacI α x)ᵀ * gKruskal α (x 0) (x 1) * kruskalJacI α x = gSchw α x) ∧
+  (∀ α : ℝ, ∀ x : Point 4, 0 < α → 0 < x 0 → x 0 < α →
+    kruskalMapII α x 0 ^ 2 - kruskalMapII α x 3 ^ 2 = kruskalImplicit α (x 0) ∧
+    (∀ a μ : Fin 4, pderiv (fun z => kruskalMapII α z a) μ x = kruskalJacII α x a μ) ∧
+    (kruskalJacII α x)ᵀ * gKruskal α (x 0) (x 1) * kruskalJacII α x = gSchw α x)
+
+end Einstein1916.Schwarzschild
