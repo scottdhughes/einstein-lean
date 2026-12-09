@@ -19,7 +19,8 @@ DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodyn
                                                               "Gravitationswellen1918",
                                                               "Naeherung1916", "Kosmologie1917", "Energiesatz1918",
                                                               "Hamilton1916", "DeSitter1918", "Prinzipielles1918",
-                                                              "Schwerkraft1911", "Friedmann1922", "Lemaitre1927")]
+                                                              "Schwerkraft1911", "Friedmann1922", "Lemaitre1927",
+                                                              "EPR1935", "OppenheimerSnyder1939", "Kerr1963")]
 PAPERS = {
     "Einstein1905.Lichtquanten":
         "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)",
@@ -50,6 +51,12 @@ PAPERS = {
         "Über die Krümmung des Raumes & Bemerkung / Notiz (Z. Phys. 10, 11, 16, 1922–1923)",
     "Einstein1927.Lemaitre":
         "Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)",
+    "Einstein1935.EPR":
+        "EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)",
+    "Einstein1939.OppenheimerSnyder":
+        "On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)",
+    "Einstein1963.Kerr":
+        "Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

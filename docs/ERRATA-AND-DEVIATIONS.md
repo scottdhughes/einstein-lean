@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the twenty historical works as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the twenty-four historical works as first printed, and why. An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -51,7 +51,8 @@ unprinted go beyond the print.
 | Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
-| Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916) § | 0 | 0 |
+| Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916; horizons 1924/1960) §‖ | 0 | 0 |
+| Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness Theorem (1916–1923) ‖ | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
 | Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
@@ -62,11 +63,14 @@ unprinted go beyond the print.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
 | Un Univers homogène de masse constante et de rayon croissant (1927) § | 0 | 0 |
+| EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980) ¶ | 0 | 0 |
+| On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939) ¶ | 0 | 0 |
+| Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971) ¶ | 0 | 0 |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0. The original ten papers account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; and the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the four v1.4.0 works for 0 and 0.
+v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.6.0 works for 0 and 0.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -436,7 +440,7 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean: the displayed equations of the sixteen works, and the prose claims named in the docstrings, 620
+Stated in Lean: the displayed equations of the twenty-four works, and the prose claims named in the docstrings, 661
 statements in all (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Not stated: the physics the equations are
 meant to describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above.
@@ -574,3 +578,34 @@ explorer UI while keeping the errata ledger unchanged at 102 errata and 45 devia
   `K = 12 α²/r⁶ − 48 α Q²/r⁷ + 56 Q⁴/r⁸`), and `EqReissnerNordstromHorizons` (sub-extremal `0 < |Q| < M` two-horizon
   structure `0 < r_- < M < r_+ < 2M`, extremal `|Q| = M` degenerate double horizon with `f'(M) = 0`, and
   super-extremal `|Q| > M` naked singularity with `f > 0` everywhere).
+
+## Changes since release v1.5.0
+
+Release v1.6.0 adds 10 strictly proof-isolated `Prop` statements across three landmark physics works (bringing the
+corpus from 651 to 661 `Prop` statements + 9 `Traegheit1905` theorems = 670 targets across 24 historical works,
+1905–1963), archives live frontier Gemini evaluations on `EinsteinBench` (`benchmark/llm_eval_v1.5.0.json` and
+`benchmark/BASELINES.md`), and polishes the monochrome explorer UI while keeping the errata ledger unchanged at 102
+errata and 45 deviations:
+
+- **Kerr (1963) rotating black hole, Boyer–Lindquist (1967) & Penrose (1969) (`Kerr1963` leg `67`, 4 statements):**
+  proves `EqKerrMetricAndLimits` (symmetry, exact determinant `−Σ² sin² θ ≠ 0`, exact inverse, `a = 0` Schwarzschild
+  reduction, and `M = 0` oblate-spheroidal Minkowski pullback), `EqKerrVacuum` (all 16 vacuum Einstein equations
+  `R_{μν} = 0`, `R = 0`, `G_{μν} = 0` of the full rotating Kerr metric in Boyer–Lindquist coordinates),
+  `EqKerrHorizonsAndErgosphere` (sub-extremal horizons `r_±`, outer ergosurface `r_E(θ) = M + √(M² − a² cos² θ)` with
+  `g_{tt} < 0` on `(r_+, r_E(θ))`, extremal `|a| = M`, and super-extremal `|a| > M`), and `EqKerrFrameDraggingAndPenrose`
+  (ZAMO frame dragging `ω = 2Mra/A`, null Killing horizon generator `ξ_H = ∂_t + Ω_H ∂_φ`, forced corotation `Ω > 0`
+  inside the ergosphere, explicit strictly timelike future-directed negative-energy Penrose orbit `E < 0, L < 0`,
+  rotational energy extraction, area-law spin-down `δJ ≤ δM / Ω_H < 0`, and Christodoulou–Ruffini irreducible mass
+  `M²/2 < M_irr² < M²`).
+- **Oppenheimer & Snyder (1939) gravitational collapse (`OppenheimerSnyder1939` leg `68`, 3 statements):** proves
+  `EqOSCycloidInterior` (parametric closed `k = +1, λ = 0` dust FLRW collapse to `a(π) = 0` in finite proper time
+  `τ(π) = (π/2) a₀`), `EqOSJunctionMatching` (Darmois–Israel smooth boundary matching at `χ₀ ∈ (0, π/2)` to exterior
+  Schwarzschild mass `M = (a₀/2) sin³ χ₀` with zero surface shell and free-fall energy `E_s = cos χ₀`), and
+  `EqOSHorizonFormation` (exact horizon crossing at `η_h = π − 2χ₀`, smooth ingoing Eddington–Finkelstein unit-timelike
+  crossing across `R_s = 2M`, and exterior Schwarzschild redshift divergence `dt/dτ → +∞` as `η → η_h⁻`).
+- **EPR (1935), Bell (1964), CHSH (1969) & Tsirelson (1980) (`EPR1935` leg `69`, 3 statements):** proves
+  `EqEPRSingletCorrelations` (spin-½ singlet `|ψ⁻⟩`, Pauli involutions, `E_QM(a, b) = −cos(a − b)`, rotational
+  invariance, EPR anti-correlation, zero marginals), `EqBellCHSHBound` (pointwise and measure-theoretic CHSH `|S| ≤ 2`
+  and original Bell 3-angle inequality over any probability space `(Ω, μ)`), and `EqBellViolationAndTsirelson` (quantum
+  CHSH violation `2√2 > 2`, Bell 3-angle violation at `(0, π/3, 2π/3)`, impossibility of any LHV probability-space
+  model reproducing `singletCorr`, and Tsirelson's universal upper bound `|S| ≤ 2√2`).

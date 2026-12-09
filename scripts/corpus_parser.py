@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.5.0"
+RELEASE_VERSION = "1.6.0"
 
 PAPERS_META = [
     {
@@ -294,6 +294,45 @@ PAPERS_META = [
         "errata_heading": "Un Univers homogène de masse constante et de rayon croissant (1927)",
         "topic": "Cosmology",
     },
+    {
+        "id": "epr-1935",
+        "namespace": "Einstein1935.EPR",
+        "short_title": "EPR & Bell–CHSH (1935–80)",
+        "title": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (+ Bell 1964, CHSH 1969, Tsirelson 1980)",
+        "year": 1935,
+        "date_sort": "1935-05-15",
+        "citation": "Phys. Rev. 47 (1935), 777–780; Bell 1964; CHSH 1969; Tsirelson 1980",
+        "dir": "EPR1935",
+        "release": "v1.6",
+        "errata_heading": "EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980)",
+        "topic": "Quantum & Statistical",
+    },
+    {
+        "id": "oppenheimer-snyder-1939",
+        "namespace": "Einstein1939.OppenheimerSnyder",
+        "short_title": "Oppenheimer–Snyder (1939)",
+        "title": "On Continued Gravitational Contraction (Dust Collapse to a Black Hole)",
+        "year": 1939,
+        "date_sort": "1939-09-01",
+        "citation": "Phys. Rev. 56 (1939), 455–459",
+        "dir": "OppenheimerSnyder1939",
+        "release": "v1.6",
+        "errata_heading": "On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939)",
+        "topic": "Exact Solutions",
+    },
+    {
+        "id": "kerr-1963",
+        "namespace": "Einstein1963.Kerr",
+        "short_title": "Kerr Spinning BH (1963–69)",
+        "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (+ Boyer–Lindquist 1967, Penrose 1969)",
+        "year": 1963,
+        "date_sort": "1963-09-01",
+        "citation": "Phys. Rev. Lett. 11 (1963), 237–238; Boyer–Lindquist 1967; Penrose 1969; Christodoulou–Ruffini 1971",
+        "dir": "Kerr1963",
+        "release": "v1.6",
+        "errata_heading": "Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971)",
+        "topic": "Exact Solutions",
+    },
 ]
 
 TRAEGHEIT_THEOREMS = [
@@ -326,6 +365,9 @@ DIRS = [
     "Schwerkraft1911",
     "Friedmann1922",
     "Lemaitre1927",
+    "EPR1935",
+    "OppenheimerSnyder1939",
+    "Kerr1963",
 ]
 
 CORE_FILES = [

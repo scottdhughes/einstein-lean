@@ -797,4 +797,35 @@ Namespace `Einstein1927.Lemaitre`, 5 statements.
 | 63 | `EqEinsteinStaticUnstable` | `eqEinsteinStaticUnstable` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (11), pp. 52–53: (1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²`, with a double zero at … |
 | 63 | `EqHubbleLemaitreLaw` | `eqHubbleLemaitreLaw` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (24), p. 56 (Hubble–Lemaître velocity-distance law): for a `C¹` scale factor `R` with `R(t₀) > 0`, as emission time `t_e → t₀⁻`, the ratio of exact … |
 
+## EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)
+
+Namespace `Einstein1935.EPR`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 69 | `EqEPRSingletCorrelations` | `eqEPRSingletCorrelations` (Proofs69.lean) | Statements69.lean | Exact spin-½ singlet correlations, rotational invariance, EPR perfect anti-correlation, and vanishing single-particle marginals. |
+| 69 | `EqBellCHSHBound` | `eqBellCHSHBound` (Proofs69.lean) | Statements69.lean | Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary probability space `(Ω, μ)`. |
+| 69 | `EqBellViolationAndTsirelson` | `eqBellViolationAndTsirelson` (Proofs69.lean) | Statements69.lean | Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local hidden-variable model reproducing `singletCorr`) and Tsirelson's … |
+
+## On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)
+
+Namespace `Einstein1939.OppenheimerSnyder`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 68 | `EqOSCycloidInterior` | `eqOSCycloidInterior` (Proofs68.lean) | Statements68.lean | Exact parametric closed (`k = +1`, `λ = 0`) dust FLRW interior collapse in Oppenheimer & Snyder (1939). |
+| 68 | `EqOSJunctionMatching` | `eqOSJunctionMatching` (Proofs68.lean) | Statements68.lean | Exact Darmois–Israel smooth junction matching of the collapsing Oppenheimer–Snyder dust interior at comoving radius `χ₀ ∈ (0, π/2)` to the exterior Schwarzschild … |
+| 68 | `EqOSHorizonFormation` | `eqOSHorizonFormation` (Proofs68.lean) | Statements68.lean | Horizon formation in finite comoving proper time, smooth Eddington–Finkelstein horizon crossing across `R_s = 2 M`, and divergence of the exterior Schwarzschild … |
+
+## Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)
+
+Namespace `Einstein1963.Kerr`, 4 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 67 | `EqKerrMetricAndLimits` | `eqKerrMetricAndLimits` (Proofs67.lean) | Statements67.lean | Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski (`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. |
+| 67 | `EqKerrVacuum` | `eqKerrVacuum` (Proofs67.lean) | Statements67.lean | Kerr (1963) exact rotating vacuum black-hole solution: all 16 components of the Ricci tensor and Einstein tensor of `gKerr M a` vanish identically across the entire … |
+| 67 | `EqKerrHorizonsAndErgosphere` | `eqKerrHorizonsAndErgosphere` (Proofs67.lean) | Statements67.lean | Horizon and ergosphere classification of the Kerr metric `gKerr M a` (`M > 0`): sub-extremal horizons `r_±`, outer ergosurface `r_E(θ)` with `g_{tt} &lt; 0` on … |
+| 67 | `EqKerrFrameDraggingAndPenrose` | `eqKerrFrameDraggingAndPenrose` (Proofs67.lean) | Statements67.lean | Frame dragging, zero-angular-momentum observers (ZAMOs), Killing horizon generator `ξ_H = ∂_t + Ω_H ∂_φ`, forced corotation, Penrose (1969) negative-energy orbits inside … |
+
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.
