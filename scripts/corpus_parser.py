@@ -18,9 +18,35 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.3.0"
+RELEASE_VERSION = "1.4.0"
 
 PAPERS_META = [
+    {
+        "id": "lichtquanten-1905",
+        "namespace": "Einstein1905.Lichtquanten",
+        "short_title": "Lichtquanten / Photoelectric (1905)",
+        "title": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt",
+        "year": 1905,
+        "date_sort": "1905-03-18",
+        "citation": "Annalen der Physik 17 (1905), 132–148",
+        "dir": "Lichtquanten1905",
+        "release": "v1.4",
+        "errata_heading": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905)",
+        "topic": "Quantum & Statistical",
+    },
+    {
+        "id": "brownsche-1905",
+        "namespace": "Einstein1905.Brownsche",
+        "short_title": "Brownsche Bewegung (1905)",
+        "title": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen",
+        "year": 1905,
+        "date_sort": "1905-05-11",
+        "citation": "Annalen der Physik 17 (1905), 549–560",
+        "dir": "Brownsche1905",
+        "release": "v1.4",
+        "errata_heading": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (1905)",
+        "topic": "Quantum & Statistical",
+    },
     {
         "id": "elektrodynamik-1905",
         "namespace": "Einstein1905.Elektrodynamik",
@@ -113,6 +139,19 @@ PAPERS_META = [
         "topic": "Field Equations",
     },
     {
+        "id": "schwarzschild-1916",
+        "namespace": "Einstein1916.Schwarzschild",
+        "short_title": "Schwarzschild (1916)",
+        "title": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit",
+        "year": 1916,
+        "date_sort": "1916-01-13",
+        "citation": "Sitzungsberichte 1916, 189–196 & 424–434",
+        "dir": "Schwarzschild1916",
+        "release": "v1.4",
+        "errata_heading": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916)",
+        "topic": "Exact Solutions",
+    },
+    {
         "id": "grundlage-1916",
         "namespace": "Einstein1916.Grundlage",
         "short_title": "Grundlage (1916)",
@@ -121,7 +160,7 @@ PAPERS_META = [
         "date_sort": "1916-03-20",
         "citation": "Annalen der Physik 49 (1916), 769–822",
         "dir": "Grundlage1916",
-        "release": "v1.0",
+        "release": "v1.0–v1.4",
         "errata_heading": "Die Grundlage der allgemeinen Relativitätstheorie (1916)",
         "topic": "Foundations of GR",
     },
@@ -147,7 +186,7 @@ PAPERS_META = [
         "date_sort": "1916-10-26",
         "citation": "Sitzungsberichte 1916, 1111–1116",
         "dir": "Hamilton1916",
-        "release": "v1.1",
+        "release": "v1.1 + v1.4",
         "errata_heading": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)",
         "topic": "Variational & Energy",
     },
@@ -160,7 +199,7 @@ PAPERS_META = [
         "date_sort": "1917-02-08",
         "citation": "Sitzungsberichte 1917, 142–152",
         "dir": "Kosmologie1917",
-        "release": "v1.0 + v1.2",
+        "release": "v1.0–v1.4",
         "errata_heading": "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917)",
         "topic": "Cosmology",
     },
@@ -229,6 +268,19 @@ PAPERS_META = [
         "errata_heading": "Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923)",
         "topic": "Cosmology",
     },
+    {
+        "id": "lemaitre-1927",
+        "namespace": "Einstein1927.Lemaitre",
+        "short_title": "Lemaître (1927)",
+        "title": "Un Univers homogène de masse constante et de rayon croissant",
+        "year": 1927,
+        "date_sort": "1927-04-25",
+        "citation": "Ann. Soc. Sci. Bruxelles 47A (1927), 49–59",
+        "dir": "Lemaitre1927",
+        "release": "v1.4",
+        "errata_heading": "Un Univers homogène de masse constante et de rayon croissant (1927)",
+        "topic": "Cosmology",
+    },
 ]
 
 TRAEGHEIT_THEOREMS = [
@@ -246,7 +298,10 @@ TRAEGHEIT_THEOREMS = [
 DIRS = [
     "Nov1915",
     "Elektrodynamik1905",
+    "Lichtquanten1905",
+    "Brownsche1905",
     "Grundlage1916",
+    "Schwarzschild1916",
     "Gravitationswellen1918",
     "Naeherung1916",
     "Kosmologie1917",
@@ -256,6 +311,38 @@ DIRS = [
     "Prinzipielles1918",
     "Schwerkraft1911",
     "Friedmann1922",
+    "Lemaitre1927",
+]
+
+CORE_FILES = [
+    {
+        "id": "coordinate-gr",
+        "file": "EinsteinFormal/Core/CoordinateGR.lean",
+        "module": "EinsteinFormal.Core.CoordinateGR",
+        "title": "Coordinate-Chart General Relativity Core",
+        "subtitle": "Dimension-parametric Fin n → ℝ differential geometry, curvature identities & signature-flip invariance",
+    },
+    {
+        "id": "linearized-gr",
+        "file": "EinsteinFormal/Core/LinearizedGR.lean",
+        "module": "EinsteinFormal.Core.LinearizedGR",
+        "title": "Linearized GR & Diffeomorphism Gauge Invariance",
+        "subtitle": "Trace-reversed perturbations, harmonic gauge wave operator □, and exact gauge invariance of R⁽¹⁾ and G⁽¹⁾",
+    },
+    {
+        "id": "manifold-bridge",
+        "file": "EinsteinFormal/Core/ManifoldBridge.lean",
+        "module": "EinsteinFormal.Core.ManifoldBridge",
+        "title": "Mathlib Smooth-Manifold Bridge",
+        "subtitle": "Chart-overlap (0,2) tensor law (11) ↔ intrinsic bilinear forms on TangentSpace & mfderiv curve energy",
+    },
+    {
+        "id": "paper-bridge",
+        "file": "EinsteinFormal/Core/PaperBridge.lean",
+        "module": "EinsteinFormal.Core.PaperBridge",
+        "title": "Historical Paper Equivalence Bridge",
+        "subtitle": "Exact definitional & theorem bridges linking Core primitives to Nov1915 and Grundlage1916 without modifying frozen files",
+    },
 ]
 
 
@@ -644,11 +731,81 @@ def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dic
     return metrics, edges, totals
 
 
+def _parse_core_modules(root: str) -> List[dict]:
+    """Extract structured declaration catalogues from EinsteinFormal/Core/*.lean."""
+    modules = []
+    decl_pat = re.compile(
+        r"(?:/--((?:(?!-/).)*)-/\s*)?^(?:noncomputable\s+)?(def|abbrev|structure|theorem|lemma)\s+(\w+)",
+        re.S | re.M,
+    )
+    for meta in CORE_FILES:
+        fpath = os.path.join(root, meta["file"])
+        if not os.path.exists(fpath):
+            continue
+        text = _read(fpath)
+        lines = text.splitlines()
+        loc = len(lines)
+        mod_doc = _extract_module_doc(text)
+        imports = _imports_of(text)
+        decls = []
+        for m in decl_pat.finditer(text):
+            kind = m.group(2)
+            name = m.group(3)
+            # Find the actual declaration line (skip docstring lines)
+            sig_search = re.search(
+                rf"^(?:noncomputable\s+)?{re.escape(kind)}\s+{re.escape(name)}\b",
+                text[m.start():],
+                re.M,
+            )
+            if not sig_search:
+                continue
+            decl_pos = m.start() + sig_search.start()
+            # Skip private declarations
+            line_text = text[decl_pos:text.find("\n", decl_pos)]
+            if line_text.startswith("private "):
+                continue
+            start_line = _line_number(text, decl_pos)
+            full_block, end_line = _extract_decl_block(lines, start_line - 1)
+            # Keep full def/structure/abbrev bodies (up to 18 lines) or signature for theorems
+            if kind in ("theorem", "lemma"):
+                sig_only = re.split(r":=\s*(?:by\b)?", full_block, maxsplit=1)[0].rstrip()
+                code_preview = sig_only
+            else:
+                preview_lines = full_block.splitlines()[:22]
+                code_preview = "\n".join(preview_lines)
+                if len(full_block.splitlines()) > 22:
+                    code_preview += "\n  -- …"
+            doc = " ".join((m.group(1) or "").split())
+            decls.append(
+                {
+                    "name": name,
+                    "kind": kind,
+                    "line": start_line,
+                    "end_line": end_line,
+                    "docstring": doc,
+                    "code": code_preview,
+                }
+            )
+        modules.append(
+            {
+                **meta,
+                "loc": loc,
+                "imports": imports,
+                "module_doc": mod_doc,
+                "declarations": decls,
+                "def_count": sum(1 for d in decls if d["kind"] in ("def", "abbrev", "structure")),
+                "theorem_count": sum(1 for d in decls if d["kind"] in ("theorem", "lemma")),
+            }
+        )
+    return modules
+
+
 def load_corpus(root: str = ROOT) -> dict:
     """Load the entire EinsteinFormal corpus into a single verified dictionary."""
     statements, leg_docs = _parse_statements_and_proofs(root)
     findings = _parse_errata(root)
     metrics, edges, totals = _compute_file_metrics_and_deps(root)
+    core_modules = _parse_core_modules(root)
 
     # Cross-link statements <-> findings
     stmt_by_file_and_name: Dict[Tuple[str, str], dict] = {}
@@ -702,6 +859,10 @@ def load_corpus(root: str = ROOT) -> dict:
     errata_count = sum(1 for f in findings if f["category"] == "erratum")
     dev_count = sum(1 for f in findings if f["category"] == "deviation")
 
+    core_loc = sum(m["loc"] for m in core_modules)
+    core_files = len(core_modules)
+    core_decls = sum(len(m["declarations"]) for m in core_modules)
+
     return {
         "version": RELEASE_VERSION,
         "repo_url": REPO_URL,
@@ -714,14 +875,18 @@ def load_corpus(root: str = ROOT) -> dict:
             "deviations": dev_count,
             "total_findings": len(findings),
             "refutation_witnesses": sum(1 for f in findings if f["has_refutation_witness"]),
-            "lean_files": totals["lean_files"],
-            "total_loc": totals["total_loc"],
+            "lean_files": totals["lean_files"] + core_files,
+            "total_loc": totals["total_loc"] + core_loc,
+            "core_files": core_files,
+            "core_loc": core_loc,
+            "core_declarations": core_decls,
         },
         "papers": papers,
         "statements": statements,
         "findings": findings,
         "dependencies": edges,
         "legs": list(leg_docs.values()),
+        "core_modules": core_modules,
     }
 
 

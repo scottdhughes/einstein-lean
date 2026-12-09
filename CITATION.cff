@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
-title: "einstein-lean: Formalizing Einstein's Relativity Papers and the 1922–1923 Friedmann Exchange in Lean 4"
-version: 1.3.0
-date-released: "2026-12-08"
+title: "einstein-lean: Formalizing Einstein's Annus Mirabilis, General Relativity, and Early Cosmology Papers (1905–1927) in Lean 4"
+version: 1.4.0
+date-released: "2026-12-09"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
 url: "https://scottdhughes.github.io/einstein-lean/"
@@ -11,18 +11,23 @@ authors:
   - family-names: "Hughes"
     given-names: "Scott D."
 abstract: >-
-  A Lean 4 and Mathlib formalization of the displayed equations and central prose claims
-  of fifteen papers by Albert Einstein (1905–1918) and the 1922–1923 Friedmann–Einstein
-  cosmological exchange as first printed, together with a reusable coordinate GR and
-  Mathlib smooth-manifold bridge, a formal-refereeing catalogue of errata and deviations,
-  an interactive web explorer, and the two-track EinsteinBench evaluation suite.
+  A Lean 4 and Mathlib formalization of twenty foundational historical physics works (1905–1927),
+  spanning all four of Albert Einstein's 1905 Annus Mirabilis papers, his 1911–1918 general relativity
+  corpus, Karl Schwarzschild's 1916 exterior and interior solutions, the 1922–1923 Friedmann–Einstein
+  cosmological exchange, and Georges Lemaître's 1927 expanding universe and redshift derivation, together
+  with a reusable coordinate GR and Mathlib smooth-manifold bridge, a formal-refereeing catalogue of
+  102 errata and 45 deviations, an interactive web explorer, and the two-track EinsteinBench suite.
 keywords:
   - Lean 4
   - Mathlib
   - formal verification
   - general relativity
   - special relativity
+  - quantum physics
+  - Brownian motion
   - Albert Einstein
+  - Karl Schwarzschild
   - Alexander Friedmann
+  - Georges Lemaître
   - history of physics
   - theorem proving benchmark

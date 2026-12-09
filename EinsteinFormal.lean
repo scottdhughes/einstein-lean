@@ -20,6 +20,7 @@ import EinsteinFormal.Grundlage1916.Proofs25
 import EinsteinFormal.Grundlage1916.Proofs26
 import EinsteinFormal.Grundlage1916.Proofs27
 import EinsteinFormal.Grundlage1916.Proofs28
+import EinsteinFormal.Grundlage1916.Proofs28b
 import EinsteinFormal.Grundlage1916.Proofs29
 import EinsteinFormal.Grundlage1916.Proofs29b
 import EinsteinFormal.Grundlage1916.Proofs30
@@ -47,6 +48,7 @@ import EinsteinFormal.Kosmologie1917.Proofs50
 import EinsteinFormal.Kosmologie1917.Proofs59
 import EinsteinFormal.Kosmologie1917.Proofs59b
 import EinsteinFormal.Kosmologie1917.Proofs59c
+import EinsteinFormal.Kosmologie1917.Proofs59d
 import EinsteinFormal.Elektrodynamik1905.Proofs12
 import EinsteinFormal.Elektrodynamik1905.Proofs13
 import EinsteinFormal.Elektrodynamik1905.Proofs14
@@ -71,8 +73,14 @@ import EinsteinFormal.Schwerkraft1911.Proofs58e
 import EinsteinFormal.Schwerkraft1911.Proofs58
 import EinsteinFormal.Hamilton1916.Proofs51
 import EinsteinFormal.Hamilton1916.Proofs51b
+import EinsteinFormal.Hamilton1916.Proofs51c
 import EinsteinFormal.Core.CoordinateGR
 import EinsteinFormal.Core.LinearizedGR
 import EinsteinFormal.Core.ManifoldBridge
 import EinsteinFormal.Core.PaperBridge
 import EinsteinFormal.Friedmann1922.Proofs60
+import EinsteinFormal.Schwarzschild1916.Proofs61
+import EinsteinFormal.Schwarzschild1916.Proofs62
+import EinsteinFormal.Lemaitre1927.Proofs63
+import EinsteinFormal.Lichtquanten1905.Proofs64
+import EinsteinFormal.Brownsche1905.Proofs65

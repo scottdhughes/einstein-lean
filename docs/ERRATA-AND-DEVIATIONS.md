@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the sixteen historical works as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the twenty historical works as first printed, and why. An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -42,6 +42,8 @@ unprinted go beyond the print.
 
 | Source | Errata | Deviations |
 |---|---|---|
+| Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905) § | 0 | 0 |
+| Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung (1905) § | 0 | 0 |
 | Zur Elektrodynamik bewegter Körper (1905) | 9 | 9 |
 | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905) | 0 | 0 |
 | Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911) † | 0 | 0 |
@@ -49,6 +51,7 @@ unprinted go beyond the print.
 | Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
+| Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916) § | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
 | Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
@@ -58,11 +61,12 @@ unprinted go beyond the print.
 | Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
+| Un Univers homogène de masse constante et de rayon croissant (1927) § | 0 | 0 |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0. The original ten papers account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, and the 1922–1923 exchange for 1 erratum and 0 deviations.
+v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the four v1.4.0 works for 0 and 0.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -512,3 +516,37 @@ and one new historical erratum (bringing the catalogue to 102 errata and 45 devi
   covariant conservation `∇_μ T^μ_3 = (ρR³)'/R³`, recovers Einstein's 1917 static universe, de Sitter's closed
   slicing, and Friedmann's `λ = 0` cycloid, and exhibits a formal counterexample (`EqEinstein1922Error`, erratum S1)
   refuting Einstein's published 1922 *Bemerkung* claim and confirming his 1923 *Notiz* retraction.
+
+## Changes since release v1.3.0
+
+Release v1.4.0 adds 25 strictly proof-isolated `Prop` statements across seven new legs (bringing the corpus from
+620 to 645 `Prop` statements + 9 `Traegheit1905` theorems = 654 targets across 20 historical works, 1905–1927),
+closes three major remaining mathematical depth gaps, and completes all four of Einstein's 1905 *Annus Mirabilis*
+papers while keeping the errata ledger unchanged at 102 errata and 45 deviations:
+
+- **Riemann flatness sufficiency (`Grundlage1916` leg `28b`, 2 statements):** proves `EqFlatParallelFrame` and
+  `EqFlatSufficient` (*Die Grundlage* § 12, p. 799 fn. 1): vanishing Riemann tensor `B43 = 0` on a star-shaped
+  open neighborhood implies local existence of a `C²` parallel frame and a local diffeomorphism pulling back the
+  metric to a constant tensor (via Frobenius integrability / Picard–Lindelöf iteration).
+- **Spherical vs. elliptic 3-space topology (`Kosmologie1917` leg `59d`, 2 statements):** proves
+  `EqEllipticQuotient149` and `EqEllipticVolume152` (*Kosmologie* § 5): constructs the free antipodal `ℤ/2ℤ`
+  quotient `S³ → ℝP³`, proves it is a 2-to-1 local isometry, and proves the exact elliptic spatial volume
+  `π² R³ = ½ (2 π² R³)`.
+- **Integral variational Euler–Lagrange derivations (`Hamilton1916` leg `51c`, 2 statements):** proves
+  `EqEulerLagrangeIntegral` and `EqHamiltonIntegralGstar` (*Hamiltonsches Prinzip* 1916): derives Euler–Lagrange
+  and Einstein's `(2)` / `(6)` field equations from genuine 4D Lebesgue integration over compactly supported
+  variations `δ ∫ G* dτ = 0` via the fundamental lemma of the calculus of variations.
+- **Schwarzschild (1916) exterior and interior solutions (`Schwarzschild1916` legs `61`–`62`, 7 statements):**
+  formalizes both Schwarzschild (1916) papers over `Core.CoordinateGR`: 16-component exterior vacuum solution,
+  unimodular auxiliary coordinate transform, exact Kretschmann scalar `K = 12 α²/r⁶`, incompressible-fluid
+  interior solution, `C¹` boundary junction matching at `r = R_a`, and the Schwarzschild/Buchdahl compactness bound
+  `R_a > (9/8) α` with central pressure blow-up `p(0) → +∞` as `R_a²/R_c² → (8/9)⁻`.
+- **Lemaître (1927) expanding universe & redshift (`Lemaitre1927` leg `63`, 5 statements):** formalizes Lemaître's
+  pressure-coupled closed FLRW field equations, adiabatic energy conservation `d(ρR³)/dt + p d(R³)/dt = 0`, exact
+  null-geodesic cosmological redshift `1 + z = R(t₀)/R(t_e)`, nonlinear and linearized instability of Einstein's
+  static universe, and the small-distance Hubble–Lemaître law `z / d → R'(t₀)/R(t₀)`.
+- **1905 *Annus Mirabilis* completion (`Lichtquanten1905` leg `64` and `Brownsche1905` leg `65`, 7 statements):**
+  formalizes the photoelectric / light-quantum paper (Rayleigh–Jeans UV divergence, Wien radiation entropy &
+  ideal-gas volume equivalence, Stokes fluorescence rule, photoelectric stopping potential & universal slope) and
+  the Brownian motion paper (Stokes–Einstein relation `D = (RT/N)/(6πkP)`, 1D Gaussian diffusion PDE, and exact
+  Lebesgue Gaussian normalization `∫ f = n` and mean-squared displacement `⟨x²⟩ = 2Dt`).

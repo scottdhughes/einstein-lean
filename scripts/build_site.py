@@ -34,6 +34,8 @@ FLAGSHIP_HIGHLIGHTS = [
             "and radial symmetry. Lean proves those two conditions do not fix it: the true average is "
             "(7 ΣJ⃛² + (ΣJ⃛_αα)²)/15, and total (21) exceeds the true total by ϰ/80π · [ΣJ⃛² − ⅓(ΣJ⃛_αα)²]."
         ),
+        "latex": r"\langle (20)\rangle = \frac{7\,\sum \dddot{J}_{\alpha\beta}^2 + (\sum \dddot{J}_{\alpha\alpha})^2}{15}",
+        "formula_fallback": "⟨(20)⟩ = (7 ΣJ⃛² + (ΣJ⃛_αα)²) / 15",
     },
     {
         "title": "1916 Nachtrag Count of Plane-Wave Constants",
@@ -165,6 +167,53 @@ FLAGSHIP_HIGHLIGHTS = [
             "cosmological term Einstein introduced in 1917—which is excluded only by p. 803's "
             "condition that constant Minkowski metrics solve the vacuum equations."
         ),
+        "latex": r"G_{\mu\nu} + \lambda\,g_{\mu\nu} = -\kappa\,T_{\mu\nu}",
+        "formula_fallback": "G_μν + λ g_μν = −ϰ T_μν",
+    },
+    {
+        "title": "1916 Schwarzschild Exterior, Kretschmann & Buchdahl Bound",
+        "tag": "v1.4 · Exact Solutions",
+        "paper_id": "schwarzschild-1916",
+        "finding_id": "",
+        "statement_id": "Einstein1916.Schwarzschild.EqBuchdahlBound",
+        "summary": (
+            "Formalizes both Schwarzschild (1916) papers over Core.CoordinateGR: full 16-component "
+            "vacuum solution, unimodular auxiliary coordinate transform, exact Kretschmann scalar "
+            "K = 12 α²/r⁶, incompressible-fluid interior with C¹ junction matching, and the compactness "
+            "limit R_a > (9/8) α with central pressure divergence p(0) → +∞ as R_a²/R_c² → (8/9)⁻."
+        ),
+        "latex": r"K = \frac{12\alpha^2}{r^6}, \qquad R_a > \frac{9}{8}\,\alpha",
+        "formula_fallback": "K = 12 α² / r⁶,   R_a > (9/8) α",
+    },
+    {
+        "title": "1927 Lemaître Expanding Universe & Hubble–Lemaître Law",
+        "tag": "v1.4 · Cosmology",
+        "paper_id": "lemaitre-1927",
+        "finding_id": "",
+        "statement_id": "Einstein1927.Lemaitre.EqHubbleLemaitreLaw",
+        "summary": (
+            "Derives Lemaître's pressure-coupled closed FLRW field equations, adiabatic conservation "
+            "d(ρR³)/dt + p d(R³)/dt = 0, exact null-geodesic redshift 1 + z = R(t₀)/R(t_e), nonlinear "
+            "and linearized instability of Einstein's static radius R_E, and the small-distance limit "
+            "z / d → R'(t₀)/R(t₀) = H(t₀)."
+        ),
+        "latex": r"\lim_{t_e \to t_0^-}\frac{R(t_0)/R(t_e) - 1}{R(t_0)\int_{t_e}^{t_0} dt/R(t)} = \frac{R'(t_0)}{R(t_0)}",
+        "formula_fallback": "lim (z / d) = R'(t₀) / R(t₀)",
+    },
+    {
+        "title": "1905 Annus Mirabilis Complete: Photoelectric & Brownian Motion",
+        "tag": "v1.4 · 1905 Complete",
+        "paper_id": "brownsche-1905",
+        "finding_id": "",
+        "statement_id": "Einstein1905.Brownsche.EqMeanSqDisplacement1905",
+        "summary": (
+            "Completes all four 1905 Annus Mirabilis papers: Rayleigh–Jeans UV divergence, Wien entropy "
+            "volume law & light-quantum equivalence, Stokes rule, photoelectric stopping potential "
+            "Π ε = (R/N) β ν − P, Stokes–Einstein relation D = (RT/N)/(6πkP), 1D diffusion PDE, and "
+            "exact Lebesgue Gaussian integrals proving ∫ f = n and ⟨x²⟩ = 2Dt."
+        ),
+        "latex": r"\Pi\,\varepsilon = \frac{R}{N}\beta\nu - P, \qquad \langle x^2 \rangle = 2Dt = \frac{RT}{N}\frac{t}{3\pi k P}",
+        "formula_fallback": "Π ε = (R/N) β ν − P,   ⟨x²⟩ = 2 D t = (RT/N) t / (3 π k P)",
     },
 ]
 
@@ -173,9 +222,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Sixteen Historical Works (1905–1923)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 620 Lean 4 statements, 9 E=mc² theorems, 102 errata, and 45 deviations across sixteen foundational relativity works (1905–1923)." />
+  <title>Annotated Einstein in Lean 4 — Twenty Historical Works (1905–1927)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 645 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across twenty foundational works (1905–1927)." />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="topbar">
@@ -184,13 +236,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1923 · v1.3.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1927 · v1.4.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">629</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">654</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
+        <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">4</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
         <button class="nav-tab" data-tab="audit">Audit</button>
       </nav>
@@ -212,28 +265,29 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Foundational Relativity Papers (1905–1923),<br />Verified Line by Line</h1>
+        <h1>Foundational Physics Papers (1905–1927),<br />Verified Line by Line</h1>
         <p class="masthead-lead">
-          Every displayed equation across fifteen papers by Albert Einstein (1905–1918) plus the
-          Friedmann–Einstein expanding-universe exchange (1922–1923), as first printed—stated
-          in Lean 4, bridged to Mathlib smooth manifolds, and proved with explicit witnesses where the print fails.
+          All four of Albert Einstein's 1905 <em>Annus Mirabilis</em> papers, his 1911–1918 general relativity
+          corpus, Karl Schwarzschild's 1916 exterior and interior solutions, the 1922–1923 Friedmann–Einstein
+          exchange, and Georges Lemaître's 1927 expanding universe—stated in Lean 4, bridged to Mathlib smooth
+          manifolds, and proved with explicit witnesses where the print fails.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>
 
       <div class="section-head">
         <div>
-          <div class="section-kicker">01 · SELECTED DISCOVERIES</div>
+          <div class="section-kicker">01 · SELECTED DISCOVERIES &amp; MILESTONES</div>
           <h2>Flagship Findings</h2>
         </div>
-        <span class="section-note">Misprints, dimensional slips, and argument refutations proved with Lean witnesses</span>
+        <span class="section-note">Misprints, argument refutations, and exact physical theorems verified in Lean 4</span>
       </div>
       <div class="highlights-grid" id="highlights-grid"></div>
 
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>Sixteen Formalized Works (1905–1923)</h2>
+          <h2>Twenty Formalized Works (1905–1927)</h2>
         </div>
         <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
       </div>
@@ -265,7 +319,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
         <select id="stmt-paper-filter" class="select-input">
-          <option value="">All 16 works</option>
+          <option value="">All 20 works</option>
         </select>
         <select id="stmt-flag-filter" class="select-input">
           <option value="">All statements</option>
@@ -274,6 +328,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="v1.1">Added in v1.1 (5 papers)</option>
           <option value="v1.2">Added in v1.2 (legs 59/59b/59c)</option>
           <option value="v1.3">Added in v1.3 (legs 20b/29b/38b/60)</option>
+          <option value="v1.4">Added in v1.4 (legs 28b/59d/51c/61–65)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -288,7 +343,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="split-frame">
         <div class="list-pane" id="stmt-list"></div>
         <aside class="detail-pane" id="stmt-detail">
-          <div class="empty-detail">Select a statement to inspect its German quotation, Lean 4 definition, proof provenance, and linked errata.</div>
+          <div class="empty-detail">Select a statement to inspect its historical quotation, Lean 4 definition, proof provenance, BibTeX citation, and linked errata.</div>
         </aside>
       </div>
     </section>
@@ -303,7 +358,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="err-search" class="search-input" placeholder="Search errata, pages, symbols, Lean declarations, or effects… (press /)" />
         <select id="err-paper-filter" class="select-input">
-          <option value="">All 16 works</option>
+          <option value="">All 20 works</option>
         </select>
         <select id="err-cat-filter" class="select-input">
           <option value="">All findings (147)</option>
@@ -326,6 +381,28 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="errata-list" id="err-list"></div>
     </section>
 
+    <!-- CORE & MANIFOLD BRIDGE TAB -->
+    <section id="tab-core" class="tab-panel">
+      <div class="page-head">
+        <div class="section-kicker">REUSABLE GEOMETRY INFRASTRUCTURE</div>
+        <h2>Core GR &amp; Mathlib Smooth-Manifold Bridge</h2>
+      </div>
+      <div class="core-module-grid" id="core-module-grid"></div>
+      <div class="controls-bar">
+        <input type="search" id="core-search" class="search-input" placeholder="Search Core definitions, theorems, Mathlib bridge lemmas, or docstrings…" />
+        <select id="core-kind-filter" class="select-input">
+          <option value="">All declarations</option>
+          <option value="def">Definitions &amp; structures</option>
+          <option value="theorem">Theorems &amp; lemmas</option>
+        </select>
+      </div>
+      <div class="core-banner" id="core-banner"></div>
+      <div class="results-meta">
+        <span id="core-count-label">Showing 0 declarations</span>
+      </div>
+      <div class="core-decl-list" id="core-decl-list"></div>
+    </section>
+
     <!-- DEPENDENCY GRAPH TAB -->
     <section id="tab-graph" class="tab-panel">
       <div class="page-head">
@@ -334,7 +411,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       </div>
       <div class="graph-layout">
         <div class="graph-canvas-wrap">
-          <svg id="dep-svg" viewBox="0 0 1220 640" role="img" aria-label="Cross-paper dependency graph"></svg>
+          <svg id="dep-svg" viewBox="0 0 1280 720" role="img" aria-label="Cross-paper dependency graph"></svg>
           <div class="graph-legend">
             <span><i class="swatch swatch-selected"></i> Selected</span>
             <span><i class="swatch swatch-upstream"></i> Imports from (upstream)</span>
@@ -366,9 +443,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 209 Lean files under <code>EinsteinFormal/</code></li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 232 Lean files under <code>EinsteinFormal/</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
-            <li><strong>Reusable GR core:</strong> 4 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>TangentSpace</code> / <code>mfderiv</code> bridge, and paper equivalence lemmas)</li>
+            <li><strong>Reusable GR core:</strong> 4 modules in <code>EinsteinFormal/Core/</code> (1,378 LOC, 95 declarations bridging coordinate GR, linearized gauge invariance, and Mathlib <code>IsManifold</code> / <code>TangentSpace</code> / <code>mfderiv</code>)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
           </ul>
           <pre class="code-block"><code>lake exe cache get
@@ -378,14 +455,14 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.3.0)</h3>
+          <h3>EinsteinBench (v1.4.0)</h3>
           <p>
             Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.3.0.jsonl</code>):</strong> 629 targets (620 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.3.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.4.0.jsonl</code>):</strong> 654 targets (645 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 20 historical works with docstrings, exact imports, and amortized proof-file difficulty buckets.</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.4.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations) evaluating false-as-printed, ill-formed, missing-premise, and notation triage.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -397,7 +474,7 @@ python3 scripts/grade_benchmark.py --track proving --submissions preds.jsonl</co
           <h3>Regenerate This Explorer Locally</h3>
           <p>
             Generated directly from <code>EinsteinFormal/</code> and <code>docs/ERRATA-AND-DEVIATIONS.md</code>
-            using Python 3's standard library alone—no bundler, Node runtime, or external CDN required.
+            using Python 3's standard library alone—no bundler or Node runtime required (KaTeX loads progressively with full offline fallback).
           </p>
           <pre class="code-block"><code>python3 scripts/build_site.py --out _site --verify
 python3 -m http.server --directory _site 8000</code></pre>
@@ -1285,6 +1362,133 @@ code {
 .clean-list { padding-left: 1.15rem; margin: 0.7rem 0 1.1rem; font-size: 0.87rem; color: var(--ink-2); }
 .clean-list li { margin-bottom: 0.4rem; }
 
+/* Core & Manifold Bridge Showcase */
+.core-module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+.core-mod-card {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  text-align: left;
+  color: var(--ink);
+}
+.core-mod-card:hover { background: var(--surface-subtle); }
+.core-mod-card.active {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+.core-mod-card.active .core-mod-sub,
+.core-mod-card.active .core-mod-meta {
+  color: var(--inv-fg);
+  opacity: 0.78;
+}
+.core-mod-name {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.core-mod-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  line-height: 1.25;
+}
+.core-mod-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin: 0 0 0.65rem;
+}
+.core-mod-meta {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+.core-banner {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1rem;
+}
+.core-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.core-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+.core-banner p {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  margin: 0.35rem 0 0;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.core-decl-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.core-decl-card {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 1rem 1.2rem;
+}
+.core-decl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.core-decl-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.core-decl-doc {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  margin: 0 0 0.6rem;
+  line-height: 1.5;
+}
+.formula-strip {
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  overflow-x: auto;
+  color: var(--ink);
+}
+.formula-strip .katex { font-size: 0.96em; color: var(--ink); }
+.code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
 /* Footer */
 .footer {
   border-top: 1px solid var(--border);
@@ -1312,9 +1516,79 @@ APP_JS = r"""(function () {
     activeTab: "overview",
     selectedStmtId: null,
     selectedGraphPaper: "grundlage-1916",
+    selectedCoreModule: "coordinate-gr",
     stmtFilters: { q: "", paper: "", flag: "", sort: "order" },
     errFilters: { q: "", paper: "", cat: "", kind: "", witnessOnly: false },
+    coreFilters: { q: "", kind: "" },
   };
+
+  function renderMathIn(el) {
+    if (!el) return;
+    if (window.katex) {
+      el.querySelectorAll("[data-latex]").forEach((node) => {
+        const tex = node.dataset.latex;
+        if (!tex || node.dataset.rendered === "1") return;
+        try {
+          window.katex.render(tex, node, { throwOnError: false, displayMode: false });
+          node.dataset.rendered = "1";
+        } catch (_) {
+          // keep fallback text
+        }
+      });
+    }
+    if (window.renderMathInElement) {
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+          ],
+          throwOnError: false,
+        });
+      } catch (_) {}
+    }
+  }
+
+  function makeBibtex(s, p) {
+    const ver = state.data?.version || "1.4.0";
+    const key = `hughes2026einsteinlean_${s.statement.replace(/[^A-Za-z0-9_]/g, "")}`;
+    const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
+    return [
+      `@misc{${key},`,
+      `  author       = {Hughes, Scott D.},`,
+      `  title        = {{einstein-lean} (v${ver}): \\texttt{${s.id}} (${p.short_title})},`,
+      `  year         = {2026},`,
+      `  howpublished = {\\url{${url}}},`,
+      `  note         = {Lean 4 formalization in ${s.statement_file} (lines ${s.statement_line}--${s.statement_end_line}), proved by ${s.namespace}.${s.theorem} in ${s.proof_file}}`,
+      `}`,
+    ].join("\n");
+  }
+
+  function makeLeanImport(s) {
+    if (s.kind === "indexed_theorem") {
+      return [
+        `import ${s.statement_module}`,
+        `-- Verified theorem (${s.statement_file}:${s.statement_line})`,
+        `#check @${s.namespace}.${s.theorem}`,
+      ].join("\n");
+    }
+    return [
+      `import ${s.statement_module}`,
+      `import ${s.proof_module}`,
+      `-- Statement: ${s.id} (${s.statement_file}:${s.statement_line})`,
+      `-- Proof:     ${s.namespace}.${s.theorem} (${s.proof_file}:${s.proof_line})`,
+      `example : ${s.id} := ${s.namespace}.${s.theorem}`,
+    ].join("\n");
+  }
+
+  function flashButton(btn, label) {
+    if (!btn) return;
+    const orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    btn.textContent = label;
+    setTimeout(() => { btn.textContent = orig; }, 1300);
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -1368,6 +1642,7 @@ APP_JS = r"""(function () {
       sec.classList.toggle("active", sec.id === `tab-${tab}`);
     });
     if (tab === "graph") renderGraph();
+    if (tab === "core") renderCore();
     if (pushHash) {
       history.replaceState(null, "", `#${tab}`);
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1424,13 +1699,14 @@ APP_JS = r"""(function () {
 
   function renderOverview() {
     const { summary, papers, highlights, version } = state.data;
-    $("brand-sub").textContent = `Lean 4 · 1905–1918 · v${version}`;
+    $("brand-sub").textContent = `Lean 4 · 1905–1927 · v${version}`;
     $("count-statements").textContent = summary.total_targets;
     $("count-errata").textContent = summary.total_findings;
+    if ($("count-core")) $("count-core").textContent = summary.core_files || 4;
     $("footer-stats").textContent = `${summary.lean_files} Lean files · ${summary.total_loc.toLocaleString()} LOC · 0 sorry`;
 
     const kpis = [
-      { val: summary.papers, label: "Einstein papers (1905–1918)", emphasis: false },
+      { val: summary.papers, label: "Historical works (1905–1927)", emphasis: false },
       { val: `${summary.prop_statements} + ${summary.indexed_theorems}`, label: "Prop statements + E=mc² theorems", emphasis: true },
       { val: summary.errata, label: "Printed errata catalogued", emphasis: true },
       { val: summary.deviations, label: "Argument & premise deviations", emphasis: false },
@@ -1450,7 +1726,10 @@ APP_JS = r"""(function () {
     $("highlights-grid").innerHTML = highlights
       .map((h, idx) => {
         const num = String(idx + 1).padStart(2, "0");
-        const isSolid = h.tag.toLowerCase().includes("refuted");
+        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.4");
+        const formulaHtml = h.latex
+          ? `<div class="formula-strip" data-latex="${esc(h.latex)}">${esc(h.formula_fallback || h.latex)}</div>`
+          : "";
         return `
         <article class="highlight-card">
           <div class="highlight-top">
@@ -1459,13 +1738,15 @@ APP_JS = r"""(function () {
           </div>
           <h3>${fmtText(h.title)}</h3>
           <p>${fmtText(h.summary)}</p>
+          ${formulaHtml}
           <div class="highlight-actions">
             <button class="pill-btn primary" data-open-stmt="${esc(h.statement_id)}">Inspect Prop →</button>
-            <button class="pill-btn" data-open-finding="${esc(h.finding_id)}">Erratum</button>
+            ${h.finding_id ? `<button class="pill-btn" data-open-finding="${esc(h.finding_id)}">Erratum</button>` : ""}
           </div>
         </article>`;
       })
       .join("");
+    renderMathIn($("highlights-grid"));
 
     $("highlights-grid").querySelectorAll("[data-open-stmt]").forEach((btn) => {
       btn.addEventListener("click", () => openStatement(btn.dataset.openStmt));
@@ -1571,6 +1852,7 @@ APP_JS = r"""(function () {
       if (flag === "v1.1" && paperMap[s.paper_id]?.release !== "v1.1") return false;
       if (flag === "v1.2" && s.leg !== 59) return false;
       if (flag === "v1.3" && !(s.leg === 60 || /Statements(20b|29b|38b)\.lean$/.test(s.statement_file))) return false;
+      if (flag === "v1.4" && !([61, 62, 63, 64, 65].includes(s.leg) || /Statements(28b|51c|59d)\.lean$/.test(s.statement_file))) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -1654,7 +1936,11 @@ APP_JS = r"""(function () {
       <div class="detail-doc">${fmtText(s.docstring || "No docstring recorded.")}</div>
       <div class="code-header">
         <span>${esc(s.statement_file)}:${s.statement_line}–${s.statement_end_line}</span>
-        <button class="pill-btn" id="copy-lean-btn">Copy Lean</button>
+        <div class="code-actions">
+          <button class="pill-btn" id="copy-bibtex-btn" title="Copy BibTeX citation">Copy BibTeX</button>
+          <button class="pill-btn" id="copy-import-btn" title="Copy Lean 4 import snippet">Copy Lean 4 Import</button>
+          <button class="pill-btn" id="copy-lean-btn" title="Copy Lean statement source">Copy Lean</button>
+        </div>
       </div>
       <pre class="code-block"><code>${highlightLean(s.lean_code)}</code></pre>
       ${
@@ -1684,15 +1970,116 @@ APP_JS = r"""(function () {
 
     $("copy-lean-btn")?.addEventListener("click", () => {
       navigator.clipboard?.writeText(s.lean_code);
-      $("copy-lean-btn").textContent = "Copied";
-      setTimeout(() => { if ($("copy-lean-btn")) $("copy-lean-btn").textContent = "Copy Lean"; }, 1200);
+      flashButton($("copy-lean-btn"), "Copied");
+    });
+    $("copy-import-btn")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(makeLeanImport(s));
+      flashButton($("copy-import-btn"), "Copied");
+    });
+    $("copy-bibtex-btn")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(makeBibtex(s, p));
+      flashButton($("copy-bibtex-btn"), "Copied");
     });
     $("copy-permalink")?.addEventListener("click", () => {
       const url = `${location.origin}${location.pathname}#statement/${encodeURIComponent(s.id)}`;
       navigator.clipboard?.writeText(url);
-      $("copy-permalink").textContent = "Copied";
-      setTimeout(() => { if ($("copy-permalink")) $("copy-permalink").textContent = "Copy link"; }, 1200);
+      flashButton($("copy-permalink"), "Copied");
     });
+    renderMathIn($("stmt-detail"));
+  }
+
+  function renderCore() {
+    const modules = state.data?.core_modules || [];
+    const { repo_url } = state.data;
+    if (!modules.length) return;
+    if (!modules.some((m) => m.id === state.selectedCoreModule)) {
+      state.selectedCoreModule = modules[0].id;
+    }
+
+    $("core-module-grid").innerHTML = modules
+      .map(
+        (m) => `
+        <button class="core-mod-card ${m.id === state.selectedCoreModule ? "active" : ""}" data-core-mod="${esc(m.id)}">
+          <div class="core-mod-name">${esc(m.module.replace("EinsteinFormal.Core.", "Core."))}</div>
+          <div class="core-mod-title">${esc(m.title)}</div>
+          <p class="core-mod-sub">${esc(m.subtitle)}</p>
+          <div class="core-mod-meta">${m.def_count} defs · ${m.theorem_count} thms · ${m.loc} LOC</div>
+        </button>`
+      )
+      .join("");
+
+    $("core-module-grid").querySelectorAll("[data-core-mod]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedCoreModule = btn.dataset.coreMod;
+        renderCore();
+      });
+    });
+
+    const mod = modules.find((m) => m.id === state.selectedCoreModule) || modules[0];
+    const modUrl = ghLink(repo_url, mod.file);
+    $("core-banner").innerHTML = `
+      <div class="core-banner-head">
+        <h3>${esc(mod.module)}</h3>
+        <div class="code-actions">
+          <span class="badge badge-ok">✓ 0 sorry</span>
+          <span class="badge badge-neutral">${mod.loc} LOC</span>
+          <a class="pill-btn" href="${esc(modUrl)}" target="_blank" rel="noopener">View ${esc(mod.file)} ↗</a>
+          <button class="pill-btn" id="copy-core-import">Copy Import</button>
+        </div>
+      </div>
+      <p>${fmtText(mod.module_doc)}</p>
+    `;
+    $("copy-core-import")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(`import ${mod.module}`);
+      flashButton($("copy-core-import"), "Copied");
+    });
+
+    const ql = state.coreFilters.q.trim().toLowerCase();
+    const kf = state.coreFilters.kind;
+    const decls = mod.declarations.filter((d) => {
+      if (kf === "def" && !["def", "abbrev", "structure"].includes(d.kind)) return false;
+      if (kf === "theorem" && !["theorem", "lemma"].includes(d.kind)) return false;
+      if (ql) {
+        const hay = `${d.name} ${d.kind} ${d.docstring} ${d.code}`.toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      return true;
+    });
+
+    $("core-count-label").textContent = `${decls.length} of ${mod.declarations.length} public declarations in ${mod.module}`;
+    if (!decls.length) {
+      $("core-decl-list").innerHTML = `<div class="empty-detail">No Core declarations match the current filter.</div>`;
+      return;
+    }
+
+    $("core-decl-list").innerHTML = decls
+      .map((d, idx) => {
+        const dUrl = ghLink(repo_url, mod.file, d.line, d.end_line);
+        const isThm = d.kind === "theorem" || d.kind === "lemma";
+        return `
+          <article class="core-decl-card">
+            <div class="core-decl-head">
+              <span class="badge ${isThm ? "badge-ok" : "badge-neutral"}">${esc(d.kind)}</span>
+              <span class="core-decl-name">${esc(d.name)}</span>
+              <a style="margin-left:auto;font-family:var(--font-mono);font-size:0.74rem" href="${esc(dUrl)}" target="_blank" rel="noopener">L${d.line}–${d.end_line} ↗</a>
+              <button class="pill-btn" data-copy-core-decl="${idx}">Copy</button>
+            </div>
+            ${d.docstring ? `<p class="core-decl-doc">${fmtText(d.docstring)}</p>` : ""}
+            <pre class="code-block"><code>${highlightLean(d.code)}</code></pre>
+          </article>`;
+      })
+      .join("");
+
+    $("core-decl-list").querySelectorAll("[data-copy-core-decl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = decls[Number(btn.dataset.copyCoreDecl)];
+        if (d) {
+          navigator.clipboard?.writeText(`import ${mod.module}\n#check @EinsteinFormal.Core.${d.name}`);
+          flashButton(btn, "Copied");
+        }
+      });
+    });
+    renderMathIn($("core-decl-list"));
   }
 
   function renderErrata() {
@@ -1768,22 +2155,26 @@ APP_JS = r"""(function () {
     const isDark = document.documentElement.dataset.theme === "dark";
 
     const pos = {
-      "traegheit-1905":          { x: 112, y: 125 },
-      "elektrodynamik-1905":     { x: 112, y: 275 },
-      "schwerkraft-1911":        { x: 112, y: 455 },
-      "nov4-1915":               { x: 358, y: 140 },
-      "nov11-1915":              { x: 358, y: 280 },
-      "nov18-1915":              { x: 358, y: 420 },
-      "nov25-1915":              { x: 358, y: 555 },
-      "grundlage-1916":          { x: 615, y: 265 },
-      "hamilton-1916":           { x: 615, y: 525 },
-      "naeherung-1916":          { x: 872, y: 120 },
-      "gravitationswellen-1918": { x: 872, y: 265 },
-      "kosmologie-1917":         { x: 872, y: 405 },
-      "energiesatz-1918":        { x: 872, y: 550 },
-      "desitter-1918":           { x: 1108, y: 205 },
-      "prinzipielles-1918":      { x: 1108, y: 360 },
-      "friedmann-1922":          { x: 1108, y: 515 },
+      "lichtquanten-1905":       { x: 118, y: 95 },
+      "brownsche-1905":          { x: 118, y: 215 },
+      "elektrodynamik-1905":     { x: 118, y: 340 },
+      "traegheit-1905":          { x: 118, y: 465 },
+      "schwerkraft-1911":        { x: 118, y: 595 },
+      "nov4-1915":               { x: 378, y: 145 },
+      "nov11-1915":              { x: 378, y: 295 },
+      "nov18-1915":              { x: 378, y: 445 },
+      "nov25-1915":              { x: 378, y: 595 },
+      "schwarzschild-1916":      { x: 642, y: 145 },
+      "grundlage-1916":          { x: 642, y: 310 },
+      "naeherung-1916":          { x: 642, y: 465 },
+      "hamilton-1916":           { x: 642, y: 610 },
+      "kosmologie-1917":         { x: 906, y: 110 },
+      "gravitationswellen-1918": { x: 906, y: 240 },
+      "energiesatz-1918":        { x: 906, y: 370 },
+      "prinzipielles-1918":      { x: 906, y: 500 },
+      "desitter-1918":           { x: 906, y: 630 },
+      "friedmann-1922":          { x: 1158, y: 265 },
+      "lemaitre-1927":           { x: 1158, y: 465 },
     };
 
     const sel = state.selectedGraphPaper;
@@ -1808,11 +2199,11 @@ APP_JS = r"""(function () {
       </defs>`;
 
     const colLabels = [
-      { x: 112, label: "1905 – 1911" },
-      { x: 358, label: "NOV 1915" },
-      { x: 615, label: "1916 CORE" },
-      { x: 872, label: "1916 – 1918 WAVES & ENERGY" },
-      { x: 1108, label: "1918 – 1923 COSMOLOGY" },
+      { x: 118, label: "1905 – 1911" },
+      { x: 378, label: "NOV 1915" },
+      { x: 642, label: "1916 FOUNDATIONS" },
+      { x: 906, label: "1917 – 1918" },
+      { x: 1158, label: "1922 – 1927" },
     ]
       .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
       .join("");
@@ -1938,7 +2329,7 @@ APP_JS = r"""(function () {
       openFinding(hash.slice("#erratum/".length));
     } else if (hash.startsWith("#paper/")) {
       openPaperStatements(hash.slice("#paper/".length));
-    } else if (["#overview", "#statements", "#errata", "#graph", "#audit"].includes(hash)) {
+    } else if (["#overview", "#statements", "#errata", "#core", "#graph", "#audit"].includes(hash)) {
       setTab(hash.slice(1), false);
     }
   }
@@ -1958,19 +2349,23 @@ APP_JS = r"""(function () {
     const saved = localStorage.getItem("ae-theme");
     if (saved) document.documentElement.dataset.theme = saved;
 
-    // Keyboard shortcuts: / focuses search, 1-5 switch tabs
+    // Keyboard shortcuts: / focuses search, 1-6 switch tabs
     window.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       if (e.key === "/") {
         e.preventDefault();
         if (state.activeTab === "errata") $("err-search").focus();
+        else if (state.activeTab === "core") $("core-search").focus();
         else { setTab("statements"); $("stmt-search").focus(); }
-      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
-        const tabs = ["overview", "statements", "errata", "graph", "audit"];
+      } else if (["1", "2", "3", "4", "5", "6"].includes(e.key)) {
+        const tabs = ["overview", "statements", "errata", "core", "graph", "audit"];
         setTab(tabs[Number(e.key) - 1]);
       }
     });
+
+    $("core-search")?.addEventListener("input", (e) => { state.coreFilters.q = e.target.value; renderCore(); });
+    $("core-kind-filter")?.addEventListener("change", (e) => { state.coreFilters.kind = e.target.value; renderCore(); });
 
     $("stmt-search").addEventListener("input", (e) => { state.stmtFilters.q = e.target.value; renderStatements(); });
     $("stmt-paper-filter").addEventListener("change", (e) => { state.stmtFilters.paper = e.target.value; renderStatements(); });
@@ -2012,7 +2407,14 @@ APP_JS = r"""(function () {
     renderOverview();
     renderStatements();
     renderErrata();
+    renderCore();
     applyHashRoute();
+    // Re-render KaTeX once deferred CDN script loads (harmless no-op if offline)
+    window.addEventListener("load", () => {
+      renderMathIn($("highlights-grid"));
+      renderMathIn($("stmt-detail"));
+      renderMathIn($("core-decl-list"));
+    });
   }
 
   init().catch((err) => {
@@ -2030,18 +2432,20 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
 
     if verify:
         s = corpus["summary"]
-        assert s["papers"] == 16, f"Expected 16 papers, got {s['papers']}"
-        assert s["prop_statements"] == 620, f"Expected 620 Prop statements, got {s['prop_statements']}"
+        assert s["papers"] == 20, f"Expected 20 papers, got {s['papers']}"
+        assert s["prop_statements"] == 645, f"Expected 645 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
+        assert s["core_files"] == 4, f"Expected 4 Core files, got {s['core_files']}"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}
         for h in FLAGSHIP_HIGHLIGHTS:
             assert h["paper_id"] in paper_ids, f"Highlight paper missing: {h['paper_id']}"
             assert h["statement_id"] in stmt_ids, f"Highlight statement missing: {h['statement_id']}"
-            assert h["finding_id"] in find_ids, f"Highlight finding missing: {h['finding_id']}"
+            if h["finding_id"]:
+                assert h["finding_id"] in find_ids, f"Highlight finding missing: {h['finding_id']}"
         missing_thms = [x["id"] for x in corpus["statements"] if not x["theorem"]]
         assert not missing_thms, f"Statements missing theorem pairing: {missing_thms[:5]}"
 

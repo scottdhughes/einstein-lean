@@ -6,6 +6,27 @@ its proof. A leg is one `Defs`/`Statements`/`Proofs` group of files with the sam
 column is only the start of the docstring: where it opens with a quotation of the print, the docstring
 may go on to correct that passage (see [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md)).
 
+## Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)
+
+Namespace `Einstein1905.Lichtquanten`, 4 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 64 | `EqRayleighJeansDiverge` | `eqRayleighJeansDiverge` (Proofs64.lean) | Statements64.lean | § 1 (pp. 135–136): classical equipartition spectral energy density integrates on `[0, M]` to `(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all … |
+| 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 4–6 (pp. 139–144): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν`, obeys the volume-dependence law … |
+| 64 | `EqStokesRule1905` | `eqStokesRule1905` (Proofs64.lean) | Statements64.lean | § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁` produces an emitted quantum of frequency `ν₂` with non-negative energy … |
+| 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (pp. 145–147): Einstein's photoelectric stopping-potential law `Π ε = (R / N) β ν − P`, exact threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)`, and universal … |
+
+## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
+
+Namespace `Einstein1905.Brownsche`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 65 | `EqStokesEinstein1905` | `eqStokesEinstein1905` (Proofs65.lean) | Statements65.lean | § 2 (pp. 552–556): dynamic equilibrium between osmotic force balance `K ν = ∂p/∂x`, Stokes drift `v = K / (6 π k P)`, and Fick diffusive flux `D ∂ν/∂x` holds ( … |
+| 65 | `EqDiffusionKernel1905` | `eqDiffusionKernel1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))` is an exact classical solution of the 1D diffusion equation … |
+| 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 558–560): exact Gaussian normalization `∫ f(x, t) dx = n`, second moment `∫ x² f(x, t) dx = 2 D t n`, mean-squared displacement `⟨x²⟩ = 2 D t`, and Einstein's … |
+
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 
 Namespace `Einstein1905.Elektrodynamik`, 70 statements.
@@ -82,6 +103,28 @@ Namespace `Einstein1905.Elektrodynamik`, 70 statements.
 | 19 | `Eq920Deflection` | `eq920Deflection` (Proofs19.lean) | Statements19.lean | p. 920, row 2, property 1. The deflecting powers A_e = (ε/μ)(1/β) and A_m = (ε/μ)(1/β)(v/V) (`deflectE`, `deflectM`, displayed); the second equation of (A), between the … |
 | 19 | `Eq921Potential` | `eq921Potential` (Proofs19.lean) | Statements19.lean | p. 921, row 1, property 2. Under the hypotheses of `Eq920Energy` (iii) (μ ≠ 0, the motion) and ε ≠ 0: the potential difference P = ∫X dx traversed along the motion … |
 | 19 | `Eq921Radius` | `eq921Radius` (Proofs19.lean) | Statements19.lean | p. 921, rows 2–3, property 3. For \|v\| &lt; V: (i) from the second equation of (A) with Y = 0 (N "als einzige ablenkende Kraft"), between the values a = d²y/dt² and N: … |
+
+## Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)
+
+Namespace `Einstein1911.Schwerkraft`, 15 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 58 | `Eq899` | `eq899` (Proofs58a.lean) | Statements58.lean | p. 899, "d²x_ν/dt² = 0, d²y_ν/dt² = 0, d²z_ν/dt² = −γ", "Dies folgt für das beschleunigte System K′ direkt aus dem" Galilean principle: let the origin of K′ have the z … |
+| 58 | `Eq901` | `eq901` (Proofs58a.lean) | Statements58.lean | p. 901, "Die Strahlung wird in S₁ ankommen, wenn die Zeit h/c verstrichen ist (in erster Annäherung). In diesem Momente besitzt aber S₁ in bezug auf K₀ die … |
+| 58 | `Eq902First` | `eq902First` (Proofs58a.lean) | Statements58.lean | pp. 902 and 903, "in erster Annäherung": for c > 0 the factor `entgegen c v` is 1 at v = 0 and has the derivative 1/c there, so its first-order form is … |
+| 58 | `Eq902Bridge` | `eq902Bridge` (Proofs58a.lean) | Statements58.lean | pp. 901–904, the geometry of (1) and (2) in the formulas of 1905 (legs 16–17): for \|v\| &lt; V, a wave with the direction cosines (−1, 0, 0) (it travels along the … |
+| 58 | `Eq1Eq2` | `eq1Eq2` (Proofs58a.lean) | Statements58.lean | pp. 902–904, the displays (1), (1a), (2), (2a) for c ≠ 0. (1): E₂ times the first-order factor at v = γh/c is E₂(1 + v/c) = E₂(1 + γh/c²). (1a): with Φ for γh, E₂(1 + … |
+| 58 | `Eq903Cycle` | `eq903Cycle` (Proofs58a.lean) | Statements58.lean | pp. 902–903, the cycle ("Kreisprozess") and (1b), for c ≠ 0. S₁ takes up E(1 + γh/c²) in step 1 and gives E to the body W in step 3: its gain is E(γh/c²). The work … |
+| 58 | `Eq905` | `eq905` (Proofs58a.lean) | Statements58.lean | pp. 904–905, "Dann ist nach (2a)" ν = ν₀(1 + Φ/c²), and the lines of the sun are shifted "nach dem Rot …, und zwar um den relativen Betrag" (ν₀ − ν)/ν₀ = −Φ/c²: for ν₀ ≠ … |
+| 58 | `Eq3` | `eq3` (Proofs58b.lean) | Statements58.lean | p. 906, (3), "c = c₀(1 + Φ/c²)", for c₀ > 0. (i) With c₀ inside the bracket the right side is c₀ + Φ/c₀, with the derivative 1/c₀ in Φ. (ii) With c itself inside the … |
+| 58 | `Eq907` | `eq907` (Proofs58b.lean) | Statements58.lean | p. 907, Huygens' principle. (i) The condition of tangency, in signed distances: let P₂ = P₁ + n′ (distance 1, n′ a unit vector in the old plane of equal phase), and let … |
+| 58 | `Eq907Nach3` | `eq907Nach3` (Proofs58b.lean) | Statements58.lean | p. 907, "oder nach (3) gleich" −(1/c²)∂Φ/∂n′, for c₀ > 0 and Φ differentiable at x, with the velocity field `cFeld c₀ Φ` of (3). (i) Where c₀² + Φ(x) ≠ 0, −(1/c)∂c/∂n′ … |
+| 58 | `Eq4Sun` | `eq4Sun` (Proofs58c.lean) | Statements58.lean | pp. 907–908, (4) for the potential −kM/r and the ray x₁ = Δ > 0, x₃ = 0, "Nach Gleichung (4) erleidet ein an einem Himmelskörper vorbeigehender Lichtstrahl eine … |
+| 58 | `Eq908Theta` | `eq908Theta` (Proofs58c.lean) | Statements58.lean | p. 908, the limits "ϑ = −π/2", "ϑ = +π/2" of the display and Fig. 3: for Δ > 0 and −π/2 &lt; ϑ &lt; π/2, the point of the ray at s = Δ tan ϑ has r = √(Δ² + s²) = Δ/cos ϑ … |
+| 58 | `Eq908Bridge11` | `eq908Bridge11` (Proofs58c.lean) | Statements58.lean | Unprinted cross-check against leg 11 (18 November 1915, p. 834, "den Wert α/Δ"), in its units c = 1, α = 2kM: the velocity field of (3) for −kM/r is leg 11's … |
+| 58 | `Eq908Exact` | `eq908Exact` (Proofs58c.lean) | Statements58.lean | Unprinted: beyond first order the rule −(1/c)∂c/∂n′ and the integrand of (4) differ (their first orders agree: `Eq907Nach3`). For kM > 0, c₀ > 0 and a ray outside the … |
+| 58 | `Eq908Numbers` | `eq908Numbers` (Proofs58c.lean) | Statements58.lean | p. 908, "eine Ablenkung vom Betrage 4·10⁻⁶ = 0,83 Bogensekunden" and "etwa ¹/₁₀₀". (i) 4·10⁻⁶ radians are 4·10⁻⁶·180·3600/π seconds of arc, between 0,825 and 0,826. (ii) … |
 
 ## Zur allgemeinen Relativitätstheorie (4 November 1915)
 
@@ -203,9 +246,23 @@ Namespace `Einstein1915.Nov25`, 14 statements.
 | 5 | `Eq10_9` | `eq10_9` (Proofs5.lean) | Statements5.lean | After (10), p. 846: "Unser Zusatzglied bringt es mit sich, daß diese Gleichungen gegenüber (9) keine neue Bedingung enthalten": where (9) holds on U, (10) holds at every … |
 | 5 | `NoOtherAssumption` | `noOtherAssumption` (Proofs5.lean) | Statements5.lean | The rest of that sentence, pp. 846–847: "so daß über den Energietensor der Materie keine andere Voraussetzung gemacht werden muß als die, daß er dem Impulsenergiesatze … |
 
+## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916)
+
+Namespace `Einstein1916.Schwarzschild`, 7 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 61 | `EqSchwarzschildMetric` | `eqSchwarzschildMetric` (Proofs61.lean) | Statements61.lean | Metric symmetry, determinant `det g = −r⁴ sin² θ`, and exact diagonal inverse of the exterior Schwarzschild metric `gSchw α`. |
+| 61 | `EqSchwarzschildVacuum` | `eqSchwarzschildVacuum` (Proofs61.lean) | Statements61.lean | Exact vacuum Einstein field equations (Schwarzschild 1916, pp. 189–194): all 16 components of the Ricci tensor, the Ricci scalar, and the Einstein tensor of `gSchw α` … |
+| 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 190–194): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has `R(0) = α` ( … |
+| 61 | `EqSchwarzschildKretschmann` | `eqSchwarzschildKretschmann` (Proofs61.lean) | Statements61.lean | Exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild metric on `schwChart α x`. |
+| 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` for Schwarzschild's Feb. 1916 incompressible fluid sphere (`κ ρ₀ = 3 / Rc²`). |
+| 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Exact boundary junction conditions at `r = Ra` with Schwarzschild radius `α = Ra³ / Rc²`: metric continuity `gSchwInt = gSchw`, zero surface pressure `p(Ra) = 0`, and … |
+| 62 | `EqBuchdahlBound` | `eqBuchdahlBound` (Proofs62.lean) | Statements62.lean | Schwarzschild's (1916, eq. (35), p. 432) compactness limit `Ra > (9/8) α` (later generalized by Buchdahl 1959): characterization of positive central lapse, … |
+
 ## Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)
 
-Namespace `Einstein1916.Grundlage`, 261 statements.
+Namespace `Einstein1916.Grundlage`, 263 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -362,6 +419,8 @@ Namespace `Einstein1916.Grundlage`, 261 statements.
 | 28 | `Eq44` | `eq44` (Proofs28.lean) | Statements28.lean | (44), p. 801, "Durch Verjüngung von (43) bezüglich der Indizes τ und ϱ erhält man den kovarianten Tensor zweiten Ranges B_{μν} = R_{μν} + S_{μν}", with R_{μν}, S_{μν} as … |
 | 28 | `Eq44Tensor` | `eq44Tensor` (Proofs28.lean) | Statements28.lean | p. 801, "den kovarianten Tensor zweiten Ranges" B_{μν}: under the hypotheses of `EqRiemTensor`, B_{μν} of g′ at e(y) is the law (11) of B_{μν} of g at y. |
 | 28 | `EqCoordChoice` | `eqCoordChoice` (Proofs28.lean) | Statements28.lean | p. 801, "Bemerkung über die Koordinatenwahl. … daß die Koordinatenwahl mit Vorteil so getroffen werden kann, daß √−g = 1 wird. … Die ins Auge gefaßte Spezialisierung der … |
+| 28 | `EqFlatParallelFrame` | `eqFlatParallelFrame` (Proofs28b.lean) | Statements28b.lean | Auxiliary step for p. 801 fn. 1 (parallel coframe integrability): if a symmetric nondegenerate `C³` metric `g` on an open set `U ∋ y₀` satisfies `B43 g z ρ μ σ τ = 0` … |
+| 28 | `EqFlatSufficient` | `eqFlatSufficient` (Proofs28b.lean) | Statements28b.lean | Footnote 1, p. 801, "Die Mathematiker haben bewiesen, daß diese Bedingung auch eine hinreichende ist" (converse to `EqFlatNecessary`): if a symmetric nondegenerate `C³` … |
 | 29 | `EqStraightGeodesic` | `eqStraightGeodesic` (Proofs29.lean) | Statements29.lean | pp. 801–802, "Dies gilt auch nach der allgemeinen Relativitätstheorie für einen Teil des vierdimensionalen Raumes, in welchem das Koordinatensystem K₀ so wählbar und so … |
 | 29 | `Eq46K1` | `eq46K1` (Proofs29.lean) | Statements29.lean | p. 802, "Betrachten wir eben diese Bewegung von einem beliebig gewählten Koordinatensystem K₁ aus" and "Da nun die geodätische Linie unabhängig vom Bezugssystem … |
 | 29 | `Eq46` | `eq46` (Proofs29.lean) | Statements29.lean | (45), (46), p. 802, "Setzen wir Γ^τ_{μν} = −{μν, τ}, so lautet also die Gleichung der Punktbewegung inbezug auf K₁", with (22) of p. 792: for every g and every curve x, … |
@@ -471,6 +530,106 @@ Namespace `Einstein1916.Grundlage`, 261 statements.
 | 38 | `EqBallPotIntegral` | `eqBallPotIntegral` (Proofs38b.lean) | Statements38b.lean | pp. 818–820, (68a) and (70a), deriving `ballPot` from the genuine 3D Lebesgue Newtonian potential integral (Newton's Shell Theorem): for every `C ρ₀ R : ℝ` with … |
 | 38 | `EqRetardedBallPot` | `eqRetardedBallPot` (Proofs38b.lean) | Statements38b.lean | Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of radius `R > 0` (discharging the retarded-integral caveat … |
 
+## Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)
+
+Namespace `Einstein1916.Naeherung`, 33 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 45 | `Eq1` | `eq1` (Proofs45.lean) | Statements45.lean | p. 688, (1), "Unter »erster Näherung« ist dabei verstanden, daß die durch die Gleichung g_μν = −δ_μν + γ_μν definierten Größen γ_μν, welche linearen orthogonalen … |
+| 45 | `EqField689` | `eqField689` (Proofs45.lean) | Statements45.lean | p. 689, (1) and (2), "Die Feldgleichungen lauten in ihrer kovarianten Form … Dabei bedeuten die geschweiften Klammern die bekannten Christoffelschen Symbole, T_μν den … |
+| 45 | `Eq3` | `eq3` (Proofs45.lean) | Statements45.lean | p. 689, (3), (4), the substituted row and (5), "Die Gleichungen (2) lassen sich durch den Ansatz (3) lösen, wobei die γ′\_μν der zusätzlichen Bedingung (4) genügen. Durch … |
+| 45 | `Eq6` | `eq6` (Proofs45.lean) | Statements45.lean | pp. 689–690, the first row of p. 690 and (6), "Mit Rücksicht hierauf erhält man an Stelle von (2) [the first row] oder (6)": for γ′ with each component C² at y and ψ of … |
+| 45 | `Eq7` | `eq7` (Proofs45.lean) | Statements45.lean | p. 690, (7), "Es ist hierzu zu bemerken, daß Gleichung (6) mit der Gleichung (4) im Einklang ist. … Führt man an (6) die Operation Σ_ν ∂/∂x_ν aus, so verschwindet nicht … |
+| 45 | `Eq8` | `eq8` (Proofs45.lean) | Statements45.lean | p. 690, (8) and (8a), "Wir merken an, daß wegen (3) und (5) die Gleichungen (8) (8a) bestehen": for every γ′, (i) γ of (3) with ψ of (5), ψ = −½ Σ_α γ′\_αα, is γ_μν = … |
+| 45 | `Eq9` | `eq9` (Proofs45.lean) | Statements45.lean | p. 690, (9), "Da sich die γ′\_μν nach Art der retardierten Potentiale berechnen lassen, so ist damit unsere Aufgabe gelöst. Es ist γ′\_νμ = −ϰ/2π ∫ T_μν(x₀, y₀, z₀, t − … |
+| 45 | `EqEnergy690` | `eqEnergy690` (Proofs45.lean) | Statements45.lean | pp. 690–691, the bracket and the −4ϰ row, "Für das Folgende bedürfen wir ferner der Energiekomponenten des Gravitationsfeldes. Wir erhalten sie am einfachsten direkt aus … |
+| 45 | `Eq10` | `eq10` (Proofs45.lean) | Statements45.lean | p. 691, (10) and (11), "Der Erhaltungssatz lautet also (10), wobei (11) die Energiekomponenten des Gravitationsfeldes sind", with "Diese Klammergröße drückt bis auf den … |
+| 45 | `Eq7a` | `eq7a` (Proofs45.lean) | Statements45.lean | p. 691, the momentum-energy law and (7a), "Der Impuls-Energie-Satz der Materie lautet ohne Vernachlässigungen Σ_σ ∂(√−g T_μ^σ)/∂x_σ + ½ Σ_ϱσ ∂g^ϱσ/∂x_μ √−g T_ϱσ = 0. Mit … |
+| 45 | `Eq12` | `eq12` (Proofs45.lean) | Statements45.lean | p. 691, (12), "Der Energietensor der Materie ist bei Vernachlässigung der Flächenkräfte durch (12) gegeben, mit Rücksicht darauf, daß in erster Näherung der kovariante … |
+| 45 | `Eq13` | `eq13` (Proofs45.lean) | Statements45.lean | p. 691, (13), "Als einfachstes Anwendungsbeispiel berechnen wir das Gravitationsfeld eines im Koordinatenursprung ruhenden Massenpunktes von der Masse M. … Es ergibt … |
+| 45 | `Eq14` | `eq14` (Proofs45.lean) | Statements45.lean | p. 692, (14), "Hieraus erhält man mit Hilfe von (8) und (1) für die g_μν die Werte (14). Diese Werte … wurden mir durch Hrn. de Sitter brieflich mitgeteilt": for γ′ with … |
+| 46 | `Eq15` | `eq15` (Proofs46.lean) | Statements46.lean | p. 692, (15), "Ebene, nach der positiven x-Achse fortschreitende Gravitationswellen sind daher durch den Ansatz zu finden γ′\_μν = α_μν f(x₁ + ix₄) = α_μν f(x − t). Dabei … |
+| 46 | `Eq16` | `eq16` (Proofs46.lean) | Statements46.lean | p. 692, (16), "Die Gleichungen (4) liefern zwischen den α_μν die Beziehungen α₁₁ + iα₁₄ = 0, α₁₂ + iα₂₄ = 0, α₁₃ + iα₃₄ = 0, α₁₄ + iα₄₄ = 0": (i) for symmetric α and f … |
+| 46 | `EqSix692` | `eqSix692` (Proofs46.lean) | Statements46.lean | p. 692, "Von den 10 Konstanten α_μν sind daher nur 6 frei wählbar": (i) a symmetric α is given freely by its ten entries α_μν with μ ≤ ν: for any numbers a_μν there is … |
+| 46 | `Eq17` | `eq17` (Proofs46.lean) | Statements46.lean | p. 692, (17), "Wir können die allgemeinste Welle der betrachteten Art daher aus Wellen von folgenden 6 Typen superponieren: a) α₁₁ + iα₁₄ = 0, α₁₄ + iα₄₄ = 0; b) α₁₂ + … |
+| 46 | `EqTypes693` | `eqTypes693` (Proofs46.lean) | Statements46.lean | p. 693, "Den Symmetrieeigenschaften nach entspricht Typ a einer Longitudinalwelle, die Typen b und c Transversalwellen, während die Typen d, e, f einem neuartigen … |
+| 46 | `EqCurrent693` | `eqCurrent693` (Proofs46.lean) | Statements46.lean | p. 693, "Uns interessiert in erster Linie die von diesen Wellen transportierte Energie, welche durch den Energiestrom 𝔣_x = (1/i) t₄₁ gemessen wird. Es ergibt sich aus … |
+| 46 | `EqRows693` | `eqRows693` (Proofs46.lean) | Statements46.lean | p. 693, the rows a)–f), "a) (1/i) t₄₁ = f′²/4ϰ (α₁₁² + α₁₄² + α₄₁² + α₄₄²) = 0, b) (1/i) t₄₁ = f′²/4ϰ (α₁₂² + α₂₄²) = 0, c) (1/i) t₄₁ = f′²/4ϰ (α₁₃² + α₃₄²) = 0, d) … |
+| 46 | `Eq18` | `eq18` (Proofs46.lean) | Statements46.lean | p. 693, (18), "Es ergibt sich also, daß nur die Wellen des letzten Typs Energie transportieren, und zwar ist der Energietransport einer beliebigen ebenen Welle gegeben … |
+| 46 | `EqErr693` | `eqErr693` (Proofs46.lean) | Statements46.lean | (18) against t_μσ of (9) of 1918, the energy components with the error of 1916 corrected (leg 40), for f differentiable at x₁ − t: (i) for ϰ ≠ 0 and α symmetric with … |
+| 47 | `EqPlane694` | `eqPlane694` (Proofs47.lean) | Statements47.lean | p. 694, "Die Betrachtungen des § 2 zeigen, daß eine solche Strahlung im Aufpunkt nur den Komponenten γ′₂₂, γ′₂₃, γ′₃₃ geliefert werden kann. Diese allein haben wir also … |
+| 47 | `Eq19` | `eq19` (Proofs47.lean) | Statements47.lean | p. 694, "Aus (9) ergibt sich γ′₂₂ = −ϰ/2π ∫ T₂₂(x₀, y₀, z₀, t − r)/r dV₀. Ist das System wenig ausgedehnt und sind seine Energiekomponenten nicht allzu rasch … |
+| 47 | `EqRows694` | `eqRows694` (Proofs47.lean) | Statements47.lean | p. 694, "Dieser Ausdruck läßt sich vermittels (7) durch einen für die Berechnung bei materiellen Systemen bequemeren ersetzen. Aus ∂T₂₁/∂x₁ + ∂T₂₂/∂x₂ + ∂T₂₃/∂x₃ + … |
+| 47 | `Eq23` | `eq23` (Proofs47.lean) | Statements47.lean | p. 695, continuing the sentence of p. 694 that ends with the last row of `EqRows694`, "oder, indem man reelle Koordinaten einführt, und indem man sich die Näherung … |
+| 47 | `EqInt695` | `eqInt695` (Proofs47.lean) | Statements47.lean | p. 695, "Dann ergibt sich für die Intensität 𝔣_x der Energiestrahlung aus (18) 𝔣_x = ϰ/64π²R² [(∂³J₂₂/∂t³)² + 2(∂³J₂₃/∂t³)² + (∂³J₃₃/∂t³)²]. (20)": for ρ C³ and 0 … |
+| 47 | `EqMean695` | `eqMean695` (Proofs47.lean) | Statements47.lean | p. 695, "Hieraus ergibt sich weiter, daß die mittlere Energiestrahlung nach allen Richtungen gegeben ist durch ϰ/64π²R² · ⅔ Σ_αβ (∂³J_αβ/∂t³)², wobei über alle 9 … |
+| 47 | `EqTotal695` | `eqTotal695` (Proofs47.lean) | Statements47.lean | p. 695, "Man erhält aus ihm also die Ausstrahlung A des Systems pro Zeiteinheit durch Multiplikation mit 4πR²: A = ϰ/24π Σ_αβ (∂³J_αβ/∂t³)². (21)": for R ≠ 0 and K for … |
+| 47 | `EqUnits695` | `eqUnits695` (Proofs47.lean) | Statements47.lean | p. 695, "Würde man die Zeit in Sekunden, die Energie in Erg messen, so würde zu diesem Ausdruck der Zahlenfaktor 1/c⁴ hinzutreten. Berücksichtigt man außerdem, daß ϰ = … |
+| 47 | `EqField696` | `eqField696` (Proofs47.lean) | Statements47.lean | p. 696, the Nachtrag, "Wählt man das Koordinatensystem in gewohnter Weise von vornherein so, daß √g = 1 ist, so erhält man statt (2) als Feldgleichungen bei Abwesenheit … |
+| 47 | `EqTen696` | `eqTen696` (Proofs47.lean) | Statements47.lean | p. 696, "aus denen hervorgeht, daß nur α₂₂, α₃₃ und α₂₃ von null verschieden sein können (wobei α₂₂ + α₃₃ = 0). Bei dieser Wahl des Bezugssystems existieren also nur … |
+| 47 | `EqGauge696` | `eqGauge696` (Proofs47.lean) | Statements47.lean | p. 696, "Das seltsame Ergebnis, daß Gravitationswellen existieren sollen, welche keine Energie transportieren (Typen a, b, c), klärt sich in einfacher Weise auf. Es … |
+
+## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
+
+Namespace `Einstein1916.Hamilton`, 14 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 51 | `Eq2` | `eq2` (Proofs51.lean) | Statements51.lean | (2) and (3), p. 1112: "Wir wollen nun annehmen, daß 𝔥 in den g^{μν}\_στ linear sei, und zwar derart, daß die Koeffizienten der q^{μν}\_στ [q for g, as printed] nur von den … |
+| 51 | `Eq11_12` | `eq11_12` (Proofs51.lean) | Statements51.lean | (11) and (12), p. 1114: "x′\_ν = x_ν + Δx_ν; (10) die Δx_ν sind beliebig wählbare, unendlich kleine Funktionen der Koordinaten. … Aus der Kovarianteneigenschaft der … |
+| 51 | `Eq13` | `eq13` (Proofs51.lean) | Statements51.lean | (13) with (14), p. 1114: "Da 𝔊* nur von den g^{μν} und g^{μν}\_σ abhängt, ist es mit Hilfe von (13) und (14) [(11) und (12)] möglich, Δ𝔊* zu berechnen. Man erhält so die … |
+| 51 | `Eq15` | `eq15` (Proofs51.lean) | Statements51.lean | (15), p. 1114, and the two claims before it: "Wir wissen, daß 𝔊/√−g eine Invariante ist bezüglich beliebiger Substitutionen, nicht aber 𝔊*/√−g. Wohl aber ist es leicht, … |
+| 51 | `EqFn1113` | `eqFn1113` (Proofs51b.lean) | Statements51b.lean | Footnote 2 of p. 1113, to "Damit ist auch 𝔊* und damit die linke Seite der Feldgleichung (7) vollkommen festgelegt": "Man erhält durch Ausführung der partiellen … |
+| 51 | `Eq16` | `eq16` (Proofs51b.lean) | Statements51b.lean | (16), p. 1115, "∫ ∂𝔊*/∂g^{μσ}\_α g^{μν} ∂²Δx_σ/∂x_ν∂x_α dτ = 0", for "die Δx_ν so, daß sie nur im Innern eines betrachteten Gebietes von null verschieden sind, in … |
+| 51 | `Eq17` | `eq17` (Proofs51b.lean) | Statements51b.lean | (17), p. 1115, "∂²/∂x_ν∂x_α (∂𝔊*/∂g^{μσ}\_α g^{μν}) ≡ 0": for every C³ field, at every point of U, for every σ (summed over ν, α and μ). |
+| 51 | `Eq18` | `eq18` (Proofs51b.lean) | Statements51b.lean | (18) with (19) and (20), p. 1115: "Die Feldgleichungen (7) der Gravitation formen wir zunächst durch gemischte Multiplikation mit g^{μσ} um. Man erhält dann (unter … |
+| 51 | `Eq21` | `eq21` (Proofs51b.lean) | Statements51b.lean | (21), p. 1115, "Durch Differenzieren von (18) nach x_ν und Summation über ν folgt mit Rücksicht auf (17) ∂/∂x_ν (𝔗^ν_σ + 𝔱^ν_σ) = 0" (21): for every C³ field with (7) on … |
+| 51 | `Eq1116` | `eq1116` (Proofs51b.lean) | Statements51b.lean | The display before (22), p. 1116: "Aus den Feldgleichungen (7) der Gravitation folgt durch Multiplizieren mit g^{μν}\_σ und Summieren über μ und ν mit Rücksicht auf (20) … |
+| 51 | `Eq22` | `eq22` (Proofs51b.lean) | Statements51b.lean | (22), p. 1116, "oder mit Rücksicht auf (19) und (21) ∂𝔗^ν_σ/∂x_ν − ½ g^{μν}\_σ 𝔗_μν = 0, (22) wobei 𝔗_μν die Größen g_νσ 𝔗^σ_μ bedeuten. Es sind dies 4 Gleichungen, … |
+| 51 | `Eq1918` | `eq1918` (Proofs51b.lean) | Statements51b.lean | The 1918 *Energiesatz*'s use of this paper. Its (2), p. 449, "𝔘^ν_σ = 𝔗^ν_σ + 𝔱^ν_σ = −(∂𝔥*/∂g^{μσ}\_α g^{μν}\_α + ∂𝔥*/∂g^{μσ} g^{μν})" ("gemäß der Formel (19 und 20 l. … |
+| 51 | `EqEulerLagrangeIntegral` | `eqEulerLagrangeIntegral` (Proofs51c.lean) | Statements51c.lean | (1), (1a), (4), (5), pp. 1111–1112: integral variational first-variation formula and fundamental lemma of the calculus of variations for any `C²` first-order Lagrangian … |
+| 51 | `EqHamiltonIntegralGstar` | `eqHamiltonIntegralGstar` (Proofs51c.lean) | Statements51c.lean | (1), (3), (4), (7), pp. 1111–1113: integral variational derivation of Einstein's gravitational field equations `(7)` (`E7 κ lam g μ ν x = m μ ν x`) from … |
+
+## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
+
+Namespace `Einstein1917.Kosmologie`, 32 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 48 | `Eq1` | `eq1` (Proofs48.lean) | Statements48.lean | p. 142, "Es ist wohlbekannt, daß die Poissonsche Differentialgleichung (1) … Es muß noch die Bedingung hinzutreten, daß im räumlich Unendlichen das Potential φ einem … |
+| 48 | `EqMass143` | `eqMass143` (Proofs48.lean) | Statements48.lean | p. 143, "In diesem Sinne ist also die Welt nach Newton endlich, wenn sie auch unendlich große Gesamtmasse besitzen kann": for 2 &lt; p &lt; 3 and K, c > 0, the density c … |
+| 48 | `EqBoltz143` | `eqBoltz143` (Proofs48.lean) | Statements48.lean | p. 143, "Wendet man das Boltzmannsche Verteilungsgesetz für Gasmoleküle auf die Sterne an … so folgt, daß das Newtonsche Sternsystem überhaupt nicht existieren könne. … |
+| 48 | `Eq3` | `eq3` (Proofs48.lean) | Statements48.lean | p. 144, "An die Stelle der Poissonschen Gleichung setzen wir (2) wobei λ eine universelle Konstante bedeutet. Ist ρ₀ die (gleichmäßige) Dichte einer Massenverteilung, so … |
+| 48 | `Eq4` | `eq4` (Proofs48.lean) | Statements48.lean | p. 145, "Nach der allgemeinen Relativitätstheorie ist der (negative) Impuls durch die drei ersten Komponenten, die Energie durch die letzte Komponente des mit √−g … |
+| 48 | `EqInert145` | `eqInert145` (Proofs48.lean) | Statements48.lean | pp. 145–146, "Aus den Ausdrücken des Impulses folgt, daß m A/√B die Rolle der trägen Masse spielt. Da m eine dem Massenpunkt unabhängig von seiner Lage eigentümliche … |
+| 48 | `Eq5b` | `eq5b` (Proofs48.lean) | Statements48.lean | p. 146, "Der kontravariante Energietensor T^μν der ponderabeln Materie ist nämlich gegeben durch (5) wobei ρ die natürlich gemessene Dichte der Materie bedeutet. Bei … |
+| 48 | `EqArray147` | `eqArray147` (Proofs48.lean) | Statements48.lean | p. 147, "a) Man fordert, wie beim Planetenproblem, daß im räumlich Unendlichen die g_μν sich bei passend gewähltem Bezugssystem den Werten [the array] nähern": (i) at … |
+| 49 | `Eq6` | `eq6` (Proofs49.lean) | Statements49.lean | p. 148, "Es gibt ein Koordinatensystem, relativ zu welchem die Materie als dauernd ruhend angesehen werden darf. Relativ zu diesem ist also der kontravariante … |
+| 49 | `EqMotion149` | `eqMotion149` (Proofs49.lean) | Statements49.lean | p. 149, "so folgt aus der Bewegungsgleichung des materiellen Punktes [the equation], daß ein materieller Punkt in einem statischen Gravitationsfelde nur dann in Ruhe … |
+| 49 | `Eq7` | `eq7` (Proofs49.lean) | Statements49.lean | (7), p. 149, "Da wir ferner Unabhängigkeit von der Zeitkoordinate x₄ für alle Größen voraussetzen, so können wir für die gesuchte Lösung verlangen, daß für alle x_ν g₄₄ … |
+| 49 | `Eq8` | `eq8` (Proofs49.lean) | Statements49.lean | (8), p. 149, "Wie stets bei statischen Problemen wird ferner g₁₄ = g₂₄ = g₃₄ = 0 zu setzen sein": the reversal of time x₄′ = −x₄ (leg 22's covariant law with J = diag(1, … |
+| 49 | `EqHyper149` | `eqHyper149` (Proofs49.lean) | Statements49.lean | (9), (10), p. 149, "In diesem Raume betrachten wir die Hyperfläche R² = ξ₁² + ξ₂² + ξ₃² + ξ₄², wobei R eine Konstante bedeutet", p. 150, "da sich vermöge (10) ξ₄ durch … |
+| 49 | `Eq11` | `eq11` (Proofs49.lean) | Statements49.lean | (11), p. 150, "Eliminiert man ξ₄ aus (9), so erhält man für das Linienelement des sphärischen Raumes den Ausdruck dσ² = γ_μν dξ_μ dξ_ν, γ_μν = δ_μν + ξ_μ ξ_ν/(R² − ρ²)" … |
+| 49 | `Eq12` | `eq12` (Proofs49.lean) | Statements49.lean | (12), p. 150, "Wir haben offenbar für die Potentiale g_μν, deren beide Indizes von 4 abweichen, zu setzen g_μν = −(δ_μν + x_μ x_ν/(R² − (x₁² + x₂² + x₃²)))", with (7) … |
+| 49 | `EqRods150` | `eqRods150` (Proofs49.lean) | Statements49.lean | p. 150, "welche Gleichung in Verbindung mit (7) und (8) das Verhalten von Maßstäben, Uhren und Lichtstrahlen in der betrachteten vierdimensionalen Welt vollständig … |
+| 49 | `EqCurv150` | `eqCurv150` (Proofs49.lean) | Statements49.lean | p. 149, "daß auch die Krümmung des gesuchten Meßraumes eine konstante sein muß" and "einen sphärischen Raum vom Krümmungsradius R": at every point of the ball x₁² + x₂² … |
+| 50 | `Eq13` | `eq13` (Proofs50.lean) | Statements50.lean | (13), p. 150, "Die von mir vorgeschlagenen Feldgleichungen der Gravitation lauten für ein beliebig gewähltes Koordinatensystem" and "Das Gleichungssystem (13) ist … |
+| 50 | `Eq13a` | `eq13a` (Proofs50.lean) | Statements50.lean | (13a), p. 151, "den mit einer vorläufig unbekannten universellen Konstante −λ multiplizierten Fundamentaltensor g_μν hinzufügen, ohne daß dadurch die allgemeine … |
+| 50 | `EqCons151` | `eqCons151` (Proofs50.lean) | Statements50.lean | p. 151, "Sie befriedigt auch Erhaltungssätze des Impulses und der Energie": (i) in the frame of (57) of the Grundlage (leg 34): where g is C³ and symmetric with √−g = 1 … |
+| 50 | `EqGleich151` | `eqGleich151` (Proofs50.lean) | Statements50.lean | p. 151, "Da alle Punkte unseres Kontinuums gleichwertig sind": the reflection `house p q` is linear, preserves the quadratic form of (9), sends p to q for any two points … |
+| 50 | `Eq151` | `eq151` (Proofs50.lean) | Statements50.lean | p. 151, "z. B. für einen der beiden Punkte mit den Koordinaten x₁ = x₂ = x₃ = x₄ = 0. Dann sind für die g_μν in (13a) die Werte", the array, "überall da einzusetzen, wo … |
+| 50 | `Eq14` | `eq14` (Proofs50.lean) | Statements50.lean | pp. 151–152, "daß sämtlichen Gleichungen (13a) Genüge geleistet ist, wenn die beiden Relationen erfüllt sind", the two rows and "oder" (14), with the array (6) and the … |
+| 50 | `Eq14Det` | `eq14Det` (Proofs50.lean) | Statements50.lean | p. 152, "Die neu eingeführte universelle Konstante λ bestimmt also sowohl die mittlere Verteilungsdichte ρ, welche im Gleichgewichte verharren kann, als auch den Radius … |
+| 50 | `EqVol152` | `eqVol152` (Proofs50.lean) | Statements50.lean | p. 152, "und dessen Volumen 2π²R³": for R > 0, (i) √(det γ) = R/√(R² − ρ²) on the ball and (ii) the integral of √(det γ) over the ball ρ² &lt; R², doubled for the two … |
+| 50 | `Eq15` | `eq15` (Proofs50.lean) | Statements50.lean | (15), p. 152, "Die Gesamtmasse M der Welt ist nach unserer Auffassung endlich, und zwar gleich": for ϰ, ρ, R > 0 and (14): (i) the first two members after M agree, ρ · … |
+| 50 | `EqEnd152` | `eqEnd152` (Proofs50.lean) | Statements50.lean | p. 152, "Jedenfalls ist diese Auffassung logisch widerspruchsfrei" and "daß eine positive Krümmung des Raumes durch die in demselben befindliche Materie auch dann … |
+| 59 | `EqShells143` | `eqShells143` (Proofs59.lean) | Statements59.lean | pp. 142–143, "Dann folgt aus der Poissonschen Gleichung, daß die mittlere Dichte ρ rascher als 1/r² mit wachsender Entfernung r vom Mittelpunkt zu null herabsinken muß, … |
+| 59 | `EqShells143Mean` | `eqShells143Mean` (Proofs59b.lean) | Statements59b.lean | pp. 142–143, "daß die mittlere Dichte ρ rascher als 1/r² … zu null herabsinken muß, damit φ im Unendlichen einem Limes zustrebe", read as "a finite limit of φ requires ρ … |
+| 59 | `EqStars143` | `eqStars143` (Proofs59c.lean) | Statements59c.lean | pp. 142–143 and footnote 1 of p. 143: an explicit discrete system of point stars of equal mass `m > 0` refuting the unqualified implication "finite potential limit at … |
+| 59 | `EqEllipticQuotient149` | `eqEllipticQuotient149` (Proofs59d.lean) | Statements59d.lean | Deviation S5, p. 149 ("ein sphärischer Raum"): for every `R > 0`, the elliptic quotient `RP3 R = S3 R / {±1}` is a compact space covered 2-to-1 locally homeomorphically … |
+| 59 | `EqEllipticVolume152` | `eqEllipticVolume152` (Proofs59d.lean) | Statements59d.lean | Deviation S5 & eq. (15), pp. 149–152: for every `R > 0`, (i) at every point of `openBall3 R`, `det (Matrix.of (gam11 R ξ)) = R² / (R² − ρ²)` so … |
+
 ## Über Gravitationswellen (Sitzungsberichte 1918)
 
 Namespace `Einstein1918.Gravitationswellen`, 52 statements.
@@ -530,82 +689,30 @@ Namespace `Einstein1918.Gravitationswellen`, 52 statements.
 | 44 | `Eq37` | `eq37` (Proofs44.lean) | Statements44.lean | p. 167, "Hr. Levi-Civita (und vor ihm mit weniger Nachdruck schon H. A. Lorentz) hat eine von (35) abweichende Formulierung der Erhaltungssätze vorgeschlagen. … … |
 | 44 | `EqNichts167` | `eqNichts167` (Proofs44.lean) | Statements44.lean | p. 167, "Die Gleichungen (37) schließen es beispielsweise (im Gegensatz zu den Gleichungen (35)) nicht aus, daß ein materielles System sich vollständig in das Nichts … |
 
-## Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)
+## Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)
 
-Namespace `Einstein1916.Naeherung`, 33 statements.
-
-| Leg | Statement | Theorem | File | Docstring (start) |
-|---|---|---|---|---|
-| 45 | `Eq1` | `eq1` (Proofs45.lean) | Statements45.lean | p. 688, (1), "Unter »erster Näherung« ist dabei verstanden, daß die durch die Gleichung g_μν = −δ_μν + γ_μν definierten Größen γ_μν, welche linearen orthogonalen … |
-| 45 | `EqField689` | `eqField689` (Proofs45.lean) | Statements45.lean | p. 689, (1) and (2), "Die Feldgleichungen lauten in ihrer kovarianten Form … Dabei bedeuten die geschweiften Klammern die bekannten Christoffelschen Symbole, T_μν den … |
-| 45 | `Eq3` | `eq3` (Proofs45.lean) | Statements45.lean | p. 689, (3), (4), the substituted row and (5), "Die Gleichungen (2) lassen sich durch den Ansatz (3) lösen, wobei die γ′\_μν der zusätzlichen Bedingung (4) genügen. Durch … |
-| 45 | `Eq6` | `eq6` (Proofs45.lean) | Statements45.lean | pp. 689–690, the first row of p. 690 and (6), "Mit Rücksicht hierauf erhält man an Stelle von (2) [the first row] oder (6)": for γ′ with each component C² at y and ψ of … |
-| 45 | `Eq7` | `eq7` (Proofs45.lean) | Statements45.lean | p. 690, (7), "Es ist hierzu zu bemerken, daß Gleichung (6) mit der Gleichung (4) im Einklang ist. … Führt man an (6) die Operation Σ_ν ∂/∂x_ν aus, so verschwindet nicht … |
-| 45 | `Eq8` | `eq8` (Proofs45.lean) | Statements45.lean | p. 690, (8) and (8a), "Wir merken an, daß wegen (3) und (5) die Gleichungen (8) (8a) bestehen": for every γ′, (i) γ of (3) with ψ of (5), ψ = −½ Σ_α γ′\_αα, is γ_μν = … |
-| 45 | `Eq9` | `eq9` (Proofs45.lean) | Statements45.lean | p. 690, (9), "Da sich die γ′\_μν nach Art der retardierten Potentiale berechnen lassen, so ist damit unsere Aufgabe gelöst. Es ist γ′\_νμ = −ϰ/2π ∫ T_μν(x₀, y₀, z₀, t − … |
-| 45 | `EqEnergy690` | `eqEnergy690` (Proofs45.lean) | Statements45.lean | pp. 690–691, the bracket and the −4ϰ row, "Für das Folgende bedürfen wir ferner der Energiekomponenten des Gravitationsfeldes. Wir erhalten sie am einfachsten direkt aus … |
-| 45 | `Eq10` | `eq10` (Proofs45.lean) | Statements45.lean | p. 691, (10) and (11), "Der Erhaltungssatz lautet also (10), wobei (11) die Energiekomponenten des Gravitationsfeldes sind", with "Diese Klammergröße drückt bis auf den … |
-| 45 | `Eq7a` | `eq7a` (Proofs45.lean) | Statements45.lean | p. 691, the momentum-energy law and (7a), "Der Impuls-Energie-Satz der Materie lautet ohne Vernachlässigungen Σ_σ ∂(√−g T_μ^σ)/∂x_σ + ½ Σ_ϱσ ∂g^ϱσ/∂x_μ √−g T_ϱσ = 0. Mit … |
-| 45 | `Eq12` | `eq12` (Proofs45.lean) | Statements45.lean | p. 691, (12), "Der Energietensor der Materie ist bei Vernachlässigung der Flächenkräfte durch (12) gegeben, mit Rücksicht darauf, daß in erster Näherung der kovariante … |
-| 45 | `Eq13` | `eq13` (Proofs45.lean) | Statements45.lean | p. 691, (13), "Als einfachstes Anwendungsbeispiel berechnen wir das Gravitationsfeld eines im Koordinatenursprung ruhenden Massenpunktes von der Masse M. … Es ergibt … |
-| 45 | `Eq14` | `eq14` (Proofs45.lean) | Statements45.lean | p. 692, (14), "Hieraus erhält man mit Hilfe von (8) und (1) für die g_μν die Werte (14). Diese Werte … wurden mir durch Hrn. de Sitter brieflich mitgeteilt": for γ′ with … |
-| 46 | `Eq15` | `eq15` (Proofs46.lean) | Statements46.lean | p. 692, (15), "Ebene, nach der positiven x-Achse fortschreitende Gravitationswellen sind daher durch den Ansatz zu finden γ′\_μν = α_μν f(x₁ + ix₄) = α_μν f(x − t). Dabei … |
-| 46 | `Eq16` | `eq16` (Proofs46.lean) | Statements46.lean | p. 692, (16), "Die Gleichungen (4) liefern zwischen den α_μν die Beziehungen α₁₁ + iα₁₄ = 0, α₁₂ + iα₂₄ = 0, α₁₃ + iα₃₄ = 0, α₁₄ + iα₄₄ = 0": (i) for symmetric α and f … |
-| 46 | `EqSix692` | `eqSix692` (Proofs46.lean) | Statements46.lean | p. 692, "Von den 10 Konstanten α_μν sind daher nur 6 frei wählbar": (i) a symmetric α is given freely by its ten entries α_μν with μ ≤ ν: for any numbers a_μν there is … |
-| 46 | `Eq17` | `eq17` (Proofs46.lean) | Statements46.lean | p. 692, (17), "Wir können die allgemeinste Welle der betrachteten Art daher aus Wellen von folgenden 6 Typen superponieren: a) α₁₁ + iα₁₄ = 0, α₁₄ + iα₄₄ = 0; b) α₁₂ + … |
-| 46 | `EqTypes693` | `eqTypes693` (Proofs46.lean) | Statements46.lean | p. 693, "Den Symmetrieeigenschaften nach entspricht Typ a einer Longitudinalwelle, die Typen b und c Transversalwellen, während die Typen d, e, f einem neuartigen … |
-| 46 | `EqCurrent693` | `eqCurrent693` (Proofs46.lean) | Statements46.lean | p. 693, "Uns interessiert in erster Linie die von diesen Wellen transportierte Energie, welche durch den Energiestrom 𝔣_x = (1/i) t₄₁ gemessen wird. Es ergibt sich aus … |
-| 46 | `EqRows693` | `eqRows693` (Proofs46.lean) | Statements46.lean | p. 693, the rows a)–f), "a) (1/i) t₄₁ = f′²/4ϰ (α₁₁² + α₁₄² + α₄₁² + α₄₄²) = 0, b) (1/i) t₄₁ = f′²/4ϰ (α₁₂² + α₂₄²) = 0, c) (1/i) t₄₁ = f′²/4ϰ (α₁₃² + α₃₄²) = 0, d) … |
-| 46 | `Eq18` | `eq18` (Proofs46.lean) | Statements46.lean | p. 693, (18), "Es ergibt sich also, daß nur die Wellen des letzten Typs Energie transportieren, und zwar ist der Energietransport einer beliebigen ebenen Welle gegeben … |
-| 46 | `EqErr693` | `eqErr693` (Proofs46.lean) | Statements46.lean | (18) against t_μσ of (9) of 1918, the energy components with the error of 1916 corrected (leg 40), for f differentiable at x₁ − t: (i) for ϰ ≠ 0 and α symmetric with … |
-| 47 | `EqPlane694` | `eqPlane694` (Proofs47.lean) | Statements47.lean | p. 694, "Die Betrachtungen des § 2 zeigen, daß eine solche Strahlung im Aufpunkt nur den Komponenten γ′₂₂, γ′₂₃, γ′₃₃ geliefert werden kann. Diese allein haben wir also … |
-| 47 | `Eq19` | `eq19` (Proofs47.lean) | Statements47.lean | p. 694, "Aus (9) ergibt sich γ′₂₂ = −ϰ/2π ∫ T₂₂(x₀, y₀, z₀, t − r)/r dV₀. Ist das System wenig ausgedehnt und sind seine Energiekomponenten nicht allzu rasch … |
-| 47 | `EqRows694` | `eqRows694` (Proofs47.lean) | Statements47.lean | p. 694, "Dieser Ausdruck läßt sich vermittels (7) durch einen für die Berechnung bei materiellen Systemen bequemeren ersetzen. Aus ∂T₂₁/∂x₁ + ∂T₂₂/∂x₂ + ∂T₂₃/∂x₃ + … |
-| 47 | `Eq23` | `eq23` (Proofs47.lean) | Statements47.lean | p. 695, continuing the sentence of p. 694 that ends with the last row of `EqRows694`, "oder, indem man reelle Koordinaten einführt, und indem man sich die Näherung … |
-| 47 | `EqInt695` | `eqInt695` (Proofs47.lean) | Statements47.lean | p. 695, "Dann ergibt sich für die Intensität 𝔣_x der Energiestrahlung aus (18) 𝔣_x = ϰ/64π²R² [(∂³J₂₂/∂t³)² + 2(∂³J₂₃/∂t³)² + (∂³J₃₃/∂t³)²]. (20)": for ρ C³ and 0 … |
-| 47 | `EqMean695` | `eqMean695` (Proofs47.lean) | Statements47.lean | p. 695, "Hieraus ergibt sich weiter, daß die mittlere Energiestrahlung nach allen Richtungen gegeben ist durch ϰ/64π²R² · ⅔ Σ_αβ (∂³J_αβ/∂t³)², wobei über alle 9 … |
-| 47 | `EqTotal695` | `eqTotal695` (Proofs47.lean) | Statements47.lean | p. 695, "Man erhält aus ihm also die Ausstrahlung A des Systems pro Zeiteinheit durch Multiplikation mit 4πR²: A = ϰ/24π Σ_αβ (∂³J_αβ/∂t³)². (21)": for R ≠ 0 and K for … |
-| 47 | `EqUnits695` | `eqUnits695` (Proofs47.lean) | Statements47.lean | p. 695, "Würde man die Zeit in Sekunden, die Energie in Erg messen, so würde zu diesem Ausdruck der Zahlenfaktor 1/c⁴ hinzutreten. Berücksichtigt man außerdem, daß ϰ = … |
-| 47 | `EqField696` | `eqField696` (Proofs47.lean) | Statements47.lean | p. 696, the Nachtrag, "Wählt man das Koordinatensystem in gewohnter Weise von vornherein so, daß √g = 1 ist, so erhält man statt (2) als Feldgleichungen bei Abwesenheit … |
-| 47 | `EqTen696` | `eqTen696` (Proofs47.lean) | Statements47.lean | p. 696, "aus denen hervorgeht, daß nur α₂₂, α₃₃ und α₂₃ von null verschieden sein können (wobei α₂₂ + α₃₃ = 0). Bei dieser Wahl des Bezugssystems existieren also nur … |
-| 47 | `EqGauge696` | `eqGauge696` (Proofs47.lean) | Statements47.lean | p. 696, "Das seltsame Ergebnis, daß Gravitationswellen existieren sollen, welche keine Energie transportieren (Typen a, b, c), klärt sich in einfacher Weise auf. Es … |
-
-## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
-
-Namespace `Einstein1917.Kosmologie`, 30 statements.
+Namespace `Einstein1918.Prinzipielles`, 7 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 48 | `Eq1` | `eq1` (Proofs48.lean) | Statements48.lean | p. 142, "Es ist wohlbekannt, daß die Poissonsche Differentialgleichung (1) … Es muß noch die Bedingung hinzutreten, daß im räumlich Unendlichen das Potential φ einem … |
-| 48 | `EqMass143` | `eqMass143` (Proofs48.lean) | Statements48.lean | p. 143, "In diesem Sinne ist also die Welt nach Newton endlich, wenn sie auch unendlich große Gesamtmasse besitzen kann": for 2 &lt; p &lt; 3 and K, c > 0, the density c … |
-| 48 | `EqBoltz143` | `eqBoltz143` (Proofs48.lean) | Statements48.lean | p. 143, "Wendet man das Boltzmannsche Verteilungsgesetz für Gasmoleküle auf die Sterne an … so folgt, daß das Newtonsche Sternsystem überhaupt nicht existieren könne. … |
-| 48 | `Eq3` | `eq3` (Proofs48.lean) | Statements48.lean | p. 144, "An die Stelle der Poissonschen Gleichung setzen wir (2) wobei λ eine universelle Konstante bedeutet. Ist ρ₀ die (gleichmäßige) Dichte einer Massenverteilung, so … |
-| 48 | `Eq4` | `eq4` (Proofs48.lean) | Statements48.lean | p. 145, "Nach der allgemeinen Relativitätstheorie ist der (negative) Impuls durch die drei ersten Komponenten, die Energie durch die letzte Komponente des mit √−g … |
-| 48 | `EqInert145` | `eqInert145` (Proofs48.lean) | Statements48.lean | pp. 145–146, "Aus den Ausdrücken des Impulses folgt, daß m A/√B die Rolle der trägen Masse spielt. Da m eine dem Massenpunkt unabhängig von seiner Lage eigentümliche … |
-| 48 | `Eq5b` | `eq5b` (Proofs48.lean) | Statements48.lean | p. 146, "Der kontravariante Energietensor T^μν der ponderabeln Materie ist nämlich gegeben durch (5) wobei ρ die natürlich gemessene Dichte der Materie bedeutet. Bei … |
-| 48 | `EqArray147` | `eqArray147` (Proofs48.lean) | Statements48.lean | p. 147, "a) Man fordert, wie beim Planetenproblem, daß im räumlich Unendlichen die g_μν sich bei passend gewähltem Bezugssystem den Werten [the array] nähern": (i) at … |
-| 49 | `Eq6` | `eq6` (Proofs49.lean) | Statements49.lean | p. 148, "Es gibt ein Koordinatensystem, relativ zu welchem die Materie als dauernd ruhend angesehen werden darf. Relativ zu diesem ist also der kontravariante … |
-| 49 | `EqMotion149` | `eqMotion149` (Proofs49.lean) | Statements49.lean | p. 149, "so folgt aus der Bewegungsgleichung des materiellen Punktes [the equation], daß ein materieller Punkt in einem statischen Gravitationsfelde nur dann in Ruhe … |
-| 49 | `Eq7` | `eq7` (Proofs49.lean) | Statements49.lean | (7), p. 149, "Da wir ferner Unabhängigkeit von der Zeitkoordinate x₄ für alle Größen voraussetzen, so können wir für die gesuchte Lösung verlangen, daß für alle x_ν g₄₄ … |
-| 49 | `Eq8` | `eq8` (Proofs49.lean) | Statements49.lean | (8), p. 149, "Wie stets bei statischen Problemen wird ferner g₁₄ = g₂₄ = g₃₄ = 0 zu setzen sein": the reversal of time x₄′ = −x₄ (leg 22's covariant law with J = diag(1, … |
-| 49 | `EqHyper149` | `eqHyper149` (Proofs49.lean) | Statements49.lean | (9), (10), p. 149, "In diesem Raume betrachten wir die Hyperfläche R² = ξ₁² + ξ₂² + ξ₃² + ξ₄², wobei R eine Konstante bedeutet", p. 150, "da sich vermöge (10) ξ₄ durch … |
-| 49 | `Eq11` | `eq11` (Proofs49.lean) | Statements49.lean | (11), p. 150, "Eliminiert man ξ₄ aus (9), so erhält man für das Linienelement des sphärischen Raumes den Ausdruck dσ² = γ_μν dξ_μ dξ_ν, γ_μν = δ_μν + ξ_μ ξ_ν/(R² − ρ²)" … |
-| 49 | `Eq12` | `eq12` (Proofs49.lean) | Statements49.lean | (12), p. 150, "Wir haben offenbar für die Potentiale g_μν, deren beide Indizes von 4 abweichen, zu setzen g_μν = −(δ_μν + x_μ x_ν/(R² − (x₁² + x₂² + x₃²)))", with (7) … |
-| 49 | `EqRods150` | `eqRods150` (Proofs49.lean) | Statements49.lean | p. 150, "welche Gleichung in Verbindung mit (7) und (8) das Verhalten von Maßstäben, Uhren und Lichtstrahlen in der betrachteten vierdimensionalen Welt vollständig … |
-| 49 | `EqCurv150` | `eqCurv150` (Proofs49.lean) | Statements49.lean | p. 149, "daß auch die Krümmung des gesuchten Meßraumes eine konstante sein muß" and "einen sphärischen Raum vom Krümmungsradius R": at every point of the ball x₁² + x₂² … |
-| 50 | `Eq13` | `eq13` (Proofs50.lean) | Statements50.lean | (13), p. 150, "Die von mir vorgeschlagenen Feldgleichungen der Gravitation lauten für ein beliebig gewähltes Koordinatensystem" and "Das Gleichungssystem (13) ist … |
-| 50 | `Eq13a` | `eq13a` (Proofs50.lean) | Statements50.lean | (13a), p. 151, "den mit einer vorläufig unbekannten universellen Konstante −λ multiplizierten Fundamentaltensor g_μν hinzufügen, ohne daß dadurch die allgemeine … |
-| 50 | `EqCons151` | `eqCons151` (Proofs50.lean) | Statements50.lean | p. 151, "Sie befriedigt auch Erhaltungssätze des Impulses und der Energie": (i) in the frame of (57) of the Grundlage (leg 34): where g is C³ and symmetric with √−g = 1 … |
-| 50 | `EqGleich151` | `eqGleich151` (Proofs50.lean) | Statements50.lean | p. 151, "Da alle Punkte unseres Kontinuums gleichwertig sind": the reflection `house p q` is linear, preserves the quadratic form of (9), sends p to q for any two points … |
-| 50 | `Eq151` | `eq151` (Proofs50.lean) | Statements50.lean | p. 151, "z. B. für einen der beiden Punkte mit den Koordinaten x₁ = x₂ = x₃ = x₄ = 0. Dann sind für die g_μν in (13a) die Werte", the array, "überall da einzusetzen, wo … |
-| 50 | `Eq14` | `eq14` (Proofs50.lean) | Statements50.lean | pp. 151–152, "daß sämtlichen Gleichungen (13a) Genüge geleistet ist, wenn die beiden Relationen erfüllt sind", the two rows and "oder" (14), with the array (6) and the … |
-| 50 | `Eq14Det` | `eq14Det` (Proofs50.lean) | Statements50.lean | p. 152, "Die neu eingeführte universelle Konstante λ bestimmt also sowohl die mittlere Verteilungsdichte ρ, welche im Gleichgewichte verharren kann, als auch den Radius … |
-| 50 | `EqVol152` | `eqVol152` (Proofs50.lean) | Statements50.lean | p. 152, "und dessen Volumen 2π²R³": for R > 0, (i) √(det γ) = R/√(R² − ρ²) on the ball and (ii) the integral of √(det γ) over the ball ρ² &lt; R², doubled for the two … |
-| 50 | `Eq15` | `eq15` (Proofs50.lean) | Statements50.lean | (15), p. 152, "Die Gesamtmasse M der Welt ist nach unserer Auffassung endlich, und zwar gleich": for ϰ, ρ, R > 0 and (14): (i) the first two members after M agree, ρ · … |
-| 50 | `EqEnd152` | `eqEnd152` (Proofs50.lean) | Statements50.lean | p. 152, "Jedenfalls ist diese Auffassung logisch widerspruchsfrei" and "daß eine positive Krümmung des Raumes durch die in demselben befindliche Materie auch dann … |
-| 59 | `EqShells143` | `eqShells143` (Proofs59.lean) | Statements59.lean | pp. 142–143, "Dann folgt aus der Poissonschen Gleichung, daß die mittlere Dichte ρ rascher als 1/r² mit wachsender Entfernung r vom Mittelpunkt zu null herabsinken muß, … |
-| 59 | `EqShells143Mean` | `eqShells143Mean` (Proofs59b.lean) | Statements59b.lean | pp. 142–143, "daß die mittlere Dichte ρ rascher als 1/r² … zu null herabsinken muß, damit φ im Unendlichen einem Limes zustrebe", read as "a finite limit of φ requires ρ … |
-| 59 | `EqStars143` | `eqStars143` (Proofs59c.lean) | Statements59c.lean | pp. 142–143 and footnote 1 of p. 143: an explicit discrete system of point stars of equal mass `m > 0` refuting the unqualified implication "finite potential limit at … |
+| 57 | `Eq1Const` | `eq1Const` (Proofs57.lean) | Statements57.lean | p. 243, "Diese Feldgleichungen erfüllen aber das Postulat c) nicht; denn sie lassen die Lösung zu g_μν = konst. (für alle μ und ν), T_μν = 0 (für alle μ und ν)": (i) for … |
+| 57 | `Eq2Const` | `eq2Const` (Proofs57.lean) | Statements57.lean | p. 243, "Das Postulat c) wird aber … erfüllt durch die aus (1) durch Hinzufügung des „λ-Gliedes“ gebildeten Feldgleichungen (2)", as far as the constant solution goes: … |
+| 57 | `EqNov243` | `eqNov243` (Proofs57.lean) | Statements57.lean | p. 243, "Als allgemein kovariante Feldgleichungen der Gravitation hatte ich zunächst vorgeschlagen (1)": (1), with the abbreviation, is (2a) of 25 November 1915 (CPAE 6, … |
+| 57 | `EqFn243` | `eqFn243` (Proofs57.lean) | Statements57.lean | Footnote 1) of p. 243, "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie. Berl. Ber. 1917, S. 142": (2) is (13a) of p. 151 of that paper, and (1) its … |
+| 57 | `EqVac243` | `eqVac243` (Proofs57.lean) | Statements57.lean | p. 243, "Ein singularitätenfreies Raum-Zeit-Kontinuum mit überall verschwindendem Energietensor der Materie scheint es nach (2) nicht zu geben", refuted: for R > 0, c > … |
+| 57 | `EqStatic243` | `eqStatic243` (Proofs57.lean) | Statements57.lean | p. 243, "Die einfachste nach (2) denkbare Lösung ist eine statische, in den räumlichen Koordinaten sphärische bzw. elliptische Welt mit gleichmäßig verteilter, ruhender … |
+| 57 | `EqMuss244` | `eqMuss244` (Proofs57.lean) | Statements57.lean | pp. 243–244, "Aber es ist sehr wohl möglich, daß die mittlere, („natürlich gemessene“) räumliche Dichte der Materie, genommen für Räume, die sehr viele Fixsterne … |
+
+## Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (Sitzungsberichte 1918)
+
+Namespace `Einstein1918.DeSitter`, 4 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 56 | `Eq2` | `eq2` (Proofs56.lean) | Statements56.lean | (1) and (2), p. 270, "Die De Sittersche Lösung der Feldgleichungen G_μν − λg_μν = −ϰT_μν + ½ g_μν ϰT (1) lautet T_μν = 0 (für alle Indices), ds² = …" (2), and p. 272, … |
+| 56 | `EqDet271` | `eqDet271` (Proofs56.lean) | Statements56.lean | p. 271, "Für die De Sittersche Lösung ist nun nach (2) g = −R⁴ sin⁴(r/R) sin²ψ cos²(r/R). g verschwindet also zunächst für r = 0 und für ψ = 0", "g verschwindet aber … |
+| 56 | `EqScheinbar` | `eqScheinbar` (Proofs56.lean) | Statements56.lean | p. 271, "g verschwindet also zunächst für r = 0 und für ψ = 0. Dieses Verhalten bedeutet aber eine nur scheinbare Verletzung der Stetigkeitsbedingung, wie durch passende … |
+| 56 | `EqEcht` | `eqEcht` (Proofs56.lean) | Statements56.lean | p. 271, "g verschwindet aber auch für r = πR/2, und zwar scheint es sich hier um eine Unstetigkeit zu handeln, die durch keine Koordinatenwahl beseitigt werden kann" and … |
 
 ## Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)
 
@@ -650,72 +757,6 @@ Namespace `Einstein1918.Energiesatz`, 36 statements.
 | 55 | `Eq6` | `eq6` (Proofs55.lean) | Statements55.lean | (6), p. 451, "J_σ = E₀ dx_σ/ds, wobei E₀ die »Ruheenergie«, dx_σ/ds die Geschwindigkeit (Vierervektor) des Systems (als Ganzes) bezeichnet. E₀ ist gleich der Komponente … |
 | 55 | `EqE0` | `eqE0` (Proofs55.lean) | Statements55.lean | (25), p. 458, its last member "= J₄ = E₀", for "ein beliebiges physikalisches System, welches, als Ganzes betrachtet, relativ zum Koordinatensystem in Ruhe sei", with p. … |
 
-## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
-
-Namespace `Einstein1916.Hamilton`, 12 statements.
-
-| Leg | Statement | Theorem | File | Docstring (start) |
-|---|---|---|---|---|
-| 51 | `Eq2` | `eq2` (Proofs51.lean) | Statements51.lean | (2) and (3), p. 1112: "Wir wollen nun annehmen, daß 𝔥 in den g^{μν}\_στ linear sei, und zwar derart, daß die Koeffizienten der q^{μν}\_στ [q for g, as printed] nur von den … |
-| 51 | `Eq11_12` | `eq11_12` (Proofs51.lean) | Statements51.lean | (11) and (12), p. 1114: "x′\_ν = x_ν + Δx_ν; (10) die Δx_ν sind beliebig wählbare, unendlich kleine Funktionen der Koordinaten. … Aus der Kovarianteneigenschaft der … |
-| 51 | `Eq13` | `eq13` (Proofs51.lean) | Statements51.lean | (13) with (14), p. 1114: "Da 𝔊* nur von den g^{μν} und g^{μν}\_σ abhängt, ist es mit Hilfe von (13) und (14) [(11) und (12)] möglich, Δ𝔊* zu berechnen. Man erhält so die … |
-| 51 | `Eq15` | `eq15` (Proofs51.lean) | Statements51.lean | (15), p. 1114, and the two claims before it: "Wir wissen, daß 𝔊/√−g eine Invariante ist bezüglich beliebiger Substitutionen, nicht aber 𝔊*/√−g. Wohl aber ist es leicht, … |
-| 51 | `EqFn1113` | `eqFn1113` (Proofs51b.lean) | Statements51b.lean | Footnote 2 of p. 1113, to "Damit ist auch 𝔊* und damit die linke Seite der Feldgleichung (7) vollkommen festgelegt": "Man erhält durch Ausführung der partiellen … |
-| 51 | `Eq16` | `eq16` (Proofs51b.lean) | Statements51b.lean | (16), p. 1115, "∫ ∂𝔊*/∂g^{μσ}\_α g^{μν} ∂²Δx_σ/∂x_ν∂x_α dτ = 0", for "die Δx_ν so, daß sie nur im Innern eines betrachteten Gebietes von null verschieden sind, in … |
-| 51 | `Eq17` | `eq17` (Proofs51b.lean) | Statements51b.lean | (17), p. 1115, "∂²/∂x_ν∂x_α (∂𝔊*/∂g^{μσ}\_α g^{μν}) ≡ 0": for every C³ field, at every point of U, for every σ (summed over ν, α and μ). |
-| 51 | `Eq18` | `eq18` (Proofs51b.lean) | Statements51b.lean | (18) with (19) and (20), p. 1115: "Die Feldgleichungen (7) der Gravitation formen wir zunächst durch gemischte Multiplikation mit g^{μσ} um. Man erhält dann (unter … |
-| 51 | `Eq21` | `eq21` (Proofs51b.lean) | Statements51b.lean | (21), p. 1115, "Durch Differenzieren von (18) nach x_ν und Summation über ν folgt mit Rücksicht auf (17) ∂/∂x_ν (𝔗^ν_σ + 𝔱^ν_σ) = 0" (21): for every C³ field with (7) on … |
-| 51 | `Eq1116` | `eq1116` (Proofs51b.lean) | Statements51b.lean | The display before (22), p. 1116: "Aus den Feldgleichungen (7) der Gravitation folgt durch Multiplizieren mit g^{μν}\_σ und Summieren über μ und ν mit Rücksicht auf (20) … |
-| 51 | `Eq22` | `eq22` (Proofs51b.lean) | Statements51b.lean | (22), p. 1116, "oder mit Rücksicht auf (19) und (21) ∂𝔗^ν_σ/∂x_ν − ½ g^{μν}\_σ 𝔗_μν = 0, (22) wobei 𝔗_μν die Größen g_νσ 𝔗^σ_μ bedeuten. Es sind dies 4 Gleichungen, … |
-| 51 | `Eq1918` | `eq1918` (Proofs51b.lean) | Statements51b.lean | The 1918 *Energiesatz*'s use of this paper. Its (2), p. 449, "𝔘^ν_σ = 𝔗^ν_σ + 𝔱^ν_σ = −(∂𝔥*/∂g^{μσ}\_α g^{μν}\_α + ∂𝔥*/∂g^{μσ} g^{μν})" ("gemäß der Formel (19 und 20 l. … |
-
-## Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (Sitzungsberichte 1918)
-
-Namespace `Einstein1918.DeSitter`, 4 statements.
-
-| Leg | Statement | Theorem | File | Docstring (start) |
-|---|---|---|---|---|
-| 56 | `Eq2` | `eq2` (Proofs56.lean) | Statements56.lean | (1) and (2), p. 270, "Die De Sittersche Lösung der Feldgleichungen G_μν − λg_μν = −ϰT_μν + ½ g_μν ϰT (1) lautet T_μν = 0 (für alle Indices), ds² = …" (2), and p. 272, … |
-| 56 | `EqDet271` | `eqDet271` (Proofs56.lean) | Statements56.lean | p. 271, "Für die De Sittersche Lösung ist nun nach (2) g = −R⁴ sin⁴(r/R) sin²ψ cos²(r/R). g verschwindet also zunächst für r = 0 und für ψ = 0", "g verschwindet aber … |
-| 56 | `EqScheinbar` | `eqScheinbar` (Proofs56.lean) | Statements56.lean | p. 271, "g verschwindet also zunächst für r = 0 und für ψ = 0. Dieses Verhalten bedeutet aber eine nur scheinbare Verletzung der Stetigkeitsbedingung, wie durch passende … |
-| 56 | `EqEcht` | `eqEcht` (Proofs56.lean) | Statements56.lean | p. 271, "g verschwindet aber auch für r = πR/2, und zwar scheint es sich hier um eine Unstetigkeit zu handeln, die durch keine Koordinatenwahl beseitigt werden kann" and … |
-
-## Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)
-
-Namespace `Einstein1918.Prinzipielles`, 7 statements.
-
-| Leg | Statement | Theorem | File | Docstring (start) |
-|---|---|---|---|---|
-| 57 | `Eq1Const` | `eq1Const` (Proofs57.lean) | Statements57.lean | p. 243, "Diese Feldgleichungen erfüllen aber das Postulat c) nicht; denn sie lassen die Lösung zu g_μν = konst. (für alle μ und ν), T_μν = 0 (für alle μ und ν)": (i) for … |
-| 57 | `Eq2Const` | `eq2Const` (Proofs57.lean) | Statements57.lean | p. 243, "Das Postulat c) wird aber … erfüllt durch die aus (1) durch Hinzufügung des „λ-Gliedes“ gebildeten Feldgleichungen (2)", as far as the constant solution goes: … |
-| 57 | `EqNov243` | `eqNov243` (Proofs57.lean) | Statements57.lean | p. 243, "Als allgemein kovariante Feldgleichungen der Gravitation hatte ich zunächst vorgeschlagen (1)": (1), with the abbreviation, is (2a) of 25 November 1915 (CPAE 6, … |
-| 57 | `EqFn243` | `eqFn243` (Proofs57.lean) | Statements57.lean | Footnote 1) of p. 243, "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie. Berl. Ber. 1917, S. 142": (2) is (13a) of p. 151 of that paper, and (1) its … |
-| 57 | `EqVac243` | `eqVac243` (Proofs57.lean) | Statements57.lean | p. 243, "Ein singularitätenfreies Raum-Zeit-Kontinuum mit überall verschwindendem Energietensor der Materie scheint es nach (2) nicht zu geben", refuted: for R > 0, c > … |
-| 57 | `EqStatic243` | `eqStatic243` (Proofs57.lean) | Statements57.lean | p. 243, "Die einfachste nach (2) denkbare Lösung ist eine statische, in den räumlichen Koordinaten sphärische bzw. elliptische Welt mit gleichmäßig verteilter, ruhender … |
-| 57 | `EqMuss244` | `eqMuss244` (Proofs57.lean) | Statements57.lean | pp. 243–244, "Aber es ist sehr wohl möglich, daß die mittlere, („natürlich gemessene“) räumliche Dichte der Materie, genommen für Räume, die sehr viele Fixsterne … |
-
-## Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)
-
-Namespace `Einstein1911.Schwerkraft`, 15 statements.
-
-| Leg | Statement | Theorem | File | Docstring (start) |
-|---|---|---|---|---|
-| 58 | `Eq899` | `eq899` (Proofs58a.lean) | Statements58.lean | p. 899, "d²x_ν/dt² = 0, d²y_ν/dt² = 0, d²z_ν/dt² = −γ", "Dies folgt für das beschleunigte System K′ direkt aus dem" Galilean principle: let the origin of K′ have the z … |
-| 58 | `Eq901` | `eq901` (Proofs58a.lean) | Statements58.lean | p. 901, "Die Strahlung wird in S₁ ankommen, wenn die Zeit h/c verstrichen ist (in erster Annäherung). In diesem Momente besitzt aber S₁ in bezug auf K₀ die … |
-| 58 | `Eq902First` | `eq902First` (Proofs58a.lean) | Statements58.lean | pp. 902 and 903, "in erster Annäherung": for c > 0 the factor `entgegen c v` is 1 at v = 0 and has the derivative 1/c there, so its first-order form is … |
-| 58 | `Eq902Bridge` | `eq902Bridge` (Proofs58a.lean) | Statements58.lean | pp. 901–904, the geometry of (1) and (2) in the formulas of 1905 (legs 16–17): for \|v\| &lt; V, a wave with the direction cosines (−1, 0, 0) (it travels along the … |
-| 58 | `Eq1Eq2` | `eq1Eq2` (Proofs58a.lean) | Statements58.lean | pp. 902–904, the displays (1), (1a), (2), (2a) for c ≠ 0. (1): E₂ times the first-order factor at v = γh/c is E₂(1 + v/c) = E₂(1 + γh/c²). (1a): with Φ for γh, E₂(1 + … |
-| 58 | `Eq903Cycle` | `eq903Cycle` (Proofs58a.lean) | Statements58.lean | pp. 902–903, the cycle ("Kreisprozess") and (1b), for c ≠ 0. S₁ takes up E(1 + γh/c²) in step 1 and gives E to the body W in step 3: its gain is E(γh/c²). The work … |
-| 58 | `Eq905` | `eq905` (Proofs58a.lean) | Statements58.lean | pp. 904–905, "Dann ist nach (2a)" ν = ν₀(1 + Φ/c²), and the lines of the sun are shifted "nach dem Rot …, und zwar um den relativen Betrag" (ν₀ − ν)/ν₀ = −Φ/c²: for ν₀ ≠ … |
-| 58 | `Eq3` | `eq3` (Proofs58b.lean) | Statements58.lean | p. 906, (3), "c = c₀(1 + Φ/c²)", for c₀ > 0. (i) With c₀ inside the bracket the right side is c₀ + Φ/c₀, with the derivative 1/c₀ in Φ. (ii) With c itself inside the … |
-| 58 | `Eq907` | `eq907` (Proofs58b.lean) | Statements58.lean | p. 907, Huygens' principle. (i) The condition of tangency, in signed distances: let P₂ = P₁ + n′ (distance 1, n′ a unit vector in the old plane of equal phase), and let … |
-| 58 | `Eq907Nach3` | `eq907Nach3` (Proofs58b.lean) | Statements58.lean | p. 907, "oder nach (3) gleich" −(1/c²)∂Φ/∂n′, for c₀ > 0 and Φ differentiable at x, with the velocity field `cFeld c₀ Φ` of (3). (i) Where c₀² + Φ(x) ≠ 0, −(1/c)∂c/∂n′ … |
-| 58 | `Eq4Sun` | `eq4Sun` (Proofs58c.lean) | Statements58.lean | pp. 907–908, (4) for the potential −kM/r and the ray x₁ = Δ > 0, x₃ = 0, "Nach Gleichung (4) erleidet ein an einem Himmelskörper vorbeigehender Lichtstrahl eine … |
-| 58 | `Eq908Theta` | `eq908Theta` (Proofs58c.lean) | Statements58.lean | p. 908, the limits "ϑ = −π/2", "ϑ = +π/2" of the display and Fig. 3: for Δ > 0 and −π/2 &lt; ϑ &lt; π/2, the point of the ray at s = Δ tan ϑ has r = √(Δ² + s²) = Δ/cos ϑ … |
-| 58 | `Eq908Bridge11` | `eq908Bridge11` (Proofs58c.lean) | Statements58.lean | Unprinted cross-check against leg 11 (18 November 1915, p. 834, "den Wert α/Δ"), in its units c = 1, α = 2kM: the velocity field of (3) for −kM/r is leg 11's … |
-| 58 | `Eq908Exact` | `eq908Exact` (Proofs58c.lean) | Statements58.lean | Unprinted: beyond first order the rule −(1/c)∂c/∂n′ and the integrand of (4) differ (their first orders agree: `Eq907Nach3`). For kM > 0, c₀ > 0 and a ray outside the … |
-| 58 | `Eq908Numbers` | `eq908Numbers` (Proofs58c.lean) | Statements58.lean | p. 908, "eine Ablenkung vom Betrage 4·10⁻⁶ = 0,83 Bogensekunden" and "etwa ¹/₁₀₀". (i) 4·10⁻⁶ radians are 4·10⁻⁶·180·3600/π seconds of arc, between 0,825 and 0,826. (ii) … |
-
 ## Über die Krümmung des Raumes & Bemerkung / Notiz (Z. Phys. 10, 11, 16, 1922–1923)
 
 Namespace `Einstein1922.Friedmann`, 8 statements.
@@ -730,5 +771,17 @@ Namespace `Einstein1922.Friedmann`, 8 statements.
 | 60 | `EqFriedmannDeSitter` | `eqFriedmannDeSitter` (Proofs60.lean) | Statements60.lean | Explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field equations … |
 | 60 | `EqEinstein1922Error` | `eqEinstein1922Error` (Proofs60.lean) | Statements60.lean | Explicit Lean refutation witness of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann* (Z. Phys. 11, 326), confirming Einstein (1923), *Notiz* (Z. Phys. 16, … |
 | 60 | `EqFriedmannCycloid` | `eqFriedmannCycloid` (Proofs60.lean) | Statements60.lean | Exact closed-form parametric cycloid solution of Friedmann's `λ = 0` matter-dominated closed universe (Friedmann 1922, § 3, periodic world): `R(η) = a (1 − cos η)`, … |
+
+## Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)
+
+Namespace `Einstein1927.Lemaitre`, 5 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 63 | `EqLemaitreFieldEqs` | `eqLemaitreFieldEqs` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eqs. (2)–(3), p. 50: the full 16-component cosmological Einstein field equations for a closed FLRW spacetime with isotropic pressure `p` are equivalent … |
+| 63 | `EqLemaitreEnergyCons` | `eqLemaitreEnergyCons` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (4), p. 50: adiabatic conservation `d(ρ R³)/dt + p d(R³)/dt = 0` (and `ρ' + 3 (R'/R)(ρ + p) = 0`) follows from eqs. (2) and (3). |
+| 63 | `EqLemaitreRedshift` | `eqLemaitreRedshift` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eqs. (19)–(22), p. 55: exact cosmological redshift `1 + z = δt₀ / δt_e = R(t₀) / R(t_e)` derived by differentiating the radial null-geodesic integral … |
+| 63 | `EqEinsteinStaticUnstable` | `eqEinsteinStaticUnstable` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (11), pp. 52–53: (1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²`, with a double zero at … |
+| 63 | `EqHubbleLemaitreLaw` | `eqHubbleLemaitreLaw` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (24), p. 56 (Hubble–Lemaître velocity-distance law): for a `C¹` scale factor `R` with `R(t₀) > 0`, as emission time `t_e → t₀⁻`, the ratio of exact … |
 
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

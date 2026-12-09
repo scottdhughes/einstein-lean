@@ -13,31 +13,40 @@ import argparse, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # One directory per paper (or group of papers); file names are unique across them.
-DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodynamik1905", "Grundlage1916",
-                                                              "Gravitationswellen1918", "Naeherung1916",
-                                                              "Kosmologie1917", "Energiesatz1918", "Hamilton1916",
-                                                              "DeSitter1918", "Prinzipielles1918",
-                                                              "Schwerkraft1911", "Friedmann1922")]
+DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodynamik1905", "Lichtquanten1905",
+                                                              "Brownsche1905", "Grundlage1916",
+                                                              "Schwarzschild1916", "Gravitationswellen1918",
+                                                              "Naeherung1916", "Kosmologie1917", "Energiesatz1918",
+                                                              "Hamilton1916", "DeSitter1918", "Prinzipielles1918",
+                                                              "Schwerkraft1911", "Friedmann1922", "Lemaitre1927")]
 PAPERS = {
+    "Einstein1905.Lichtquanten":
+        "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)",
+    "Einstein1905.Brownsche":
+        "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)",
     "Einstein1905.Elektrodynamik": "Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)",
+    "Einstein1911.Schwerkraft":
+        "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)",
     "Einstein1915.Nov4": "Zur allgemeinen Relativitätstheorie (4 November 1915)",
     "Einstein1915.Nov11": "Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915)",
     "Einstein1915.Nov18": "Erklärung der Perihelbewegung des Merkur (18 November 1915)",
     "Einstein1915.Nov25": "Die Feldgleichungen der Gravitation (25 November 1915)",
+    "Einstein1916.Schwarzschild":
+        "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916)",
     "Einstein1916.Grundlage": "Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)",
-    "Einstein1918.Gravitationswellen": "Über Gravitationswellen (Sitzungsberichte 1918)",
     "Einstein1916.Naeherung": "Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)",
+    "Einstein1916.Hamilton": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)",
     "Einstein1917.Kosmologie":
         "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)",
-    "Einstein1918.Energiesatz": "Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)",
-    "Einstein1916.Hamilton": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)",
+    "Einstein1918.Gravitationswellen": "Über Gravitationswellen (Sitzungsberichte 1918)",
+    "Einstein1918.Prinzipielles": "Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)",
     "Einstein1918.DeSitter":
         "Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (Sitzungsberichte 1918)",
-    "Einstein1918.Prinzipielles": "Prinzipielles zur allgemeinen Relativitätstheorie (Annalen der Physik 55, 1918)",
-    "Einstein1911.Schwerkraft":
-        "Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (Annalen der Physik 35, 1911)",
+    "Einstein1918.Energiesatz": "Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)",
     "Einstein1922.Friedmann":
         "Über die Krümmung des Raumes & Bemerkung / Notiz (Z. Phys. 10, 11, 16, 1922–1923)",
+    "Einstein1927.Lemaitre":
+        "Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

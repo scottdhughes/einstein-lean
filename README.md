@@ -1,22 +1,27 @@
-# Foundational relativity papers in Lean 4 (1905–1923)
+# Foundational physics papers in Lean 4 (1905–1927)
 
-The displayed equations of fifteen papers by Albert Einstein (1905–1918) plus the Friedmann–Einstein
-cosmological exchange (1922–1923), as first printed, stated in Lean 4 with Mathlib and proved. There are
-620 strictly proof-isolated `Prop` statements, each proved by exactly one theorem, plus 9 indexed theorems of
-the *E = mc²* paper (629 targets in all) and a 4-module reusable GR core (`EinsteinFormal/Core/`) bridged to
-Mathlib's smooth manifolds (`IsManifold`, `TangentSpace`, `mfderiv`). Each statement's docstring names its
-passage, quotes the print where there is one (in German) and says what is stated (the formula as printed,
-the formula corrected where the print is wrong, or the formula under a hypothesis that the print leaves
-tacit); what of the passage is not formalized is named there or in the header of the file. Statements marked
-unprinted go beyond the print. Approximations are stated as derivatives or with explicit error bounds; the
-static Newtonian and retarded 3D ball potential integrals are derived from genuine 3D Lebesgue integration in
-`Grundlage1916` leg `38b`. For some misprints and argument slips a statement or theorem also shows the printed
-form false at an explicit witness.
+Twenty foundational historical physics papers—all four of Albert Einstein's 1905 *Annus Mirabilis* papers, his
+1911–1918 general relativity corpus, Karl Schwarzschild's 1916 exterior and interior solutions, the 1922–1923
+Friedmann–Einstein cosmological exchange, and Georges Lemaître's 1927 expanding universe—as first printed, stated
+in Lean 4 with Mathlib and proved. There are 645 strictly proof-isolated `Prop` statements, each proved by exactly
+one theorem, plus 9 indexed theorems of the *E = mc²* paper (654 targets in all) and a 4-module reusable GR core
+(`EinsteinFormal/Core/`, 1,378 LOC, 95 public declarations) bridged to Mathlib's smooth manifolds (`IsManifold`,
+`TangentSpace`, `mfderiv`). Each statement's docstring names its passage, quotes the print where there is one (in
+German or French) and says what is stated (the formula as printed, the formula corrected where the print is wrong,
+or the formula under a hypothesis that the print leaves tacit); what of the passage is not formalized is named there
+or in the header of the file. Statements marked unprinted go beyond the print. Approximations are stated as
+derivatives or with explicit error bounds; the static Newtonian and retarded 3D ball potential integrals are derived
+from genuine 3D Lebesgue integration in `Grundlage1916` leg `38b`, Euler–Lagrange variations from 4D Lebesgue
+integration in `Hamilton1916` leg `51c`, and Brownian mean-squared displacement from exact 1D Lebesgue Gaussian
+integration in `Brownsche1905` leg `65`. For some misprints and argument slips a statement or theorem also shows
+the printed form false at an explicit witness.
 
 ## The papers
 
 | Paper | Lean directory | Namespace | Statements |
 |---|---|---|---|
+| *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt*, Annalen der Physik 17 (1905), 132–148 § | `Lichtquanten1905` | `Einstein1905.Lichtquanten` | 4 |
+| *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560 § | `Brownsche1905` | `Einstein1905.Brownsche` | 3 |
 | *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), 891–921 | `Elektrodynamik1905` | `Einstein1905.Elektrodynamik` | 70 |
 | *Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?*, Annalen der Physik 18 (1905), 639–641 | `Traegheit1905.lean` | `Einstein1905.Traegheit` | 9 indexed theorems |
 | *Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes*, Annalen der Physik 35 (1911), 898–908 † | `Schwerkraft1911` | `Einstein1911.Schwerkraft` | 15 |
@@ -24,15 +29,17 @@ form false at an explicit witness.
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
 | *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 14 |
-| *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 261 |
+| *Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit* (Schwarzschild 1916), Sitzungsberichte 1916, 189–196 & 424–434 § | `Schwarzschild1916` | `Einstein1916.Schwarzschild` | 7 |
+| *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 263 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
-| *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 12 |
-| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 30 |
+| *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 14 |
+| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 32 |
 | *Über Gravitationswellen*, Sitzungsberichte 1918, 154–167 | `Gravitationswellen1918` | `Einstein1918.Gravitationswellen` | 52 |
 | *Prinzipielles zur allgemeinen Relativitätstheorie*, Annalen der Physik 55 (1918), 241–244 † | `Prinzipielles1918` | `Einstein1918.Prinzipielles` | 7 |
 | *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen*, Sitzungsberichte 1918, 270–272 † | `DeSitter1918` | `Einstein1918.DeSitter` | 4 |
 | *Der Energiesatz in der allgemeinen Relativitätstheorie*, Sitzungsberichte 1918, 448–459 † | `Energiesatz1918` | `Einstein1918.Energiesatz` | 36 |
 | *Über die Krümmung des Raumes* (Friedmann 1922) & *Bemerkung / Notiz* (Einstein 1922–1923), Z. Phys. 10, 11, 16 ‡ | `Friedmann1922` | `Einstein1922.Friedmann` | 8 |
+| *Un Univers homogène de masse constante et de rayon croissant* (Lemaître 1927), Ann. Soc. Sci. Bruxelles 47A, 49–59 § | `Lemaitre1927` | `Einstein1927.Lemaitre` | 5 |
 
 The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
 CPAE in the docstrings is *The Collected Papers of Albert Einstein* (Princeton University Press), cited by volume and
@@ -50,7 +57,13 @@ point stars on cubic-lattice shells in ℝ³ answering Einstein's 1917 pp. 142�
 level), 9 statements closing Phase 3 mathematical gaps (`Nov1915` leg `20b`, `Grundlage1916` legs `29b` and `38b`),
 4 reusable GR core and Mathlib smooth-manifold bridge modules (`EinsteinFormal/Core/`), and 8 statements in
 `Friedmann1922` leg `60` (marked ‡, formalizing Friedmann's 1922 non-stationary cosmology and refuting Einstein's 1922
-*Bemerkung* error).
+*Bemerkung* error). Release `v1.4.0` adds 25 `Prop` statements (bringing the corpus from 620 to 645, and 654 total
+targets across 20 works): Riemann flatness sufficiency (`Grundlage1916` leg `28b`), `S³ → ℝP³` elliptic quotient and
+volume (`Kosmologie1917` leg `59d`), integral variational Euler–Lagrange derivations (`Hamilton1916` leg `51c`),
+Schwarzschild's 1916 exterior and interior solutions with the exact Kretschmann scalar and Buchdahl bound
+(`Schwarzschild1916` legs `61`–`62`, marked §), Lemaître's 1927 expanding universe and Hubble–Lemaître law
+(`Lemaitre1927` leg `63`, marked §), and the two remaining 1905 *Annus Mirabilis* papers (`Lichtquanten1905` leg `64`
+and `Brownsche1905` leg `65`, marked §).
 
 ## Layout
 
@@ -76,7 +89,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 620 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 645 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -94,6 +107,8 @@ Slips in German words and equation numbering are not counted.
 
 | Paper | Errata | Deviations |
 |---|---|---|
+| Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905) § | 0 | 0 |
+| Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung (1905) § | 0 | 0 |
 | Zur Elektrodynamik bewegter Körper (1905) | 9 | 9 |
 | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905) | 0 | 0 |
 | Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911) † | 0 | 0 |
@@ -101,6 +116,7 @@ Slips in German words and equation numbering are not counted.
 | Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
+| Über das Gravitationsfeld eines Massenpunktes & einer Kugel (Schwarzschild 1916) § | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
 | Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
@@ -110,12 +126,13 @@ Slips in German words and equation numbering are not counted.
 | Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
+| Un Univers homogène de masse constante et de rayon croissant (Lemaître 1927) § | 0 | 0 |
 | **Total** | **102** | **45** |
 
 The five papers marked † were added in release v1.1; the 1922–1923 cosmological exchange marked ‡ was added in release
-v1.3.0. The original ten papers account for 89 errata and 39 deviations (release v1.0 listed 40 deviations; one entry
-is withdrawn, see the record's last section), the five v1.1 papers for 12 and 6, and the 1922–1923 exchange for 1
-erratum and 0 deviations.
+v1.3.0; the four works marked § were added in release v1.4.0. The original ten papers account for 89 errata and 39 deviations (release v1.0 listed 40 deviations; one entry
+is withdrawn, see the record's last section), the five v1.1 papers for 12 and 6, the 1922–1923 exchange for 1
+erratum and 0 deviations, and the four v1.4.0 works for 0 and 0.
 
 <!-- /errata-counts -->
 
@@ -134,12 +151,14 @@ Three of them:
 ## Web explorer and benchmark
 
 - **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
-  all 16 works, 629 statements/theorems, 147 errata and deviations, and the cross-paper dependency graph
-  (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
+  all 20 works, 654 statements/theorems, 147 errata and deviations, the 4-module `Core/` & Mathlib smooth-manifold
+  bridge showcase, KaTeX formula rendering, one-click BibTeX and Lean 4 import copy controls, and the 20-work
+  dependency graph (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
   `python3 scripts/build_site.py --out _site --verify`).
-- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—629 physics
-  proving targets (620 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
-  findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)).
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—654 physics
+  proving targets (645 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
+  findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)) and
+  reproducible baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## License
 
