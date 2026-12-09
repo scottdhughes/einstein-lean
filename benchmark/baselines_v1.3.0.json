@@ -1,0 +1,388 @@
+{
+  "benchmark": "EinsteinBench",
+  "version": "1.3.0",
+  "track2_referee": {
+    "total_items": 147,
+    "baselines": {
+      "majority_class": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "verdict_accuracy": 0.3673,
+        "category_accuracy": 0.6939,
+        "exact_both_accuracy": 0.3673,
+        "macro_f1": 0.1343,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.3673,
+            "recall": 1.0,
+            "f1": 0.5373
+          },
+          "ill_formed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "notation_or_wording": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 7
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 1
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 7
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 13
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 12
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 1
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 1
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 5
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "lexical_rubric": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "verdict_accuracy": 0.4966,
+        "category_accuracy": 0.7959,
+        "exact_both_accuracy": 0.449,
+        "macro_f1": 0.4826,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.6429,
+            "recall": 0.3333,
+            "f1": 0.439
+          },
+          "ill_formed": {
+            "precision": 0.6667,
+            "recall": 0.3333,
+            "f1": 0.4444
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.6667,
+            "recall": 0.4138,
+            "f1": 0.5106
+          },
+          "notation_or_wording": {
+            "precision": 0.4022,
+            "recall": 0.8043,
+            "f1": 0.5362
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 6
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 0
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 8
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 18
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 12
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 5
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 6
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 10
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 0
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "loocv_multinomial_nb": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "verdict_accuracy": 0.4286,
+        "category_accuracy": 0.8435,
+        "exact_both_accuracy": 0.4014,
+        "macro_f1": 0.4376,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.7222,
+            "recall": 0.4815,
+            "f1": 0.5778
+          },
+          "ill_formed": {
+            "precision": 0.1311,
+            "recall": 0.4444,
+            "f1": 0.2025
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.7647,
+            "recall": 0.4483,
+            "f1": 0.5652
+          },
+          "notation_or_wording": {
+            "precision": 0.4848,
+            "recall": 0.3478,
+            "f1": 0.4051
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 11
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 6
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 11
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 9
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 4
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 5
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 9
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 0
+          }
+        }
+      }
+    }
+  },
+  "track1_proving": {
+    "slice_size": 64,
+    "per_bucket": 16,
+    "slice_ids": [
+      "Einstein1905.Elektrodynamik.Eq898",
+      "Einstein1905.Elektrodynamik.Eq902Even",
+      "Einstein1916.Grundlage.Eq12To13",
+      "Einstein1916.Grundlage.Eq15Count4",
+      "Einstein1916.Grundlage.Eq18a",
+      "Einstein1916.Grundlage.Eq4",
+      "Einstein1916.Grundlage.Eq787ContravariantFundamental",
+      "Einstein1916.Grundlage.Eq788DetLaw",
+      "Einstein1916.Grundlage.Eq790Complement",
+      "Einstein1916.Grundlage.Eq8Sum4",
+      "Einstein1916.Grundlage.EqZeroCovariant",
+      "Einstein1915.Nov4.Eq11",
+      "Einstein1915.Nov4.Eq5_5a",
+      "Einstein1911.Schwerkraft.Eq899",
+      "Einstein1905.Traegheit.energy_ratio_section8",
+      "Einstein1905.Traegheit.two_complexes",
+      "Einstein1905.Elektrodynamik.Eq894Const",
+      "Einstein1905.Elektrodynamik.Eq909Even",
+      "Einstein1905.Elektrodynamik.Eq918Rest",
+      "Einstein1916.Grundlage.Eq25FromQuadratic",
+      "Einstein1916.Grundlage.Eq38Form",
+      "Einstein1916.Grundlage.Eq51",
+      "Einstein1916.Grundlage.Eq75",
+      "Einstein1916.Grundlage.EqBr817",
+      "Einstein1916.Grundlage.EqDirectionsControl",
+      "Einstein1916.Grundlage.EqLaue807",
+      "Einstein1916.Grundlage.EqRow809",
+      "Einstein1916.Naeherung.Eq14",
+      "Einstein1916.Naeherung.EqRows694",
+      "Einstein1915.Nov18.EqExpand",
+      "Einstein1915.Nov4.Eq22a_first",
+      "Einstein1911.Schwerkraft.Eq908Theta",
+      "Einstein1905.Elektrodynamik.Eq916Maxwell",
+      "Einstein1918.Energiesatz.Eq21",
+      "Einstein1918.Energiesatz.EqBall459",
+      "Einstein1918.Energiesatz.EqNachE459",
+      "Einstein1922.Friedmann.EqFriedmannStaticLimit",
+      "Einstein1918.Gravitationswellen.Eq27",
+      "Einstein1918.Gravitationswellen.Eq36",
+      "Einstein1918.Gravitationswellen.EqFar162",
+      "Einstein1916.Grundlage.Eq52a",
+      "Einstein1916.Grundlage.EqFootnote811",
+      "Einstein1916.Hamilton.Eq22",
+      "Einstein1917.Kosmologie.Eq3",
+      "Einstein1917.Kosmologie.EqHyper149",
+      "Einstein1915.Nov18.Eq4b",
+      "Einstein1915.Nov18.OrbitExists",
+      "Einstein1915.Nov4.Eq6",
+      "Einstein1918.DeSitter.Eq2",
+      "Einstein1918.DeSitter.EqDet271",
+      "Einstein1918.DeSitter.EqEcht",
+      "Einstein1918.DeSitter.EqScheinbar",
+      "Einstein1918.Energiesatz.EqE0",
+      "Einstein1918.Energiesatz.EqLin",
+      "Einstein1918.Energiesatz.EqVec451",
+      "Einstein1916.Grundlage.EqBallPotIntegral",
+      "Einstein1916.Grundlage.EqRetardedBallPot",
+      "Einstein1916.Grundlage.EqSphericalWave",
+      "Einstein1916.Hamilton.Eq11_12",
+      "Einstein1916.Hamilton.Eq13",
+      "Einstein1916.Hamilton.Eq2",
+      "Einstein1917.Kosmologie.EqShells143",
+      "Einstein1917.Kosmologie.EqShells143Mean",
+      "Einstein1917.Kosmologie.EqStars143"
+    ],
+    "baselines": {
+      "tactic_direct": {
+        "name": "tactic_direct",
+        "evaluated": 64,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "avg_elapsed_s": 6.96,
+        "by_bucket": {
+          "short": {
+            "total": 16,
+            "passed": 0
+          },
+          "medium": {
+            "total": 16,
+            "passed": 0
+          },
+          "long": {
+            "total": 16,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 16,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      },
+      "tactic_unfold_aesop": {
+        "name": "tactic_unfold_aesop",
+        "evaluated": 64,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "avg_elapsed_s": 5.58,
+        "by_bucket": {
+          "short": {
+            "total": 16,
+            "passed": 0
+          },
+          "medium": {
+            "total": 16,
+            "passed": 0
+          },
+          "long": {
+            "total": 16,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 16,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      }
+    }
+  }
+}
