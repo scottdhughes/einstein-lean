@@ -1,0 +1,102 @@
+import EinsteinFormal.OppenheimerSnyder1939.Defs68
+
+/-!
+# Statements for Oppenheimer–Snyder (1939) gravitational collapse to a black hole, leg 68
+
+Strictly proof-isolated statement file (imports only `Defs68`). Each statement is a `Prop`, proved in `Proofs68`:
+
+* `EqOSCycloidInterior`: exact parametric closed (`k = +1`, `λ = 0`) dust FLRW collapse
+  `a(η) = (a₀/2)(1 + cos η)`, `τ(η) = (a₀/2)(η + sin η)` (`a₀ > 0`, `κ > 0`):
+  (1) `a(0) = a₀`, `τ(0) = 0`, `a(π) = 0`, finite total collapse proper time `τ(π) = (π/2) a₀`;
+  (2) `StrictMonoOn (osProperTime a₀) (Icc 0 π)` and `StrictAntiOn (osScale a₀) (Icc 0 π)`;
+  (3) on `η ∈ (0, π)`: exact parametric derivatives `dτ/dη = a(η) > 0`, `da/dη = a(η) * osScaleDot η`,
+      `d(osScaleDot)/dη = a(η) * osScaleDDot a₀ η`;
+  (4) exact satisfaction of Friedmann's `k = +1, λ = 0` dust equations
+      `osScaleDot η ^ 2 + 1 = a₀ / osScale a₀ η`,
+      `3 * (osScaleDot η ^ 2 + 1) / osScale a₀ η ^ 2 = κ * osDensity κ a₀ η`,
+      `2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0`,
+      and constant dust mass conservation `osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ`.
+* `EqOSJunctionMatching`: exact Darmois–Israel smooth junction matching of the collapsing interior dust ball
+  at comoving boundary `χ = χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime `gSchw (2 M)` with
+  `M = (a₀ / 2) sin³ χ₀`:
+  (1) initial stellar radius `R₀ = a₀ sin χ₀` strictly exceeds its Schwarzschild radius `2 M = a₀ sin³ χ₀`;
+  (2) exact exterior radial free-fall energy conservation along the stellar surface for all `η ∈ (0, π)`:
+      `(dR_s/dτ)² = 2 M / R_s − 2 M / R₀`, with conserved energy `E_s = √(1 − 2 M / R₀) = cos χ₀`;
+  (3) exact Darmois–Israel angular extrinsic curvature continuity across the boundary:
+      `R_s * √(1 − 2 M / R_s + (dR_s/dτ)²) = osScale a₀ η * sin χ₀ * cos χ₀` (zero surface stress-energy shell);
+  (4) exact Schwarzschild timelike normalization along the surface for `R_s > 2 M`:
+      `(1 − 2 M / R_s) * (dt/dτ)² − (1 − 2 M / R_s)⁻¹ * (dR_s/dτ)² = 1`.
+* `EqOSHorizonFormation`: event-horizon formation in finite proper time and infinite exterior redshift:
+  (1) at the conformal angle `η_h = π − 2 χ₀ ∈ (0, π)`: `osSurfaceRadius a₀ χ₀ η_h = 2 * osMass a₀ χ₀` (exact horizon
+      crossing!), with strictly positive proper time before crossing (`0 < τ(η_h)`) and strictly positive finite
+      proper time remaining from horizon crossing to total collapse (`τ(η_h) < τ(π) = (π/2) a₀`);
+  (2) for `0 < η < η_h`: `R_s(η) > 2 M`, and for `η_h < η < π`: `0 < R_s(η) < 2 M` (trapped inside the horizon);
+  (3) exact ingoing Eddington–Finkelstein smooth horizon crossing: for ALL `η ∈ (0, π)` (including `η = η_h`),
+      `cos χ₀ − dR_s/dτ > 0`, `osEFVDot χ₀ η = 1 / (cos χ₀ − dR_s/dτ) > 0`, at `η = η_h`
+      `osEFVDot χ₀ η_h = 1 / (2 cos χ₀)`, and the surface 4-velocity `u = ![dR_s/dτ, 0, 0, dv/dτ]` satisfies
+      exact unit timelike normalization in the Eddington–Finkelstein metric `gEF (2 M)` across `R_s = 2 M`;
+  (4) exterior Schwarzschild coordinate-time rate `osExtTDot a₀ χ₀ η → +∞` as `η → η_h⁻` (`Tendsto ... (𝓝[<] η_h) atTop`),
+      whereas `osProperTime` and `osEFVDot` remain smooth and finite at `η_h`.
+-/
+
+namespace Einstein1939.OppenheimerSnyder
+
+open Set Filter Topology
+open EinsteinFormal.Core
+open Einstein1916.Schwarzschild (gSchw gEF)
+
+/-- Exact parametric closed (`k = +1`, `λ = 0`) dust FLRW interior collapse in Oppenheimer & Snyder (1939). -/
+def EqOSCycloidInterior : Prop :=
+  ∀ a₀ κ : ℝ, 0 < a₀ → 0 < κ →
+    osScale a₀ 0 = a₀ ∧ osProperTime a₀ 0 = 0 ∧
+    osScale a₀ Real.pi = 0 ∧ osProperTime a₀ Real.pi = Real.pi * a₀ / 2 ∧
+    StrictMonoOn (osProperTime a₀) (Icc 0 Real.pi) ∧
+    StrictAntiOn (osScale a₀) (Icc 0 Real.pi) ∧
+    ∀ η ∈ Ioo 0 Real.pi,
+      0 < osScale a₀ η ∧
+      HasDerivAt (osProperTime a₀) (osScale a₀ η) η ∧
+      HasDerivAt (osScale a₀) (osScale a₀ η * osScaleDot η) η ∧
+      HasDerivAt osScaleDot (osScale a₀ η * osScaleDDot a₀ η) η ∧
+      osScaleDot η ^ 2 + 1 = a₀ / osScale a₀ η ∧
+      3 * (osScaleDot η ^ 2 + 1) / osScale a₀ η ^ 2 = κ * osDensity κ a₀ η ∧
+      2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0 ∧
+      osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ
+
+/-- Exact Darmois–Israel smooth junction matching of the collapsing Oppenheimer–Snyder dust interior at
+comoving radius `χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime of mass `M = (a₀ / 2) sin³ χ₀`. -/
+def EqOSJunctionMatching : Prop :=
+  ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
+    let M := osMass a₀ χ₀
+    let R₀ := osSurfaceRadius a₀ χ₀ 0
+    0 < M ∧ 2 * M < R₀ ∧ Real.sqrt (1 - 2 * M / R₀) = Real.cos χ₀ ∧
+    ∀ η ∈ Ioo 0 Real.pi,
+      let R := osSurfaceRadius a₀ χ₀ η
+      let Rdot := osSurfaceRDot χ₀ η
+      0 < R ∧
+      Rdot ^ 2 = 2 * M / R - 2 * M / R₀ ∧
+      R * Real.sqrt (1 - 2 * M / R + Rdot ^ 2) = osScale a₀ η * Real.sin χ₀ * Real.cos χ₀ ∧
+      (2 * M < R →
+        (1 - 2 * M / R) * osExtTDot a₀ χ₀ η ^ 2 - (1 - 2 * M / R)⁻¹ * Rdot ^ 2 = 1)
+
+/-- Horizon formation in finite comoving proper time, smooth Eddington–Finkelstein horizon crossing across
+`R_s = 2 M`, and divergence of the exterior Schwarzschild coordinate-time rate `dt/dτ → +∞` as `η → η_h⁻`. -/
+def EqOSHorizonFormation : Prop :=
+  ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
+    let M := osMass a₀ χ₀
+    let ηh := osHorizonAngle χ₀
+    ηh ∈ Ioo 0 Real.pi ∧
+    osSurfaceRadius a₀ χ₀ ηh = 2 * M ∧
+    0 < osProperTime a₀ ηh ∧ osProperTime a₀ ηh < osProperTime a₀ Real.pi ∧
+    (∀ η ∈ Ioo 0 ηh, 2 * M < osSurfaceRadius a₀ χ₀ η) ∧
+    (∀ η ∈ Ioo ηh Real.pi, 0 < osSurfaceRadius a₀ χ₀ η ∧ osSurfaceRadius a₀ χ₀ η < 2 * M) ∧
+    (∀ η ∈ Ioo 0 Real.pi,
+      0 < Real.cos χ₀ - osSurfaceRDot χ₀ η ∧
+      0 < osEFVDot χ₀ η ∧
+      (∀ θ φ v : ℝ,
+        let x : Point 4 := ![osSurfaceRadius a₀ χ₀ η, θ, φ, v]
+        let u : Point 4 := ![osSurfaceRDot χ₀ η, 0, 0, osEFVDot χ₀ η]
+        ∑ μ : Fin 4, ∑ ν : Fin 4, gEF (2 * M) x μ ν * u μ * u ν = 1)) ∧
+    osEFVDot χ₀ ηh = 1 / (2 * Real.cos χ₀) ∧
+    Tendsto (osExtTDot a₀ χ₀) (𝓝[<] ηh) atTop
+
+end Einstein1939.OppenheimerSnyder
