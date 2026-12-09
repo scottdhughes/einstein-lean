@@ -101,6 +101,29 @@ python3 scripts/grade_benchmark.py --track referee --submissions referee_preds.j
 
 ```sh
 python3 scripts/grade_benchmark.py --self-test
+python3 scripts/eval_llm.py --self-test
+```
+
+### Multi-Provider LLM & Agent Evaluation (`scripts/eval_llm.py`)
+
+`scripts/eval_llm.py` (Python 3 standard library only, zero external packages) evaluates OpenAI, Anthropic, Gemini,
+or any OpenAI-compatible local/hosted endpoint (`--base-url`) on both tracks with strict proof isolation,
+non-leaking Track 2 prompts, `pass@k` sampling, optional Lean compiler-feedback repair rounds (`--repair-rounds`),
+and resumable JSONL checkpointing:
+
+```sh
+# Track 2 (Formal Referee, all 147 items)
+python3 scripts/eval_llm.py --track referee --provider openai --model gpt-4.1 --out results/referee_gpt41.jsonl
+python3 scripts/eval_llm.py --track referee --provider anthropic --model claude-sonnet-4-5 --out results/referee_claude.jsonl
+python3 scripts/eval_llm.py --track referee --provider gemini --model gemini-2.5-pro --out results/referee_gemini.jsonl
+
+# Track 1 (Physics Proving, 64-target stratified slice, pass@4 with 2 Lean repair rounds)
+python3 scripts/eval_llm.py --track proving --provider openai --model o3 \
+  --slice stratified --per-bucket 16 --samples 4 --repair-rounds 2 --out results/proving_o3.jsonl
+
+# Local OpenAI-compatible server (e.g. Ollama / vLLM)
+python3 scripts/eval_llm.py --track proving --provider openai --base-url http://localhost:11434/v1 \
+  --model qwen2.5-coder:32b --limit 8 --out results/proving_local.jsonl
 ```
 
 ---

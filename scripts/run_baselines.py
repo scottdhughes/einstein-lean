@@ -172,6 +172,8 @@ def select_stratified_proving_slice(rows: List[dict], per_bucket: int = 16) -> L
         k = min(per_bucket, len(items))
         if k == len(items):
             chosen = items
+        elif k == 1:
+            chosen = [items[0]]
         else:
             # Deterministic evenly-spaced indices across the sorted bucket
             idxs = [int(round(j * (len(items) - 1) / (k - 1))) for j in range(k)]

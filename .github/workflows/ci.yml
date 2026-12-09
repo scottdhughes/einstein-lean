@@ -33,6 +33,9 @@ jobs:
       - name: Check benchmark grader syntax and CLI
         run: python3 scripts/grade_benchmark.py --self-test
 
+      - name: Check multi-provider LLM evaluation harness
+        run: python3 scripts/eval_llm.py --self-test
+
   lean-audit:
     name: Lean Build, Statement Check & Axiom Audit
     runs-on: ubuntu-latest
