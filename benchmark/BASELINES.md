@@ -36,3 +36,39 @@ or `effect`:
 Surface lexical cues and leave-one-out bag-of-words Naive Bayes reach at most 49.7% 4-class verdict accuracy
 (macro-$F_1 = 0.483$), leaving substantial headroom for mathematical and formal-verification agents capable of
 symbolic checking and counterexample search.
+
+## Live Frontier LLM Evaluation (`scripts/eval_llm.py`, EinsteinBench v1.5.0)
+
+Archived in [`llm_eval_v1.5.0.json`](llm_eval_v1.5.0.json) (evaluated live on 2026-12-09 via the Google Gemini API
+with `scripts/eval_llm.py`; `OPENAI_API_KEY` in the test environment returned HTTP 401 and `ANTHROPIC_API_KEY` was
+unset). All Track 1 proofs were graded strictly through `scripts/grade_benchmark.py` (isolated Lean 4 kernel +
+`Lean.collectAxioms`, zero `sorry`, zero `Proofs*` imports).
+
+### Track 2: Formal Referee — All 147 Findings (Zero-Shot, `temperature = 0.0`, 0 API Errors)
+
+| Model | Provider | 4-Class Verdict Acc. | Verdict Macro-$F_1$ | Category Acc. (Err./Dev.) | Exact Both Acc. | `false_as_printed` $F_1$ | `ill_formed` $F_1$ | `needs_premise` $F_1$ | `notation/wording` $F_1$ | Avg Latency |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gemini-2.5-flash` | Gemini | 62.6% | 0.646 | 76.9% | 55.1% | 0.641 | 0.650 | 0.690 | 0.605 | 1.77 s |
+| `gemini-3.8-flash` | Gemini | 77.6% | 0.766 | **94.6%** | **76.9%** | **0.821** | 0.651 | **0.844** | 0.747 | 4.85 s |
+| `gemini-3.1-pro-preview` | Gemini | **78.2%** | **0.771** | 92.5% | 76.2% | 0.812 | **0.667** | 0.833 | **0.773** | 9.63 s |
+
+Frontier models advance 4-class verdict accuracy from 49.7% (`lexical_rubric`) to 78.2% (`gemini-3.1-pro-preview`,
+macro-$F_1 = 0.771$), with binary erratum-versus-deviation discrimination reaching 94.6% (`gemini-3.8-flash`). Even at
+the Pro tier, 21.8% of historical findings remain misclassified—concentrated in distinguishing `ill_formed` index/syntax
+defects ($F_1 = 0.667$) from `false_as_printed` mathematical errors ($F_1 = 0.812$).
+
+### Track 1: Physics Theorem Proving — 32-Target Stratified Slice (8 per Bucket, `pass@1` with up to 2 Lean Repair Rounds)
+
+Evaluated with `--slice stratified --per-bucket 8 --samples 1 --repair-rounds 2 --max-tokens 8192 --lean-timeout 45`:
+
+| Model | Strategy | Passed | `pass@1` | `short` | `medium` | `long` | `very_long` | Avg time / target |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `gemini-3.8-flash` | Isolated Lean 4 proof synthesis + up to 2 compiler-error repair rounds | **7 / 32** | **21.9%** | **4 / 8** (50.0%) | **1 / 8** (12.5%) | **2 / 8** (25.0%) | **0 / 8** (0.0%) | 162.8 s |
+
+Verified passes (`BENCH_OK`, standard axioms only): `Einstein1916.Grundlage.Eq8NotAll`, `Einstein1915.Nov11.EqDet1`,
+`Einstein1905.Traegheit.two_complexes`, `Einstein1911.Schwerkraft.Eq1Eq2` (`short`);
+`Einstein1905.Elektrodynamik.Eq920Deflection` (`medium`); and
+`Einstein1905.Elektrodynamik.Eq916Maxwell`, `Einstein1916.Grundlage.EqFootnote811` (`long`).
+While `gemini-3.8-flash` outperforms deterministic Mathlib automation by 7× (`21.9%` vs. `3.1%`), solving half of
+`short` targets and two `long` targets, it solves `0 / 8` `very_long` targets, confirming steep difficulty scaling
+across the four stratified buckets.

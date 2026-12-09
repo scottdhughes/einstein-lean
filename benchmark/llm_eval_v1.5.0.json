@@ -1,0 +1,323 @@
+{
+  "benchmark_version": "1.5.0",
+  "date": "2026-12-09",
+  "harness": "scripts/eval_llm.py",
+  "provider_notes": "Evaluated live via Google Gemini API (GEMINI_API_KEY). OPENAI_API_KEY in environment returned HTTP 401 (invalid_api_key) and ANTHROPIC_API_KEY was unset.",
+  "track2_referee": {
+    "slice": "all",
+    "items": 147,
+    "temperature": 0.0,
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "total": 147,
+        "answered": 147,
+        "api_errors": 0,
+        "avg_latency_s": 1.77,
+        "verdict_accuracy": 0.6259,
+        "macro_f1": 0.6463,
+        "category_accuracy": 0.7687,
+        "exact_both_accuracy": 0.551,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.6735,
+            "recall": 0.6111,
+            "f1": 0.6408
+          },
+          "ill_formed": {
+            "precision": 0.5909,
+            "recall": 0.7222,
+            "f1": 0.65
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.6897,
+            "recall": 0.6897,
+            "f1": 0.6897
+          },
+          "notation_or_wording": {
+            "precision": 0.65,
+            "recall": 0.5652,
+            "f1": 0.6047
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 14
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 4
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 1
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 9
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 22
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 9
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 5
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 8
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 12
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 1
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 5
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "total": 147,
+        "answered": 147,
+        "api_errors": 0,
+        "avg_latency_s": 4.85,
+        "verdict_accuracy": 0.7755,
+        "macro_f1": 0.7659,
+        "category_accuracy": 0.9456,
+        "exact_both_accuracy": 0.7687,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.9512,
+            "recall": 0.7222,
+            "f1": 0.8211
+          },
+          "ill_formed": {
+            "precision": 0.56,
+            "recall": 0.7778,
+            "f1": 0.6512
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.7714,
+            "recall": 0.931,
+            "f1": 0.8438
+          },
+          "notation_or_wording": {
+            "precision": 0.7556,
+            "recall": 0.7391,
+            "f1": 0.7473
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 14
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 3
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 10
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 31
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 14
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 5
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 8
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 16
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 3
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 6
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "total": 147,
+        "answered": 147,
+        "api_errors": 0,
+        "avg_latency_s": 9.63,
+        "verdict_accuracy": 0.7823,
+        "macro_f1": 0.7712,
+        "category_accuracy": 0.9252,
+        "exact_both_accuracy": 0.7619,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.8723,
+            "recall": 0.7593,
+            "f1": 0.8119
+          },
+          "ill_formed": {
+            "precision": 0.5556,
+            "recall": 0.8333,
+            "f1": 0.6667
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.8065,
+            "recall": 0.8621,
+            "f1": 0.8333
+          },
+          "notation_or_wording": {
+            "precision": 0.8095,
+            "recall": 0.7391,
+            "f1": 0.7727
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 16
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 4
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 11
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 30
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 16
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 5
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 7
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 15
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 3
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      }
+    ]
+  },
+  "track1_proving": {
+    "slice": "stratified",
+    "per_bucket": 8,
+    "evaluated": 32,
+    "samples_per_target": 1,
+    "repair_rounds": 2,
+    "lean_timeout_s": 45,
+    "max_tokens": 8192,
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "evaluated": 32,
+        "passed_any": 7,
+        "pass_at_1": 0.2188,
+        "avg_elapsed_s": 158.1,
+        "by_bucket": {
+          "short": {
+            "total": 8,
+            "passed": 4
+          },
+          "medium": {
+            "total": 8,
+            "passed": 1
+          },
+          "long": {
+            "total": 8,
+            "passed": 2
+          },
+          "very_long": {
+            "total": 8,
+            "passed": 0
+          }
+        },
+        "passed_ids": [
+          "Einstein1916.Grundlage.Eq8NotAll",
+          "Einstein1915.Nov11.EqDet1",
+          "Einstein1905.Traegheit.two_complexes",
+          "Einstein1911.Schwerkraft.Eq1Eq2",
+          "Einstein1905.Elektrodynamik.Eq920Deflection",
+          "Einstein1905.Elektrodynamik.Eq916Maxwell",
+          "Einstein1916.Grundlage.EqFootnote811"
+        ]
+      }
+    ]
+  }
+}

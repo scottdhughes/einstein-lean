@@ -393,6 +393,9 @@ class LLMClient:
         if not cands:
             return ""
         parts = cands[0].get("content", {}).get("parts", [])
+        answer_parts = [p.get("text", "") for p in parts if "text" in p and not p.get("thought", False)]
+        if answer_parts:
+            return "\n".join(answer_parts)
         return "\n".join(p.get("text", "") for p in parts if "text" in p)
 
 
@@ -428,7 +431,7 @@ def _load_existing_checkpoint(path: Optional[str]) -> Dict[str, dict]:
                 continue
             try:
                 rec = json.loads(line)
-                if "id" in rec:
+                if "id" in rec and not rec.get("error"):
                     out[rec["id"]] = rec
             except json.JSONDecodeError:
                 continue
