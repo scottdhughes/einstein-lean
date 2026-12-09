@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.4.0"
+RELEASE_VERSION = "1.5.0"
 
 PAPERS_META = [
     {
@@ -142,13 +142,26 @@ PAPERS_META = [
         "id": "schwarzschild-1916",
         "namespace": "Einstein1916.Schwarzschild",
         "short_title": "Schwarzschild (1916)",
-        "title": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit",
+        "title": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (+ EF/Kruskal horizons)",
         "year": 1916,
         "date_sort": "1916-01-13",
-        "citation": "Sitzungsberichte 1916, 189–196 & 424–434",
+        "citation": "Sitzungsberichte 1916, 189–196 & 424–434 (+ Eddington 1924, Finkelstein 1958, Kruskal–Szekeres 1960)",
         "dir": "Schwarzschild1916",
-        "release": "v1.4",
+        "release": "v1.4 + v1.5",
         "errata_heading": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916)",
+        "topic": "Exact Solutions",
+    },
+    {
+        "id": "reissner-nordstrom-1916",
+        "namespace": "Einstein1916.ReissnerNordstrom",
+        "short_title": "Reissner–Nordström (1916–23)",
+        "title": "Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness Theorem",
+        "year": 1916,
+        "date_sort": "1916-01-20",
+        "citation": "Ann. Phys. 50 (1916), 106–120; Nordström 1918; Jebsen 1921; Birkhoff 1923",
+        "dir": "ReissnerNordstrom1916",
+        "release": "v1.5",
+        "errata_heading": "Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness Theorem (1916–1923)",
         "topic": "Exact Solutions",
     },
     {
@@ -302,6 +315,7 @@ DIRS = [
     "Brownsche1905",
     "Grundlage1916",
     "Schwarzschild1916",
+    "ReissnerNordstrom1916",
     "Gravitationswellen1918",
     "Naeherung1916",
     "Kosmologie1917",

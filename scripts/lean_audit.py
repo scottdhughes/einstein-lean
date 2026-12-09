@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # One directory per paper (or group of papers); file names are unique across them.
 DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodynamik1905", "Lichtquanten1905",
                                                               "Brownsche1905", "Grundlage1916",
-                                                              "Schwarzschild1916", "Gravitationswellen1918",
+                                                              "Schwarzschild1916", "ReissnerNordstrom1916",
+                                                              "Gravitationswellen1918",
                                                               "Naeherung1916", "Kosmologie1917", "Energiesatz1918",
                                                               "Hamilton1916", "DeSitter1918", "Prinzipielles1918",
                                                               "Schwerkraft1911", "Friedmann1922", "Lemaitre1927")]
@@ -32,7 +33,9 @@ PAPERS = {
     "Einstein1915.Nov18": "Erklärung der Perihelbewegung des Merkur (18 November 1915)",
     "Einstein1915.Nov25": "Die Feldgleichungen der Gravitation (25 November 1915)",
     "Einstein1916.Schwarzschild":
-        "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916)",
+        "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916; horizons 1924/1960)",
+    "Einstein1916.ReissnerNordstrom":
+        "Reissner–Nordström charged black hole & Jebsen–Birkhoff uniqueness theorem (Ann. Phys. 50, 1916; 1918–1923)",
     "Einstein1916.Grundlage": "Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)",
     "Einstein1916.Naeherung": "Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)",
     "Einstein1916.Hamilton": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)",

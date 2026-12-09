@@ -550,3 +550,27 @@ papers while keeping the errata ledger unchanged at 102 errata and 45 deviations
   ideal-gas volume equivalence, Stokes fluorescence rule, photoelectric stopping potential & universal slope) and
   the Brownian motion paper (Stokes–Einstein relation `D = (RT/N)/(6πkP)`, 1D Gaussian diffusion PDE, and exact
   Lebesgue Gaussian normalization `∫ f = n` and mean-squared displacement `⟨x²⟩ = 2Dt`).
+
+## Changes since release v1.4.0
+
+Release v1.5.0 adds 6 strictly proof-isolated `Prop` statements across two deep black-hole legs (bringing the corpus
+from 645 to 651 `Prop` statements + 9 `Traegheit1905` theorems = 660 targets across 21 historical works, 1905–1927),
+adds a stdlib-only multi-provider LLM/agent evaluation harness (`scripts/eval_llm.py`), and polishes the monochrome
+explorer UI while keeping the errata ledger unchanged at 102 errata and 45 deviations:
+
+- **Eddington–Finkelstein (1924) & Kruskal–Szekeres (1960) black-hole horizons (`Schwarzschild1916` leg `61b`, 3
+  statements):** proves `EqEddingtonFinkelsteinRegular` (smooth determinant `−r⁴ sin² θ ≠ 0`, exact inverse,
+  coordinate pullback from `gSchw` on `r > α`, and all 16 vacuum Einstein equations directly across `r = α`),
+  `EqHorizonTrappedSurface` (outgoing null rays `dr/dv = ½(1 − α/r)` freeze at `r = α` and point inward for
+  `0 < r < α`, every causal vector inside `r < α` has `dr/dv < 0`, and radial free fall from rest crosses `r = α`
+  to `r = 0` in finite proper time `Δτ = (2/3) α`), and `EqKruskalSzekeres` (unique smooth radius on `X² − T² > −1`,
+  strictly positive conformal factor `F(α) = 4 α² e⁻¹`, and exact Jacobian pullbacks on Regions I and II).
+- **Jebsen–Birkhoff (1921/1923) uniqueness & Reissner–Nordström (1916/1918) charged black holes
+  (`ReissnerNordstrom1916` leg `66`, 3 statements):** proves `EqBirkhoffTheorem` (any `C²` dynamical spherically
+  symmetric vacuum metric `gSphDyn A B` on `(r₁, r₂) × (t₁, t₂)` is locally static and isometric to `gSchw α` up to
+  pure time reparameterization `dt̃/dt = √(f t)`, proved via Schwarz mixed-partial symmetry), `EqReissnerNordstrom`
+  (all 16 coupled Einstein–Maxwell equations `G_{μν} = −8π T^{EM}_{μν}`, source-free covariant Maxwell divergence,
+  trace-free `T^{EM}`, vanishing Ricci scalar, and exact Kretschmann invariant
+  `K = 12 α²/r⁶ − 48 α Q²/r⁷ + 56 Q⁴/r⁸`), and `EqReissnerNordstromHorizons` (sub-extremal `0 < |Q| < M` two-horizon
+  structure `0 < r_- < M < r_+ < 2M`, extremal `|Q| = M` degenerate double horizon with `f'(M) = 0`, and
+  super-extremal `|Q| > M` naked singularity with `f > 0` everywhere).

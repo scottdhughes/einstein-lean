@@ -80,7 +80,9 @@ import EinsteinFormal.Core.ManifoldBridge
 import EinsteinFormal.Core.PaperBridge
 import EinsteinFormal.Friedmann1922.Proofs60
 import EinsteinFormal.Schwarzschild1916.Proofs61
+import EinsteinFormal.Schwarzschild1916.Proofs61b
 import EinsteinFormal.Schwarzschild1916.Proofs62
+import EinsteinFormal.ReissnerNordstrom1916.Proofs66
 import EinsteinFormal.Lemaitre1927.Proofs63
 import EinsteinFormal.Lichtquanten1905.Proofs64
 import EinsteinFormal.Brownsche1905.Proofs65

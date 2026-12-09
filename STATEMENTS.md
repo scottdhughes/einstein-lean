@@ -246,9 +246,9 @@ Namespace `Einstein1915.Nov25`, 14 statements.
 | 5 | `Eq10_9` | `eq10_9` (Proofs5.lean) | Statements5.lean | After (10), p. 846: "Unser Zusatzglied bringt es mit sich, daß diese Gleichungen gegenüber (9) keine neue Bedingung enthalten": where (9) holds on U, (10) holds at every … |
 | 5 | `NoOtherAssumption` | `noOtherAssumption` (Proofs5.lean) | Statements5.lean | The rest of that sentence, pp. 846–847: "so daß über den Energietensor der Materie keine andere Voraussetzung gemacht werden muß als die, daß er dem Impulsenergiesatze … |
 
-## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916)
+## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916; horizons 1924/1960)
 
-Namespace `Einstein1916.Schwarzschild`, 7 statements.
+Namespace `Einstein1916.Schwarzschild`, 10 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -256,9 +256,22 @@ Namespace `Einstein1916.Schwarzschild`, 7 statements.
 | 61 | `EqSchwarzschildVacuum` | `eqSchwarzschildVacuum` (Proofs61.lean) | Statements61.lean | Exact vacuum Einstein field equations (Schwarzschild 1916, pp. 189–194): all 16 components of the Ricci tensor, the Ricci scalar, and the Einstein tensor of `gSchw α` … |
 | 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 190–194): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has `R(0) = α` ( … |
 | 61 | `EqSchwarzschildKretschmann` | `eqSchwarzschildKretschmann` (Proofs61.lean) | Statements61.lean | Exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild metric on `schwChart α x`. |
+| 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Eddington (1924) / Finkelstein (1958): the event horizon `r = α` is a pure coordinate singularity. `gEF α` matches `gSchw α` via pullback on `r > α`, remains smooth and … |
+| 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Event horizon as a one-way membrane and trapped region inside `r &lt; α`: (1) exact radial null-ray split (`v̇ = 0` or `2 ṙ = (1 − α/r) v̇`), freezing outgoing light at … |
+| 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Kruskal (1960) & Szekeres (1960) maximal analytic extension of the Schwarzschild spacetime: (1) `kruskalImplicit α` gives a strictly increasing bijection … |
 | 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` for Schwarzschild's Feb. 1916 incompressible fluid sphere (`κ ρ₀ = 3 / Rc²`). |
 | 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Exact boundary junction conditions at `r = Ra` with Schwarzschild radius `α = Ra³ / Rc²`: metric continuity `gSchwInt = gSchw`, zero surface pressure `p(Ra) = 0`, and … |
 | 62 | `EqBuchdahlBound` | `eqBuchdahlBound` (Proofs62.lean) | Statements62.lean | Schwarzschild's (1916, eq. (35), p. 432) compactness limit `Ra > (9/8) α` (later generalized by Buchdahl 1959): characterization of positive central lapse, … |
+
+## Reissner–Nordström charged black hole & Jebsen–Birkhoff uniqueness theorem (Ann. Phys. 50, 1916; 1918–1923)
+
+Namespace `Einstein1916.ReissnerNordstrom`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 66 | `EqBirkhoffTheorem` | `eqBirkhoffTheorem` (Proofs66.lean) | Statements66.lean | Jebsen (1921) / Birkhoff (1923) theorem: any `C²` dynamical spherically symmetric vacuum solution `gSphDyn A B` (`A > 0`, `B > 0`) on `(r₁, r₂) × (t₁, t₂)` ( … |
+| 66 | `EqReissnerNordstrom` | `eqReissnerNordstrom` (Proofs66.lean) | Statements66.lean | Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell black-hole solution with vanishing Ricci scalar, covariant Maxwell conservation, … |
+| 66 | `EqReissnerNordstromHorizons` | `eqReissnerNordstromHorizons` (Proofs66.lean) | Statements66.lean | Horizon structure of the Reissner–Nordström metric `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`): sub-extremal charged (`0 &lt; \|Q\| &lt; M`, two distinct positive horizons … |
 
 ## Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)
 

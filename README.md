@@ -1,12 +1,13 @@
 # Foundational physics papers in Lean 4 (1905–1927)
 
-Twenty foundational historical physics papers—all four of Albert Einstein's 1905 *Annus Mirabilis* papers, his
-1911–1918 general relativity corpus, Karl Schwarzschild's 1916 exterior and interior solutions, the 1922–1923
-Friedmann–Einstein cosmological exchange, and Georges Lemaître's 1927 expanding universe—as first printed, stated
-in Lean 4 with Mathlib and proved. There are 645 strictly proof-isolated `Prop` statements, each proved by exactly
-one theorem, plus 9 indexed theorems of the *E = mc²* paper (654 targets in all) and a 4-module reusable GR core
-(`EinsteinFormal/Core/`, 1,378 LOC, 95 public declarations) bridged to Mathlib's smooth manifolds (`IsManifold`,
-`TangentSpace`, `mfderiv`). Each statement's docstring names its passage, quotes the print where there is one (in
+Twenty-one foundational historical physics papers—all four of Albert Einstein's 1905 *Annus Mirabilis* papers, his
+1911–1918 general relativity corpus, Karl Schwarzschild's 1916 exterior and interior solutions (extended with
+Eddington–Finkelstein and Kruskal–Szekeres horizons), the Reissner–Nordström (1916/1918) charged black hole and
+Jebsen–Birkhoff (1921/1923) uniqueness theorem, the 1922–1923 Friedmann–Einstein cosmological exchange, and Georges
+Lemaître's 1927 expanding universe—as first printed, stated in Lean 4 with Mathlib and proved. There are 651 strictly
+proof-isolated `Prop` statements, each proved by exactly one theorem, plus 9 indexed theorems of the *E = mc²* paper
+(660 targets in all) and a 4-module reusable GR core (`EinsteinFormal/Core/`, 1,378 LOC, 95 public declarations)
+bridged to Mathlib's smooth manifolds (`IsManifold`, `TangentSpace`, `mfderiv`). Each statement's docstring names its passage, quotes the print where there is one (in
 German or French) and says what is stated (the formula as printed, the formula corrected where the print is wrong,
 or the formula under a hypothesis that the print leaves tacit); what of the passage is not formalized is named there
 or in the header of the file. Statements marked unprinted go beyond the print. Approximations are stated as
@@ -29,7 +30,8 @@ the printed form false at an explicit witness.
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
 | *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 14 |
-| *Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit* (Schwarzschild 1916), Sitzungsberichte 1916, 189–196 & 424–434 § | `Schwarzschild1916` | `Einstein1916.Schwarzschild` | 7 |
+| *Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit* (Schwarzschild 1916; horizons 1924/1960), Sitzungsberichte 1916, 189–196 & 424–434 §‖ | `Schwarzschild1916` | `Einstein1916.Schwarzschild` | 10 |
+| *Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness Theorem* (1916–1923), Ann. Phys. 50, 106–120; Nordström 1918; Jebsen 1921; Birkhoff 1923 ‖ | `ReissnerNordstrom1916` | `Einstein1916.ReissnerNordstrom` | 3 |
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 263 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 14 |
@@ -62,8 +64,14 @@ targets across 20 works): Riemann flatness sufficiency (`Grundlage1916` leg `28b
 volume (`Kosmologie1917` leg `59d`), integral variational Euler–Lagrange derivations (`Hamilton1916` leg `51c`),
 Schwarzschild's 1916 exterior and interior solutions with the exact Kretschmann scalar and Buchdahl bound
 (`Schwarzschild1916` legs `61`–`62`, marked §), Lemaître's 1927 expanding universe and Hubble–Lemaître law
-(`Lemaitre1927` leg `63`, marked §), and the two remaining 1905 *Annus Mirabilis* papers (`Lichtquanten1905` leg `64`
-and `Brownsche1905` leg `65`, marked §).
+(`Lemaitre1927` leg `63`, marked §), and the two remaining 1905 *Annus Mirabilis* papers (`Lichtquanten1905` leg `64` and `Brownsche1905` leg `65`, marked §). Release `v1.5.0` adds 6 `Prop` statements
+(bringing the corpus from 645 to 651, and 660 total targets across 21 works) plus a multi-provider stdlib-only
+LLM evaluation harness ([`scripts/eval_llm.py`](scripts/eval_llm.py)): Eddington–Finkelstein regular horizon
+coordinates across `r = α`, event-horizon causal trapping & finite proper-time infall, and the Kruskal–Szekeres
+maximal analytic extension (`Schwarzschild1916` leg `61b`, marked ‖), together with the Jebsen–Birkhoff uniqueness
+theorem for dynamical spherically symmetric vacuum spacetimes, the full 16-component Reissner–Nordström
+Einstein–Maxwell solution with exact Kretschmann scalar, and complete horizon classification (`ReissnerNordstrom1916`
+leg `66`, marked ‖).
 
 ## Layout
 
@@ -89,7 +97,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 645 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 651 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -116,7 +124,8 @@ Slips in German words and equation numbering are not counted.
 | Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
-| Über das Gravitationsfeld eines Massenpunktes & einer Kugel (Schwarzschild 1916) § | 0 | 0 |
+| Über das Gravitationsfeld eines Massenpunktes & einer Kugel (Schwarzschild 1916; horizons 1924/1960) §‖ | 0 | 0 |
+| Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness (1916–1923) ‖ | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
 | Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
@@ -130,9 +139,10 @@ Slips in German words and equation numbering are not counted.
 | **Total** | **102** | **45** |
 
 The five papers marked † were added in release v1.1; the 1922–1923 cosmological exchange marked ‡ was added in release
-v1.3.0; the four works marked § were added in release v1.4.0. The original ten papers account for 89 errata and 39 deviations (release v1.0 listed 40 deviations; one entry
-is withdrawn, see the record's last section), the five v1.1 papers for 12 and 6, the 1922–1923 exchange for 1
-erratum and 0 deviations, and the four v1.4.0 works for 0 and 0.
+v1.3.0; the four works marked § were added in release v1.4.0; the horizon extension and Reissner–Nordström /
+Jebsen–Birkhoff work marked ‖ were added in release v1.5.0. The original ten papers account for 89 errata and 39
+deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five v1.1
+papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0 / v1.5.0 works for 0 and 0.
 
 <!-- /errata-counts -->
 
@@ -151,14 +161,15 @@ Three of them:
 ## Web explorer and benchmark
 
 - **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
-  all 20 works, 654 statements/theorems, 147 errata and deviations, the 4-module `Core/` & Mathlib smooth-manifold
-  bridge showcase, KaTeX formula rendering, one-click BibTeX and Lean 4 import copy controls, and the 20-work
+  all 21 works, 660 statements/theorems, 147 errata and deviations, the 4-module `Core/` & Mathlib smooth-manifold
+  bridge showcase, KaTeX formula rendering, one-click BibTeX and Lean 4 import copy controls, and the 21-work
   dependency graph (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
   `python3 scripts/build_site.py --out _site --verify`).
-- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—654 physics
-  proving targets (645 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
-  findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)) and
-  reproducible baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—660 physics
+  proving targets (651 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
+  findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)),
+  a multi-provider LLM evaluation harness ([`scripts/eval_llm.py`](scripts/eval_llm.py)), and reproducible baselines
+  ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## License
 

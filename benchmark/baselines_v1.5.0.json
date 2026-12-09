@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -315,20 +315,20 @@
       "Einstein1916.Schwarzschild.EqSchwarzschildVacuum",
       "Einstein1918.DeSitter.Eq2",
       "Einstein1918.DeSitter.EqEcht",
-      "Einstein1918.DeSitter.EqScheinbar",
-      "Einstein1918.Energiesatz.EqE0",
+      "Einstein1918.Energiesatz.Eq6",
       "Einstein1918.Energiesatz.EqLin",
       "Einstein1916.Grundlage.EqBallPotIntegral",
-      "Einstein1916.Grundlage.EqFlatParallelFrame",
-      "Einstein1916.Grundlage.EqRetardedBallPot",
+      "Einstein1916.Grundlage.EqFlatSufficient",
       "Einstein1916.Grundlage.EqSphericalWave",
       "Einstein1916.Hamilton.Eq13",
       "Einstein1916.Hamilton.Eq15",
       "Einstein1916.Hamilton.EqEulerLagrangeIntegral",
-      "Einstein1916.Hamilton.EqHamiltonIntegralGstar",
-      "Einstein1917.Kosmologie.EqEllipticVolume152",
+      "Einstein1917.Kosmologie.EqEllipticQuotient149",
       "Einstein1917.Kosmologie.EqShells143",
-      "Einstein1917.Kosmologie.EqStars143"
+      "Einstein1917.Kosmologie.EqStars143",
+      "Einstein1916.ReissnerNordstrom.EqReissnerNordstrom",
+      "Einstein1916.Schwarzschild.EqEddingtonFinkelsteinRegular",
+      "Einstein1916.Schwarzschild.EqKruskalSzekeres"
     ],
     "baselines": {
       "tactic_direct": {
@@ -336,7 +336,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 5.38,
+        "avg_elapsed_s": 7.08,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -362,7 +362,7 @@
         "evaluated": 64,
         "passed": 2,
         "pass_rate": 0.0312,
-        "avg_elapsed_s": 5.27,
+        "avg_elapsed_s": 6.23,
         "by_bucket": {
           "short": {
             "total": 16,

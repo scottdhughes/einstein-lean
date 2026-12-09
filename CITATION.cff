@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: Formalizing Einstein's Annus Mirabilis, General Relativity, and Early Cosmology Papers (1905–1927) in Lean 4"
-version: 1.4.0
+version: 1.5.0
 date-released: "2026-12-09"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
@@ -11,22 +11,28 @@ authors:
   - family-names: "Hughes"
     given-names: "Scott D."
 abstract: >-
-  A Lean 4 and Mathlib formalization of twenty foundational historical physics works (1905–1927),
+  A Lean 4 and Mathlib formalization of twenty-one foundational historical physics works (1905–1927),
   spanning all four of Albert Einstein's 1905 Annus Mirabilis papers, his 1911–1918 general relativity
-  corpus, Karl Schwarzschild's 1916 exterior and interior solutions, the 1922–1923 Friedmann–Einstein
-  cosmological exchange, and Georges Lemaître's 1927 expanding universe and redshift derivation, together
-  with a reusable coordinate GR and Mathlib smooth-manifold bridge, a formal-refereeing catalogue of
-  102 errata and 45 deviations, an interactive web explorer, and the two-track EinsteinBench suite.
+  corpus, Karl Schwarzschild's 1916 exterior and interior solutions with Eddington–Finkelstein and
+  Kruskal–Szekeres horizons, the Reissner–Nordström charged black hole and Jebsen–Birkhoff uniqueness
+  theorem, the 1922–1923 Friedmann–Einstein cosmological exchange, and Georges Lemaître's 1927 expanding
+  universe and redshift derivation, together with a reusable coordinate GR and Mathlib smooth-manifold
+  bridge, a formal-refereeing catalogue of 102 errata and 45 deviations, an interactive web explorer,
+  and the two-track EinsteinBench suite with multi-provider LLM evaluation harness.
 keywords:
   - Lean 4
   - Mathlib
   - formal verification
   - general relativity
   - special relativity
+  - black holes
+  - Birkhoff theorem
   - quantum physics
   - Brownian motion
   - Albert Einstein
   - Karl Schwarzschild
+  - Hans Reissner
+  - Gunnar Nordström
   - Alexander Friedmann
   - Georges Lemaître
   - history of physics

@@ -1,8 +1,8 @@
 """Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus.
 
 Python 3 standard library only. Produces two machine-checkable tracks:
-  1. benchmark/einstein_proving_v1.4.0.jsonl  (654 targets: 645 Prop statements + 9 E=mc² theorems)
-  2. benchmark/einstein_referee_v1.4.0.jsonl  (147 findings: 102 errata + 45 deviations)
+  1. benchmark/einstein_proving_v1.5.0.jsonl  (660 targets: 651 Prop statements + 9 E=mc² theorems)
+  2. benchmark/einstein_referee_v1.5.0.jsonl  (147 findings: 102 errata + 45 deviations)
   3. benchmark/manifest.json                  (counts, distributions, and SHA-256 checksums)
 
 Usage:
