@@ -78,6 +78,7 @@ import EinsteinFormal.Core.CoordinateGR
 import EinsteinFormal.Core.LinearizedGR
 import EinsteinFormal.Core.ManifoldBridge
 import EinsteinFormal.Core.PaperBridge
+import EinsteinFormal.Core.Interop
 import EinsteinFormal.Friedmann1922.Proofs60
 import EinsteinFormal.Schwarzschild1916.Proofs61
 import EinsteinFormal.Schwarzschild1916.Proofs61b
@@ -92,3 +93,6 @@ import EinsteinFormal.Kerr1963.Proofs67
 import EinsteinFormal.Penrose1965.Proofs70
 import EinsteinFormal.KerrNewman1965.Proofs72
 import EinsteinFormal.Hawking1974.Proofs71
+import EinsteinFormal.FLRW1935.Proofs74
+import EinsteinFormal.TOV1939.Proofs75
+import EinsteinFormal.Hawking1975.Proofs73

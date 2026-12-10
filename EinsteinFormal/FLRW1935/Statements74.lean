@@ -1,0 +1,101 @@
+import EinsteinFormal.FLRW1935.Defs74
+
+/-!
+# Statements for Robertson (1935–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
+
+Strictly proof-isolated statement file (imports only `Defs74`). Each statement is a standalone `Prop` proved in
+`Proofs74`:
+
+* `EqRWEinsteinEquations`:
+  For arbitrary spatial curvature `k : ℝ` and any `C²` scale factor `a` (`a(t) ≠ 0`) on `rwChart k x`:
+  (1) `invMetric (gRW k a) x = gRWInv k a x` and exact Ricci scalar
+      `ricciScalar (gRW k a) x = 6 (a'' / a + ((a')² + k) / a²)`;
+  (2) exact equivalence between ALL 16 cosmological Einstein field equations `rwFieldEq κ lam k a ρ p x`
+      and the unified Friedmann–Robertson–Walker ODEs `RWEq1 κ lam k a ρ t ∧ RWEq2 κ lam k a p t`;
+  (3) direct deduction of the cosmic acceleration equation `a'' / a = −(κ / 6)(ρ + 3 p) + λ / 3` and
+      adiabatic fluid conservation `d(ρ a³)/dt + p d(a³)/dt = 0`.
+* `EqRWCurvaturePullbacks`:
+  Exact coordinate bridges connecting `gRW k a` to all three classical spatial geometries and benchmark models:
+  (1) `k = +1`: `rwClosedMap` (`r = sin χ`) pulls `gRW 1 a` back identically to `Friedmann1922.gFLRW a`;
+  (2) `k = 0`: `gRW 0 a = gRWFlat a`, and the flat Einstein–de Sitter dust solution `a(t) = a₀ (t / t₀)^{2/3}`
+      satisfies `RWEq1` and `RWEq2` with `k = 0, λ = 0, p = 0, κ ρ(t) = 4 / (3 t²)`;
+  (3) `k = −1`: `rwOpenMap` (`r = sinh χ`) pulls `gRW (−1) a` back identically to `gRWOpen a`, and the open
+      empty Milne universe `a(t) = t` satisfies `RWEq1` and `RWEq2` with `k = −1, λ = 0, ρ = p = 0`.
+* `EqRWRedshiftAndEtherington`:
+  Cosmological observables for arbitrary spatial curvature `k : ℝ`:
+  (1) exact Etherington (1933) distance-duality / reciprocity theorem `d_L = (1 + z)² d_A` for all `k : ℝ`;
+  (2) exact null-geodesic redshift law: along a family of radial light rays `t₀(tₑ)` maintaining constant
+      comoving separation `comovingDist a tₑ (t₀ tₑ) = χ₀`, `deriv t₀ tₑ = a(t₀ tₑ) / a(tₑ) = 1 + z`;
+  (3) exact first- and second-order Hubble–deceleration expansion of luminosity distance at `tₑ = t₀`
+      for `H₀ = a'(t₀) / a(t₀) > 0` and `q₀ = −a''(t₀) a(t₀) / a'(t₀)²`:
+      `z'(t₀) = −H₀`, `z''(t₀) = (2 + q₀) H₀²`, `d_L'(t₀) = −1`, `d_L''(t₀) = 3 H₀`, giving exact
+      first and second redshift derivatives `d(d_L)/dz|_{z=0} = 1 / H₀` and
+      `d²(d_L)/dz²|_{z=0} = (d_L'' z' − d_L' z'') / (z')³ = (1 − q₀) / H₀` (independent of `k` through `O(z²)`!).
+-/
+
+namespace Einstein1935.FLRW
+
+open Matrix Finset
+open EinsteinFormal.Core
+open Einstein1922.Friedmann (gFLRW)
+open Einstein1927.Lemaitre (comovingDist)
+
+/-- Full 16-component unified FLRW Einstein field equations over `Core.CoordinateGR` for arbitrary spatial
+curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration equation, and adiabatic conservation. -/
+def EqRWEinsteinEquations : Prop :=
+  (∀ (k κ lam : ℝ) (a ρ p : ℝ → ℝ) (x : Point 4),
+    ContDiffAt ℝ 2 a (x 3) → a (x 3) ≠ 0 → rwChart k x →
+    invMetric (gRW k a) x = gRWInv k a x ∧
+    ricciScalar (gRW k a) x =
+      6 * (deriv (deriv a) (x 3) / a (x 3) + ((deriv a (x 3)) ^ 2 + k) / a (x 3) ^ 2) ∧
+    (rwFieldEq κ lam k a ρ p x ↔
+      RWEq1 κ lam k a ρ (x 3) ∧ RWEq2 κ lam k a p (x 3))) ∧
+  (∀ (κ lam k : ℝ) (a ρ p : ℝ → ℝ) (t : ℝ),
+    a t ≠ 0 → RWEq1 κ lam k a ρ t → RWEq2 κ lam k a p t →
+    deriv (deriv a) t / a t = -(κ / 6) * (ρ t + 3 * p t) + lam / 3) ∧
+  (∀ (κ lam k : ℝ) (a ρ p : ℝ → ℝ) (t : ℝ),
+    κ ≠ 0 → a t ≠ 0 → ContDiffAt ℝ 3 a t → DifferentiableAt ℝ ρ t →
+    (∀ᶠ s in nhds t, RWEq1 κ lam k a ρ s) →
+    RWEq2 κ lam k a p t →
+    deriv (fun s => ρ s * a s ^ 3) t + p t * deriv (fun s => a s ^ 3) t = 0)
+
+/-- Exact pullbacks of `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter
+dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic (`k = −1`, Milne universe `a(t) = t`) cosmologies. -/
+def EqRWCurvaturePullbacks : Prop :=
+  (∀ (a : ℝ → ℝ) (x : Point 4), Real.cos (x 0) ≠ 0 →
+    (rwClosedJac x).transpose * gRW 1 a (rwClosedMap x) * rwClosedJac x = gFLRW a x) ∧
+  (∀ (a : ℝ → ℝ) (x : Point 4), gRW 0 a x = gRWFlat a x) ∧
+  (∀ (a₀ t₀ κ t : ℝ), 0 < a₀ → 0 < t₀ → κ ≠ 0 → 0 < t →
+    let a := fun s : ℝ => a₀ * (s / t₀) ^ ((2 : ℝ) / 3)
+    let ρ := fun s : ℝ => 4 / (3 * κ * s ^ 2)
+    RWEq1 κ 0 0 a ρ t ∧ RWEq2 κ 0 0 a (fun _ => 0) t) ∧
+  (∀ (a : ℝ → ℝ) (x : Point 4),
+    (rwOpenJac x).transpose * gRW (-1) a (rwOpenMap x) * rwOpenJac x = gRWOpen a x) ∧
+  (∀ (κ t : ℝ), t ≠ 0 →
+    RWEq1 κ 0 (-1) id (fun _ => 0) t ∧ RWEq2 κ 0 (-1) id (fun _ => 0) t)
+
+/-- Exact Etherington (1933) distance-duality law `d_L = (1 + z)² d_A`, null-geodesic cosmological redshift
+`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`, and curvature-independent Hubble + deceleration expansion of `d_L`. -/
+def EqRWRedshiftAndEtherington : Prop :=
+  (∀ (k : ℝ) (a : ℝ → ℝ) (tₑ t₀ : ℝ), a tₑ ≠ 0 → a t₀ ≠ 0 →
+    luminosityDist k a tₑ t₀ = (1 + cosmoRedshift a tₑ t₀) ^ 2 * angularDiamDist k a tₑ t₀) ∧
+  (∀ (a t₀ : ℝ → ℝ) (tₑ χ₀ : ℝ),
+    Continuous a → (∀ s, a s ≠ 0) → DifferentiableAt ℝ t₀ tₑ →
+    (∀ᶠ s in nhds tₑ, comovingDist a s (t₀ s) = χ₀) →
+    deriv t₀ tₑ = a (t₀ tₑ) / a tₑ ∧ deriv t₀ tₑ = 1 + cosmoRedshift a tₑ (t₀ tₑ)) ∧
+  (∀ (k : ℝ) (a : ℝ → ℝ) (t₀ : ℝ),
+    ContDiff ℝ 2 a → (∀ s, 0 < a s) → 0 < deriv a t₀ →
+    let H₀ := deriv a t₀ / a t₀
+    let q₀ := -(deriv (deriv a) t₀ * a t₀) / (deriv a t₀) ^ 2
+    let z' := deriv (fun t => cosmoRedshift a t t₀) t₀
+    let z'' := deriv (deriv (fun t => cosmoRedshift a t t₀)) t₀
+    let dL' := deriv (fun t => luminosityDist k a t t₀) t₀
+    let dL'' := deriv (deriv (fun t => luminosityDist k a t t₀)) t₀
+    z' = -H₀ ∧
+    z'' = (2 + q₀) * H₀ ^ 2 ∧
+    dL' = -1 ∧
+    dL'' = 3 * H₀ ∧
+    dL' / z' = 1 / H₀ ∧
+    (dL'' * z' - dL' * z'') / z' ^ 3 = (1 - q₀) / H₀)
+
+end Einstein1935.FLRW

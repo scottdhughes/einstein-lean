@@ -1,0 +1,122 @@
+import EinsteinFormal.Hawking1975.Defs73
+
+/-!
+# Statements for Hawking (1975): Particle Creation by Black Holes (Bogoliubov derivation), leg 73
+
+Primary historical source:
+* S. W. Hawking, *Particle Creation by Black Holes*,
+  Commun. Math. Phys. **43** (1975), 199–220.
+
+Strictly proof-isolated statement file (imports only `Defs73`). Each statement is a standalone `Prop` proved in
+`Proofs73`:
+
+* `EqHorizonPeelingAndRedshift`:
+  (1) Schwarzschild surface gravity identity `bhSurfaceGravity M 0 0 = 1 / (4 M) = 1 / (2 α)` (`α = 2 M`);
+  (2) exact Kruskal–Szekeres null-coordinate identification on Region I (`r > α`):
+      `T − X = kruskalNullU = −exp(−(t − r_*)/(2α))`, `T + X = kruskalNullV = exp((t + r_*)/(2α))`, and
+      `U · V = −kruskalImplicit α r`;
+  (3) exponential horizon peeling bijection between `v < v₀` and `u ∈ ℝ`, exact derivative
+      `du/dv = 1 / (κ (v₀ − v))`, exponential frequency redshift `ω · (du/dv)(v(u)) = (ω / (κ C)) exp(κ (u − v₀))`,
+      and late-time piling onto the last escaping ray `v₀ − v(u) → 0` as `u → +∞`.
+* `EqBogoliubovThermalRatio`:
+  (1) exact lower-half-plane complex analytic continuation of `(-v)^{i ω / κ}` across `v = 0` yielding
+      `hawkingModeAnalyticCont ω κ v = exp(π ω / κ) · hawkingModeUpper ω κ v` and squared-modulus Boltzmann
+      factor `exp(2 π ω / κ)`;
+  (2) bosonic Bogoliubov unitarity (`‖α‖² − ‖β‖² = 1`) + Boltzmann ratio (`‖β‖² = e^{-2π ω/κ} ‖α‖²`) uniquely
+      forces the Bose–Einstein occupation number `‖β‖² = (e^{2π ω/κ} − 1)⁻¹`;
+  (3) fermionic Bogoliubov CAR relation (`‖α‖² + ‖β‖² = 1`) + Boltzmann ratio uniquely forces the Fermi–Dirac
+      occupation number `‖β‖² = (e^{2π ω/κ} + 1)⁻¹ ∈ (0, 1/2)`;
+  (4) greybody barrier transmission `Γ ∈ [0, 1]` (`‖α‖² − ‖β‖² = Γ`) yields `‖β‖² = Γ · bosonOccupation ω κ ≤ bosonOccupation ω κ`.
+* `EqHawkingPlanckSpectrumAndEvaporation`:
+  (1) universal Kerr–Newman thermal equivalence `bosonOccupation ω κ = planckOccupation (ℏ ω) k_B T_H` for every
+      non-extremal black hole (`a² + Q² < M²`);
+  (2) Wien high-frequency tail (`exp(ℏ ω / (k_B T)) · N_ω → 1` as `ω → +∞`) and Rayleigh–Jeans low-frequency limit
+      (`(ℏ ω / (k_B T)) · N_ω → 1` as `ω → 0⁺`);
+  (3) Schwarzschild Stefan–Boltzmann luminosity scaling `P(M) = (σ ℏ⁴ / (256 π³ k_B⁴)) / M²`, closed-form
+      evaporation ODE solution `dM/dt = −γ / M²` with finite lifetime `t_evap = M₀³ / (3 γ)`, and final runaway
+      blow-up `M(t) → 0`, `T_H(M(t)) → +∞` as `t → t_evap⁻`.
+-/
+
+namespace Einstein1975.HawkingRadiation
+
+open Filter Topology
+open Einstein1974.Hawking (bhSurfaceGravity bhArea bhHawkingTemp)
+open Einstein1916.Schwarzschild (kruskalMapI kruskalImplicit)
+
+/-- Horizon surface gravity, Kruskal–Szekeres null-coordinate peeling (`U = −e^{−κ u}`), exact derivative
+`du/dv = 1/(κ (v₀ − v))`, exponential gravitational frequency redshift, and late-time approach `v(u) → v₀⁻`. -/
+def EqHorizonPeelingAndRedshift : Prop :=
+  (∀ M : ℝ, 0 < M → bhSurfaceGravity M 0 0 = 1 / (4 * M)) ∧
+  (∀ (α : ℝ) (x : EinsteinFormal.Core.Point 4), 0 < α → α < x 0 →
+    let r := x 0
+    let t := x 3
+    kruskalMapI α x 3 - kruskalMapI α x 0 = kruskalNullU α r t ∧
+    kruskalMapI α x 3 + kruskalMapI α x 0 = kruskalNullV α r t ∧
+    kruskalNullU α r t * kruskalNullV α r t = -kruskalImplicit α r ∧
+    kruskalNullU α r t = -Real.exp (-(t - tortoiseRadius α r) / (2 * α)) ∧
+    kruskalNullV α r t = Real.exp ((t + tortoiseRadius α r) / (2 * α))) ∧
+  (∀ κ v₀ C : ℝ, 0 < κ → 0 < C →
+    (∀ v : ℝ, v < v₀ → peelingIngoing κ v₀ C (peelingRetarded κ v₀ C v) = v) ∧
+    (∀ u : ℝ, peelingIngoing κ v₀ C u < v₀ ∧ peelingRetarded κ v₀ C (peelingIngoing κ v₀ C u) = u) ∧
+    (∀ v : ℝ, v < v₀ → HasDerivAt (peelingRetarded κ v₀ C) (1 / (κ * (v₀ - v))) v) ∧
+    (∀ ω u : ℝ, ω * deriv (peelingRetarded κ v₀ C) (peelingIngoing κ v₀ C u) =
+      (ω / (κ * C)) * Real.exp (κ * (u - v₀))) ∧
+    Tendsto (fun u => v₀ - peelingIngoing κ v₀ C u) atTop (𝓝 0))
+
+/-- Exact complex analytic continuation across the horizon yielding the Boltzmann factor `e^{2π ω / κ}`,
+and unique determination of the bosonic (Planck), fermionic (Fermi–Dirac), and greybody-attenuated
+Bogoliubov occupation spectra. -/
+def EqBogoliubovThermalRatio : Prop :=
+  (∀ ω κ v : ℝ, κ ≠ 0 → 0 < v →
+    hawkingModeAnalyticCont ω κ v =
+      ((Real.exp (Real.pi * ω / κ) : ℝ) : ℂ) * hawkingModeUpper ω κ v ∧
+    ‖hawkingModeUpper ω κ v‖ = 1 ∧
+    ‖hawkingModeAnalyticCont ω κ v‖ = Real.exp (Real.pi * ω / κ) ∧
+    ‖hawkingModeAnalyticCont ω κ v‖ ^ 2 = Real.exp (2 * Real.pi * ω / κ)) ∧
+  (∀ (ω κ : ℝ) (α β : ℂ), 0 < ω → 0 < κ →
+    ‖α‖ ^ 2 - ‖β‖ ^ 2 = 1 →
+    ‖β‖ ^ 2 = Real.exp (-(2 * Real.pi * ω / κ)) * ‖α‖ ^ 2 →
+    ‖β‖ ^ 2 = bosonOccupation ω κ ∧
+    ‖α‖ ^ 2 = Real.exp (2 * Real.pi * ω / κ) * bosonOccupation ω κ ∧
+    0 < bosonOccupation ω κ) ∧
+  (∀ (ω κ : ℝ) (α β : ℂ), 0 < ω → 0 < κ →
+    ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 →
+    ‖β‖ ^ 2 = Real.exp (-(2 * Real.pi * ω / κ)) * ‖α‖ ^ 2 →
+    ‖β‖ ^ 2 = fermionOccupation ω κ ∧
+    0 < fermionOccupation ω κ ∧
+    fermionOccupation ω κ < 1 / 2) ∧
+  (∀ (ω κ Γ : ℝ) (α β : ℂ), 0 < ω → 0 < κ → 0 ≤ Γ → Γ ≤ 1 →
+    ‖α‖ ^ 2 - ‖β‖ ^ 2 = Γ →
+    ‖β‖ ^ 2 = Real.exp (-(2 * Real.pi * ω / κ)) * ‖α‖ ^ 2 →
+    ‖β‖ ^ 2 = Γ * bosonOccupation ω κ ∧ ‖β‖ ^ 2 ≤ bosonOccupation ω κ)
+
+/-- Exact equivalence between Bogoliubov occupation and the Planck spectrum at `T_H = ℏ κ / (2 π k_B)`,
+Wien and Rayleigh–Jeans asymptotics, inverse-square Stefan–Boltzmann luminosity `P(M) ∝ M⁻²`,
+and closed-form finite-lifetime Schwarzschild evaporation with runaway `T_H → +∞`. -/
+def EqHawkingPlanckSpectrumAndEvaporation : Prop :=
+  (∀ M a Q hbar kB ω : ℝ, 0 < M → a ^ 2 + Q ^ 2 < M ^ 2 → 0 < hbar → 0 < kB → 0 < ω →
+    2 * Real.pi * ω / bhSurfaceGravity M a Q =
+      (hbar * ω) / (kB * bhHawkingTemp hbar kB M a Q) ∧
+    bosonOccupation ω (bhSurfaceGravity M a Q) =
+      planckOccupation (hbar * ω) kB (bhHawkingTemp hbar kB M a Q)) ∧
+  (∀ hbar kB T : ℝ, 0 < hbar → 0 < kB → 0 < T →
+    Tendsto (fun ω => Real.exp (hbar * ω / (kB * T)) * planckOccupation (hbar * ω) kB T)
+      atTop (𝓝 1) ∧
+    Tendsto (fun ω => (hbar * ω / (kB * T)) * planckOccupation (hbar * ω) kB T)
+      (𝓝[>] 0) (𝓝 1)) ∧
+  (∀ σ hbar kB M : ℝ, 0 < σ → 0 < hbar → 0 < kB → 0 < M →
+    schwEvapPower σ hbar kB M =
+      (σ * hbar ^ 4 / (256 * Real.pi ^ 3 * kB ^ 4)) / M ^ 2) ∧
+  (∀ M₀ γ hbar kB : ℝ, 0 < M₀ → 0 < γ → 0 < hbar → 0 < kB →
+    0 < evapLifetime M₀ γ ∧
+    evapMass M₀ γ 0 = M₀ ∧
+    (∀ t : ℝ, 0 ≤ t → t < evapLifetime M₀ γ →
+      0 < evapMass M₀ γ t ∧
+      HasDerivAt (evapMass M₀ γ) (-γ / (evapMass M₀ γ t) ^ 2) t) ∧
+    (∀ t₁ t₂ : ℝ, 0 ≤ t₁ → t₁ < t₂ → t₂ < evapLifetime M₀ γ →
+      evapMass M₀ γ t₂ < evapMass M₀ γ t₁) ∧
+    Tendsto (evapMass M₀ γ) (𝓝[<] (evapLifetime M₀ γ)) (𝓝 0) ∧
+    Tendsto (fun t => bhHawkingTemp hbar kB (evapMass M₀ γ t) 0 0)
+      (𝓝[<] (evapLifetime M₀ γ)) atTop)
+
+end Einstein1975.HawkingRadiation

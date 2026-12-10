@@ -351,6 +351,344 @@ theorem curveEnergy_chart_indep (T : ChartCovTensor2 n M) (γ : ℝ → M) (t : 
         T.comp e₂ (e₂.1 (γ t)) μ ν * deriv (fun s => e₂.1 (γ s)) t μ * deriv (fun s => e₂.1 (γ s)) t ν := by
   rw [curveEnergy_eq_intrinsic T γ t hγ e₁ he₁, curveEnergy_eq_intrinsic T γ t hγ e₂ he₂]
 
+/-- Matrix-inverse identity for overlapping chart Jacobians: `J(e₂ → e₁) · J(e₁ → e₂) = 1`. -/
+theorem chartJac_mul_inv (e₁ e₂ : atlas (Point n) M) {p : M}
+    (hp₁ : p ∈ e₁.1.source) (hp₂ : p ∈ e₂.1.source) :
+    chartJac e₂ e₁ p * chartJac e₁ e₂ p = (1 : Matrix (Fin n) (Fin n) ℝ) := by
+  ext α μ
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  have hcomp := chartChangeLin_comp e₁ e₂ e₁ hp₁ hp₂ hp₁ (Pi.single μ (1 : ℝ))
+  rw [chartChangeLin_self e₁ hp₁] at hcomp
+  have happ : (chartChangeLin e₂ e₁ p (chartChangeLin e₁ e₂ p (Pi.single μ (1 : ℝ)))) α =
+      (Pi.single μ (1 : ℝ) : Point n) α := congrFun hcomp α
+  rw [chartChangeLin_apply] at happ
+  have h1 : ∀ β : Fin n, (chartChangeLin e₁ e₂ p (Pi.single μ (1 : ℝ))) β = chartJac e₁ e₂ p β μ :=
+    fun β => rfl
+  simp_rw [h1] at happ
+  rw [happ, Pi.single_apply]
+
 end ManifoldBridge
+
+/-! ## Affine Connections, Christoffel Transformation Law, Parallel Transport & Geodesics -/
+
+section ManifoldConnection
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Point n) M]
+  [IsManifold 𝓘(ℝ, Point n) 2 M]
+
+/-- Coordinate Jacobian entry `J^α_μ(x) = ∂(e₂ ∘ e₁⁻¹)_α / ∂x_μ (x)` as a function of chart coordinates `x`. -/
+noncomputable def chartJacAt (e₁ e₂ : atlas (Point n) M) (x : Point n) (α μ : Fin n) : ℝ :=
+  (fderiv ℝ (e₂.1 ∘ e₁.1.symm) x (Pi.single μ (1 : ℝ))) α
+
+theorem chartJacAt_at (e₁ e₂ : atlas (Point n) M) (p : M) (α μ : Fin n) :
+    chartJacAt e₁ e₂ (e₁.1 p) α μ = chartJac e₁ e₂ p α μ := by
+  unfold chartJacAt chartJac
+  rw [chartChangeLin_eq_fderiv]; rfl
+
+/-- Second-order chart transition Hessian `∂²(e₂ ∘ e₁⁻¹)_α / (∂x_μ ∂x_ν)` evaluated at `e₁ p`. -/
+noncomputable def chartHess (e₁ e₂ : atlas (Point n) M) (p : M) (α μ ν : Fin n) : ℝ :=
+  pderiv (fun x => chartJacAt e₁ e₂ x α μ) ν (e₁.1 p)
+
+/-- An affine connection on a `C²` manifold `M`, specified by chart-indexed Christoffel symbols
+`comp e x μ ν σ = Γ^σ_{μν}(x)` obeying Einstein's inhomogeneous transformation law (*Grundlage*, eq. (22))
+on every chart overlap. -/
+structure ChartConnection (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (Point n) M]
+    [IsManifold 𝓘(ℝ, Point n) 2 M] where
+  comp : atlas (Point n) M → Point n → Fin n → Fin n → Fin n → ℝ
+  christoffel_law : ∀ (e₁ e₂ : atlas (Point n) M) (p : M), p ∈ e₁.1.source → p ∈ e₂.1.source →
+    ∀ α μ ν : Fin n,
+      ∑ σ : Fin n, chartJac e₁ e₂ p α σ * comp e₁ (e₁.1 p) μ ν σ =
+        (∑ β : Fin n, ∑ γ : Fin n,
+          chartJac e₁ e₂ p β μ * chartJac e₁ e₂ p γ ν * comp e₂ (e₂.1 p) β γ α) +
+        chartHess e₁ e₂ p α μ ν
+
+/-- Coordinate covariant derivative along a curve `γ` in chart `e`:
+`(DV/dt)^σ = dV^σ/dt + Σ_{μ,ν} Γ^σ_{μν}(e(γ t)) V^μ (dx^ν/dt)`. -/
+noncomputable def covDerivAlong (Γ : ChartConnection n M) (e : atlas (Point n) M)
+    (γ : ℝ → M) (V : ℝ → Point n) (t : ℝ) (σ : Fin n) : ℝ :=
+  deriv V t σ +
+    ∑ μ : Fin n, ∑ ν : Fin n,
+      Γ.comp e (e.1 (γ t)) μ ν σ * V t μ * deriv (fun s => e.1 (γ s)) t ν
+
+/-- Coordinate covariant acceleration `a^σ = d²x^σ/dt² + Σ_{μ,ν} Γ^σ_{μν}(x) (dx^μ/dt)(dx^ν/dt)`
+of a curve `γ` in chart `e` (vanishing iff `γ` satisfies the geodesic equation `geodesicRHS`). -/
+noncomputable def covAccel (Γ : ChartConnection n M) (e : atlas (Point n) M)
+    (γ : ℝ → M) (t : ℝ) (σ : Fin n) : ℝ :=
+  covDerivAlong Γ e γ (fun s => deriv (fun u => e.1 (γ u)) s) t σ
+
+private lemma transition_contDiffAt2 (e₁ e₂ : atlas (Point n) M) {p : M}
+    (hp₁ : p ∈ e₁.1.source) (hp₂ : p ∈ e₂.1.source) :
+    ContDiffAt ℝ 2 (e₂.1 ∘ e₁.1.symm) (e₁.1 p) := by
+  have hc := (𝓘(ℝ, Point n)).contDiffWithinAt_extendCoordChange' (n := 2)
+    (subset_maximalAtlas e₁.2) (subset_maximalAtlas e₂.2) hp₁ hp₂
+  have heq : ((𝓘(ℝ, Point n)).extendCoordChange e₁.1 e₂.1 : Point n → Point n) = e₂.1 ∘ e₁.1.symm := by
+    funext x
+    simp [ModelWithCorners.extendCoordChange]
+  rw [heq] at hc
+  simpa only [OpenPartialHomeomorph.extend_coe, modelWithCornersSelf_coe, range_id,
+    contDiffWithinAt_univ, Function.comp_apply, id_eq] using hc
+
+private lemma chartJacAt_differentiableAt (e₁ e₂ : atlas (Point n) M) {p : M}
+    (hp₁ : p ∈ e₁.1.source) (hp₂ : p ∈ e₂.1.source) (α μ : Fin n) :
+    DifferentiableAt ℝ (fun x => chartJacAt e₁ e₂ x α μ) (e₁.1 p) := by
+  have hc := transition_contDiffAt2 e₁ e₂ hp₁ hp₂
+  have hfd : DifferentiableAt ℝ (fderiv ℝ (e₂.1 ∘ e₁.1.symm)) (e₁.1 p) :=
+    (hc.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hconst : DifferentiableAt ℝ (fun _ : Point n => (Pi.single μ (1 : ℝ) : Point n)) (e₁.1 p) :=
+    differentiableAt_const _
+  have happ : DifferentiableAt ℝ (fun x => fderiv ℝ (e₂.1 ∘ e₁.1.symm) x (Pi.single μ (1 : ℝ))) (e₁.1 p) :=
+    hfd.clm_apply hconst
+  exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) α).differentiableAt.comp _ happ
+
+private lemma deriv_chartJacAt_comp (e₁ e₂ : atlas (Point n) M) (γ : ℝ → M) (t : ℝ)
+    (he₁ : γ t ∈ e₁.1.source) (he₂ : γ t ∈ e₂.1.source)
+    (hx₁ : DifferentiableAt ℝ (fun s => e₁.1 (γ s)) t) (α μ : Fin n) :
+    HasDerivAt (fun s => chartJacAt e₁ e₂ (e₁.1 (γ s)) α μ)
+      (∑ ν : Fin n, chartHess e₁ e₂ (γ t) α μ ν * deriv (fun s => e₁.1 (γ s)) t ν) t := by
+  have hjd := chartJacAt_differentiableAt e₁ e₂ he₁ he₂ α μ
+  have hcomp := hjd.hasFDerivAt.comp_hasDerivAt t hx₁.hasDerivAt
+  have heq : ∑ ν : Fin n, chartHess e₁ e₂ (γ t) α μ ν * deriv (fun s => e₁.1 (γ s)) t ν =
+      fderiv ℝ (fun x => chartJacAt e₁ e₂ x α μ) (e₁.1 (γ t)) (deriv (fun s => e₁.1 (γ s)) t) := by
+    set v : Point n := deriv (fun s => e₁.1 (γ s)) t
+    have hv : v = ∑ ν : Fin n, v ν • (Pi.single ν (1 : ℝ) : Point n) := by
+      ext k; simp [Finset.sum_apply, Pi.single_apply]
+    conv_rhs => rw [hv, map_sum]
+    refine Finset.sum_congr rfl fun ν _ => ?_
+    rw [map_smul, smul_eq_mul, mul_comm]
+    rfl
+  rw [heq]
+  exact hcomp
+
+private lemma deriv_apply_eq {f : ℝ → Point n} {t : ℝ} (hf : DifferentiableAt ℝ f t) (α : Fin n) :
+    deriv (fun s => f s α) t = deriv f t α := by
+  have hpr : HasFDerivAt (fun v : Point n => v α) (ContinuousLinearMap.proj α) (f t) :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) α).hasFDerivAt
+  have hc := hpr.comp_hasDerivAt t hf.hasDerivAt
+  exact hc.deriv
+
+/-- Exact contravariant vector transformation of covariant derivatives along a curve `γ` under any
+`C²` chart change `e₁ → e₂` (`DV₂/dt = J · (DV₁/dt)`). -/
+theorem covDerivAlong_change (Γ : ChartConnection n M) (e₁ e₂ : atlas (Point n) M)
+    (γ : ℝ → M) (V₁ V₂ : ℝ → Point n) (t : ℝ)
+    (he₁ : γ t ∈ e₁.1.source) (he₂ : γ t ∈ e₂.1.source)
+    (hγ_cont : ContinuousAt γ t)
+    (hx₁ : DifferentiableAt ℝ (fun s => e₁.1 (γ s)) t)
+    (hV₁ : DifferentiableAt ℝ V₁ t) (hV₂ : DifferentiableAt ℝ V₂ t)
+    (hV_law : ∀ᶠ s in nhds t, ∀ α : Fin n,
+      V₂ s α = ∑ μ : Fin n, chartJacAt e₁ e₂ (e₁.1 (γ s)) α μ * V₁ s μ)
+    (α : Fin n) :
+    covDerivAlong Γ e₂ γ V₂ t α =
+      ∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ * covDerivAlong Γ e₁ γ V₁ t σ := by
+  -- Velocity law dx₂/dt = J · dx₁/dt
+  have hx₂_ev : (fun s => e₂.1 (γ s)) =ᶠ[nhds t] fun s => (e₂.1 ∘ e₁.1.symm) (e₁.1 (γ s)) := by
+    have hmem : γ ⁻¹' e₁.1.source ∈ nhds t := hγ_cont.preimage_mem_nhds (e₁.1.open_source.mem_nhds he₁)
+    filter_upwards [hmem] with s hs
+    simp only [Function.comp_apply, e₁.1.left_inv hs]
+  have hφ_diff : DifferentiableAt ℝ (e₂.1 ∘ e₁.1.symm) (e₁.1 (γ t)) :=
+    (transition_contDiffAt2 e₁ e₂ he₁ he₂).differentiableAt (by norm_num)
+  have hx₂_deriv : deriv (fun s => e₂.1 (γ s)) t =
+      chartChangeLin e₁ e₂ (γ t) (deriv (fun s => e₁.1 (γ s)) t) := by
+    have hc := (hφ_diff.hasFDerivAt.comp_hasDerivAt t hx₁.hasDerivAt).congr_of_eventuallyEq hx₂_ev
+    rw [hc.deriv, chartChangeLin_eq_fderiv]
+  have hx₂_comp : ∀ γi : Fin n,
+      deriv (fun s => e₂.1 (γ s)) t γi =
+        ∑ ν : Fin n, chartJac e₁ e₂ (γ t) γi ν * deriv (fun s => e₁.1 (γ s)) t ν := fun γi => by
+    rw [hx₂_deriv, chartChangeLin_apply]
+  have hV₂_at : ∀ β : Fin n, V₂ t β = ∑ μ : Fin n, chartJac e₁ e₂ (γ t) β μ * V₁ t μ := by
+    intro β
+    have hself := hV_law.self_of_nhds β
+    simpa [chartJacAt_at] using hself
+  -- Differentiate V₂ s α = ∑ μ, chartJacAt ... * V₁ s μ
+  have hdV₂_α : deriv V₂ t α =
+      (∑ μ : Fin n, chartJac e₁ e₂ (γ t) α μ * deriv V₁ t μ) +
+      (∑ μ : Fin n, ∑ ν : Fin n,
+        chartHess e₁ e₂ (γ t) α μ ν * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν) := by
+    rw [← deriv_apply_eq hV₂ α]
+    have hsum_d : HasDerivAt
+        (fun s => ∑ μ : Fin n, chartJacAt e₁ e₂ (e₁.1 (γ s)) α μ * V₁ s μ)
+        (∑ μ : Fin n,
+          ((∑ ν : Fin n, chartHess e₁ e₂ (γ t) α μ ν * deriv (fun s => e₁.1 (γ s)) t ν) * V₁ t μ +
+            chartJacAt e₁ e₂ (e₁.1 (γ t)) α μ * deriv (fun s => V₁ s μ) t)) t := by
+      refine HasDerivAt.fun_sum fun μ _ => ?_
+      have hV₁μ : HasDerivAt (fun s => V₁ s μ) (deriv (fun s => V₁ s μ) t) t :=
+        ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) μ).differentiableAt.comp t hV₁).hasDerivAt
+      exact (deriv_chartJacAt_comp e₁ e₂ γ t he₁ he₂ hx₁ α μ).mul hV₁μ
+    have hev_α : (fun s => V₂ s α) =ᶠ[nhds t]
+        fun s => ∑ μ : Fin n, chartJacAt e₁ e₂ (e₁.1 (γ s)) α μ * V₁ s μ := by
+      filter_upwards [hV_law] with s hs; exact hs α
+    rw [(hsum_d.congr_of_eventuallyEq hev_α).deriv, Finset.sum_add_distrib, add_comm]
+    congr 1
+    · refine Finset.sum_congr rfl fun μ _ => ?_
+      rw [chartJacAt_at, deriv_apply_eq hV₁ μ]
+    · refine Finset.sum_congr rfl fun μ _ => ?_
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun ν _ => by ring
+  -- Now compare both sides using Γ.christoffel_law
+  unfold covDerivAlong
+  rw [hdV₂_α]
+  have hrhs_split :
+      ∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ *
+          (deriv V₁ t σ + ∑ μ : Fin n, ∑ ν : Fin n,
+            Γ.comp e₁ (e₁.1 (γ t)) μ ν σ * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν) =
+      (∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ * deriv V₁ t σ) +
+      (∑ μ : Fin n, ∑ ν : Fin n,
+        (∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ * Γ.comp e₁ (e₁.1 (γ t)) μ ν σ) *
+          V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν) := by
+    simp_rw [mul_add, Finset.sum_add_distrib]
+    congr 1
+    calc ∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ *
+            ∑ μ : Fin n, ∑ ν : Fin n,
+              Γ.comp e₁ (e₁.1 (γ t)) μ ν σ * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν
+        = ∑ σ : Fin n, ∑ μ : Fin n, ∑ ν : Fin n,
+            (chartJac e₁ e₂ (γ t) α σ * Γ.comp e₁ (e₁.1 (γ t)) μ ν σ) *
+              V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν := by
+          refine Finset.sum_congr rfl fun σ _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun μ _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun ν _ => by ring
+      _ = ∑ μ : Fin n, ∑ σ : Fin n, ∑ ν : Fin n,
+            (chartJac e₁ e₂ (γ t) α σ * Γ.comp e₁ (e₁.1 (γ t)) μ ν σ) *
+              V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν := Finset.sum_comm
+      _ = ∑ μ : Fin n, ∑ ν : Fin n, ∑ σ : Fin n,
+            (chartJac e₁ e₂ (γ t) α σ * Γ.comp e₁ (e₁.1 (γ t)) μ ν σ) *
+              V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν :=
+          Finset.sum_congr rfl fun μ _ => Finset.sum_comm
+      _ = _ := by
+          refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
+          rw [Finset.sum_mul, Finset.sum_mul]
+  rw [hrhs_split]
+  simp_rw [Γ.christoffel_law e₁ e₂ (γ t) he₁ he₂ α]
+  have hsplit2 :
+      ∑ μ : Fin n, ∑ ν : Fin n,
+          ((∑ β : Fin n, ∑ γi : Fin n,
+              chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+                Γ.comp e₂ (e₂.1 (γ t)) β γi α) +
+            chartHess e₁ e₂ (γ t) α μ ν) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν =
+      (∑ μ : Fin n, ∑ ν : Fin n,
+          (∑ β : Fin n, ∑ γi : Fin n,
+              chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+                Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν) +
+      (∑ μ : Fin n, ∑ ν : Fin n,
+          chartHess e₁ e₂ (γ t) α μ ν * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν) := by
+    simp_rw [add_mul, Finset.sum_add_distrib]
+  rw [hsplit2, add_assoc]
+  congr 1
+  rw [add_comm]
+  congr 1
+  -- Match the Γ₂ double sum with the 4-fold reindexed sum
+  have hΓ2 :
+      ∑ β : Fin n, ∑ γi : Fin n,
+          Γ.comp e₂ (e₂.1 (γ t)) β γi α * V₂ t β * deriv (fun s => e₂.1 (γ s)) t γi =
+      ∑ β : Fin n, ∑ γi : Fin n, ∑ μ : Fin n, ∑ ν : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν := by
+    refine Finset.sum_congr rfl fun β _ => Finset.sum_congr rfl fun γi _ => ?_
+    rw [hV₂_at β, hx₂_comp γi]
+    conv_lhs => arg 1; rw [Finset.mul_sum]
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun μ _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun ν _ => by ring
+  rw [hΓ2]
+  calc ∑ β : Fin n, ∑ γi : Fin n, ∑ μ : Fin n, ∑ ν : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν
+      = ∑ β : Fin n, ∑ μ : Fin n, ∑ γi : Fin n, ∑ ν : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν :=
+        Finset.sum_congr rfl fun β _ => Finset.sum_comm
+    _ = ∑ μ : Fin n, ∑ β : Fin n, ∑ γi : Fin n, ∑ ν : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν :=
+        Finset.sum_comm
+    _ = ∑ μ : Fin n, ∑ β : Fin n, ∑ ν : Fin n, ∑ γi : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν :=
+        Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun β _ => Finset.sum_comm
+    _ = ∑ μ : Fin n, ∑ ν : Fin n, ∑ β : Fin n, ∑ γi : Fin n,
+          (chartJac e₁ e₂ (γ t) β μ * chartJac e₁ e₂ (γ t) γi ν *
+            Γ.comp e₂ (e₂.1 (γ t)) β γi α) * V₁ t μ * deriv (fun s => e₁.1 (γ s)) t ν :=
+        Finset.sum_congr rfl fun μ _ => Finset.sum_comm
+    _ = _ := by
+        refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
+        rw [Finset.sum_mul, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun β _ => ?_
+        rw [Finset.sum_mul, Finset.sum_mul]
+
+/-- Exact contravariant transformation of covariant curve acceleration (`a₂ = J · a₁`) under any `C²`
+chart change `e₁ → e₂`. -/
+theorem covAccel_change (Γ : ChartConnection n M) (e₁ e₂ : atlas (Point n) M)
+    (γ : ℝ → M) (t : ℝ)
+    (he₁ : γ t ∈ e₁.1.source) (he₂ : γ t ∈ e₂.1.source)
+    (hγ_cont : ContinuousAt γ t)
+    (hx₁ : ∀ᶠ s in nhds t, DifferentiableAt ℝ (fun u => e₁.1 (γ u)) s)
+    (hx₁' : DifferentiableAt ℝ (fun s => deriv (fun u => e₁.1 (γ u)) s) t)
+    (hx₂' : DifferentiableAt ℝ (fun s => deriv (fun u => e₂.1 (γ u)) s) t)
+    (α : Fin n) :
+    covAccel Γ e₂ γ t α =
+      ∑ σ : Fin n, chartJac e₁ e₂ (γ t) α σ * covAccel Γ e₁ γ t σ := by
+  have hvel_law : ∀ᶠ s in nhds t, ∀ β : Fin n,
+      deriv (fun u => e₂.1 (γ u)) s β =
+        ∑ μ : Fin n, chartJacAt e₁ e₂ (e₁.1 (γ s)) β μ * deriv (fun u => e₁.1 (γ u)) s μ := by
+    have hmem₁ : ∀ᶠ s in nhds t, γ s ∈ e₁.1.source :=
+      hγ_cont.preimage_mem_nhds (e₁.1.open_source.mem_nhds he₁)
+    have hmem₂ : ∀ᶠ s in nhds t, γ s ∈ e₂.1.source :=
+      hγ_cont.preimage_mem_nhds (e₂.1.open_source.mem_nhds he₂)
+    filter_upwards [hmem₁, hmem₁.eventually_nhds, hmem₂, hx₁] with s hs₁ hs₁_ev hs₂ hds
+    have hx₂_ev : (fun u => e₂.1 (γ u)) =ᶠ[nhds s] fun u => (e₂.1 ∘ e₁.1.symm) (e₁.1 (γ u)) := by
+      filter_upwards [hs₁_ev] with u hu
+      simp only [Function.comp_apply, e₁.1.left_inv hu]
+    have hφd : DifferentiableAt ℝ (e₂.1 ∘ e₁.1.symm) (e₁.1 (γ s)) :=
+      (transition_contDiffAt2 e₁ e₂ hs₁ hs₂).differentiableAt (by norm_num)
+    have hd := ((hφd.hasFDerivAt.comp_hasDerivAt s hds.hasDerivAt).congr_of_eventuallyEq hx₂_ev).deriv
+    intro β
+    rw [hd, ← chartChangeLin_eq_fderiv, chartChangeLin_apply]
+    simp_rw [chartJacAt_at]
+  exact covDerivAlong_change Γ e₁ e₂ γ _ _ t he₁ he₂ hγ_cont hx₁.self_of_nhds hx₁' hx₂' hvel_law α
+
+/-- Chart-independence of parallel transport along a curve `γ`: `DV/dt = 0` in chart `e₁` if and only if
+`DV/dt = 0` in any overlapping chart `e₂`. -/
+theorem parallelTransport_chart_indep (Γ : ChartConnection n M) (e₁ e₂ : atlas (Point n) M)
+    (γ : ℝ → M) (V₁ V₂ : ℝ → Point n) (t : ℝ)
+    (he₁ : γ t ∈ e₁.1.source) (he₂ : γ t ∈ e₂.1.source)
+    (hγ_cont : ContinuousAt γ t)
+    (hx₁ : DifferentiableAt ℝ (fun s => e₁.1 (γ s)) t)
+    (hx₂ : DifferentiableAt ℝ (fun s => e₂.1 (γ s)) t)
+    (hV₁ : DifferentiableAt ℝ V₁ t) (hV₂ : DifferentiableAt ℝ V₂ t)
+    (hV₁₂ : ∀ᶠ s in nhds t, ∀ α : Fin n,
+      V₂ s α = ∑ μ : Fin n, chartJacAt e₁ e₂ (e₁.1 (γ s)) α μ * V₁ s μ)
+    (hV₂₁ : ∀ᶠ s in nhds t, ∀ σ : Fin n,
+      V₁ s σ = ∑ β : Fin n, chartJacAt e₂ e₁ (e₂.1 (γ s)) σ β * V₂ s β) :
+    (∀ σ : Fin n, covDerivAlong Γ e₁ γ V₁ t σ = 0) ↔
+    (∀ α : Fin n, covDerivAlong Γ e₂ γ V₂ t α = 0) := by
+  constructor
+  · intro h1 α
+    rw [covDerivAlong_change Γ e₁ e₂ γ V₁ V₂ t he₁ he₂ hγ_cont hx₁ hV₁ hV₂ hV₁₂ α]
+    simp [h1]
+  · intro h2 σ
+    rw [covDerivAlong_change Γ e₂ e₁ γ V₂ V₁ t he₂ he₁ hγ_cont hx₂ hV₂ hV₁ hV₂₁ σ]
+    simp [h2]
+
+/-- Chart-independence of the geodesic equation on any `C²` smooth manifold `M`:
+`γ` is a geodesic at `t` in chart `e₁` if and only if it is a geodesic at `t` in any overlapping chart `e₂`. -/
+theorem geodesic_chart_indep (Γ : ChartConnection n M) (e₁ e₂ : atlas (Point n) M)
+    (γ : ℝ → M) (t : ℝ)
+    (he₁ : γ t ∈ e₁.1.source) (he₂ : γ t ∈ e₂.1.source)
+    (hγ_cont : ContinuousAt γ t)
+    (hx₁ : ∀ᶠ s in nhds t, DifferentiableAt ℝ (fun u => e₁.1 (γ u)) s)
+    (hx₂ : ∀ᶠ s in nhds t, DifferentiableAt ℝ (fun u => e₂.1 (γ u)) s)
+    (hx₁' : DifferentiableAt ℝ (fun s => deriv (fun u => e₁.1 (γ u)) s) t)
+    (hx₂' : DifferentiableAt ℝ (fun s => deriv (fun u => e₂.1 (γ u)) s) t) :
+    (∀ σ : Fin n, covAccel Γ e₁ γ t σ = 0) ↔ (∀ α : Fin n, covAccel Γ e₂ γ t α = 0) := by
+  constructor
+  · intro h1 α
+    rw [covAccel_change Γ e₁ e₂ γ t he₁ he₂ hγ_cont hx₁ hx₁' hx₂' α]
+    simp [h1]
+  · intro h2 σ
+    rw [covAccel_change Γ e₂ e₁ γ t he₂ he₁ hγ_cont hx₂ hx₂' hx₁' σ]
+    simp [h2]
+
+end ManifoldConnection
 
 end EinsteinFormal.Core
