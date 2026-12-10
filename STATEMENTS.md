@@ -817,6 +817,16 @@ Namespace `Einstein1935.FLRW`, 3 statements.
 | 74 | `EqRWCurvaturePullbacks` | `eqRWCurvaturePullbacks` (Proofs74.lean) | Statements74.lean | Exact pullbacks of `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic ( … |
 | 74 | `EqRWRedshiftAndEtherington` | `eqRWRedshiftAndEtherington` (Proofs74.lean) | Statements74.lean | Exact Etherington (1933) distance-duality law `d_L = (1 + z)² d_A`, null-geodesic cosmological redshift `dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`, and curvature-independent … |
 
+## The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935; Fuller & Wheeler 1962)
+
+Namespace `Einstein1935.EinsteinRosen`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 76 | `EqEinsteinRosenBridgeMetric` | `eqEinsteinRosenBridgeMetric` (Proofs76.lean) | Statements76.lean | Einstein–Rosen (1935) two-sheeted bridge geometry: symmetry, `ℤ₂` reflection invariance (`u ↦ −u`), throat metric values at `u = 0`, determinant … |
+| 76 | `EqEinsteinRosenVacuumAndThroat` | `eqEinsteinRosenVacuumAndThroat` (Proofs76.lean) | Statements76.lean | Vacuum Einstein field equations and throat flare-out for the Einstein–Rosen bridge (`erChart α x`, `0 &lt; α`): (1) all 16 components `ricci (gER α) x μ ν = 0`, … |
+| 76 | `EqEinsteinRosenKruskalNonTraversable` | `eqEinsteinRosenKruskalNonTraversable` (Proofs76.lean) | Statements76.lean | Global Kruskal–Szekeres embedding and Fuller–Wheeler (1962) causal non-traversability of the Einstein–Rosen bridge: (1) for all `(u, θ, φ, t)` (`α > 0`), `erKruskalMap` … |
+
 ## Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)
 
 Namespace `Einstein1939.TOV`, 3 statements.
@@ -836,6 +846,26 @@ Namespace `Einstein1939.OppenheimerSnyder`, 3 statements.
 | 68 | `EqOSCycloidInterior` | `eqOSCycloidInterior` (Proofs68.lean) | Statements68.lean | Exact parametric closed (`k = +1`, `λ = 0`) dust FLRW interior collapse in Oppenheimer & Snyder (1939). |
 | 68 | `EqOSJunctionMatching` | `eqOSJunctionMatching` (Proofs68.lean) | Statements68.lean | Exact Darmois–Israel smooth junction matching of the collapsing Oppenheimer–Snyder dust interior at comoving radius `χ₀ ∈ (0, π/2)` to the exterior Schwarzschild … |
 | 68 | `EqOSHorizonFormation` | `eqOSHorizonFormation` (Proofs68.lean) | Statements68.lean | Horizon formation in finite comoving proper time, smooth Eddington–Finkelstein horizon crossing across `R_s = 2 M`, and divergence of the exterior Schwarzschild … |
+
+## Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (Arnowitt, Deser & Misner 1959–1962)
+
+Namespace `Einstein1959.ADM`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 77 | `EqADMLapseShiftDecomposition` | `eqADMLapseShiftDecomposition` (Proofs77.lean) | Statements77.lean | Exact 4×4 ADM `3+1` metric reconstruction, block congruence determinant `det(gADM) = −N² det(γ)`, explicit 4×4 block inverse `gADMInv`, and future-directed unit timelike … |
+| 77 | `EqADMExtrinsicCurvatureAndConstraints` | `eqADMExtrinsicCurvatureAndConstraints` (Proofs77.lean) | Statements77.lean | Canonical ADM momentum Legendre duality and Gauss–Codazzi Hamiltonian constraint: (1) `tr π = −2 √γ K`, `recoverExtrinsicCurv` inverts `admMomentum`, and … |
+| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Exact `3+1` ADM specializations to static Schwarzschild, Painlevé–Gullstrand, and FLRW cosmologies: (1) static exterior `gSchw α` equals `gADM √(1 − α/r) 0 γ_Schw` on … |
+
+## Weyl Conformal Curvature & Penrose Conformal Compactification of Null Infinity (Weyl 1918; Penrose 1963/1965)
+
+Namespace `Einstein1963.WeylPenrose`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 78 | `EqWeylTensorSymmetriesAndTraceFree` | `eqWeylTensorSymmetriesAndTraceFree` (Proofs78.lean) | Statements78.lean | Algebraic skew-symmetry, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`) for every symmetric non-degenerate 4D metric with symmetric Ricci tensor, … |
+| 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | Weyl conformal dichotomy in GR: (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`, `ContDiffAt ℝ 2 a t`, … |
+| 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1963/1965) conformal compactification of 4D Minkowski space onto Einstein's static cylinder: (1) `Ω(T, χ) = cos T + cos χ > 0` and `r = penroseToMink y 0 > 0` … |
 
 ## Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)
 
