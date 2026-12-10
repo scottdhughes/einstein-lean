@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.6.0"
+RELEASE_VERSION = "1.7.0"
 
 PAPERS_META = [
     {
@@ -333,6 +333,45 @@ PAPERS_META = [
         "errata_heading": "Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971)",
         "topic": "Exact Solutions",
     },
+    {
+        "id": "penrose-1965",
+        "namespace": "Einstein1965.Penrose",
+        "short_title": "Penrose Focusing (1965)",
+        "title": "Gravitational Collapse and Space-Time Singularities (+ Raychaudhuri 1955, Sachs 1961)",
+        "year": 1965,
+        "date_sort": "1965-01-18",
+        "citation": "Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri, Phys. Rev. 98 (1955), 1123–1126",
+        "dir": "Penrose1965",
+        "release": "v1.7",
+        "errata_heading": "Raychaudhuri Focusing & Penrose Singularity Theorem (1955/1965)",
+        "topic": "Exact Solutions",
+    },
+    {
+        "id": "kerr-newman-1965",
+        "namespace": "Einstein1965.KerrNewman",
+        "short_title": "Kerr–Newman (1965)",
+        "title": "Metric of a Rotating, Charged Mass (16-Component Boyer–Lindquist Einstein–Maxwell Solution)",
+        "year": 1965,
+        "date_sort": "1965-06-01",
+        "citation": "Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6 (1965), 918–919",
+        "dir": "KerrNewman1965",
+        "release": "v1.7",
+        "errata_heading": "Metric of a Rotating, Charged Mass (Kerr–Newman, 1965)",
+        "topic": "Exact Solutions",
+    },
+    {
+        "id": "hawking-1974",
+        "namespace": "Einstein1974.Hawking",
+        "short_title": "Hawking BH Laws (1971–74)",
+        "title": "Black Hole Mechanics, Smarr Formula & Hawking Thermodynamics (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973)",
+        "year": 1974,
+        "date_sort": "1974-03-01",
+        "citation": "Nature 248 (1974), 30–31; Commun. Math. Phys. 31 (1973), 161–170; Phys. Rev. Lett. 26 (1971), 1344; 30 (1973), 71",
+        "dir": "Hawking1974",
+        "release": "v1.7",
+        "errata_heading": "Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974)",
+        "topic": "Exact Solutions",
+    },
 ]
 
 TRAEGHEIT_THEOREMS = [
@@ -368,6 +407,9 @@ DIRS = [
     "EPR1935",
     "OppenheimerSnyder1939",
     "Kerr1963",
+    "Penrose1965",
+    "KerrNewman1965",
+    "Hawking1974",
 ]
 
 CORE_FILES = [

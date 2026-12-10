@@ -20,7 +20,8 @@ DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodyn
                                                               "Naeherung1916", "Kosmologie1917", "Energiesatz1918",
                                                               "Hamilton1916", "DeSitter1918", "Prinzipielles1918",
                                                               "Schwerkraft1911", "Friedmann1922", "Lemaitre1927",
-                                                              "EPR1935", "OppenheimerSnyder1939", "Kerr1963")]
+                                                              "EPR1935", "OppenheimerSnyder1939", "Kerr1963",
+                                                              "Penrose1965", "KerrNewman1965", "Hawking1974")]
 PAPERS = {
     "Einstein1905.Lichtquanten":
         "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)",
@@ -57,6 +58,12 @@ PAPERS = {
         "On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)",
     "Einstein1963.Kerr":
         "Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)",
+    "Einstein1965.Penrose":
+        "Raychaudhuri Focusing & Penrose Closed Trapped Surfaces (Raychaudhuri 1955; Penrose, Phys. Rev. Lett. 14, 1965)",
+    "Einstein1965.KerrNewman":
+        "Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)",
+    "Einstein1974.Hawking":
+        "Four Laws of Black Hole Mechanics & Hawking Thermodynamics (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

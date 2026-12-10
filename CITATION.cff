@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
-title: "einstein-lean: Formalizing Einstein's Annus Mirabilis, General Relativity, Black Holes, Cosmology, and EPR–Bell (1905–1963) in Lean 4"
-version: 1.6.0
+title: "einstein-lean: Formalizing Einstein's Annus Mirabilis, General Relativity, Black Holes, Cosmology, EPR–Bell, Singularities & Black-Hole Thermodynamics (1905–1974) in Lean 4"
+version: 1.7.0
 date-released: "2026-12-09"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
@@ -11,14 +11,16 @@ authors:
   - family-names: "Hughes"
     given-names: "Scott D."
 abstract: >-
-  A Lean 4 and Mathlib formalization of twenty-four foundational historical physics works (1905–1963),
+  A Lean 4 and Mathlib formalization of twenty-seven foundational historical physics works (1905–1974),
   spanning all four of Albert Einstein's 1905 Annus Mirabilis papers, his 1911–1918 general relativity
   corpus, Karl Schwarzschild's 1916 exterior and interior solutions with Eddington–Finkelstein and
   Kruskal–Szekeres horizons, the Reissner–Nordström charged black hole and Jebsen–Birkhoff uniqueness
   theorem, the 1922–1923 Friedmann–Einstein cosmological exchange, Georges Lemaître's 1927 expanding
   universe, Einstein–Podolsky–Rosen (1935) with Bell–CHSH–Tsirelson (1964–1980), Oppenheimer–Snyder
-  (1939) gravitational collapse to a black hole, and Roy Kerr's (1963) rotating black hole with the
-  Penrose process and Christodoulou–Ruffini bound, together with a reusable coordinate GR and Mathlib
+  (1939) gravitational collapse to a black hole, Roy Kerr's (1963) rotating black hole with the
+  Penrose process, Kerr–Newman's (1965) 16-component charged rotating black hole, Raychaudhuri–Penrose
+  (1955/1965) conjugate-point focusing and closed trapped surfaces, and Bardeen–Carter–Hawking (1971–1974)
+  black-hole mechanics and Hawking thermodynamics, together with a reusable coordinate GR and Mathlib
   smooth-manifold bridge, a formal-refereeing catalogue of 102 errata and 45 deviations, an interactive
   web explorer, and the two-track EinsteinBench suite with live frontier LLM evaluations.
 keywords:
@@ -29,6 +31,10 @@ keywords:
   - special relativity
   - black holes
   - Kerr metric
+  - Kerr-Newman metric
+  - Penrose singularity theorem
+  - Hawking radiation
+  - black hole thermodynamics
   - Oppenheimer-Snyder collapse
   - Birkhoff theorem
   - Bell theorem
@@ -37,6 +43,8 @@ keywords:
   - Albert Einstein
   - Karl Schwarzschild
   - Roy Kerr
+  - Roger Penrose
+  - Stephen Hawking
   - Alexander Friedmann
   - Georges Lemaître
   - history of physics

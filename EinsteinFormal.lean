@@ -89,3 +89,6 @@ import EinsteinFormal.Brownsche1905.Proofs65
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.OppenheimerSnyder1939.Proofs68
 import EinsteinFormal.Kerr1963.Proofs67
+import EinsteinFormal.Penrose1965.Proofs70
+import EinsteinFormal.KerrNewman1965.Proofs72
+import EinsteinFormal.Hawking1974.Proofs71

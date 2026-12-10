@@ -609,3 +609,36 @@ errata and 45 deviations:
   and original Bell 3-angle inequality over any probability space `(Ω, μ)`), and `EqBellViolationAndTsirelson` (quantum
   CHSH violation `2√2 > 2`, Bell 3-angle violation at `(0, π/3, 2π/3)`, impossibility of any LHV probability-space
   model reproducing `singletCorr`, and Tsirelson's universal upper bound `|S| ≤ 2√2`).
+
+## Changes since release v1.6.0
+
+Release v1.7.0 adds 9 strictly proof-isolated `Prop` statements across three landmark black-hole physics works
+(bringing the corpus from 661 to 670 `Prop` statements + 9 `Traegheit1905` theorems = 679 targets across 27 historical
+works, 1905–1974), upgrades the web explorer with an interactive `EinsteinBench` leaderboard and 6-column 27-work
+dependency graph, and expands live frontier LLM evaluations while keeping the errata ledger unchanged at 102 errata and
+45 deviations:
+
+- **Raychaudhuri (1955) focusing & Penrose (1965) closed trapped surfaces (`Penrose1965` leg `70`, 3 statements):**
+  proves `EqRaychaudhuriDecomposition` (exact optical-scalar decomposition `B = (θ/d) I + σ + ω` on any `d ≥ 1`
+  transverse screen, `tr(B²) = θ²/d + ‖σ‖² − ‖ω‖²`, and irrotational focusing inequality `−tr(B²) − Rkk ≤ −θ²/d`),
+  `EqConjugatePointFocusing` (sharp Riccati comparison bound `θ(s) ≤ focusingModel d θ₀ s`, impossibility of smooth
+  continuation to finite affine parameter `L_* = −d/θ₀`, and exact blow-up `focusingModel d θ₀ → −∞` as `s → (−d/θ₀)⁻`),
+  and `EqPenroseTrappedFocusing` (exact future-directed null frame `(efNullIn, efNullOut)` in Eddington–Finkelstein
+  `gEF`, exact null expansions `θ_- = −2/r`, `θ_+ = (1 − α/r)/r`, closed trapped surface characterization
+  `IsTrappedSphere α r ↔ 0 < r < α` with finite null focusing bound `2 r² / (α − r)`, and dynamical trapped-surface
+  formation across `η_h = π − 2χ₀` in Oppenheimer–Snyder dust collapse).
+- **Kerr–Newman (1965) charged rotating black hole (`KerrNewman1965` leg `72`, 3 statements):** proves
+  `EqKerrNewmanMetricAndLimits` (symmetry, determinant `−Σ² sin² θ ≠ 0`, exact inverse `gKNInv`, exact Kerr `Q = 0`
+  and Reissner–Nordström `a = 0` limits, and sub-extremal/extremal/super-extremal horizon classification),
+  `EqKerrNewmanMaxwell` (antisymmetry, exact exterior derivative `F_{μν} = ∂_μ A_ν − ∂_ν A_μ`, all 64 homogeneous
+  Bianchi identities, Voss–Weyl divergence `∑_μ ∂_μ (Σ sin θ · F^{μν}) = 0`, and full Christoffel covariant divergence
+  `∇_μ F^{μν} = 0`), and `EqKerrNewmanEinsteinMaxwell` (trace-free `T^{EM}`, vanishing Ricci scalar `R = 0`, and all
+  16 coupled rotating Boyer–Lindquist Einstein–Maxwell field equations `G_{μν} = R_{μν} = −8π T^{EM}_{μν}`).
+- **Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974, `Hawking1974` leg `71`, 3 statements):**
+  proves `EqSmarrAndChristodoulouRuffini` (exact Christodoulou–Ruffini mass identity `crMass A (M a) Q = M`, exact
+  Smarr formula `κ A / (4π) + 2 Ω_H J + Φ_H Q = M`, universal Schwarzschild area ceiling `A ≤ 16 π M²`, and Kerr/RN
+  limits), `EqFirstLawBlackHoleMechanics` (exact multivariate Fréchet derivative `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, J, Q]` giving `dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ` and sub-extremal area
+  non-decrease under physical absorption), and `EqHawkingAreaTempAndLaws` (Hawking 1971 binary-merger area bound
+  `M_f ≥ √(M₁² + M₂²)` and efficiency ceiling `≤ 1 − 1/√2 < 29.3%`, Bekenstein–Hawking entropy, Hawking 1974
+  temperature `T_H = ℏκ / (2π k_B)` with exact Schwarzschild formula `ℏ / (8π k_B M)` and negative heat capacity
+  `dT_H/dM = −ℏ / (8π k_B M²) < 0`, and Third-Law extremal vanishing `κ = 0, T_H = 0` at `a² + Q² = M²`).

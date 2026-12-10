@@ -1,5 +1,5 @@
 {
-  "benchmark_version": "1.5.0",
+  "benchmark_version": "1.6.0",
   "date": "2026-12-09",
   "harness": "scripts/eval_llm.py",
   "provider_notes": "Evaluated live via Google Gemini API (GEMINI_API_KEY). OPENAI_API_KEY in environment returned HTTP 401 (invalid_api_key) and ANTHROPIC_API_KEY was unset.",
@@ -317,6 +317,98 @@
           "Einstein1905.Elektrodynamik.Eq916Maxwell",
           "Einstein1916.Grundlage.EqFootnote811"
         ]
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "evaluated": 32,
+        "passed_any": 6,
+        "pass_at_1": 0.1875,
+        "avg_elapsed_s": 156.0,
+        "api_errors": 0,
+        "by_bucket": {
+          "short": {
+            "total": 8,
+            "passed": 4
+          },
+          "medium": {
+            "total": 8,
+            "passed": 0
+          },
+          "long": {
+            "total": 8,
+            "passed": 1
+          },
+          "very_long": {
+            "total": 8,
+            "passed": 1
+          }
+        },
+        "passed_ids": [
+          "Einstein1915.Nov11.EqDet1",
+          "Einstein1905.Elektrodynamik.Eq916Maxwell",
+          "Einstein1916.Grundlage.Eq8NotAll",
+          "Einstein1911.Schwerkraft.Eq1Eq2",
+          "Einstein1916.Schwarzschild.EqKruskalSzekeres",
+          "Einstein1905.Traegheit.two_complexes"
+        ]
+      }
+    ],
+    "head_to_head_union": {
+      "evaluated": 32,
+      "union_passed": 8,
+      "union_rate": 0.25,
+      "shared_passed_ids": [
+        "Einstein1905.Elektrodynamik.Eq916Maxwell",
+        "Einstein1905.Traegheit.two_complexes",
+        "Einstein1911.Schwerkraft.Eq1Eq2",
+        "Einstein1915.Nov11.EqDet1",
+        "Einstein1916.Grundlage.Eq8NotAll"
+      ],
+      "flash_only_ids": [
+        "Einstein1905.Elektrodynamik.Eq920Deflection",
+        "Einstein1916.Grundlage.EqFootnote811"
+      ],
+      "pro_only_ids": [
+        "Einstein1916.Schwarzschild.EqKruskalSzekeres"
+      ]
+    }
+  },
+  "track1_v160_new": {
+    "slice": "v1.6.0_new_works",
+    "evaluated": 10,
+    "samples_per_target": 1,
+    "repair_rounds": 2,
+    "lean_timeout_s": 45,
+    "max_tokens": 8192,
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "evaluated": 10,
+        "passed_any": 0,
+        "pass_at_1": 0.0,
+        "avg_elapsed_s": 132.6,
+        "api_errors": 0,
+        "by_bucket": {
+          "short": {
+            "total": 0,
+            "passed": 0
+          },
+          "medium": {
+            "total": 5,
+            "passed": 0
+          },
+          "long": {
+            "total": 1,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 4,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
       }
     ]
   }

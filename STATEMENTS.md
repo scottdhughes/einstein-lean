@@ -828,4 +828,34 @@ Namespace `Einstein1963.Kerr`, 4 statements.
 | 67 | `EqKerrHorizonsAndErgosphere` | `eqKerrHorizonsAndErgosphere` (Proofs67.lean) | Statements67.lean | Horizon and ergosphere classification of the Kerr metric `gKerr M a` (`M > 0`): sub-extremal horizons `r_±`, outer ergosurface `r_E(θ)` with `g_{tt} &lt; 0` on … |
 | 67 | `EqKerrFrameDraggingAndPenrose` | `eqKerrFrameDraggingAndPenrose` (Proofs67.lean) | Statements67.lean | Frame dragging, zero-angular-momentum observers (ZAMOs), Killing horizon generator `ξ_H = ∂_t + Ω_H ∂_φ`, forced corotation, Penrose (1969) negative-energy orbits inside … |
 
+## Raychaudhuri Focusing & Penrose Closed Trapped Surfaces (Raychaudhuri 1955; Penrose, Phys. Rev. Lett. 14, 1965)
+
+Namespace `Einstein1965.Penrose`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 70 | `EqRaychaudhuriDecomposition` | `eqRaychaudhuriDecomposition` (Proofs70.lean) | Statements70.lean | Exact Raychaudhuri (1955) / Sachs (1961) decomposition of any `d × d` (`d ≥ 1`) transverse geodesic-deviation tensor into expansion `θ`, symmetric trace-free shear `σ`, … |
+| 70 | `EqConjugatePointFocusing` | `eqConjugatePointFocusing` (Proofs70.lean) | Statements70.lean | Raychaudhuri (1955) / Penrose (1965) finite-affine-parameter conjugate-point focusing theorem: any initially converging (`θ₀ &lt; 0`) geodesic congruence obeying … |
+| 70 | `EqPenroseTrappedFocusing` | `eqPenroseTrappedFocusing` (Proofs70.lean) | Statements70.lean | Penrose (1965) closed trapped surfaces in Eddington–Finkelstein black-hole geometry (`gEF`) and dynamical Oppenheimer–Snyder collapse (`osSurfaceRadius`), with finite … |
+
+## Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)
+
+Namespace `Einstein1965.KerrNewman`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 72 | `EqKerrNewmanMetricAndLimits` | `eqKerrNewmanMetricAndLimits` (Proofs72.lean) | Statements72.lean | Algebraic invariants, exact inverse, Kerr (`Q = 0`) and Reissner–Nordström (`a = 0`) limits, and complete horizon classification of the Boyer–Lindquist Kerr–Newman … |
+| 72 | `EqKerrNewmanMaxwell` | `eqKerrNewmanMaxwell` (Proofs72.lean) | Statements72.lean | Exact curved-space Maxwell equations of the Kerr–Newman electromagnetic field `emFieldKN a Q` in `gKN M a Q`: antisymmetry, exterior derivative … |
+| 72 | `EqKerrNewmanEinsteinMaxwell` | `eqKerrNewmanEinsteinMaxwell` (Proofs72.lean) | Statements72.lean | Newman et al. (1965) exact 16-component coupled rotating electrovacuum solution: trace-free electromagnetic stress-energy tensor, vanishing Ricci scalar, and all 16 … |
+
+## Four Laws of Black Hole Mechanics & Hawking Thermodynamics (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973)
+
+Namespace `Einstein1974.Hawking`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Exact Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) … |
+| 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Bardeen–Carter–Hawking (1973) exact First Law of Black Hole Mechanics: multivariate Fréchet differential `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, M a, Q]`, … |
+| 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) binary black-hole merger efficiency bound (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking (1973) entropy, Hawking (1974) radiation temperature with negative … |
+
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

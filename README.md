@@ -1,14 +1,16 @@
-# Foundational physics papers in Lean 4 (1905–1963)
+# Foundational physics papers in Lean 4 (1905–1974)
 
-Twenty-four foundational historical physics papers—all four of Albert Einstein's 1905 *Annus Mirabilis* papers, his
+Twenty-seven foundational historical physics papers—all four of Albert Einstein's 1905 *Annus Mirabilis* papers, his
 1911–1918 general relativity corpus, Karl Schwarzschild's 1916 exterior and interior solutions (extended with
 Eddington–Finkelstein and Kruskal–Szekeres horizons), the Reissner–Nordström (1916/1918) charged black hole and
 Jebsen–Birkhoff (1921/1923) uniqueness theorem, the 1922–1923 Friedmann–Einstein cosmological exchange, Georges
 Lemaître's 1927 expanding universe, Einstein–Podolsky–Rosen (1935) with Bell–CHSH–Tsirelson (1964–1980),
-Oppenheimer–Snyder (1939) gravitational collapse to a black hole, and Roy Kerr's (1963) rotating black hole with the
-Penrose process and Christodoulou–Ruffini bound—as first printed, stated in Lean 4 with Mathlib and proved. There are
-661 strictly proof-isolated `Prop` statements, each proved by exactly one theorem, plus 9 indexed theorems of the
-*E = mc²* paper (670 targets in all) and a 4-module reusable GR core (`EinsteinFormal/Core/`, 1,378 LOC, 95 public
+Oppenheimer–Snyder (1939) gravitational collapse to a black hole, Roy Kerr's (1963) rotating black hole with the
+Penrose process, Kerr–Newman's (1965) charged rotating black hole, Raychaudhuri–Penrose (1955/1965) geodesic focusing
+and closed trapped surfaces, and Bardeen–Carter–Hawking (1971–1974) black-hole mechanics and Hawking
+thermodynamics—as first printed, stated in Lean 4 with Mathlib and proved. There are
+670 strictly proof-isolated `Prop` statements, each proved by exactly one theorem, plus 9 indexed theorems of the
+*E = mc²* paper (679 targets in all) and a 4-module reusable GR core (`EinsteinFormal/Core/`, 1,378 LOC, 95 public
 declarations) bridged to Mathlib's smooth manifolds (`IsManifold`, `TangentSpace`, `mfderiv`). Each statement's
 docstring names its passage, quotes the print where there is one (in German, French, or English) and says what is
 stated (the formula as printed, the formula corrected where the print is wrong, or the formula under a hypothesis that
@@ -48,6 +50,9 @@ slips a statement or theorem also shows the printed form false at an explicit wi
 | *Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?* (EPR 1935; Bell 1964; CHSH 1969; Tsirelson 1980) ¶ | `EPR1935` | `Einstein1935.EPR` | 3 |
 | *On Continued Gravitational Contraction* (Oppenheimer & Snyder 1939), Phys. Rev. 56, 455–459 ¶ | `OppenheimerSnyder1939` | `Einstein1939.OppenheimerSnyder` | 3 |
 | *Gravitational Field of a Spinning Mass* (Kerr 1963; Boyer–Lindquist 1967; Penrose 1969; Christodoulou–Ruffini 1971) ¶ | `Kerr1963` | `Einstein1963.Kerr` | 4 |
+| *Gravitational Collapse and Space-Time Singularities* (Raychaudhuri 1955; Sachs 1961; Penrose 1965), Phys. Rev. Lett. 14, 57–59 # | `Penrose1965` | `Einstein1965.Penrose` | 3 |
+| *Metric of a Rotating, Charged Mass* (Newman et al. 1965), J. Math. Phys. 6, 918–919 # | `KerrNewman1965` | `Einstein1965.KerrNewman` | 3 |
+| *Four Laws of Black Hole Mechanics & Hawking Thermodynamics* (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973) # | `Hawking1974` | `Einstein1974.Hawking` | 3 |
 
 The papers themselves are not included. Page numbers in the docstrings refer to these first printings.
 CPAE in the docstrings is *The Collected Papers of Albert Einstein* (Princeton University Press), cited by volume and
@@ -79,7 +84,7 @@ theorem for dynamical spherically symmetric vacuum spacetimes, the full 16-compo
 Einstein–Maxwell solution with exact Kretschmann scalar, and complete horizon classification (`ReissnerNordstrom1916`
 leg `66`, marked ‖). Release `v1.6.0` adds 10 `Prop` statements across three landmark works marked ¶ (bringing the
 corpus from 651 to 661 `Prop` statements, and 670 total targets across 24 works, 1905–1963) plus live Gemini frontier
-evaluations on `EinsteinBench` ([`benchmark/llm_eval_v1.5.0.json`](benchmark/llm_eval_v1.5.0.json)): Roy Kerr's 1963
+evaluations on `EinsteinBench` ([`benchmark/llm_eval_v1.6.0.json`](benchmark/llm_eval_v1.6.0.json)): Roy Kerr's 1963
 rotating black hole—verifying all 16 Boyer–Lindquist vacuum Einstein equations, determinant, inverse, Schwarzschild and
 flat oblate-spheroidal limits, horizons and ergosphere, ZAMO frame dragging, null Killing horizon, forced corotation,
 explicit timelike negative-energy Penrose orbits, rotational energy extraction, and the Christodoulou–Ruffini
@@ -88,7 +93,19 @@ Friedmann dust cycloid interior smoothly across the Darmois–Israel junction to
 proper-time Eddington–Finkelstein horizon crossing and infinite exterior coordinate-time redshift
 (`OppenheimerSnyder1939` leg `68`); and the EPR (1935) spin-½ singlet, measure-theoretic Bell (1964) and CHSH (1969)
 local hidden-variable bounds over arbitrary probability spaces, Bell's no-go theorem, and Tsirelson's (1980) universal
-`2√2` bound (`EPR1935` leg `69`).
+`2√2` bound (`EPR1935` leg `69`). Release `v1.7.0` adds 9 `Prop` statements across three landmark works marked `#`
+(bringing the corpus from 661 to 670 `Prop` statements, and 679 total targets across 27 works, 1905–1974), adds an
+interactive Swiss-monochrome `EinsteinBench` leaderboard to the Audit tab of the web explorer, and expands live Gemini
+evaluations with head-to-head `gemini-3.1-pro-preview` vs. `gemini-3.8-flash` proving benchmarks: Raychaudhuri's (1955)
+tensor decomposition, finite-affine-parameter conjugate-point blow-up, and Penrose (1965) closed trapped surfaces in
+Eddington–Finkelstein horizons and Oppenheimer–Snyder collapse (`Penrose1965` leg `70`); Newman et al.'s (1965) full
+16-component charged rotating Kerr–Newman Einstein–Maxwell solution with exterior derivative, all 64 Bianchi
+identities, source-free covariant Maxwell equations `∇_μ F^{μν} = 0`, exact Kerr (`Q = 0`) and Reissner–Nordström
+(`a = 0`) limits, and complete horizon classification (`KerrNewman1965` leg `72`); and Bardeen–Carter–Hawking
+(1971–1974) black-hole mechanics—the Christodoulou–Ruffini mass identity, Smarr (1973) formula, exact multivariate
+`HasFDerivAt` First Law `dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ`, Hawking's (1971) 29.3% binary-merger efficiency bound,
+Bekenstein–Hawking entropy, Hawking (1974) temperature with negative Schwarzschild heat capacity `dT_H/dM < 0`, and
+Third-Law extremal vanishing (`Hawking1974` leg `71`).
 
 ## Layout
 
@@ -114,7 +131,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 661 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 670 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -156,15 +173,19 @@ Slips in German words and equation numbering are not counted.
 | EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980) ¶ | 0 | 0 |
 | On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939) ¶ | 0 | 0 |
 | Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971) ¶ | 0 | 0 |
+| Raychaudhuri Focusing & Penrose Singularity Theorem (1955/1965) # | 0 | 0 |
+| Metric of a Rotating, Charged Mass (Kerr–Newman, 1965) # | 0 | 0 |
+| Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974) # | 0 | 0 |
 | **Total** | **102** | **45** |
 
 The five papers marked † were added in release v1.1; the 1922–1923 cosmological exchange marked ‡ was added in release
 v1.3.0; the four works marked § were added in release v1.4.0; the horizon extension and Reissner–Nordström /
-Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; and the three works marked ¶ (Kerr 1963,
-Oppenheimer–Snyder 1939, EPR–Bell–CHSH–Tsirelson 1935–1980) were added in release v1.6.0. The original ten papers
-account for 89 errata and 39 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's
-last section), the five v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the
-v1.4.0–v1.6.0 works for 0 and 0.
+Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (Kerr 1963,
+Oppenheimer–Snyder 1939, EPR–Bell–CHSH–Tsirelson 1935–1980) were added in release v1.6.0; and the three works marked #
+(Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added
+in release v1.7.0. The original ten papers account for 89 errata and 39 deviations (release v1.0 listed 40 deviations;
+one entry is withdrawn, see the record's last section), the five v1.1 papers for 12 and 6, the 1922–1923 exchange for
+1 erratum and 0 deviations, and the v1.4.0–v1.7.0 works for 0 and 0.
 
 <!-- /errata-counts -->
 
@@ -183,12 +204,12 @@ Three of them:
 ## Web explorer and benchmark
 
 - **Interactive explorer:** [`scripts/build_site.py`](scripts/build_site.py) generates a static monochrome explorer of
-  all 24 works, 670 statements/theorems, 147 errata and deviations, the 4-module `Core/` & Mathlib smooth-manifold
-  bridge showcase, KaTeX formula rendering, one-click BibTeX and Lean 4 import copy controls, and the 24-work
-  dependency graph (published via GitHub Pages at <https://scottdhughes.github.io/einstein-lean/>; run locally with
-  `python3 scripts/build_site.py --out _site --verify`).
-- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—670 physics
-  proving targets (661 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
+  all 27 works, 679 statements/theorems, 147 errata and deviations, the 4-module `Core/` & Mathlib smooth-manifold
+  bridge showcase, KaTeX formula rendering, interactive `EinsteinBench` Track 1 & Track 2 leaderboards, one-click
+  BibTeX and Lean 4 import copy controls, and the 27-work dependency graph (published via GitHub Pages at
+  <https://scottdhughes.github.io/einstein-lean/>; run locally with `python3 scripts/build_site.py --out _site --verify`).
+- **EinsteinBench:** [`benchmark/`](benchmark/README.md) exports two JSONL tracks directly from the corpus—679 physics
+  proving targets (670 strictly proof-isolated `Prop` statements + 9 *E = mc²* theorems) and 147 formal-referee
   findings—along with an isolated Lean 4 verifier ([`scripts/grade_benchmark.py`](scripts/grade_benchmark.py)),
   a multi-provider LLM evaluation harness ([`scripts/eval_llm.py`](scripts/eval_llm.py)), deterministic baselines,
   and live Gemini frontier evaluations ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).

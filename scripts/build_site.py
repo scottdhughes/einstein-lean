@@ -291,6 +291,52 @@ FLAGSHIP_HIGHLIGHTS = [
         "latex": r"|S_{\mathrm{LHV}}| \le 2 \;<\; 2\sqrt{2} = \max_{a,a',b,b'} |S_{\mathrm{QM}}|",
         "formula_fallback": "|S_LHV| ≤ 2 < 2√2 = max |S_QM|",
     },
+    {
+        "title": "1965 Raychaudhuri–Penrose Focusing & Closed Trapped Surfaces",
+        "tag": "v1.7 · Singularities",
+        "paper_id": "penrose-1965",
+        "finding_id": "",
+        "statement_id": "Einstein1965.Penrose.EqPenroseTrappedFocusing",
+        "summary": (
+            "Formalizes the algebraic Raychaudhuri–Sachs decomposition tr(B²) = θ²/d + ‖σ‖² − ‖ω‖² "
+            "for arbitrary transverse dimension d ≥ 1, proves the finite-affine-parameter conjugate-point "
+            "blow-up theorem (L < −d/θ₀ with θ_exact → −∞), and characterizes Penrose closed trapped "
+            "2-spheres (θ_- < 0, θ_+ < 0) across both Eddington–Finkelstein horizons and Oppenheimer–Snyder collapse."
+        ),
+        "latex": r"\frac{d\theta}{d\lambda} \le -\frac{\theta^2}{d} \;\Longrightarrow\; \lambda_* \le -\frac{d}{\theta_0}, \qquad \theta_+ = \frac{1 - \alpha/r}{r} < 0",
+        "formula_fallback": "dθ/dλ ≤ −θ²/d ⇒ λ_* ≤ −d/θ₀,   θ_+ = (1 − α/r)/r < 0",
+    },
+    {
+        "title": "1965 Kerr–Newman 16-Component Charged Rotating Black Hole",
+        "tag": "v1.7 · Einstein–Maxwell",
+        "paper_id": "kerr-newman-1965",
+        "finding_id": "",
+        "statement_id": "Einstein1965.KerrNewman.EqKerrNewmanEinsteinMaxwell",
+        "summary": (
+            "Unifies Kerr (Q = 0) and Reissner–Nordström (a = 0) in Boyer–Lindquist coordinates: "
+            "verifies F_μν = ∂_μ A_ν − ∂_ν A_μ, all 64 homogeneous Bianchi identities, source-free "
+            "covariant Maxwell equations ∇_μ F^μν = 0, trace-free T^EM, vanishing Ricci scalar, "
+            "horizon classification, and all 16 coupled rotating Einstein–Maxwell equations G_μν = −8π T^EM_μν."
+        ),
+        "latex": r"G_{\mu\nu}(g_{\mathrm{KN}}) = -8\pi\,T^{\mathrm{EM}}_{\mu\nu}, \qquad \nabla_\mu F^{\mu\nu} = 0, \qquad \Delta = r^2 - 2Mr + a^2 + Q^2",
+        "formula_fallback": "G_μν(g_KN) = −8π T^EM_μν,   ∇_μ F^μν = 0,   Δ = r² − 2Mr + a² + Q²",
+    },
+    {
+        "title": "1971–1974 Four Laws of Black Hole Mechanics & Hawking Temperature",
+        "tag": "v1.7 · BH Thermodynamics",
+        "paper_id": "hawking-1974",
+        "finding_id": "",
+        "statement_id": "Einstein1974.Hawking.EqFirstLawBlackHoleMechanics",
+        "summary": (
+            "Proves the exact Christodoulou–Ruffini mass identity and Smarr (1973) formula, derives "
+            "the Bardeen–Carter–Hawking First Law dM = (κ/8π)dA + Ω_H dJ + Φ_H dQ as an exact "
+            "multivariate Fréchet derivative (HasFDerivAt), proves Hawking's (1971) 29.3% binary-merger "
+            "efficiency ceiling, Bekenstein–Hawking entropy, Hawking temperature T_H = ℏκ/(2π k_B) "
+            "with negative Schwarzschild heat capacity dT_H/dM < 0, and Third-Law extremal vanishing."
+        ),
+        "latex": r"dM = \frac{\kappa}{8\pi}\,dA + \Omega_H\,dJ + \Phi_H\,dQ = T_H\,dS_{\mathrm{BH}} + \Omega_H\,dJ + \Phi_H\,dQ",
+        "formula_fallback": "dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ",
+    },
 ]
 
 INDEX_HTML = r"""<!DOCTYPE html>
@@ -298,8 +344,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Twenty-Four Historical Works (1905–1963)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 661 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across twenty-four foundational works (1905–1963)." />
+  <title>Annotated Einstein in Lean 4 — Twenty-Seven Historical Works (1905–1974)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 670 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across twenty-seven foundational works (1905–1974)." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -312,12 +358,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1963 · v1.6.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1974 · v1.7.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">670</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">679</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
         <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">4</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
@@ -341,13 +387,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Foundational Physics Papers (1905–1963),<br />Verified Line by Line</h1>
+        <h1>Foundational Physics Papers (1905–1974),<br />Verified Line by Line</h1>
         <p class="masthead-lead">
           All four of Albert Einstein's 1905 <em>Annus Mirabilis</em> papers, his 1911–1918 general relativity
           corpus, Schwarzschild (1916) and Reissner–Nordström (1916–1923) black holes with Eddington–Finkelstein,
           Kruskal–Szekeres, and Jebsen–Birkhoff theorems, Friedmann (1922) and Lemaître (1927) cosmology,
-          EPR–Bell–CHSH–Tsirelson (1935–1980), Oppenheimer–Snyder gravitational collapse (1939), and Kerr's
-          rotating black hole &amp; Penrose process (1963–1969)—verified in Lean 4 with zero <code>sorry</code>.
+          EPR–Bell–CHSH–Tsirelson (1935–1980), Oppenheimer–Snyder gravitational collapse (1939), Kerr (1963)
+          and Kerr–Newman (1965) rotating black holes, Raychaudhuri–Penrose focusing (1955–1965), and
+          Bardeen–Carter–Hawking black-hole thermodynamics (1971–1974)—verified in Lean 4 with zero <code>sorry</code>.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>
@@ -364,7 +411,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>Twenty-Four Formalized Works (1905–1963)</h2>
+          <h2>Twenty-Seven Formalized Works (1905–1974)</h2>
         </div>
         <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
       </div>
@@ -396,7 +443,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
         <select id="stmt-paper-filter" class="select-input">
-          <option value="">All 24 works</option>
+          <option value="">All 27 works</option>
         </select>
         <select id="stmt-flag-filter" class="select-input">
           <option value="">All statements</option>
@@ -408,6 +455,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="v1.4">Added in v1.4 (legs 28b/59d/51c/61–65)</option>
           <option value="v1.5">Added in v1.5 (legs 61b &amp; 66)</option>
           <option value="v1.6">Added in v1.6 (legs 67–69)</option>
+          <option value="v1.7">Added in v1.7 (legs 70–72)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -437,7 +485,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="err-search" class="search-input" placeholder="Search errata, pages, symbols, Lean declarations, or effects… (press /)" />
         <select id="err-paper-filter" class="select-input">
-          <option value="">All 24 works</option>
+          <option value="">All 27 works</option>
         </select>
         <select id="err-cat-filter" class="select-input">
           <option value="">All findings (147)</option>
@@ -490,7 +538,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       </div>
       <div class="graph-layout">
         <div class="graph-canvas-wrap">
-          <svg id="dep-svg" viewBox="0 0 1280 720" role="img" aria-label="Cross-paper dependency graph"></svg>
+          <svg id="dep-svg" viewBox="0 0 1480 720" role="img" aria-label="Cross-paper dependency graph"></svg>
           <div class="graph-legend">
             <span><i class="swatch swatch-selected"></i> Selected</span>
             <span><i class="swatch swatch-upstream"></i> Imports from (upstream)</span>
@@ -534,15 +582,15 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.6.0)</h3>
+          <h3>EinsteinBench (v1.7.0)</h3>
           <p>
             Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), a stdlib-only multi-provider LLM evaluation harness
-            (<code>scripts/eval_llm.py</code>), and live Gemini evaluations (<code>benchmark/llm_eval_v1.5.0.json</code>):
+            (<code>scripts/eval_llm.py</code>), and live Gemini frontier evaluations (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.6.0.jsonl</code>):</strong> 670 targets (661 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 24 historical works; live <code>gemini-3.8-flash</code> achieves 7/32 (21.9%) <code>pass@1</code> vs. 3.1% deterministic Mathlib tactics.</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.6.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.7.0.jsonl</code>):</strong> 679 targets (670 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 27 historical works (1905–1974).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.7.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -1777,7 +1825,7 @@ APP_JS = r"""(function () {
   }
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "1.6.0";
+    const ver = state.data?.version || "1.7.0";
     const key = `hughes2026einsteinlean_${s.statement.replace(/[^A-Za-z0-9_]/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -1988,14 +2036,14 @@ APP_JS = r"""(function () {
 
   function renderOverview() {
     const { summary, papers, highlights, version } = state.data;
-    $("brand-sub").textContent = `Lean 4 · 1905–1963 · v${version}`;
+    $("brand-sub").textContent = `Lean 4 · 1905–1974 · v${version}`;
     $("count-statements").textContent = summary.total_targets;
     $("count-errata").textContent = summary.total_findings;
     if ($("count-core")) $("count-core").textContent = summary.core_files || 4;
     $("footer-stats").textContent = `${summary.lean_files} Lean files · ${summary.total_loc.toLocaleString()} LOC · 0 sorry`;
 
     const kpis = [
-      { val: summary.papers, label: "Historical works (1905–1963)", emphasis: false },
+      { val: summary.papers, label: "Historical works (1905–1974)", emphasis: false },
       { val: `${summary.prop_statements} + ${summary.indexed_theorems}`, label: "Prop statements + E=mc² theorems", emphasis: true },
       { val: summary.errata, label: "Printed errata catalogued", emphasis: true },
       { val: summary.deviations, label: "Argument & premise deviations", emphasis: false },
@@ -2015,7 +2063,7 @@ APP_JS = r"""(function () {
     $("highlights-grid").innerHTML = highlights
       .map((h, idx) => {
         const num = String(idx + 1).padStart(2, "0");
-        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
+        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
         const formulaHtml = h.latex
           ? `<div class="formula-strip" data-latex="${esc(h.latex)}">${esc(h.formula_fallback || h.latex)}</div>`
           : "";
@@ -2144,6 +2192,7 @@ APP_JS = r"""(function () {
       if (flag === "v1.4" && !([62, 63, 64, 65].includes(s.leg) || /Statements(28b|51c|59d|61)\.lean$/.test(s.statement_file))) return false;
       if (flag === "v1.5" && !(s.leg === 66 || /Statements61b\.lean$/.test(s.statement_file))) return false;
       if (flag === "v1.6" && ![67, 68, 69].includes(s.leg)) return false;
+      if (flag === "v1.7" && ![70, 71, 72].includes(s.leg)) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -2446,30 +2495,33 @@ APP_JS = r"""(function () {
     const isDark = document.documentElement.dataset.theme === "dark";
 
     const pos = {
-      "lichtquanten-1905":       { x: 118, y: 95 },
-      "brownsche-1905":          { x: 118, y: 215 },
-      "elektrodynamik-1905":     { x: 118, y: 340 },
-      "traegheit-1905":          { x: 118, y: 465 },
-      "schwerkraft-1911":        { x: 118, y: 595 },
-      "nov4-1915":               { x: 378, y: 145 },
-      "nov11-1915":              { x: 378, y: 295 },
-      "nov18-1915":              { x: 378, y: 445 },
-      "nov25-1915":              { x: 378, y: 595 },
-      "schwarzschild-1916":      { x: 642, y: 95 },
-      "reissner-nordstrom-1916": { x: 642, y: 225 },
-      "grundlage-1916":          { x: 642, y: 355 },
-      "naeherung-1916":          { x: 642, y: 485 },
-      "hamilton-1916":           { x: 642, y: 615 },
-      "kosmologie-1917":         { x: 906, y: 110 },
-      "gravitationswellen-1918": { x: 906, y: 240 },
-      "energiesatz-1918":        { x: 906, y: 370 },
-      "prinzipielles-1918":      { x: 906, y: 500 },
-      "desitter-1918":           { x: 906, y: 630 },
-      "friedmann-1922":          { x: 1158, y: 110 },
-      "lemaitre-1927":           { x: 1158, y: 240 },
-      "epr-1935":                { x: 1158, y: 370 },
-      "oppenheimer-snyder-1939": { x: 1158, y: 500 },
-      "kerr-1963":               { x: 1158, y: 630 },
+      "lichtquanten-1905":       { x: 115, y: 95 },
+      "brownsche-1905":          { x: 115, y: 215 },
+      "elektrodynamik-1905":     { x: 115, y: 340 },
+      "traegheit-1905":          { x: 115, y: 465 },
+      "schwerkraft-1911":        { x: 115, y: 595 },
+      "nov4-1915":               { x: 365, y: 145 },
+      "nov11-1915":              { x: 365, y: 295 },
+      "nov18-1915":              { x: 365, y: 445 },
+      "nov25-1915":              { x: 365, y: 595 },
+      "schwarzschild-1916":      { x: 615, y: 95 },
+      "reissner-nordstrom-1916": { x: 615, y: 225 },
+      "grundlage-1916":          { x: 615, y: 355 },
+      "naeherung-1916":          { x: 615, y: 485 },
+      "hamilton-1916":           { x: 615, y: 615 },
+      "kosmologie-1917":         { x: 865, y: 110 },
+      "gravitationswellen-1918": { x: 865, y: 240 },
+      "energiesatz-1918":        { x: 865, y: 370 },
+      "prinzipielles-1918":      { x: 865, y: 500 },
+      "desitter-1918":           { x: 865, y: 630 },
+      "friedmann-1922":          { x: 1115, y: 110 },
+      "lemaitre-1927":           { x: 1115, y: 240 },
+      "epr-1935":                { x: 1115, y: 370 },
+      "oppenheimer-snyder-1939": { x: 1115, y: 500 },
+      "kerr-1963":               { x: 1115, y: 630 },
+      "penrose-1965":            { x: 1365, y: 185 },
+      "kerr-newman-1965":        { x: 1365, y: 355 },
+      "hawking-1974":            { x: 1365, y: 525 },
     };
 
     const sel = state.selectedGraphPaper;
@@ -2494,11 +2546,12 @@ APP_JS = r"""(function () {
       </defs>`;
 
     const colLabels = [
-      { x: 118, label: "1905 – 1911" },
-      { x: 378, label: "NOV 1915" },
-      { x: 642, label: "1916 FOUNDATIONS" },
-      { x: 906, label: "1917 – 1918" },
-      { x: 1158, label: "1922 – 1963" },
+      { x: 115, label: "1905 – 1911" },
+      { x: 365, label: "NOV 1915" },
+      { x: 615, label: "1916 FOUNDATIONS" },
+      { x: 865, label: "1917 – 1918" },
+      { x: 1115, label: "1922 – 1963" },
+      { x: 1365, label: "1965 – 1974" },
     ]
       .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
       .join("");
@@ -2989,8 +3042,8 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
 
     if verify:
         s = corpus["summary"]
-        assert s["papers"] == 24, f"Expected 24 papers, got {s['papers']}"
-        assert s["prop_statements"] == 661, f"Expected 661 Prop statements, got {s['prop_statements']}"
+        assert s["papers"] == 27, f"Expected 27 papers, got {s['papers']}"
+        assert s["prop_statements"] == 670, f"Expected 670 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
