@@ -24,7 +24,7 @@ PAPERS_META = [
     {
         "id": "lichtquanten-1905",
         "namespace": "Einstein1905.Lichtquanten",
-        "short_title": "Lichtquanten / Photoelectric (1905)",
+        "short_title": "Lichtquanten (1905)",
         "title": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt",
         "year": 1905,
         "date_sort": "1905-03-18",

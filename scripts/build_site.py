@@ -549,6 +549,12 @@ python3 scripts/grade_benchmark.py --self-test
 python3 scripts/eval_llm.py --self-test</code></pre>
         </div>
 
+        <div class="card full-span" id="bench-leaderboard-card">
+          <div class="card-kicker">LIVE EVALUATION LEADERBOARD</div>
+          <h3>EinsteinBench Results (Deterministic Baselines &amp; Frontier LLMs)</h3>
+          <div id="bench-leaderboard-body"></div>
+        </div>
+
         <div class="card full-span">
           <div class="card-kicker">STATIC GENERATION</div>
           <h3>Regenerate This Explorer Locally</h3>
@@ -1457,6 +1463,118 @@ code {
 .card p { font-size: 0.88rem; color: var(--ink-2); }
 .clean-list { padding-left: 1.15rem; margin: 0.7rem 0 1.1rem; font-size: 0.87rem; color: var(--ink-2); }
 .clean-list li { margin-bottom: 0.4rem; }
+
+/* EinsteinBench Leaderboard inside Audit tab */
+.lb-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1.35rem 0 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.lb-subhead:first-child { margin-top: 0.5rem; }
+.lb-subhead h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+}
+.lb-subhead span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.lb-table th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+.lb-table td {
+  padding: 0.6rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.lb-table tr:hover td { background: var(--surface-subtle); }
+.lb-table .num { text-align: right; white-space: nowrap; }
+.lb-bar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.lb-bar {
+  width: 68px;
+  height: 5px;
+  background: var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lb-bar-fill {
+  height: 100%;
+  background: var(--ink);
+}
+.lb-bar-fill.muted { opacity: 0.42; }
+.lb-buckets {
+  display: inline-flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.lb-bchip {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  padding: 0.08rem 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+}
+.lb-bchip.nonzero {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+.lb-passes {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+.lb-passes-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+.lb-passes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.lb-note {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
 
 /* Core & Manifold Bridge Showcase */
 .core-module-grid {
@@ -2498,6 +2616,254 @@ APP_JS = r"""(function () {
     $("gs-open-err")?.addEventListener("click", () => openPaperErrata(p.id));
   }
 
+  function renderAuditLeaderboard() {
+    const host = $("bench-leaderboard-body");
+    const bench = state.data?.benchmark;
+    if (!host || !bench) return;
+    const base = bench.baselines || {};
+    const llm = bench.llm_eval || {};
+    const pct = (x) => `${(Number(x || 0) * 100).toFixed(1)}%`;
+    const f3 = (x) => Number(x || 0).toFixed(3);
+
+    // Track 1 rows
+    const t1Rows = [];
+    const baseT1 = base.track1_proving?.baselines || {};
+    Object.values(baseT1).forEach((b) => {
+      t1Rows.push({
+        name: b.name,
+        kind: "Deterministic",
+        solid: false,
+        strategy: b.name === "tactic_direct" ? "Single-shot rfl/norm_num/ring/linarith/simp" : "Unfold target Prop + nlinarith/simp_all/aesop",
+        passed: b.passed,
+        total: b.evaluated,
+        rate: b.pass_rate,
+        by_bucket: b.by_bucket || {},
+        avg_s: b.avg_elapsed_s,
+        passed_ids: b.passed_ids || [],
+      });
+    });
+    (llm.track1_proving?.models || []).forEach((m) => {
+      const rds = m.repair_rounds ?? llm.track1_proving?.repair_rounds ?? 2;
+      t1Rows.push({
+        name: m.model,
+        kind: "Frontier LLM",
+        solid: true,
+        strategy: `Isolated Lean 4 pass@1 + up to ${rds} compiler-repair rounds`,
+        passed: m.passed_any,
+        total: m.evaluated,
+        rate: m.pass_at_1,
+        by_bucket: m.by_bucket || {},
+        avg_s: m.avg_elapsed_s,
+        passed_ids: m.passed_ids || [],
+      });
+    });
+    t1Rows.sort((a, b) => b.rate - a.rate || b.passed - a.passed);
+
+    const bucketOrder = [
+      ["short", "S"],
+      ["medium", "M"],
+      ["long", "L"],
+      ["very_long", "VL"],
+    ];
+
+    const t1Html = t1Rows
+      .map((r) => {
+        const bchips = bucketOrder
+          .map(([k, lbl]) => {
+            const c = r.by_bucket[k] || { passed: 0, total: 0 };
+            return `<span class="lb-bchip ${c.passed > 0 ? "nonzero" : ""}" title="${k}: ${c.passed}/${c.total}">${lbl}:${c.passed}/${c.total}</span>`;
+          })
+          .join("");
+        const barW = Math.min(100, Math.max(0, Math.round(r.rate * 100)));
+        return `
+          <tr>
+            <td><strong><code>${esc(r.name)}</code></strong></td>
+            <td><span class="badge ${r.solid ? "badge-err" : "badge-neutral"}">${esc(r.kind)}</span></td>
+            <td style="color:var(--ink-2)">${esc(r.strategy)}</td>
+            <td class="num">
+              <div class="lb-bar-wrap">
+                <span><strong>${pct(r.rate)}</strong> <span style="color:var(--ink-muted)">(${r.passed}/${r.total})</span></span>
+                <div class="lb-bar"><div class="lb-bar-fill ${r.solid ? "" : "muted"}" style="width:${barW}%"></div></div>
+              </div>
+            </td>
+            <td class="num"><div class="lb-buckets">${bchips}</div></td>
+            <td class="num" style="color:var(--ink-muted)">${r.avg_s != null ? `${Number(r.avg_s).toFixed(1)} s` : "—"}</td>
+          </tr>`;
+      })
+      .join("");
+
+    // Verified LLM pass links
+    const llmPassRows = (llm.track1_proving?.models || []).filter((m) => (m.passed_ids || []).length > 0);
+    const passesHtml = llmPassRows
+      .map((m) => {
+        const btns = m.passed_ids
+          .map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`)
+          .join("");
+        return `
+          <div class="lb-passes">
+            <div class="lb-passes-title">Kernel-Verified Lean 4 Passes · ${esc(m.model)} (${m.passed_ids.length} / ${m.evaluated})</div>
+            <div class="lb-passes-list">${btns}</div>
+          </div>`;
+      })
+      .join("");
+
+    // Optional v1.6.0 targeted showcase slice
+    const newSlice = llm.track1_v160_new?.models || [];
+    const newSliceHtml = newSlice.length
+      ? `
+        <div class="lb-subhead">
+          <h4>Track 1 Showcase — New v1.6.0 Targets (Kerr, Oppenheimer–Snyder, EPR–Bell)</h4>
+          <span>${llm.track1_v160_new.evaluated || 10} targets · isolated Lean 4 kernel</span>
+        </div>
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Type</th>
+                <th class="num">pass@1</th>
+                <th class="num">Avg Time</th>
+                <th>Verified Passes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${newSlice
+                .map((m) => {
+                  const barW = Math.min(100, Math.round((m.pass_at_1 || 0) * 100));
+                  const btns = (m.passed_ids || []).length
+                    ? m.passed_ids.map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`).join(" ")
+                    : `<span style="color:var(--ink-muted)">None</span>`;
+                  return `
+                    <tr>
+                      <td><strong><code>${esc(m.model)}</code></strong></td>
+                      <td><span class="badge badge-err">Frontier LLM</span></td>
+                      <td class="num">
+                        <div class="lb-bar-wrap">
+                          <span><strong>${pct(m.pass_at_1)}</strong> <span style="color:var(--ink-muted)">(${m.passed_any}/${m.evaluated})</span></span>
+                          <div class="lb-bar"><div class="lb-bar-fill" style="width:${barW}%"></div></div>
+                        </div>
+                      </td>
+                      <td class="num" style="color:var(--ink-muted)">${m.avg_elapsed_s != null ? `${Number(m.avg_elapsed_s).toFixed(1)} s` : "—"}</td>
+                      <td><div class="lb-passes-list">${btns}</div></td>
+                    </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`
+      : "";
+
+    // Track 2 rows
+    const t2Rows = [];
+    const baseT2 = base.track2_referee?.baselines || {};
+    Object.entries(baseT2).forEach(([name, b]) => {
+      t2Rows.push({
+        name,
+        kind: "Deterministic",
+        solid: false,
+        verdict_acc: b.verdict_accuracy,
+        macro_f1: b.macro_f1,
+        cat_acc: b.category_accuracy,
+        exact_both: b.exact_both_accuracy,
+        pv: b.per_verdict || {},
+        avg_s: null,
+      });
+    });
+    (llm.track2_referee?.models || []).forEach((m) => {
+      t2Rows.push({
+        name: m.model,
+        kind: "Frontier LLM",
+        solid: true,
+        verdict_acc: m.verdict_accuracy,
+        macro_f1: m.macro_f1,
+        cat_acc: m.category_accuracy,
+        exact_both: m.exact_both_accuracy,
+        pv: m.per_verdict || {},
+        avg_s: m.avg_latency_s,
+      });
+    });
+    t2Rows.sort((a, b) => b.verdict_acc - a.verdict_acc || b.macro_f1 - a.macro_f1);
+
+    const t2Html = t2Rows
+      .map((r) => {
+        const barW = Math.min(100, Math.max(0, Math.round(r.verdict_acc * 100)));
+        return `
+          <tr>
+            <td><strong><code>${esc(r.name)}</code></strong></td>
+            <td><span class="badge ${r.solid ? "badge-err" : "badge-neutral"}">${esc(r.kind)}</span></td>
+            <td class="num">
+              <div class="lb-bar-wrap">
+                <span><strong>${pct(r.verdict_acc)}</strong></span>
+                <div class="lb-bar"><div class="lb-bar-fill ${r.solid ? "" : "muted"}" style="width:${barW}%"></div></div>
+              </div>
+            </td>
+            <td class="num"><strong>${f3(r.macro_f1)}</strong></td>
+            <td class="num">${pct(r.cat_acc)}</td>
+            <td class="num">${pct(r.exact_both)}</td>
+            <td class="num" style="color:var(--ink-muted)">${f3(r.pv.false_as_printed?.f1)}</td>
+            <td class="num" style="color:var(--ink-muted)">${f3(r.pv.ill_formed?.f1)}</td>
+            <td class="num" style="color:var(--ink-muted)">${f3(r.pv.needs_premise_or_convention?.f1)}</td>
+            <td class="num" style="color:var(--ink-muted)">${f3(r.pv.notation_or_wording?.f1)}</td>
+          </tr>`;
+      })
+      .join("");
+
+    host.innerHTML = `
+      <div class="lb-subhead">
+        <h4>Track 1 — Physics Theorem Proving (Stratified Slice)</h4>
+        <span>Isolated Lean 4 kernel + Lean.collectAxioms · zero Proofs* imports</span>
+      </div>
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>System / Model</th>
+              <th>Type</th>
+              <th>Strategy</th>
+              <th class="num">Pass Rate</th>
+              <th class="num">Buckets (S / M / L / VL)</th>
+              <th class="num">Avg Time</th>
+            </tr>
+          </thead>
+          <tbody>${t1Html}</tbody>
+        </table>
+      </div>
+      ${passesHtml}
+      ${newSliceHtml}
+      <div class="lb-subhead">
+        <h4>Track 2 — Formal Referee (All 147 Historical Findings)</h4>
+        <span>Input-only (location + finding text) · 0 API errors · T = 0</span>
+      </div>
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>System / Model</th>
+              <th>Type</th>
+              <th class="num">4-Class Acc.</th>
+              <th class="num">Macro-F₁</th>
+              <th class="num">Cat. Acc.</th>
+              <th class="num">Exact Both</th>
+              <th class="num" title="false_as_printed F1">False F₁</th>
+              <th class="num" title="ill_formed F1">Ill-F F₁</th>
+              <th class="num" title="needs_premise_or_convention F1">Prem. F₁</th>
+              <th class="num" title="notation_or_wording F1">Notat. F₁</th>
+            </tr>
+          </thead>
+          <tbody>${t2Html}</tbody>
+        </table>
+      </div>
+      <p class="lb-note">
+        ${esc(llm.provider_notes || "Deterministic baselines evaluated via scripts/run_baselines.py; live models via scripts/eval_llm.py.")}
+        Click any verified pass badge above to inspect its Lean 4 specification and proof provenance.
+      </p>
+    `;
+
+    host.querySelectorAll("[data-lb-stmt]").forEach((btn) => {
+      btn.addEventListener("click", () => openStatement(btn.dataset.lbStmt));
+    });
+  }
+
   function applyHashRoute() {
     const hash = decodeURIComponent(location.hash || "");
     if (hash.startsWith("#statement/")) {
@@ -2585,6 +2951,7 @@ APP_JS = r"""(function () {
     renderStatements();
     renderErrata();
     renderCore();
+    renderAuditLeaderboard();
     applyHashRoute();
     // Re-render KaTeX once deferred CDN script loads (harmless no-op if offline)
     window.addEventListener("load", () => {
@@ -2603,9 +2970,22 @@ APP_JS = r"""(function () {
 """
 
 
+def _load_benchmark_results(root: str) -> dict:
+    bench_dir = Path(root) / "benchmark"
+    out: dict = {}
+    base_files = sorted(bench_dir.glob("baselines_v*.json"))
+    if base_files:
+        out["baselines"] = json.loads(base_files[-1].read_text(encoding="utf-8"))
+    llm_files = sorted(bench_dir.glob("llm_eval_v*.json"))
+    if llm_files:
+        out["llm_eval"] = json.loads(llm_files[-1].read_text(encoding="utf-8"))
+    return out
+
+
 def build_site(out_dir: str, verify: bool = False) -> dict:
     corpus = load_corpus(ROOT)
     corpus["highlights"] = FLAGSHIP_HIGHLIGHTS
+    corpus["benchmark"] = _load_benchmark_results(ROOT)
 
     if verify:
         s = corpus["summary"]
