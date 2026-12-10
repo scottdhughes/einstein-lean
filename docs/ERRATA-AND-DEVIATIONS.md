@@ -668,9 +668,9 @@ deviations:
   `dt₀/dt_e = 1 + z`, and second-order Hubble–deceleration luminosity-distance expansion `d²d_L/dz²|_{z=0} = (1 − q₀)/H₀`
   independent of `k` through `O(z²)`).
 - **Tolman (1939), Oppenheimer–Volkoff (1939) & Buchdahl (1959) Relativistic Stars (`TOV1939` leg `75`, 3 statements):**
-  proves `EqTOVEinsteinEquations` (exact 16-component static spherically symmetric perfect-fluid Einstein equations
+  proves `EqTOVFieldEquationsAndODE` (exact 16-component static spherically symmetric perfect-fluid Einstein equations
   deriving the TOV mass integral `dm/dr = 4π r² ρ`, potential equation, and hydrostatic-equilibrium ODE
-  `dp/dr = −(ρ + p)(m + 4π r³ p)/(r(r − 2m))`), `EqTOVSchwarzschildInterior` (exact recovery of Schwarzschild's 1916
+  `dp/dr = −(ρ + p)(m + 4π r³ p)/(r(r − 2m))`), `EqTOVSchwarzschildInteriorMatch` (exact recovery of Schwarzschild's 1916
   constant-density relativistic star with `1 − 2m/r = cos² χ` and the central-pressure pole at `2M/R = 8/9`), and
   `EqBuchdahlCompactnessBound` (Buchdahl's 1959 universal theorem: for any smooth non-increasing density profile
   `ρ'(r) ≤ 0` with nonnegative central pressure and positive regular lapse `y(0) > 0`, `2M/R < 8/9`, proved via exact
