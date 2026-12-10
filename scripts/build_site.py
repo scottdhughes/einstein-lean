@@ -337,6 +337,53 @@ FLAGSHIP_HIGHLIGHTS = [
         "latex": r"dM = \frac{\kappa}{8\pi}\,dA + \Omega_H\,dJ + \Phi_H\,dQ = T_H\,dS_{\mathrm{BH}} + \Omega_H\,dJ + \Phi_H\,dQ",
         "formula_fallback": "dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ",
     },
+    {
+        "title": "1975 Hawking Radiation: Bogoliubov Derivation & Black-Hole Evaporation",
+        "tag": "v1.8 · Quantum Gravity",
+        "paper_id": "hawking-1975",
+        "finding_id": "",
+        "statement_id": "Einstein1975.HawkingRadiation.EqBogoliubovThermalRatio",
+        "summary": (
+            "Bridges Schwarzschild Kruskal null coordinates (U = −e^{−κ u}) and Hawking thermodynamics "
+            "to quantum field theory in curved spacetime: proves lower-half-plane complex analytic "
+            "continuation across the horizon (‖α‖²/‖β‖² = e^{2π ω/κ}), exact Bose–Einstein, Fermi–Dirac, "
+            "and greybody Bogoliubov spectra, Wien & Rayleigh–Jeans limits, Stefan–Boltzmann P(M) ∝ M⁻², "
+            "and finite evaporation lifetime t_evap = M₀³/(3γ) with runaway T_H → +∞."
+        ),
+        "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1 \;\Longrightarrow\; \langle N_\omega \rangle = |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
+        "formula_fallback": "|α|² − |β|² = 1 ⇒ ⟨N_ω⟩ = |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
+    },
+    {
+        "title": "1935–1937 Unified FLRW Cosmology & Etherington Reciprocity",
+        "tag": "v1.8 · Cosmology",
+        "paper_id": "flrw-1935",
+        "finding_id": "",
+        "statement_id": "Einstein1935.FLRW.EqRWEinsteinEquations",
+        "summary": (
+            "Solves all 16 cosmological Einstein equations over Core.CoordinateGR for arbitrary spatial "
+            "curvature k ∈ ℝ simultaneously (bridging closed k = +1 Friedmann–Lemaître, flat k = 0 "
+            "Einstein–de Sitter, and open k = −1 Milne), proves Etherington's (1933) exact distance-duality "
+            "theorem d_L = (1 + z)² d_A, null-geodesic redshift dt₀/dt_e = 1 + z, and the curvature-independent "
+            "second-order Hubble–deceleration law d²d_L/dz²|_{z=0} = (1 − q₀)/H₀."
+        ),
+        "latex": r"3\frac{\dot{a}^2 + k}{a^2} - \lambda = \kappa\rho, \qquad d_L = (1 + z)^2 d_A, \qquad \left.\frac{d^2 d_L}{dz^2}\right|_{z=0} = \frac{1 - q_0}{H_0}",
+        "formula_fallback": "3(a'² + k)/a² − λ = κρ,   d_L = (1 + z)² d_A,   d²d_L/dz²|_{z=0} = (1 − q₀)/H₀",
+    },
+    {
+        "title": "1939 TOV Relativistic Stars & 1959 Buchdahl Universal Bound (2M/R < 8/9)",
+        "tag": "v1.8 · Relativistic Stars",
+        "paper_id": "tov-1939",
+        "finding_id": "",
+        "statement_id": "Einstein1939.TOV.EqBuchdahlCompactnessBound",
+        "summary": (
+            "Derives the exact Tolman–Oppenheimer–Volkoff hydrostatic equilibrium ODE directly from all "
+            "16 components of Core.einsteinTensor, proves Schwarzschild's 1916 constant-density interior "
+            "is an exact TOV solution, and proves Buchdahl's (1959) universal compactness theorem "
+            "2M/R < 8/9 for EVERY static relativistic fluid sphere with non-increasing average density."
+        ),
+        "latex": r"\frac{dp}{dr} = -\frac{(\rho + p)(m + 4\pi r^3 p)}{r(r - 2m)}, \qquad \zeta(0) > 0 \;\Longrightarrow\; \frac{2M}{R} < \frac{8}{9}",
+        "formula_fallback": "dp/dr = −(ρ + p)(m + 4πr³p)/(r(r − 2m)),   ζ(0) > 0 ⇒ 2M/R < 8/9",
+    },
 ]
 
 INDEX_HTML = r"""<!DOCTYPE html>
@@ -344,8 +391,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Twenty-Seven Historical Works (1905–1974)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 670 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across twenty-seven foundational works (1905–1974)." />
+  <title>Annotated Einstein in Lean 4 — Thirty Historical Works (1905–1975)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 679 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across thirty foundational works (1905–1975)." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -358,14 +405,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1974 · v1.7.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v1.8.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">679</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">688</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
-        <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">4</span></button>
+        <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">5</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
         <button class="nav-tab" data-tab="audit">Audit</button>
       </nav>
@@ -387,14 +434,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Foundational Physics Papers (1905–1974),<br />Verified Line by Line</h1>
+        <h1>Foundational Physics Papers (1905–1975),<br />Verified Line by Line</h1>
         <p class="masthead-lead">
           All four of Albert Einstein's 1905 <em>Annus Mirabilis</em> papers, his 1911–1918 general relativity
           corpus, Schwarzschild (1916) and Reissner–Nordström (1916–1923) black holes with Eddington–Finkelstein,
-          Kruskal–Szekeres, and Jebsen–Birkhoff theorems, Friedmann (1922) and Lemaître (1927) cosmology,
-          EPR–Bell–CHSH–Tsirelson (1935–1980), Oppenheimer–Snyder gravitational collapse (1939), Kerr (1963)
-          and Kerr–Newman (1965) rotating black holes, Raychaudhuri–Penrose focusing (1955–1965), and
-          Bardeen–Carter–Hawking black-hole thermodynamics (1971–1974)—verified in Lean 4 with zero <code>sorry</code>.
+          Kruskal–Szekeres, and Jebsen–Birkhoff theorems, Friedmann (1922), Lemaître (1927), and unified
+          Robertson–Walker FLRW cosmology (1935–1937), EPR–Bell–CHSH–Tsirelson (1935–1980), Tolman–Oppenheimer–Volkoff
+          stars &amp; Buchdahl's bound (1939/1959), Oppenheimer–Snyder collapse (1939), Kerr (1963) and Kerr–Newman
+          (1965) rotating black holes, Raychaudhuri–Penrose focusing (1955–1965), and Bardeen–Carter–Hawking
+          black-hole thermodynamics &amp; Bogoliubov radiation (1971–1975)—verified in Lean 4 with zero <code>sorry</code>.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>
@@ -411,7 +459,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>Twenty-Seven Formalized Works (1905–1974)</h2>
+          <h2>Thirty Formalized Works (1905–1975)</h2>
         </div>
         <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
       </div>
@@ -443,7 +491,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
         <select id="stmt-paper-filter" class="select-input">
-          <option value="">All 27 works</option>
+          <option value="">All 30 works</option>
         </select>
         <select id="stmt-flag-filter" class="select-input">
           <option value="">All statements</option>
@@ -456,6 +504,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="v1.5">Added in v1.5 (legs 61b &amp; 66)</option>
           <option value="v1.6">Added in v1.6 (legs 67–69)</option>
           <option value="v1.7">Added in v1.7 (legs 70–72)</option>
+          <option value="v1.8">Added in v1.8 (legs 73–75)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -572,7 +621,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
             <li><strong><code>sorry</code> count:</strong> 0 across all 247 Lean files under <code>EinsteinFormal/</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
-            <li><strong>Reusable GR core:</strong> 4 modules in <code>EinsteinFormal/Core/</code> (1,378 LOC, 95 declarations bridging coordinate GR, linearized gauge invariance, and Mathlib <code>IsManifold</code> / <code>TangentSpace</code> / <code>mfderiv</code>)</li>
+            <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>ChartConnection</code> / geodesic invariance, and PhysLib / MTW / <code>BilinForm</code> interop)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
           </ul>
           <pre class="code-block"><code>lake exe cache get
@@ -582,15 +631,15 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.7.0)</h3>
+          <h3>EinsteinBench (v1.8.0)</h3>
           <p>
             Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), a stdlib-only multi-provider LLM evaluation harness
             (<code>scripts/eval_llm.py</code>), and live Gemini frontier evaluations (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.7.0.jsonl</code>):</strong> 679 targets (670 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 27 historical works (1905–1974).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.7.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.8.0.jsonl</code>):</strong> 688 targets (679 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 30 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.8.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -1623,6 +1672,20 @@ code {
   color: var(--ink-muted);
   line-height: 1.5;
 }
+.lb-row-union td {
+  background: var(--surface-subtle);
+  border-top: 1px dashed var(--border-strong);
+}
+.lb-cell-pass {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+.lb-cell-miss {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  opacity: 0.55;
+}
 
 /* Core & Manifold Bridge Showcase */
 .core-module-grid {
@@ -1825,7 +1888,7 @@ APP_JS = r"""(function () {
   }
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "1.7.0";
+    const ver = state.data?.version || "1.8.0";
     const key = `hughes2026einsteinlean_${s.statement.replace(/[^A-Za-z0-9_]/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2036,14 +2099,14 @@ APP_JS = r"""(function () {
 
   function renderOverview() {
     const { summary, papers, highlights, version } = state.data;
-    $("brand-sub").textContent = `Lean 4 · 1905–1974 · v${version}`;
+    $("brand-sub").textContent = `Lean 4 · 1905–1975 · v${version}`;
     $("count-statements").textContent = summary.total_targets;
     $("count-errata").textContent = summary.total_findings;
-    if ($("count-core")) $("count-core").textContent = summary.core_files || 4;
+    if ($("count-core")) $("count-core").textContent = summary.core_files || 5;
     $("footer-stats").textContent = `${summary.lean_files} Lean files · ${summary.total_loc.toLocaleString()} LOC · 0 sorry`;
 
     const kpis = [
-      { val: summary.papers, label: "Historical works (1905–1974)", emphasis: false },
+      { val: summary.papers, label: "Historical works (1905–1975)", emphasis: false },
       { val: `${summary.prop_statements} + ${summary.indexed_theorems}`, label: "Prop statements + E=mc² theorems", emphasis: true },
       { val: summary.errata, label: "Printed errata catalogued", emphasis: true },
       { val: summary.deviations, label: "Argument & premise deviations", emphasis: false },
@@ -2063,7 +2126,7 @@ APP_JS = r"""(function () {
     $("highlights-grid").innerHTML = highlights
       .map((h, idx) => {
         const num = String(idx + 1).padStart(2, "0");
-        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
+        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.8") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
         const formulaHtml = h.latex
           ? `<div class="formula-strip" data-latex="${esc(h.latex)}">${esc(h.formula_fallback || h.latex)}</div>`
           : "";
@@ -2193,6 +2256,7 @@ APP_JS = r"""(function () {
       if (flag === "v1.5" && !(s.leg === 66 || /Statements61b\.lean$/.test(s.statement_file))) return false;
       if (flag === "v1.6" && ![67, 68, 69].includes(s.leg)) return false;
       if (flag === "v1.7" && ![70, 71, 72].includes(s.leg)) return false;
+      if (flag === "v1.8" && ![73, 74, 75].includes(s.leg)) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -2514,14 +2578,17 @@ APP_JS = r"""(function () {
       "energiesatz-1918":        { x: 865, y: 370 },
       "prinzipielles-1918":      { x: 865, y: 500 },
       "desitter-1918":           { x: 865, y: 630 },
-      "friedmann-1922":          { x: 1115, y: 110 },
-      "lemaitre-1927":           { x: 1115, y: 240 },
-      "epr-1935":                { x: 1115, y: 370 },
-      "oppenheimer-snyder-1939": { x: 1115, y: 500 },
-      "kerr-1963":               { x: 1115, y: 630 },
-      "penrose-1965":            { x: 1365, y: 185 },
-      "kerr-newman-1965":        { x: 1365, y: 355 },
-      "hawking-1974":            { x: 1365, y: 525 },
+      "friedmann-1922":          { x: 1115, y: 85 },
+      "lemaitre-1927":           { x: 1115, y: 195 },
+      "flrw-1935":               { x: 1115, y: 305 },
+      "epr-1935":                { x: 1115, y: 415 },
+      "tov-1939":                { x: 1115, y: 525 },
+      "oppenheimer-snyder-1939": { x: 1115, y: 635 },
+      "kerr-1963":               { x: 1365, y: 100 },
+      "penrose-1965":            { x: 1365, y: 230 },
+      "kerr-newman-1965":        { x: 1365, y: 360 },
+      "hawking-1974":            { x: 1365, y: 490 },
+      "hawking-1975":            { x: 1365, y: 620 },
     };
 
     const sel = state.selectedGraphPaper;
@@ -2550,8 +2617,8 @@ APP_JS = r"""(function () {
       { x: 365, label: "NOV 1915" },
       { x: 615, label: "1916 FOUNDATIONS" },
       { x: 865, label: "1917 – 1918" },
-      { x: 1115, label: "1922 – 1963" },
-      { x: 1365, label: "1965 – 1974" },
+      { x: 1115, label: "1922 – 1939" },
+      { x: 1365, label: "1963 – 1975" },
     ]
       .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
       .join("");
@@ -2675,7 +2742,7 @@ APP_JS = r"""(function () {
     if (!host || !bench) return;
     const base = bench.baselines || {};
     const llm = bench.llm_eval || {};
-    const pct = (x) => `${(Number(x || 0) * 100).toFixed(1)}%`;
+    const pct = (x) => `${(Math.round((Number(x || 0) + 1e-12) * 1000) / 10).toFixed(1)}%`;
     const f3 = (x) => Number(x || 0).toFixed(3);
 
     // Track 1 rows
@@ -2686,6 +2753,7 @@ APP_JS = r"""(function () {
         name: b.name,
         kind: "Deterministic",
         solid: false,
+        union: false,
         strategy: b.name === "tactic_direct" ? "Single-shot rfl/norm_num/ring/linarith/simp" : "Unfold target Prop + nlinarith/simp_all/aesop",
         passed: b.passed,
         total: b.evaluated,
@@ -2695,12 +2763,14 @@ APP_JS = r"""(function () {
         passed_ids: b.passed_ids || [],
       });
     });
-    (llm.track1_proving?.models || []).forEach((m) => {
+    const t1Models = llm.track1_proving?.models || [];
+    t1Models.forEach((m) => {
       const rds = m.repair_rounds ?? llm.track1_proving?.repair_rounds ?? 2;
       t1Rows.push({
         name: m.model,
         kind: "Frontier LLM",
         solid: true,
+        union: false,
         strategy: `Isolated Lean 4 pass@1 + up to ${rds} compiler-repair rounds`,
         passed: m.passed_any,
         total: m.evaluated,
@@ -2711,6 +2781,38 @@ APP_JS = r"""(function () {
       });
     });
     t1Rows.sort((a, b) => b.rate - a.rate || b.passed - a.passed);
+
+    const unionInfo = llm.track1_proving?.head_to_head_union;
+    if (unionInfo && t1Models.length >= 2) {
+      const allUnionIds = [
+        ...(unionInfo.shared_passed_ids || []),
+        ...(unionInfo.flash_only_ids || []),
+        ...(unionInfo.pro_only_ids || []),
+      ];
+      const uBuckets = { short: { total: 8, passed: 0 }, medium: { total: 8, passed: 0 }, long: { total: 8, passed: 0 }, very_long: { total: 8, passed: 0 } };
+      if (unionInfo.by_bucket) {
+        Object.assign(uBuckets, unionInfo.by_bucket);
+      } else {
+        ["short", "medium", "long", "very_long"].forEach((bk) => {
+          const mx = Math.max(...t1Models.map((m) => (m.by_bucket?.[bk]?.passed || 0)));
+          const tot = t1Models[0]?.by_bucket?.[bk]?.total || 8;
+          uBuckets[bk] = { total: tot, passed: mx };
+        });
+      }
+      t1Rows.unshift({
+        name: "Head-to-Head Union (Flash ∪ Pro)",
+        kind: "Complementary",
+        solid: false,
+        union: true,
+        strategy: `${(unionInfo.shared_passed_ids || []).length} shared · ${(unionInfo.flash_only_ids || []).length} Flash-only · ${(unionInfo.pro_only_ids || []).length} Pro-only`,
+        passed: unionInfo.union_passed,
+        total: unionInfo.evaluated,
+        rate: unionInfo.union_rate,
+        by_bucket: uBuckets,
+        avg_s: null,
+        passed_ids: allUnionIds,
+      });
+    }
 
     const bucketOrder = [
       ["short", "S"],
@@ -2729,14 +2831,14 @@ APP_JS = r"""(function () {
           .join("");
         const barW = Math.min(100, Math.max(0, Math.round(r.rate * 100)));
         return `
-          <tr>
-            <td><strong><code>${esc(r.name)}</code></strong></td>
+          <tr class="${r.union ? "lb-row-union" : ""}">
+            <td><strong>${r.union ? `<em>${esc(r.name)}</em>` : `<code>${esc(r.name)}</code>`}</strong></td>
             <td><span class="badge ${r.solid ? "badge-err" : "badge-neutral"}">${esc(r.kind)}</span></td>
             <td style="color:var(--ink-2)">${esc(r.strategy)}</td>
             <td class="num">
               <div class="lb-bar-wrap">
                 <span><strong>${pct(r.rate)}</strong> <span style="color:var(--ink-muted)">(${r.passed}/${r.total})</span></span>
-                <div class="lb-bar"><div class="lb-bar-fill ${r.solid ? "" : "muted"}" style="width:${barW}%"></div></div>
+                <div class="lb-bar"><div class="lb-bar-fill ${r.solid || r.union ? "" : "muted"}" style="width:${barW}%"></div></div>
               </div>
             </td>
             <td class="num"><div class="lb-buckets">${bchips}</div></td>
@@ -2745,28 +2847,101 @@ APP_JS = r"""(function () {
       })
       .join("");
 
-    // Verified LLM pass links
-    const llmPassRows = (llm.track1_proving?.models || []).filter((m) => (m.passed_ids || []).length > 0);
-    const passesHtml = llmPassRows
-      .map((m) => {
-        const btns = m.passed_ids
-          .map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`)
-          .join("");
-        return `
-          <div class="lb-passes">
-            <div class="lb-passes-title">Kernel-Verified Lean 4 Passes · ${esc(m.model)} (${m.passed_ids.length} / ${m.evaluated})</div>
-            <div class="lb-passes-list">${btns}</div>
-          </div>`;
-      })
-      .join("");
-
-    // Optional v1.6.0 targeted showcase slice
-    const newSlice = llm.track1_v160_new?.models || [];
-    const newSliceHtml = newSlice.length
-      ? `
+    // Side-by-side Head-to-Head Pass Matrix (when >= 2 Track 1 LLM models exist)
+    const stmtLookup = Object.fromEntries((state.data?.statements || []).map((s) => [s.id, s]));
+    const bucketOf = (id) => {
+      const s = stmtLookup[id];
+      if (!s) return "—";
+      const loc = s.amortized_proof_loc || s.proof_loc || 0;
+      if (loc <= 40) return "short";
+      if (loc <= 100) return "medium";
+      if (loc <= 250) return "long";
+      return "very_long";
+    };
+    const matrixHtml = (() => {
+      if (t1Models.length < 2) return "";
+      const unionIds = Array.from(new Set(t1Models.flatMap((m) => m.passed_ids || [])));
+      if (!unionIds.length) return "";
+      const modelSets = t1Models.map((m) => new Set(m.passed_ids || []));
+      const orderRank = (id) => {
+        const hits = modelSets.filter((s) => s.has(id)).length;
+        return hits === modelSets.length ? 0 : (modelSets[0].has(id) ? 1 : 2);
+      };
+      unionIds.sort((a, b) => orderRank(a) - orderRank(b) || a.localeCompare(b));
+      const headCols = t1Models.map((m) => `<th class="num"><code>${esc(m.model)}</code></th>`).join("");
+      const bodyRows = unionIds
+        .map((id) => {
+          const shortName = id.split(".").slice(-1)[0];
+          const bkt = bucketOf(id);
+          const hits = modelSets.map((s) => s.has(id));
+          const tag = hits.every(Boolean)
+            ? "Shared"
+            : hits[0] && !hits[1]
+              ? "Flash-only"
+              : !hits[0] && hits[1]
+                ? "Pro-only"
+                : "Unique";
+          const cells = hits
+            .map((ok) => `<td class="num"><span class="${ok ? "lb-cell-pass" : "lb-cell-miss"}">${ok ? "✓ PASS" : "—"}</span></td>`)
+            .join("");
+          return `
+            <tr>
+              <td><button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(shortName)} →</button></td>
+              <td><span class="lb-bchip ${bkt === "very_long" ? "nonzero" : ""}">${esc(bkt)}</span></td>
+              <td><span class="badge ${tag === "Pro-only" ? "badge-err" : "badge-neutral"}">${esc(tag)}</span></td>
+              ${cells}
+            </tr>`;
+        })
+        .join("");
+      return `
         <div class="lb-subhead">
-          <h4>Track 1 Showcase — New v1.6.0 Targets (Kerr, Oppenheimer–Snyder, EPR–Bell)</h4>
-          <span>${llm.track1_v160_new.evaluated || 10} targets · isolated Lean 4 kernel</span>
+          <h4>Head-to-Head Kernel-Verified Pass Matrix (Union = ${unionIds.length} / ${t1Models[0].evaluated})</h4>
+          <span>Side-by-side comparison across identical 32 stratified targets</span>
+        </div>
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Statement Target</th>
+                <th>Bucket</th>
+                <th>Outcome</th>
+                ${headCols}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>`;
+    })();
+
+    // Helper for rendering targeted zero-contamination showcase slices (v1.6.0, v1.7.0)
+    const renderShowcaseSlice = (sliceObj, title) => {
+      const models = sliceObj?.models || [];
+      if (!models.length) return "";
+      const rows = models
+        .map((m) => {
+          const barW = Math.min(100, Math.round((m.pass_at_1 || 0) * 100));
+          const btns = (m.passed_ids || []).length
+            ? m.passed_ids.map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`).join(" ")
+            : `<span style="color:var(--ink-muted)">None</span>`;
+          return `
+            <tr>
+              <td><strong><code>${esc(m.model)}</code></strong></td>
+              <td><span class="badge badge-err">Frontier LLM</span></td>
+              <td class="num">
+                <div class="lb-bar-wrap">
+                  <span><strong>${pct(m.pass_at_1)}</strong> <span style="color:var(--ink-muted)">(${m.passed_any}/${m.evaluated})</span></span>
+                  <div class="lb-bar"><div class="lb-bar-fill" style="width:${barW}%"></div></div>
+                </div>
+              </td>
+              <td class="num" style="color:var(--ink-muted)">${m.avg_elapsed_s != null ? `${Number(m.avg_elapsed_s).toFixed(1)} s` : "—"}</td>
+              <td><div class="lb-passes-list">${btns}</div></td>
+            </tr>`;
+        })
+        .join("");
+      return `
+        <div class="lb-subhead">
+          <h4>${esc(title)}</h4>
+          <span>${sliceObj.evaluated || 0} targets · isolated Lean 4 kernel · 0 API errors</span>
         </div>
         <div class="table-wrap">
           <table class="lb-table">
@@ -2779,32 +2954,29 @@ APP_JS = r"""(function () {
                 <th>Verified Passes</th>
               </tr>
             </thead>
-            <tbody>
-              ${newSlice
-                .map((m) => {
-                  const barW = Math.min(100, Math.round((m.pass_at_1 || 0) * 100));
-                  const btns = (m.passed_ids || []).length
-                    ? m.passed_ids.map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`).join(" ")
-                    : `<span style="color:var(--ink-muted)">None</span>`;
-                  return `
-                    <tr>
-                      <td><strong><code>${esc(m.model)}</code></strong></td>
-                      <td><span class="badge badge-err">Frontier LLM</span></td>
-                      <td class="num">
-                        <div class="lb-bar-wrap">
-                          <span><strong>${pct(m.pass_at_1)}</strong> <span style="color:var(--ink-muted)">(${m.passed_any}/${m.evaluated})</span></span>
-                          <div class="lb-bar"><div class="lb-bar-fill" style="width:${barW}%"></div></div>
-                        </div>
-                      </td>
-                      <td class="num" style="color:var(--ink-muted)">${m.avg_elapsed_s != null ? `${Number(m.avg_elapsed_s).toFixed(1)} s` : "—"}</td>
-                      <td><div class="lb-passes-list">${btns}</div></td>
-                    </tr>`;
-                })
-                .join("")}
-            </tbody>
+            <tbody>${rows}</tbody>
           </table>
-        </div>`
-      : "";
+        </div>`;
+    };
+
+    const newSliceHtml =
+      renderShowcaseSlice(llm.track1_v160_new, "Track 1 Showcase — v1.6.0 Targets (Kerr, Oppenheimer–Snyder, EPR–Bell)") +
+      renderShowcaseSlice(llm.track1_v170_new, "Track 1 Showcase — v1.7.0 Zero-Contamination Targets (Penrose, Hawking, Kerr–Newman)");
+
+    // Verified LLM pass links (fallback if < 2 models)
+    const llmPassRows = t1Models.length < 2 ? t1Models.filter((m) => (m.passed_ids || []).length > 0) : [];
+    const passesHtml = llmPassRows
+      .map((m) => {
+        const btns = m.passed_ids
+          .map((id) => `<button class="pill-btn" data-lb-stmt="${esc(id)}">${esc(id.split(".").slice(-1)[0])} →</button>`)
+          .join("");
+        return `
+          <div class="lb-passes">
+            <div class="lb-passes-title">Kernel-Verified Lean 4 Passes · ${esc(m.model)} (${m.passed_ids.length} / ${m.evaluated})</div>
+            <div class="lb-passes-list">${btns}</div>
+          </div>`;
+      })
+      .join("");
 
     // Track 2 rows
     const t2Rows = [];
@@ -2881,6 +3053,7 @@ APP_JS = r"""(function () {
           <tbody>${t1Html}</tbody>
         </table>
       </div>
+      ${matrixHtml}
       ${passesHtml}
       ${newSliceHtml}
       <div class="lb-subhead">
@@ -3042,12 +3215,12 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
 
     if verify:
         s = corpus["summary"]
-        assert s["papers"] == 27, f"Expected 27 papers, got {s['papers']}"
-        assert s["prop_statements"] == 670, f"Expected 670 Prop statements, got {s['prop_statements']}"
+        assert s["papers"] == 30, f"Expected 30 papers, got {s['papers']}"
+        assert s["prop_statements"] == 679, f"Expected 679 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
-        assert s["core_files"] == 4, f"Expected 4 Core files, got {s['core_files']}"
+        assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.7.0"
+RELEASE_VERSION = "1.8.0"
 
 PAPERS_META = [
     {
@@ -308,6 +308,32 @@ PAPERS_META = [
         "topic": "Quantum & Statistical",
     },
     {
+        "id": "flrw-1935",
+        "namespace": "Einstein1935.FLRW",
+        "short_title": "FLRW Cosmology (1935–37)",
+        "title": "Kinematics and World-Structure (+ Walker 1937, Etherington 1933 Distance-Duality)",
+        "year": 1935,
+        "date_sort": "1935-10-01",
+        "citation": "Robertson, ApJ 82 (1935), 284; 83 (1936), 187/257; Walker, PLMS 42 (1937), 90; Etherington, Phil. Mag. 15 (1933), 761",
+        "dir": "FLRW1935",
+        "release": "v1.8",
+        "errata_heading": "Unified FLRW Cosmology & Etherington Reciprocity (1933–1937)",
+        "topic": "Cosmology",
+    },
+    {
+        "id": "tov-1939",
+        "namespace": "Einstein1939.TOV",
+        "short_title": "TOV & Buchdahl (1939/59)",
+        "title": "Static Fluid Spheres, Massive Neutron Cores & Buchdahl's Universal Compactness Theorem",
+        "year": 1939,
+        "date_sort": "1939-02-15",
+        "citation": "Tolman, Phys. Rev. 55 (1939), 364; Oppenheimer & Volkoff, Phys. Rev. 55 (1939), 374; Buchdahl, Phys. Rev. 116 (1959), 1027",
+        "dir": "TOV1939",
+        "release": "v1.8",
+        "errata_heading": "Tolman–Oppenheimer–Volkoff Equations & Buchdahl Compactness Bound (1939/1959)",
+        "topic": "Exact Solutions",
+    },
+    {
         "id": "oppenheimer-snyder-1939",
         "namespace": "Einstein1939.OppenheimerSnyder",
         "short_title": "Oppenheimer–Snyder (1939)",
@@ -372,6 +398,19 @@ PAPERS_META = [
         "errata_heading": "Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974)",
         "topic": "Exact Solutions",
     },
+    {
+        "id": "hawking-1975",
+        "namespace": "Einstein1975.HawkingRadiation",
+        "short_title": "Hawking Radiation (1975)",
+        "title": "Particle Creation by Black Holes (Bogoliubov Derivation, Thermal Spectrum & Evaporation)",
+        "year": 1975,
+        "date_sort": "1975-08-01",
+        "citation": "Commun. Math. Phys. 43 (1975), 199–220",
+        "dir": "Hawking1975",
+        "release": "v1.8",
+        "errata_heading": "Particle Creation by Black Holes (Hawking, 1975)",
+        "topic": "Quantum & Statistical",
+    },
 ]
 
 TRAEGHEIT_THEOREMS = [
@@ -410,6 +449,9 @@ DIRS = [
     "Penrose1965",
     "KerrNewman1965",
     "Hawking1974",
+    "Hawking1975",
+    "FLRW1935",
+    "TOV1939",
 ]
 
 CORE_FILES = [
@@ -432,7 +474,14 @@ CORE_FILES = [
         "file": "EinsteinFormal/Core/ManifoldBridge.lean",
         "module": "EinsteinFormal.Core.ManifoldBridge",
         "title": "Mathlib Smooth-Manifold Bridge",
-        "subtitle": "Chart-overlap (0,2) tensor law (11) ↔ intrinsic bilinear forms on TangentSpace & mfderiv curve energy",
+        "subtitle": "Chart-overlap (0,2) tensor law (11), intrinsic bilinear forms, Christoffel law (22), parallel transport & geodesic chart invariance",
+    },
+    {
+        "id": "interop",
+        "file": "EinsteinFormal/Core/Interop.lean",
+        "module": "EinsteinFormal.Core.Interop",
+        "title": "Ecosystem Interop (Mathlib BilinForm & PhysLib / MTW)",
+        "subtitle": "Involutive Einstein ↔ PhysLib / MTW convention bridges, linear pullback invariance & CoordMetricAdapter to Mathlib BilinForm",
     },
     {
         "id": "paper-bridge",

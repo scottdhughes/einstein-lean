@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the twenty-four historical works as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the thirty historical works as first printed, and why. An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -63,14 +63,20 @@ unprinted go beyond the print.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
 | Un Univers homogène de masse constante et de rayon croissant (1927) § | 0 | 0 |
+| Kinematics and World-Structure & Etherington Reciprocity (1933–1937) ∗ | 0 | 0 |
 | EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980) ¶ | 0 | 0 |
+| Static Solutions, Massive Neutron Cores & Buchdahl Bound (1939/1959) ∗ | 0 | 0 |
 | On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939) ¶ | 0 | 0 |
 | Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971) ¶ | 0 | 0 |
+| Raychaudhuri Focusing & Penrose Singularity Theorem (1955/1965) # | 0 | 0 |
+| Metric of a Rotating, Charged Mass (Kerr–Newman, 1965) # | 0 | 0 |
+| Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974) # | 0 | 0 |
+| Particle Creation by Black Holes (Hawking 1975) ∗ | 0 | 0 |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; and the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0. The original ten papers account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; and the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.6.0 works for 0 and 0.
+v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.8.0 works for 0 and 0.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -642,3 +648,45 @@ dependency graph, and expands live frontier LLM evaluations while keeping the er
   `M_f ≥ √(M₁² + M₂²)` and efficiency ceiling `≤ 1 − 1/√2 < 29.3%`, Bekenstein–Hawking entropy, Hawking 1974
   temperature `T_H = ℏκ / (2π k_B)` with exact Schwarzschild formula `ℏ / (8π k_B M)` and negative heat capacity
   `dT_H/dM = −ℏ / (8π k_B M²) < 0`, and Third-Law extremal vanishing `κ = 0, T_H = 0` at `a² + Q² = M²`).
+
+## Changes since release v1.7.0
+
+Release v1.8.0 adds 9 strictly proof-isolated `Prop` statements across three foundational works completing the
+1905–1975 physics arc (bringing the corpus from 670 to 679 `Prop` statements + 9 `Traegheit1905` theorems = 688
+targets across 30 historical works), expands the reusable `EinsteinFormal/Core/` library to 5 modules (`Core/Interop`
+and `C²` parallel transport / geodesics in `Core/ManifoldBridge`), archives expanded live Gemini frontier evaluations
+across all 19 post-1927 showcase targets (`benchmark/llm_eval_v1.7.0.json`), and upgrades the Audit leaderboard with a
+side-by-side Flash vs. Pro kernel-verified pass matrix while keeping the errata ledger unchanged at 102 errata and 45
+deviations:
+
+- **Robertson (1935–1936), Walker (1937) & Etherington (1933) Unified FLRW Cosmology (`FLRW1935` leg `74`, 3 statements):**
+  proves `EqRWEinsteinEquations` (exact 16-component Einstein equations for arbitrary spatial curvature `k ∈ ℝ` over
+  `Core.CoordinateGR`, universal acceleration equation, and covariant fluid energy conservation `d(ρa³)/dt + p d(a³)/dt = 0`),
+  `EqRWCurvaturePullbacks` (exact metric pullbacks to closed `Friedmann1922` `k = +1`, flat Einstein–de Sitter
+  `a(t) = a₀(t/t₀)^(2/3)`, and open Milne `k = −1, a(t) = t` universes), and `EqRWRedshiftAndEtherington` (exact
+  Etherington distance-duality reciprocity `d_L = (1 + z)² d_A`, radial null-geodesic cosmological redshift
+  `dt₀/dt_e = 1 + z`, and second-order Hubble–deceleration luminosity-distance expansion `d²d_L/dz²|_{z=0} = (1 − q₀)/H₀`
+  independent of `k` through `O(z²)`).
+- **Tolman (1939), Oppenheimer–Volkoff (1939) & Buchdahl (1959) Relativistic Stars (`TOV1939` leg `75`, 3 statements):**
+  proves `EqTOVEinsteinEquations` (exact 16-component static spherically symmetric perfect-fluid Einstein equations
+  deriving the TOV mass integral `dm/dr = 4π r² ρ`, potential equation, and hydrostatic-equilibrium ODE
+  `dp/dr = −(ρ + p)(m + 4π r³ p)/(r(r − 2m))`), `EqTOVSchwarzschildInterior` (exact recovery of Schwarzschild's 1916
+  constant-density relativistic star with `1 − 2m/r = cos² χ` and the central-pressure pole at `2M/R = 8/9`), and
+  `EqBuchdahlCompactnessBound` (Buchdahl's 1959 universal theorem: for any smooth non-increasing density profile
+  `ρ'(r) ≤ 0` with nonnegative central pressure and positive regular lapse `y(0) > 0`, `2M/R < 8/9`, proved via exact
+  monotonicity of `y'(r)/(r √(1 − 2m/r))`).
+- **Hawking (1975) Particle Creation by Black Holes (`Hawking1975` leg `73`, 3 statements):** proves
+  `EqHorizonPeelingAndRedshift` (exact exponential null-ray peeling `U(u) = −exp(−κ u)` with `U'(u) = −κ U(u)` and
+  diverging gravitational redshift), `EqBogoliubovThermalRatio` (exact lower-half-plane complex analytic continuation
+  `(-U)^(-iω/κ)` giving the thermal Bogoliubov amplitude ratio `|α_ω|² = exp(2πω/κ) |β_ω|²`, Bose–Einstein
+  `|β_ω|² = 1/(exp(2πω/κ) − 1)`, Fermi–Dirac `1/(exp(2πω/κ) + 1)`, and greybody-modulated emission spectra), and
+  `EqHawkingPlanckSpectrumAndEvaporation` (exact equivalence with the Planck blackbody distribution at
+  `T_H = ℏκ/(2π k_B)`, Wien and Rayleigh–Jeans asymptotics, exact Schwarzschild Stefan–Boltzmann power
+  `P(M) = γ ℏ⁴/(256 π³ k_B⁴ M²)`, and closed-form cubic evaporation `M(t) = M₀(1 − t/t_evap)^(1/3)` with finite lifetime
+  `t_evap = M₀³/(3 C)` and runaway heating `T_H(M(t)) → +∞`).
+- **Ecosystem Interoperability (`Core/ManifoldBridge` expansion + `Core/Interop`, 5 Core modules total):** adds `C²`
+  inhomogeneous Christoffel connections (`ChartConnection`), covariant derivatives along curves (`covDerivAlong`,
+  `covAccel`), and chart-independence of parallel transport and geodesics on arbitrary `C²` Mathlib manifolds
+  (`parallelTransport_chart_indep`, `geodesic_chart_indep`), plus `Core/Interop.lean` bridging Einstein's `(-,-,-,+)`
+  time-last convention with PhysLib `(+,-,-,-)` and MTW `(-,+,+,+)` conventions via `timePerm03` / `reindexMetric`
+  (preserving `invMetric` and `christoffel1`) and Mathlib's `LinearMap.BilinForm` (`IsSymm` + `Nondegenerate`).

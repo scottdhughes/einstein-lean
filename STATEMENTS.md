@@ -807,6 +807,26 @@ Namespace `Einstein1935.EPR`, 3 statements.
 | 69 | `EqBellCHSHBound` | `eqBellCHSHBound` (Proofs69.lean) | Statements69.lean | Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary probability space `(Ω, μ)`. |
 | 69 | `EqBellViolationAndTsirelson` | `eqBellViolationAndTsirelson` (Proofs69.lean) | Statements69.lean | Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local hidden-variable model reproducing `singletCorr`) and Tsirelson's … |
 
+## Unified Robertson–Walker Cosmology & Etherington Distance-Duality (Robertson 1935–1936; Walker 1937; Etherington 1933)
+
+Namespace `Einstein1935.FLRW`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 74 | `EqRWEinsteinEquations` | `eqRWEinsteinEquations` (Proofs74.lean) | Statements74.lean | Full 16-component unified FLRW Einstein field equations over `Core.CoordinateGR` for arbitrary spatial curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration … |
+| 74 | `EqRWCurvaturePullbacks` | `eqRWCurvaturePullbacks` (Proofs74.lean) | Statements74.lean | Exact pullbacks of `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic ( … |
+| 74 | `EqRWRedshiftAndEtherington` | `eqRWRedshiftAndEtherington` (Proofs74.lean) | Statements74.lean | Exact Etherington (1933) distance-duality law `d_L = (1 + z)² d_A`, null-geodesic cosmological redshift `dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`, and curvature-independent … |
+
+## Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)
+
+Namespace `Einstein1939.TOV`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 75 | `EqTOVFieldEquationsAndODE` | `eqTOVFieldEquationsAndODE` (Proofs75.lean) | Statements75.lean | Derivation of the exact Tolman–Oppenheimer–Volkoff (1939) mass, potential, and hydrostatic-equilibrium equations directly from all 16 components of `Core.einsteinTensor` … |
+| 75 | `EqTOVSchwarzschildInteriorMatch` | `eqTOVSchwarzschildInteriorMatch` (Proofs75.lean) | Statements75.lean | Exact identification of Schwarzschild's (1916) incompressible fluid sphere as an analytic constant-density solution of the Tolman–Oppenheimer–Volkoff equations matching … |
+| 75 | `EqBuchdahlCompactnessBound` | `eqBuchdahlCompactnessBound` (Proofs75.lean) | Statements75.lean | Buchdahl's (1959) Universal Compactness Theorem (`2 M / R &lt; 8/9`): (1) exact derivation of Buchdahl's differential identity `d/dr (f ζ' / r) = (ζ / f) d/dr (m / r³)` … |
+
 ## On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)
 
 Namespace `Einstein1939.OppenheimerSnyder`, 3 statements.
@@ -857,5 +877,15 @@ Namespace `Einstein1974.Hawking`, 3 statements.
 | 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Exact Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) … |
 | 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Bardeen–Carter–Hawking (1973) exact First Law of Black Hole Mechanics: multivariate Fréchet differential `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, M a, Q]`, … |
 | 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) binary black-hole merger efficiency bound (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking (1973) entropy, Hawking (1974) radiation temperature with negative … |
+
+## Particle Creation by Black Holes — Bogoliubov Derivation, Thermal Spectrum & Evaporation (Hawking, Commun. Math. Phys. 43, 1975)
+
+Namespace `Einstein1975.HawkingRadiation`, 3 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 73 | `EqHorizonPeelingAndRedshift` | `eqHorizonPeelingAndRedshift` (Proofs73.lean) | Statements73.lean | Horizon surface gravity, Kruskal–Szekeres null-coordinate peeling (`U = −e^{−κ u}`), exact derivative `du/dv = 1/(κ (v₀ − v))`, exponential gravitational frequency … |
+| 73 | `EqBogoliubovThermalRatio` | `eqBogoliubovThermalRatio` (Proofs73.lean) | Statements73.lean | Exact complex analytic continuation across the horizon yielding the Boltzmann factor `e^{2π ω / κ}`, and unique determination of the bosonic (Planck), fermionic … |
+| 73 | `EqHawkingPlanckSpectrumAndEvaporation` | `eqHawkingPlanckSpectrumAndEvaporation` (Proofs73.lean) | Statements73.lean | Exact equivalence between Bogoliubov occupation and the Planck spectrum at `T_H = ℏ κ / (2 π k_B)`, Wien and Rayleigh–Jeans asymptotics, inverse-square Stefan–Boltzmann … |
 
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

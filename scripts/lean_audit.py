@@ -20,8 +20,9 @@ DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodyn
                                                               "Naeherung1916", "Kosmologie1917", "Energiesatz1918",
                                                               "Hamilton1916", "DeSitter1918", "Prinzipielles1918",
                                                               "Schwerkraft1911", "Friedmann1922", "Lemaitre1927",
-                                                              "EPR1935", "OppenheimerSnyder1939", "Kerr1963",
-                                                              "Penrose1965", "KerrNewman1965", "Hawking1974")]
+                                                              "EPR1935", "FLRW1935", "TOV1939", "OppenheimerSnyder1939",
+                                                              "Kerr1963", "Penrose1965", "KerrNewman1965",
+                                                              "Hawking1974", "Hawking1975")]
 PAPERS = {
     "Einstein1905.Lichtquanten":
         "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)",
@@ -54,6 +55,10 @@ PAPERS = {
         "Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)",
     "Einstein1935.EPR":
         "EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)",
+    "Einstein1935.FLRW":
+        "Unified Robertson–Walker Cosmology & Etherington Distance-Duality (Robertson 1935–1936; Walker 1937; Etherington 1933)",
+    "Einstein1939.TOV":
+        "Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)",
     "Einstein1939.OppenheimerSnyder":
         "On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)",
     "Einstein1963.Kerr":
@@ -64,6 +69,8 @@ PAPERS = {
         "Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)",
     "Einstein1974.Hawking":
         "Four Laws of Black Hole Mechanics & Hawking Thermodynamics (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973)",
+    "Einstein1975.HawkingRadiation":
+        "Particle Creation by Black Holes — Bogoliubov Derivation, Thermal Spectrum & Evaporation (Hawking, Commun. Math. Phys. 43, 1975)",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

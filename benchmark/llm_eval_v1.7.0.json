@@ -1,6 +1,6 @@
 {
-  "benchmark_version": "1.6.0",
-  "date": "2026-12-09",
+  "benchmark_version": "1.7.0",
+  "date": "2026-12-10",
   "harness": "scripts/eval_llm.py",
   "provider_notes": "Evaluated live via Google Gemini API (GEMINI_API_KEY). OPENAI_API_KEY in environment returned HTTP 401 (invalid_api_key) and ANTHROPIC_API_KEY was unset.",
   "track2_referee": {
@@ -405,6 +405,100 @@
           },
           "very_long": {
             "total": 4,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "evaluated": 10,
+        "passed_any": 0,
+        "pass_at_1": 0.0,
+        "avg_elapsed_s": 164.4,
+        "api_errors": 0,
+        "by_bucket": {
+          "short": {
+            "total": 0,
+            "passed": 0
+          },
+          "medium": {
+            "total": 5,
+            "passed": 0
+          },
+          "long": {
+            "total": 1,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 4,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      }
+    ]
+  },
+  "track1_v170_new": {
+    "slice": "v1.7.0_new_works",
+    "evaluated": 9,
+    "samples_per_target": 1,
+    "repair_rounds": 2,
+    "lean_timeout_s": 45,
+    "max_tokens": 8192,
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "evaluated": 9,
+        "passed_any": 0,
+        "pass_at_1": 0.0,
+        "avg_elapsed_s": 184.9,
+        "api_errors": 0,
+        "by_bucket": {
+          "short": {
+            "total": 0,
+            "passed": 0
+          },
+          "medium": {
+            "total": 0,
+            "passed": 0
+          },
+          "long": {
+            "total": 6,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 3,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-pro-preview",
+        "evaluated": 9,
+        "passed_any": 0,
+        "pass_at_1": 0.0,
+        "avg_elapsed_s": 163.6,
+        "api_errors": 0,
+        "by_bucket": {
+          "short": {
+            "total": 0,
+            "passed": 0
+          },
+          "medium": {
+            "total": 0,
+            "passed": 0
+          },
+          "long": {
+            "total": 6,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 3,
             "passed": 0
           }
         },
