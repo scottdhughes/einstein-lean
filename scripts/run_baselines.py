@@ -14,7 +14,7 @@ Track 1 (Physics Proving — 64-target stratified slice: 16 per difficulty bucke
                          (`rfl`, `norm_num`, `ring`, `linarith`, `nlinarith`, `simp_all`, `aesop`)
 
 Usage:
-    python3 scripts/run_baselines.py --out benchmark/baselines_v1.8.0.json
+    python3 scripts/run_baselines.py --out benchmark/baselines_v1.9.0.json
 """
 
 from __future__ import annotations

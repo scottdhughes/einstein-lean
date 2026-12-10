@@ -384,6 +384,48 @@ FLAGSHIP_HIGHLIGHTS = [
         "latex": r"\frac{dp}{dr} = -\frac{(\rho + p)(m + 4\pi r^3 p)}{r(r - 2m)}, \qquad \zeta(0) > 0 \;\Longrightarrow\; \frac{2M}{R} < \frac{8}{9}",
         "formula_fallback": "dp/dr = −(ρ + p)(m + 4πr³p)/(r(r − 2m)),   ζ(0) > 0 ⇒ 2M/R < 8/9",
     },
+    {
+        "title": "1935/1962 Einstein–Rosen Bridge & Fuller–Wheeler Non-Traversability",
+        "tag": "v1.9 · Wormholes",
+        "paper_id": "einstein-rosen-1935",
+        "finding_id": "",
+        "statement_id": "Einstein1935.EinsteinRosen.EqEinsteinRosenKruskalNonTraversable",
+        "summary": (
+            "Constructs the ℤ₂-symmetric two-sheeted Einstein–Rosen bridge gER (smooth throat g_uu = −4α, g_tt = 0), "
+            "verifies all 16 vacuum Einstein equations and strict Morris–Thorne flare-out A''(0) = 16πα > 0, embeds both "
+            "sheets into Kruskal–Szekeres, and proves no future causal curve starting in Region I can traverse to Region III."
+        ),
+        "latex": r"ds^2_{\mathrm{ER}} = \frac{u^2}{u^2+\alpha}dt^2 - 4(u^2+\alpha)du^2 - (u^2+\alpha)^2 d\Omega^2, \qquad |X'(s)| \le T'(s) \implies \neg(X(s_1) < -|T(s_1)|)",
+        "formula_fallback": "ds²_ER = (u²/(u²+α))dt² − 4(u²+α)du² − (u²+α)²dΩ²,   |X'| ≤ T' ⇒ Region I cannot reach Region III",
+    },
+    {
+        "title": "1959–1962 ADM 3+1 Hamiltonian GR & Gauss–Codazzi Constraint",
+        "tag": "v1.9 · Hamiltonian GR",
+        "paper_id": "adm-1959",
+        "finding_id": "",
+        "statement_id": "Einstein1959.ADM.EqADMExtrinsicCurvatureAndConstraints",
+        "summary": (
+            "Proves the exact 4×4 block Schur/Cholesky decomposition det(gADM) = −N² det γ and block inverse gADMInv, "
+            "establishes exact π^{ij} = √γ(K^{ij} − Kγ^{ij}) Legendre duality and DeWitt supermetric kinetic identity, "
+            "and derives the Gauss–Codazzi Hamiltonian constraint −2 G_μν n^μ n^ν = K² − K_ij K^ij and Painlevé–Gullstrand foliation."
+        ),
+        "latex": r"\pi^{ij} = \sqrt{\gamma}(K^{ij} - K\gamma^{ij}), \qquad -2\,G_{\mu\nu}n^\mu n^\nu = K^2 - K_{ij}K^{ij}",
+        "formula_fallback": "π^{ij} = √γ (K^{ij} − K γ^{ij}),   −2 G_μν n^μ n^ν = K² − K_{ij} K^{ij}",
+    },
+    {
+        "title": "1918/1963 Weyl Conformal Tensor & Penrose Null Infinity ℐ⁺",
+        "tag": "v1.9 · Conformal Infinity",
+        "paper_id": "weyl-penrose-1963",
+        "finding_id": "",
+        "statement_id": "Einstein1963.WeylPenrose.EqPenroseConformalCompactification",
+        "summary": (
+            "Proves trace-freeness of Weyl's conformal tensor across arbitrary 4D metrics, shows all 256 components of "
+            "C_ρσμν vanish identically for EVERY FLRW cosmology (contrasting with Schwarzschild tidal C² = 12α²/r⁶ ≠ 0), "
+            "and constructs Penrose's conformal embedding onto Einstein's static cylinder where null rays reach ℐ⁺."
+        ),
+        "latex": r"J^\top g_{\mathrm{Mink}} J = \Omega^{-2} g_{\mathrm{cyl}}, \qquad \Omega(T,\chi) = \cos T + \cos\chi, \qquad (r, u+r) \xrightarrow{r\to\infty} (\tfrac{\pi}{2}+\arctan u,\, \tfrac{\pi}{2}-\arctan u)",
+        "formula_fallback": "Jᵀ g_Mink J = Ω⁻² g_cyl,   Ω = cos T + cos χ,   (r, u+r) → (π/2 + arctan u, π/2 − arctan u)",
+    },
 ]
 
 INDEX_HTML = r"""<!DOCTYPE html>
@@ -391,8 +433,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Thirty Historical Works (1905–1975)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 679 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across thirty foundational works (1905–1975)." />
+  <title>Annotated Einstein in Lean 4 — Thirty-Three Historical Works (1905–1975)</title>
+  <meta name="description" content="Interactive monochrome archival explorer of 688 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across thirty-three foundational works (1905–1975)." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -405,12 +447,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v1.8.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v1.9.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">688</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">697</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
         <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">5</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
@@ -459,7 +501,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>Thirty Formalized Works (1905–1975)</h2>
+          <h2>Thirty-Three Formalized Works (1905–1975)</h2>
         </div>
         <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
       </div>
@@ -491,7 +533,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="stmt-search" class="search-input" placeholder="Search statement, German quotation, page, equation, or Lean term… (press /)" />
         <select id="stmt-paper-filter" class="select-input">
-          <option value="">All 30 works</option>
+          <option value="">All 33 works</option>
         </select>
         <select id="stmt-flag-filter" class="select-input">
           <option value="">All statements</option>
@@ -505,6 +547,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="v1.6">Added in v1.6 (legs 67–69)</option>
           <option value="v1.7">Added in v1.7 (legs 70–72)</option>
           <option value="v1.8">Added in v1.8 (legs 73–75)</option>
+          <option value="v1.9">Added in v1.9 (legs 76–78)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -587,12 +630,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
       </div>
       <div class="graph-layout">
         <div class="graph-canvas-wrap">
-          <svg id="dep-svg" viewBox="0 0 1480 720" role="img" aria-label="Cross-paper dependency graph"></svg>
+          <svg id="dep-svg" viewBox="0 0 1480 760" role="img" aria-label="Cross-paper dependency graph"></svg>
           <div class="graph-legend">
-            <span><i class="swatch swatch-selected"></i> Selected</span>
-            <span><i class="swatch swatch-upstream"></i> Imports from (upstream)</span>
-            <span><i class="swatch swatch-downstream"></i> Imported by (downstream)</span>
-            <span class="legend-note">Arrow <code>A → B</code> means <code>A</code> imports modules from <code>B</code></span>
+            <span><i class="swatch swatch-selected"></i> Selected / Hover</span>
+            <span><i class="swatch swatch-upstream"></i> Imports (1-hop &amp; transitive)</span>
+            <span><i class="swatch swatch-downstream"></i> Imported by (1-hop &amp; transitive)</span>
+            <span class="legend-note">Arrow <code>A → B</code> means <code>A</code> imports modules from <code>B</code> · hover any node to preview BFS closure</span>
           </div>
         </div>
         <aside class="graph-sidebar" id="graph-sidebar">
@@ -619,7 +662,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 247 Lean files under <code>EinsteinFormal/</code></li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 275 Lean files under <code>EinsteinFormal/</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>ChartConnection</code> / geodesic invariance, and PhysLib / MTW / <code>BilinForm</code> interop)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -631,15 +674,16 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.8.0)</h3>
+          <h3>EinsteinBench (v1.9.0)</h3>
           <p>
             Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
-            (<code>scripts/grade_benchmark.py</code>), a stdlib-only multi-provider LLM evaluation harness
-            (<code>scripts/eval_llm.py</code>), and live Gemini frontier evaluations (see full leaderboard below):
+            (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
+            a stdlib-only multi-provider LLM evaluation harness (<code>scripts/eval_llm.py</code>), and live Gemini
+            frontier evaluations with 46-run compiler failure-mode diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.8.0.jsonl</code>):</strong> 688 targets (679 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 30 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.8.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.9.0.jsonl</code>):</strong> 697 targets (688 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.9.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -1687,6 +1731,49 @@ code {
   opacity: 0.55;
 }
 
+/* Per-statement EinsteinBench provenance strip */
+.bench-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  padding: 0.5rem 0.72rem;
+  margin: -0.5rem 0 1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+.bench-strip-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-right: 0.15rem;
+}
+.bench-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+.bench-pill.pass {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+  font-weight: 700;
+}
+.bench-pill.fail {
+  border-color: var(--border-mid);
+  color: var(--ink);
+}
+
 /* Core & Manifold Bridge Showcase */
 .core-module-grid {
   display: grid;
@@ -1888,7 +1975,7 @@ APP_JS = r"""(function () {
   }
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "1.8.0";
+    const ver = state.data?.version || "1.9.0";
     const key = `hughes2026einsteinlean_${s.statement.replace(/[^A-Za-z0-9_]/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2126,7 +2213,7 @@ APP_JS = r"""(function () {
     $("highlights-grid").innerHTML = highlights
       .map((h, idx) => {
         const num = String(idx + 1).padStart(2, "0");
-        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.8") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
+        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.9") || h.tag.toLowerCase().includes("v1.8") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
         const formulaHtml = h.latex
           ? `<div class="formula-strip" data-latex="${esc(h.latex)}">${esc(h.formula_fallback || h.latex)}</div>`
           : "";
@@ -2257,6 +2344,7 @@ APP_JS = r"""(function () {
       if (flag === "v1.6" && ![67, 68, 69].includes(s.leg)) return false;
       if (flag === "v1.7" && ![70, 71, 72].includes(s.leg)) return false;
       if (flag === "v1.8" && ![73, 74, 75].includes(s.leg)) return false;
+      if (flag === "v1.9" && ![76, 77, 78].includes(s.leg)) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -2326,6 +2414,19 @@ APP_JS = r"""(function () {
     const linked = s.errata_ids.map((id) => findings.find((f) => f.id === id)).filter(Boolean);
     const stmtUrl = ghLink(repo_url, s.statement_file, s.statement_line, s.statement_end_line);
     const proofUrl = ghLink(repo_url, s.proof_file, s.proof_line, s.proof_end_line);
+    const amLoc = s.amortized_proof_loc || s.proof_loc || 0;
+    const bucket = amLoc <= 40 ? "short" : amLoc <= 100 ? "medium" : amLoc <= 250 ? "long" : "very_long";
+    const isoTxt = s.kind === "prop_statement" ? "Proof-isolated Prop" : "Indexed theorem";
+    const ev = state.data?.benchmark?.llm_eval?.evaluated_targets?.[s.id];
+    const evalPill = (lbl, rec) => {
+      if (!rec) return "";
+      const roundsTitle = (rec.rounds || []).length ? ` title="Repair rounds: ${esc(rec.rounds.join(" → "))}"` : "";
+      const txt = rec.passed ? "✓ PASS" : `✗ ${rec.category || "failed"}`;
+      return `<span class="bench-pill ${rec.passed ? "pass" : "fail"}"${roundsTitle}>${esc(lbl)}: ${esc(txt)}</span>`;
+    };
+    const evalBadges = ev
+      ? `${evalPill("Flash 3", ev.flash)}${evalPill("Pro 3.1", ev.pro)}`
+      : `<span class="bench-pill">Not in archived live LLM trace slice</span>`;
 
     $("stmt-detail").innerHTML = `
       <h3 class="detail-title">${esc(s.id)}</h3>
@@ -2336,6 +2437,12 @@ APP_JS = r"""(function () {
         <a href="${esc(stmtUrl)}" target="_blank" rel="noopener">Statement source ↗</a>
         <a href="${esc(proofUrl)}" target="_blank" rel="noopener">Proof: <code>${esc(s.theorem)}</code> (${s.proof_loc}L / ${s.proof_file_loc}L file) ↗</a>
         <button class="link-btn" id="copy-permalink">Copy link</button>
+      </div>
+      <div class="bench-strip" id="stmt-bench-strip">
+        <span class="bench-strip-label">EINSTEINBENCH</span>
+        <span class="bench-pill">Bucket: ${esc(bucket)} (${amLoc}L)</span>
+        <span class="bench-pill">${esc(isoTxt)}</span>
+        ${evalBadges}
       </div>
       <div class="detail-doc">${fmtText(s.docstring || "No docstring recorded.")}</div>
       <div class="code-header">
@@ -2578,22 +2685,47 @@ APP_JS = r"""(function () {
       "energiesatz-1918":        { x: 865, y: 370 },
       "prinzipielles-1918":      { x: 865, y: 500 },
       "desitter-1918":           { x: 865, y: 630 },
-      "friedmann-1922":          { x: 1115, y: 85 },
-      "lemaitre-1927":           { x: 1115, y: 195 },
-      "flrw-1935":               { x: 1115, y: 305 },
-      "epr-1935":                { x: 1115, y: 415 },
-      "tov-1939":                { x: 1115, y: 525 },
-      "oppenheimer-snyder-1939": { x: 1115, y: 635 },
-      "kerr-1963":               { x: 1365, y: 100 },
-      "penrose-1965":            { x: 1365, y: 230 },
-      "kerr-newman-1965":        { x: 1365, y: 360 },
-      "hawking-1974":            { x: 1365, y: 490 },
-      "hawking-1975":            { x: 1365, y: 620 },
+      "friedmann-1922":          { x: 1115, y: 80 },
+      "lemaitre-1927":           { x: 1115, y: 182 },
+      "flrw-1935":               { x: 1115, y: 284 },
+      "einstein-rosen-1935":     { x: 1115, y: 386 },
+      "epr-1935":                { x: 1115, y: 488 },
+      "tov-1939":                { x: 1115, y: 590 },
+      "oppenheimer-snyder-1939": { x: 1115, y: 692 },
+      "adm-1959":                { x: 1365, y: 80 },
+      "kerr-1963":               { x: 1365, y: 182 },
+      "weyl-penrose-1963":       { x: 1365, y: 284 },
+      "penrose-1965":            { x: 1365, y: 386 },
+      "kerr-newman-1965":        { x: 1365, y: 488 },
+      "hawking-1974":            { x: 1365, y: 590 },
+      "hawking-1975":            { x: 1365, y: 692 },
+    };
+
+    const upAdj = {};
+    const downAdj = {};
+    dependencies.forEach((e) => {
+      (upAdj[e.from] = upAdj[e.from] || []).push(e.to);
+      (downAdj[e.to] = downAdj[e.to] || []).push(e.from);
+    });
+    const bfsClosure = (startId, adj) => {
+      const direct = new Set(adj[startId] || []);
+      const trans = new Set();
+      const q = [...direct];
+      const seen = new Set([startId, ...direct]);
+      while (q.length) {
+        const cur = q.shift();
+        (adj[cur] || []).forEach((nxt) => {
+          if (!seen.has(nxt)) {
+            seen.add(nxt);
+            trans.add(nxt);
+            q.push(nxt);
+          }
+        });
+      }
+      return { direct, trans };
     };
 
     const sel = state.selectedGraphPaper;
-    const upstream = new Set(dependencies.filter((e) => e.from === sel).map((e) => e.to));
-    const downstream = new Set(dependencies.filter((e) => e.to === sel).map((e) => e.from));
 
     const ink = isDark ? "#fafafa" : "#0a0a0a";
     const mid = isDark ? "#a1a1aa" : "#52525b";
@@ -2618,7 +2750,7 @@ APP_JS = r"""(function () {
       { x: 615, label: "1916 FOUNDATIONS" },
       { x: 865, label: "1917 – 1918" },
       { x: 1115, label: "1922 – 1939" },
-      { x: 1365, label: "1963 – 1975" },
+      { x: 1365, label: "1959 – 1975" },
     ]
       .map((c) => `<text x="${c.x}" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="var(--ink-muted)">${c.label}</text>`)
       .join("");
@@ -2628,13 +2760,6 @@ APP_JS = r"""(function () {
         const a = pos[e.from];
         const b = pos[e.to];
         if (!a || !b) return "";
-        const isUp = e.from === sel;
-        const isDown = e.to === sel;
-        const stroke = isUp ? ink : isDown ? mid : muted;
-        const dash = isDown ? 'stroke-dasharray="5 4"' : "";
-        const opacity = isUp ? 0.95 : isDown ? 0.85 : 0.45;
-        const width = isUp ? Math.min(3.5, 1.6 + e.weight * 0.35) : isDown ? 1.8 : 1.1;
-        const marker = isUp ? "url(#arr-up)" : isDown ? "url(#arr-down)" : "url(#arr-muted)";
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const cx = (a.x + b.x) / 2 - dy * 0.14;
@@ -2642,11 +2767,11 @@ APP_JS = r"""(function () {
         const tx = b.x - cx;
         const ty = b.y - cy;
         const hw = 98;
-        const hh = 29;
+        const hh = 28;
         const scale = Math.max(Math.abs(tx) / hw, Math.abs(ty) / hh, 1);
         const ex = b.x - tx / scale;
         const ey = b.y - ty / scale;
-        return `<path d="M ${a.x} ${a.y} Q ${cx} ${cy} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dash} opacity="${opacity}" marker-end="${marker}" />`;
+        return `<path class="g-edge" data-from="${esc(e.from)}" data-to="${esc(e.to)}" data-weight="${e.weight}" d="M ${a.x} ${a.y} Q ${cx} ${cy} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${muted}" stroke-width="1.1" opacity="0.45" marker-end="url(#arr-muted)" />`;
       })
       .join("");
 
@@ -2654,51 +2779,111 @@ APP_JS = r"""(function () {
       .map((p) => {
         const pt = pos[p.id];
         if (!pt) return "";
-        const isSel = p.id === sel;
-        const isUp = upstream.has(p.id);
-        const isDown = downstream.has(p.id);
-
-        let fill = "var(--surface)";
-        let stroke = "var(--border)";
-        let sw = 1.25;
-        let dash = "";
-        let textFill = "var(--ink)";
-        let subFill = "var(--ink-muted)";
-
-        if (isSel) {
-          fill = "var(--inv-bg)";
-          stroke = "var(--inv-bg)";
-          sw = 2;
-          textFill = "var(--inv-fg)";
-          subFill = isDark ? "rgba(9,9,11,0.72)" : "rgba(255,255,255,0.75)";
-        } else if (isUp) {
-          fill = isDark ? "#3f3f46" : "#52525b";
-          stroke = fill;
-          sw = 1.5;
-          textFill = "#ffffff";
-          subFill = "rgba(255,255,255,0.78)";
-        } else if (isDown) {
-          fill = "var(--surface-subtle)";
-          stroke = "var(--border-strong)";
-          sw = 1.6;
-          dash = 'stroke-dasharray="4 3"';
-          textFill = "var(--ink)";
-          subFill = "var(--ink-muted)";
-        }
-
         const w = 188;
-        const h = 50;
+        const h = 48;
         return `
           <g class="g-node" data-pid="${esc(p.id)}" style="cursor:pointer" transform="translate(${pt.x - w / 2}, ${pt.y - h / 2})">
-            <rect width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash} />
-            <text x="${w / 2}" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="${textFill}">${esc(p.short_title)}</text>
-            <text x="${w / 2}" y="37" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="${subFill}">${p.statement_count} stmts · ${p.errata_count} err</text>
+            <rect width="${w}" height="${h}" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
+            <text class="g-title" x="${w / 2}" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.short_title)}</text>
+            <text class="g-sub" x="${w / 2}" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ink-muted)">${p.statement_count} stmts · ${p.errata_count} err</text>
           </g>`;
       })
       .join("");
 
     svg.innerHTML = defs + colLabels + edgePaths + nodes;
+
+    const applyGraphHighlight = (focusId) => {
+      const up = bfsClosure(focusId, upAdj);
+      const down = bfsClosure(focusId, downAdj);
+      svg.querySelectorAll(".g-edge").forEach((el) => {
+        const fr = el.dataset.from;
+        const to = el.dataset.to;
+        const wt = Number(el.dataset.weight || 1);
+        const isUp = fr === focusId;
+        const isDown = to === focusId;
+        const isTrUp = !isUp && (up.direct.has(fr) || up.trans.has(fr)) && (up.direct.has(to) || up.trans.has(to));
+        const isTrDown = !isDown && (down.direct.has(to) || down.trans.has(to)) && (down.direct.has(fr) || down.trans.has(fr));
+        if (isUp) {
+          el.setAttribute("stroke", ink);
+          el.setAttribute("stroke-width", String(Math.min(3.5, 1.6 + wt * 0.35)));
+          el.removeAttribute("stroke-dasharray");
+          el.setAttribute("opacity", "0.95");
+          el.setAttribute("marker-end", "url(#arr-up)");
+        } else if (isDown) {
+          el.setAttribute("stroke", mid);
+          el.setAttribute("stroke-width", "1.8");
+          el.setAttribute("stroke-dasharray", "5 4");
+          el.setAttribute("opacity", "0.85");
+          el.setAttribute("marker-end", "url(#arr-down)");
+        } else if (isTrUp || isTrDown) {
+          el.setAttribute("stroke", mid);
+          el.setAttribute("stroke-width", "1.35");
+          if (isTrDown) el.setAttribute("stroke-dasharray", "3 4");
+          else el.removeAttribute("stroke-dasharray");
+          el.setAttribute("opacity", "0.58");
+          el.setAttribute("marker-end", "url(#arr-down)");
+        } else {
+          el.setAttribute("stroke", muted);
+          el.setAttribute("stroke-width", "1.0");
+          el.removeAttribute("stroke-dasharray");
+          el.setAttribute("opacity", "0.28");
+          el.setAttribute("marker-end", "url(#arr-muted)");
+        }
+      });
+
+      svg.querySelectorAll(".g-node").forEach((gEl) => {
+        const pid = gEl.dataset.pid;
+        const rect = gEl.querySelector("rect");
+        const title = gEl.querySelector(".g-title");
+        const sub = gEl.querySelector(".g-sub");
+        const isSel = pid === focusId;
+        const isUp = up.direct.has(pid);
+        const isTrUp = up.trans.has(pid);
+        const isDown = down.direct.has(pid);
+        const isTrDown = down.trans.has(pid);
+        rect.removeAttribute("stroke-dasharray");
+        gEl.setAttribute("opacity", isSel || isUp || isTrUp || isDown || isTrDown ? "1" : "0.72");
+        if (isSel) {
+          rect.setAttribute("fill", "var(--inv-bg)");
+          rect.setAttribute("stroke", "var(--inv-bg)");
+          rect.setAttribute("stroke-width", "2");
+          title.setAttribute("fill", "var(--inv-fg)");
+          sub.setAttribute("fill", isDark ? "rgba(9,9,11,0.72)" : "rgba(255,255,255,0.75)");
+        } else if (isUp) {
+          const uf = isDark ? "#3f3f46" : "#52525b";
+          rect.setAttribute("fill", uf);
+          rect.setAttribute("stroke", uf);
+          rect.setAttribute("stroke-width", "1.5");
+          title.setAttribute("fill", "#ffffff");
+          sub.setAttribute("fill", "rgba(255,255,255,0.78)");
+        } else if (isDown) {
+          rect.setAttribute("fill", "var(--surface-subtle)");
+          rect.setAttribute("stroke", "var(--border-strong)");
+          rect.setAttribute("stroke-width", "1.6");
+          rect.setAttribute("stroke-dasharray", "4 3");
+          title.setAttribute("fill", "var(--ink)");
+          sub.setAttribute("fill", "var(--ink-muted)");
+        } else if (isTrUp || isTrDown) {
+          rect.setAttribute("fill", "var(--surface-subtle)");
+          rect.setAttribute("stroke", "var(--border-mid)");
+          rect.setAttribute("stroke-width", "1.35");
+          if (isTrDown) rect.setAttribute("stroke-dasharray", "2 3");
+          title.setAttribute("fill", "var(--ink)");
+          sub.setAttribute("fill", "var(--ink-muted)");
+        } else {
+          rect.setAttribute("fill", "var(--surface)");
+          rect.setAttribute("stroke", "var(--border)");
+          rect.setAttribute("stroke-width", "1.25");
+          title.setAttribute("fill", "var(--ink)");
+          sub.setAttribute("fill", "var(--ink-muted)");
+        }
+      });
+    };
+
+    applyGraphHighlight(sel);
     svg.querySelectorAll(".g-node").forEach((g) => {
+      g.addEventListener("mouseenter", () => applyGraphHighlight(g.dataset.pid));
+      g.addEventListener("mouseleave", () => applyGraphHighlight(state.selectedGraphPaper));
       g.addEventListener("click", () => {
         state.selectedGraphPaper = g.dataset.pid;
         renderGraph();
@@ -2709,6 +2894,8 @@ APP_JS = r"""(function () {
     if (!p) return;
     const upEdges = dependencies.filter((e) => e.from === sel);
     const downEdges = dependencies.filter((e) => e.to === sel);
+    const upClose = bfsClosure(sel, upAdj);
+    const downClose = bfsClosure(sel, downAdj);
     const pTitle = (id) => papers.find((x) => x.id === id)?.short_title || id;
 
     $("graph-sidebar").innerHTML = `
@@ -2719,13 +2906,13 @@ APP_JS = r"""(function () {
         <button class="pill-btn primary" id="gs-open-stmts">${p.statement_count} statements →</button>
         ${p.errata_count + p.deviation_count > 0 ? `<button class="pill-btn" id="gs-open-err">${p.errata_count + p.deviation_count} findings</button>` : ""}
       </div>
-      <div class="card-kicker">IMPORTS FROM (${upEdges.length})</div>
+      <div class="card-kicker">IMPORTS FROM (${upEdges.length} direct · ${upClose.direct.size + upClose.trans.size} transitive)</div>
       ${
         upEdges.length
           ? `<ul class="clean-list">${upEdges.map((e) => `<li><strong>${esc(pTitle(e.to))}</strong> <span style="color:var(--ink-muted)">(${e.weight} mod${e.weight > 1 ? "s" : ""})</span></li>`).join("")}</ul>`
           : `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0.35rem 0 1rem">Self-contained (Mathlib only).</p>`
       }
-      <div class="card-kicker" style="margin-top:0.9rem">IMPORTED BY (${downEdges.length})</div>
+      <div class="card-kicker" style="margin-top:0.9rem">IMPORTED BY (${downEdges.length} direct · ${downClose.direct.size + downClose.trans.size} transitive)</div>
       ${
         downEdges.length
           ? `<ul class="clean-list">${downEdges.map((e) => `<li><strong>${esc(pTitle(e.from))}</strong> <span style="color:var(--ink-muted)">(${e.weight} mod${e.weight > 1 ? "s" : ""})</span></li>`).join("")}</ul>`
@@ -2961,7 +3148,53 @@ APP_JS = r"""(function () {
 
     const newSliceHtml =
       renderShowcaseSlice(llm.track1_v160_new, "Track 1 Showcase — v1.6.0 Targets (Kerr, Oppenheimer–Snyder, EPR–Bell)") +
-      renderShowcaseSlice(llm.track1_v170_new, "Track 1 Showcase — v1.7.0 Zero-Contamination Targets (Penrose, Hawking, Kerr–Newman)");
+      renderShowcaseSlice(llm.track1_v170_new, "Track 1 Showcase — v1.7.0 Zero-Contamination Targets (Penrose, Hawking, Kerr–Newman)") +
+      renderShowcaseSlice(llm.track1_v180_new, "Track 1 Showcase — v1.8.0 Zero-Contamination Targets (FLRW, TOV–Buchdahl, Hawking 1975)");
+
+    const fdiag = llm.failure_diagnostics;
+    const failureDiagHtml = (() => {
+      if (!fdiag || !(fdiag.categories || []).length) return "";
+      const totAll = Math.max(1, Number(fdiag.total_runs || 46));
+      const fRuns = Number(fdiag.flash_runs || 18);
+      const pRuns = Number(fdiag.pro_runs || 28);
+      const fRows = fdiag.categories
+        .map((c) => {
+          const share = c.total / totAll;
+          const barW = Math.min(100, Math.round(share * 100));
+          return `
+            <tr>
+              <td><strong>${esc(c.label)}</strong> <span style="color:var(--ink-muted);font-family:var(--font-mono);font-size:0.72rem"><code>${esc(c.key)}</code></span></td>
+              <td class="num">${c.flash} / ${fRuns}</td>
+              <td class="num">${c.pro} / ${pRuns}</td>
+              <td class="num">
+                <div class="lb-bar-wrap">
+                  <span><strong>${c.total} / ${totAll}</strong> <span style="color:var(--ink-muted)">(${pct(share)})</span></span>
+                  <div class="lb-bar"><div class="lb-bar-fill" style="width:${barW}%"></div></div>
+                </div>
+              </td>
+            </tr>`;
+        })
+        .join("");
+      return `
+        <div class="lb-subhead">
+          <h4>Lean 4 Compiler Failure-Mode Diagnostics (${totAll} Post-1927 Showcase Runs)</h4>
+          <span>${fRuns} Flash · ${pRuns} Pro · classified by scripts/eval_llm.py</span>
+        </div>
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Compiler Failure Category</th>
+                <th class="num"><code>gemini-3.8-flash</code></th>
+                <th class="num"><code>gemini-3.1-pro-preview</code></th>
+                <th class="num">Total Share</th>
+              </tr>
+            </thead>
+            <tbody>${fRows}</tbody>
+          </table>
+        </div>
+        <p class="lb-note">${esc(fdiag.sample_note || "")}</p>`;
+    })();
 
     // Verified LLM pass links (fallback if < 2 models)
     const llmPassRows = t1Models.length < 2 ? t1Models.filter((m) => (m.passed_ids || []).length > 0) : [];
@@ -3056,6 +3289,7 @@ APP_JS = r"""(function () {
       ${matrixHtml}
       ${passesHtml}
       ${newSliceHtml}
+      ${failureDiagHtml}
       <div class="lb-subhead">
         <h4>Track 2 — Formal Referee (All 147 Historical Findings)</h4>
         <span>Input-only (location + finding text) · 0 API errors · T = 0</span>
@@ -3215,8 +3449,8 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
 
     if verify:
         s = corpus["summary"]
-        assert s["papers"] == 30, f"Expected 30 papers, got {s['papers']}"
-        assert s["prop_statements"] == 679, f"Expected 679 Prop statements, got {s['prop_statements']}"
+        assert s["papers"] == 33, f"Expected 33 papers, got {s['papers']}"
+        assert s["prop_statements"] == 688, f"Expected 688 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"

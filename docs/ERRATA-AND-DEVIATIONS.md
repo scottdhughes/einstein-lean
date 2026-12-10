@@ -1,6 +1,6 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the thirty historical works as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the thirty-three historical works as first printed, and why. An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -65,8 +65,11 @@ unprinted go beyond the print.
 | Un Univers homogène de masse constante et de rayon croissant (1927) § | 0 | 0 |
 | Kinematics and World-Structure & Etherington Reciprocity (1933–1937) ∗ | 0 | 0 |
 | EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980) ¶ | 0 | 0 |
+| The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935) ◊ | 0 | 0 |
 | Static Solutions, Massive Neutron Cores & Buchdahl Bound (1939/1959) ∗ | 0 | 0 |
 | On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939) ¶ | 0 | 0 |
+| Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (ADM, 1959–1962) ◊ | 0 | 0 |
+| Weyl Conformal Curvature & Penrose Conformal Compactification (1918/1963–1965) ◊ | 0 | 0 |
 | Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971) ¶ | 0 | 0 |
 | Raychaudhuri Focusing & Penrose Singularity Theorem (1955/1965) # | 0 | 0 |
 | Metric of a Rotating, Charged Mass (Kerr–Newman, 1965) # | 0 | 0 |
@@ -74,9 +77,9 @@ unprinted go beyond the print.
 | Particle Creation by Black Holes (Hawking 1975) ∗ | 0 | 0 |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; and the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0. The original ten papers account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0; and the three works marked ◊ (Einstein–Rosen bridge & Kruskal non-traversability 1935/1962, ADM 3+1 Hamiltonian decomposition & Painlevé–Gullstrand foliation 1959–1962, and Weyl conformal curvature & Penrose conformal infinity 1918/1963–1965) were added in release v1.9.0. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.8.0 works for 0 and 0.
+v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.9.0 works for 0 and 0.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -690,3 +693,42 @@ deviations:
   (`parallelTransport_chart_indep`, `geodesic_chart_indep`), plus `Core/Interop.lean` bridging Einstein's `(-,-,-,+)`
   time-last convention with PhysLib `(+,-,-,-)` and MTW `(-,+,+,+)` conventions via `timePerm03` / `reindexMetric`
   (preserving `invMetric` and `christoffel1`) and Mathlib's `LinearMap.BilinForm` (`IsSymm` + `Nondegenerate`).
+
+## Changes since release v1.8.0
+
+Release v1.9.0 adds 9 strictly proof-isolated `Prop` statements across three foundational works deepening the
+wormhole, Hamiltonian, and conformal-infinity pillars of general relativity (bringing the corpus from 679 to 688
+`Prop` statements + 9 `Traegheit1905` theorems = 697 targets across 33 historical works, 275 Lean files, and 99,184 LOC),
+archives live `v1.8.0` Gemini evaluations (`benchmark/llm_eval_v1.8.0.json`: 0/9 on `FLRW1935` + `TOV1939` +
+`Hawking1975`, 0/28 across all post-1927 zero-contamination showcase targets), introduces a 46-run Lean 4 compiler
+failure-mode taxonomy in `scripts/eval_llm.py`, validates benchmark artifacts against Draft 2020-12 `benchmark/schema.json`,
+and upgrades the Explorer UI with per-statement benchmark provenance badges and a 33-node transitive dependency graph while
+keeping the errata ledger unchanged at 102 errata and 45 deviations:
+
+- **Einstein & Rosen (1935) Bridge Metric & Fuller–Wheeler (1962) Non-Traversability (`EinsteinRosen1935` leg `76`, 3 statements):**
+  proves `EqEinsteinRosenBridgeMetric` (`ℤ₂` sheet reflection invariance `u ↦ −u`, smooth throat values `g_uu = −4α`
+  and `g_tt = 0` at `u = 0`, exact determinant `−4(u² + α)⁴ u² sin² θ`, inverse `gERInv α`, and isometric pullback
+  from Schwarzschild `gSchw α` on both exterior sheets `u > 0` and `u < 0`), `EqEinsteinRosenVacuumAndThroat` (all 16
+  vacuum Einstein equations `ricci = 0`, `ricciScalar = 0`, `einsteinTensor = 0` for `gER α`, minimal 2-sphere throat
+  area `A(u) = 4π(u² + α)² ≥ 4πα²`, and strict flare-out `A'(0) = 0, A''(0) = 16πα > 0`), and
+  `EqEinsteinRosenKruskalNonTraversable` (global `C^∞` embedding into `gKruskal` covering Region I `u > 0`, bifurcation
+  sphere `u = 0`, and Region III `u < 0`, plus the Fuller–Wheeler theorem that no future-directed causal curve
+  `|X'(s)| ≤ T'(s)` starting in Region I can reach Region III).
+- **Arnowitt, Deser, & Misner (1959–1962) 3+1 Hamiltonian GR (`ADM1959` leg `77`, 3 statements):** proves
+  `EqADMLapseShiftDecomposition` (exact symmetry, upper-unitriangular block Schur/Cholesky congruence
+  `Lᵀ · admBlockDiag N γ · L = gADM N β γ`, exact 4×4 determinant `−N² det γ`, explicit block inverse `gADMInv`, and
+  unit timelike hypersurface normal `n^μ` orthogonal to `Σ_t`), `EqADMExtrinsicCurvatureAndConstraints` (Legendre
+  duality between extrinsic curvature `K_{ij}` and canonical momentum `π^{ij} = √γ (K^{ij} − K γ^{ij})`, DeWitt
+  supermetric kinetic equivalence, and the Gauss–Codazzi vacuum Hamiltonian constraint `−2 G_{μν} n^μ n^ν = K² − K_{ij} K^{ij}`
+  evaluated for arbitrary `C²` Bianchi I / Kasner foliations), and `EqADMSchwarzschildAndFLRWFoliations` (recovery of
+  static exterior Schwarzschild, horizon-regular Painlevé–Gullstrand flat-slice `gPG α` with `det = −r⁴ sin² θ ≠ 0` at
+  `r = α`, and arbitrary-curvature FLRW `gRW k a`).
+- **Weyl (1918) Conformal Curvature & Penrose (1963/1965) Conformal Infinity (`WeylPenrose1963` leg `78`, 3 statements):**
+  proves `EqWeylTensorSymmetriesAndTraceFree` (algebraic skew-symmetry, exact vanishing traces `g^{ρν} C_{ρσμν} = 0` and
+  `g^{ρμ} C_{ρσμν} = 0` for every symmetric non-degenerate 4D metric with symmetric Ricci tensor, and Ricci-flat
+  `weylLow = riemannLow, weylSq = kretschmann`), `EqWeylFLRWFlatAndSchwarzschildTidal` (vanishing of all 256 Weyl
+  components and `weylSq = 0` across EVERY FLRW cosmology `gRW k a`, contrasting with exterior Schwarzschild's Petrov
+  Type D tidal field `C_{0303} = α/r³` and `C_{abcd} C^{abcd} = 12α²/r⁶ ≠ 0`), and `EqPenroseConformalCompactification`
+  (conformal embedding of 4D Minkowski space onto Einstein's static cylinder with `Ω = cos T + cos χ`, Jacobian pullback
+  `Jᵀ gMink J = Ω⁻² gEinstein`, non-degenerate future null infinity `ℐ⁺` where `Ω = 0, ∂_T Ω = −sin χ ≠ 0`, and outgoing
+  radial null-ray limit `(r, u + r) → (π/2 + arctan u, π/2 − arctan u)` as `r → +∞`).

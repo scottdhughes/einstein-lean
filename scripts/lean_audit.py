@@ -22,7 +22,8 @@ DIRS = [os.path.join(ROOT, "EinsteinFormal", d) for d in ("Nov1915", "Elektrodyn
                                                               "Schwerkraft1911", "Friedmann1922", "Lemaitre1927",
                                                               "EPR1935", "FLRW1935", "TOV1939", "OppenheimerSnyder1939",
                                                               "Kerr1963", "Penrose1965", "KerrNewman1965",
-                                                              "Hawking1974", "Hawking1975")]
+                                                              "Hawking1974", "Hawking1975",
+                                                              "EinsteinRosen1935", "ADM1959", "WeylPenrose1963")]
 PAPERS = {
     "Einstein1905.Lichtquanten":
         "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)",
@@ -57,10 +58,16 @@ PAPERS = {
         "EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)",
     "Einstein1935.FLRW":
         "Unified Robertson–Walker Cosmology & Etherington Distance-Duality (Robertson 1935–1936; Walker 1937; Etherington 1933)",
+    "Einstein1935.EinsteinRosen":
+        "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935; Fuller & Wheeler 1962)",
     "Einstein1939.TOV":
         "Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)",
     "Einstein1939.OppenheimerSnyder":
         "On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)",
+    "Einstein1959.ADM":
+        "Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (Arnowitt, Deser & Misner 1959–1962)",
+    "Einstein1963.WeylPenrose":
+        "Weyl Conformal Curvature & Penrose Conformal Compactification of Null Infinity (Weyl 1918; Penrose 1963/1965)",
     "Einstein1963.Kerr":
         "Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)",
     "Einstein1965.Penrose":

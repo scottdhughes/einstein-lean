@@ -9,7 +9,7 @@ and runs `Lean.collectAxioms` to forbid `sorryAx` or custom axioms.
 
 Track 2 (Formal Referee) scores predicted verdicts (`false_as_printed`, `ill_formed`,
 `needs_premise_or_convention`, `notation_or_wording`) and categories (`erratum`,
-`deviation`) against `benchmark/einstein_referee_v1.8.0.jsonl`.
+`deviation`) against `benchmark/einstein_referee_v1.9.0.jsonl`.
 
 Usage:
     python3 scripts/grade_benchmark.py --self-test

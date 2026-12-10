@@ -1,13 +1,13 @@
 """Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus.
 
 Python 3 standard library only. Produces two machine-checkable tracks:
-  1. benchmark/einstein_proving_v1.8.0.jsonl  (688 targets: 679 Prop statements + 9 E=mc² theorems)
-  2. benchmark/einstein_referee_v1.8.0.jsonl  (147 findings: 102 errata + 45 deviations)
+  1. benchmark/einstein_proving_v1.9.0.jsonl  (697 targets: 688 Prop statements + 9 E=mc² theorems)
+  2. benchmark/einstein_referee_v1.9.0.jsonl  (147 findings: 102 errata + 45 deviations)
   3. benchmark/manifest.json                  (counts, distributions, and SHA-256 checksums)
 
 Usage:
     python3 scripts/export_benchmark.py          # write/refresh benchmark files
-    python3 scripts/export_benchmark.py --check  # fail if committed files are out of date
+    python3 scripts/export_benchmark.py --check  # verify files match corpus and benchmark/schema.json
 """
 
 from __future__ import annotations
@@ -38,6 +38,111 @@ def _difficulty_bucket(amortized_loc: int) -> str:
     if amortized_loc <= 250:
         return "long"
     return "very_long"
+
+
+def _validate_against_schema(obj: object, schema: dict, defs: dict, path: str = "$") -> List[str]:
+    """Validate JSON values against the subset of Draft 2020-12 JSON Schema used in benchmark/schema.json."""
+    errs: List[str] = []
+    if "$ref" in schema:
+        ref = schema["$ref"]
+        if not ref.startswith("#/$defs/"):
+            return [f"{path}: unsupported $ref {ref}"]
+        key = ref[len("#/$defs/"):]
+        if key not in defs:
+            return [f"{path}: missing $def {key}"]
+        schema = defs[key]
+
+    if "const" in schema and obj != schema["const"]:
+        errs.append(f"{path}: expected const {schema['const']!r}, got {obj!r}")
+    if "enum" in schema and obj not in schema["enum"]:
+        errs.append(f"{path}: value {obj!r} not in enum {schema['enum']!r}")
+
+    expected_type = schema.get("type")
+    if expected_type == "object":
+        if not isinstance(obj, dict):
+            return errs + [f"{path}: expected object, got {type(obj).__name__}"]
+        for req in schema.get("required", []):
+            if req not in obj:
+                errs.append(f"{path}: missing required key {req!r}")
+        props = schema.get("properties", {})
+        if schema.get("additionalProperties") is False:
+            extra = sorted(set(obj.keys()) - set(props.keys()))
+            if extra:
+                errs.append(f"{path}: unexpected keys {extra!r}")
+        for k, sub in props.items():
+            if k in obj:
+                errs.extend(_validate_against_schema(obj[k], sub, defs, f"{path}.{k}"))
+    elif expected_type == "array":
+        if not isinstance(obj, list):
+            return errs + [f"{path}: expected array, got {type(obj).__name__}"]
+        if "minItems" in schema and len(obj) < schema["minItems"]:
+            errs.append(f"{path}: expected >= {schema['minItems']} items, got {len(obj)}")
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for idx, item in enumerate(obj):
+                errs.extend(_validate_against_schema(item, item_schema, defs, f"{path}[{idx}]"))
+    elif expected_type == "string":
+        if not isinstance(obj, str):
+            errs.append(f"{path}: expected string, got {type(obj).__name__}")
+    elif expected_type == "integer":
+        if isinstance(obj, bool) or not isinstance(obj, int):
+            errs.append(f"{path}: expected integer, got {type(obj).__name__}")
+        elif "minimum" in schema and obj < schema["minimum"]:
+            errs.append(f"{path}: expected >= {schema['minimum']}, got {obj}")
+    elif expected_type == "boolean":
+        if not isinstance(obj, bool):
+            errs.append(f"{path}: expected boolean, got {type(obj).__name__}")
+    return errs
+
+
+def _validate_benchmark_schemas(out: Path, artifacts: Dict[str, str]) -> int:
+    """Validate proving/referee JSONL records, manifest.json, baselines, and llm_eval against benchmark/schema.json."""
+    schema_path = out / "schema.json"
+    if not schema_path.exists():
+        raise AssertionError(f"missing schema file: {schema_path}")
+    root_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    defs = root_schema.get("$defs", {})
+
+    manifest = json.loads(artifacts["manifest.json"])
+    ver = manifest["version"]
+    errors: List[str] = []
+    errors.extend(_validate_against_schema(manifest, {"$ref": "#/$defs/manifest"}, defs, "manifest.json"))
+
+    checked_records = 1
+    proving_name = f"einstein_proving_v{ver}.jsonl"
+    for i, line in enumerate(artifacts[proving_name].splitlines(), 1):
+        if not line.strip():
+            continue
+        errors.extend(_validate_against_schema(json.loads(line), {"$ref": "#/$defs/proving_target"}, defs, f"{proving_name}:{i}"))
+        checked_records += 1
+
+    referee_name = f"einstein_referee_v{ver}.jsonl"
+    for i, line in enumerate(artifacts[referee_name].splitlines(), 1):
+        if not line.strip():
+            continue
+        errors.extend(_validate_against_schema(json.loads(line), {"$ref": "#/$defs/referee_item"}, defs, f"{referee_name}:{i}"))
+        checked_records += 1
+
+    base_files = sorted(out.glob("baselines_v*.json"))
+    if base_files:
+        bf = base_files[-1]
+        errors.extend(_validate_against_schema(json.loads(bf.read_text(encoding="utf-8")), {"$ref": "#/$defs/baselines_report"}, defs, bf.name))
+        checked_records += 1
+
+    llm_files = sorted(out.glob("llm_eval_v*.json"))
+    if llm_files:
+        lf = llm_files[-1]
+        errors.extend(_validate_against_schema(json.loads(lf.read_text(encoding="utf-8")), {"$ref": "#/$defs/llm_eval_report"}, defs, lf.name))
+        checked_records += 1
+
+    if errors:
+        print("FAIL: benchmark/schema.json validation errors:")
+        for e in errors[:20]:
+            print("  -", e)
+        if len(errors) > 20:
+            print(f"  ... ({len(errors) - 20} more)")
+        sys.exit(1)
+    return checked_records
 
 
 def _sha256(text: str) -> str:
@@ -179,13 +284,15 @@ def main() -> None:
                 print("  -", m)
             print("Run: python3 scripts/export_benchmark.py")
             sys.exit(1)
+        schema_count = _validate_benchmark_schemas(out, artifacts)
         manifest = json.loads(artifacts["manifest.json"])
         p = manifest["tracks"]["proving"]
         r = manifest["tracks"]["referee"]
         print(
             f"EinsteinBench v{manifest['version']} OK: "
             f"proving={p['count']} ({p['prop_statements_isolated']} strictly isolated), "
-            f"referee={r['count']} ({r['errata']} errata, {r['deviations']} deviations)"
+            f"referee={r['count']} ({r['errata']} errata, {r['deviations']} deviations), "
+            f"schema_validated={schema_count} records"
         )
         return
 

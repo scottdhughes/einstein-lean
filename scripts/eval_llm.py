@@ -40,7 +40,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -488,6 +488,81 @@ def eval_track_referee(
     return score
 
 
+FAILURE_CATEGORIES = (
+    "unknown_identifier",
+    "type_or_elab_mismatch",
+    "unsolved_or_tactic_fail",
+    "syntax_or_parse",
+    "hygiene_rejection",
+    "timeout",
+    "api_error",
+    "other",
+)
+
+
+def classify_lean_failure(reason: str) -> str:
+    """Deterministically map a Lean 4 compiler/grader message into a canonical failure bucket."""
+    if not reason or reason == "passed":
+        return "passed"
+    low = reason.lower()
+    if low.startswith("api error") or low.startswith("api_error"):
+        return "api_error"
+    if "hygiene rejection:" in low:
+        return "hygiene_rejection"
+    if "timeout after" in low:
+        return "timeout"
+    if (
+        "empty proof" in low
+        or "unexpected token" in low
+        or "parse error" in low
+        or "expected command" in low
+        or "expected ':='" in low
+        or "expected 'in'" in low
+        or "expected identifier" in low
+        or "expected term" in low
+        or "; expected " in low
+    ):
+        return "syntax_or_parse"
+    if (
+        "unknown identifier" in low
+        or "unknown constant" in low
+        or "unknown namespace" in low
+        or "unknown tactic" in low
+    ):
+        return "unknown_identifier"
+    if (
+        "type mismatch" in low
+        or "smatch\n" in low
+        or "\nhas type\n" in low
+        or "application type mismatch" in low
+        or "failed to synthesize" in low
+        or "numerals are data" in low
+        or "function expected" in low
+        or "invalid field" in low
+        or "invalid projection" in low
+    ):
+        return "type_or_elab_mismatch"
+    if (
+        "unsolved goals" in low
+        or "⊢ " in low
+        or "tactic " in low
+        or "did not find an occurrence" in low
+        or "linarith failed" in low
+        or "nlinarith" in low
+        or "omega" in low
+        or "ring` tactic failed" in low
+        or "ring failed" in low
+        or "field_simp" in low
+        or "simp made no progress" in low
+        or "no goals to be solved" in low
+        or "\nfailed\n" in low
+        or low.endswith("\nfailed")
+        or "failed\n/" in low
+    ):
+        return "unsolved_or_tactic_fail"
+    return "other"
+
+
 def eval_track_proving(
     client: LLMClient,
     items: List[dict],
@@ -515,6 +590,7 @@ def eval_track_proving(
             last_preamble = ""
             last_proof = ""
             last_reason = ""
+            round_reasons: List[str] = []
             total_s = 0.0
             for r_idx in range(repair_rounds + 1):
                 t0 = time.monotonic()
@@ -522,6 +598,7 @@ def eval_track_proving(
                     raw = client.complete(PROVING_SYSTEM_PROMPT, messages)
                 except Exception as exc:
                     last_reason = f"api error: {exc}"
+                    round_reasons.append(last_reason[:500])
                     total_s += time.monotonic() - t0
                     break
                 preamble, proof = parse_proving_response(raw)
@@ -534,12 +611,16 @@ def eval_track_proving(
                 last_reason = res["reason"]
                 if res["passed"]:
                     attempt_passed = True
+                    round_reasons.append("passed")
                     break
+                round_reasons.append(last_reason[:500])
                 if r_idx < repair_rounds:
                     messages.append({"role": "assistant", "content": raw})
                     messages.append({"role": "user", "content": build_repair_prompt(last_reason)})
             if attempt_passed:
                 n_passed += 1
+            round_cats = [classify_lean_failure(r) for r in round_reasons]
+            final_cat = "passed" if attempt_passed else classify_lean_failure(last_reason)
             attempts.append(
                 {
                     "sample": s_idx,
@@ -547,6 +628,9 @@ def eval_track_proving(
                     "preamble": last_preamble,
                     "proof": last_proof,
                     "reason": last_reason[:600],
+                    "final_category": final_cat,
+                    "round_reasons": round_reasons,
+                    "round_categories": round_cats,
                     "elapsed_s": round(total_s, 2),
                 }
             )
@@ -584,6 +668,20 @@ def eval_track_proving(
     for b in ("short", "medium", "long", "very_long"):
         br = [r for r in records if r["difficulty_bucket"] == b]
         by_bucket[b] = {"total": len(br), "passed": sum(1 for r in br if r["passed"])}
+    failure_counts: Counter = Counter()
+    round_prog: Dict[str, Counter] = {f"r{i}": Counter() for i in range(repair_rounds + 1)}
+    for r in records:
+        att = (r.get("attempts") or [{}])[0]
+        if not r["passed"]:
+            cat = att.get("final_category") or classify_lean_failure(att.get("reason", ""))
+            failure_counts[cat] += 1
+        rcats = att.get("round_categories") or []
+        for i in range(repair_rounds + 1):
+            key = f"r{i}"
+            if i < len(rcats):
+                round_prog[key][rcats[i]] += 1
+            elif r["passed"]:
+                round_prog[key]["passed"] += 1
     return {
         "track": "proving",
         "provider": client.provider,
@@ -592,8 +690,11 @@ def eval_track_proving(
         "samples_per_target": samples,
         "repair_rounds": repair_rounds,
         "passed_any": sum(1 for r in records if r["passed"]),
+        "passed_ids": [r["id"] for r in records if r["passed"]],
         "pass_at_k": pass_at_k,
         "by_bucket": by_bucket,
+        "failure_taxonomy": dict(sorted(failure_counts.items())),
+        "round_progression": {k: dict(sorted(v.items())) for k, v in round_prog.items()},
     }
 
 
@@ -633,10 +734,21 @@ def run_self_test() -> None:
     parsed_ref = parse_referee_response('```json\n{"category": "erratum", "verdict": "ill_formed", "rationale": "x"}\n```')
     assert parsed_ref["category"] == "erratum" and parsed_ref["verdict"] == "ill_formed"
 
-    # 4. Verify pass@k estimator math
+    # 4. Verify pass@k estimator & failure taxonomy classifier
     assert abs(estimate_pass_at_k(4, 1, 1) - 0.25) < 1e-9
     assert abs(estimate_pass_at_k(4, 1, 4) - 1.0) < 1e-9
     assert abs(estimate_pass_at_k(4, 0, 2) - 0.0) < 1e-9
+    assert classify_lean_failure("passed") == "passed"
+    assert classify_lean_failure("hygiene rejection: uses `sorry`") == "hygiene_rejection"
+    assert classify_lean_failure("timeout after 45s") == "timeout"
+    assert classify_lean_failure("empty proof") == "syntax_or_parse"
+    assert classify_lean_failure("error: unexpected token 'open'; expected 'in'") == "syntax_or_parse"
+    assert classify_lean_failure("error(lean.unknownIdentifier): Unknown identifier `bhArea`") == "unknown_identifier"
+    assert classify_lean_failure("error: Type mismatch") == "type_or_elab_mismatch"
+    assert classify_lean_failure("error: numerals are data in Lean") == "type_or_elab_mismatch"
+    assert classify_lean_failure("error: unsolved goals") == "unsolved_or_tactic_fail"
+    assert classify_lean_failure("The `ring` tactic failed to close the goal") == "unsolved_or_tactic_fail"
+    assert classify_lean_failure("api error: 429") == "api_error"
 
     # 5. End-to-end offline mock evaluation on Track 2 (all items) + Track 1 (4 items, skip_lean=True)
     mock = LLMClient(provider="mock", model="mock-v1")

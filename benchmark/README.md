@@ -1,20 +1,22 @@
-# EinsteinBench (v1.8.0)
+# EinsteinBench (v1.9.0)
 
-A machine-checkable Lean 4 benchmark exported directly from the thirty formalized historical physics works
+A machine-checkable Lean 4 benchmark exported directly from the thirty-three formalized historical physics works
 (1905–1975) in [`scottdhughes/einstein-lean`](https://github.com/scottdhughes/einstein-lean).
 
 Unlike competition-math benchmarks where every statement is guaranteed to be true, **EinsteinBench** captures
 two sides of formalizing real theoretical physics:
 
-1. **Track 1 — Physics Theorem Proving (`einstein_proving_v1.8.0.jsonl`, 688 targets):**
+1. **Track 1 — Physics Theorem Proving (`einstein_proving_v1.9.0.jsonl`, 697 targets):**
    Prove the displayed equations and prose claims across quantum physics, Brownian motion, special relativity,
    coordinate Riemannian geometry, general relativity, Schwarzschild/Eddington–Finkelstein/Kruskal–Szekeres horizons,
-   Birkhoff's uniqueness theorem, Reissner–Nordström charged black holes, Kerr & Kerr–Newman rotating black holes,
-   Oppenheimer–Snyder gravitational collapse, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl's bound,
-   Raychaudhuri–Penrose focusing & closed trapped surfaces, Bardeen–Carter–Hawking black-hole thermodynamics &
-   Hawking (1975) Bogoliubov radiation/evaporation, EPR–Bell–CHSH–Tsirelson foundations, linearized gravity,
-   variational principles, and static, Friedmann–Lemaître, & unified Robertson–Walker–Etherington FLRW cosmology in Lean 4 + Mathlib (`v4.35.0`).
-2. **Track 2 — Formal Referee (`einstein_referee_v1.8.0.jsonl`, 147 findings):**
+   Einstein–Rosen wormhole bridges, ADM `3+1` Hamiltonian decomposition & Gauss–Codazzi constraints, Weyl conformal
+   curvature & Penrose conformal infinity `ℐ⁺`, Birkhoff's uniqueness theorem, Reissner–Nordström charged black holes,
+   Kerr & Kerr–Newman rotating black holes, Oppenheimer–Snyder gravitational collapse, Tolman–Oppenheimer–Volkoff
+   relativistic stars & Buchdahl's bound, Raychaudhuri–Penrose focusing & closed trapped surfaces, Bardeen–Carter–Hawking
+   black-hole thermodynamics & Hawking (1975) Bogoliubov radiation/evaporation, EPR–Bell–CHSH–Tsirelson foundations,
+   linearized gravity, variational principles, and static, Friedmann–Lemaître, & unified Robertson–Walker–Etherington
+   FLRW cosmology in Lean 4 + Mathlib (`v4.35.0`).
+2. **Track 2 — Formal Referee (`einstein_referee_v1.9.0.jsonl`, 147 findings):**
    Given a printed historical claim or equation from the first printings, classify whether it is
    false as printed (`false_as_printed`), syntactically ill-formed (`ill_formed`), missing a premise or convention
    (`needs_premise_or_convention`), or a notation/wording slip (`notation_or_wording`), and distinguish printed
@@ -27,8 +29,8 @@ two sides of formalizing real theoretical physics:
 Across the entire library, **zero** `Defs*.lean` or `Statements*.lean` files import any `Proofs*.lean` module
 or `Traegheit1905.lean`. Consequently:
 
-* All **679 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
-  (e.g., `EinsteinFormal.Naeherung1916.Statements47`, `EinsteinFormal.KerrNewman1965.Statements72`, `EinsteinFormal.TOV1939.Statements75`, or `EinsteinFormal.Hawking1975.Statements73`), which exposes the required definitions and exact target `Prop`
+* All **688 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
+  (e.g., `EinsteinFormal.Naeherung1916.Statements47`, `EinsteinFormal.ADM1959.Statements77`, `EinsteinFormal.WeylPenrose1963.Statements78`, or `EinsteinFormal.Hawking1975.Statements73`), which exposes the required definitions and exact target `Prop`
   with zero access to any proving theorem in `Proofs*.lean`.
 * The **9 indexed theorems** of `EinsteinFormal/Traegheit1905.lean` (`proof_isolated: false`, where definitions and
   proofs share one file) are graded by reconstructing the two helper definitions (`lorentzFactor`, `lstar`) inline
@@ -36,21 +38,24 @@ or `Traegheit1905.lean`. Consequently:
 
 ---
 
-## Dataset Summary (`manifest.json`)
+## Dataset Summary (`manifest.json` & `schema.json`)
 
-### Track 1: Physics Proving (`einstein_proving_v1.8.0.jsonl`)
+All JSONL records, `manifest.json`, baseline reports, and LLM evaluation reports conform to the Draft 2020-12 JSON Schema
+in [`schema.json`](schema.json) (enforced automatically by `python3 scripts/export_benchmark.py --check`).
+
+### Track 1: Physics Proving (`einstein_proving_v1.9.0.jsonl`)
 
 | Bucket (amortized proof LOC) | Count | Description |
 |---|---:|---|
 | `short` (≤ 40 lines) | 91 | Direct algebraic / coordinate verifications |
 | `medium` (41–100 lines) | 368 | Multi-step calculus, Lorentz/tensor identities, expansions, 1905 quantum & statistical physics, EPR–Bell & Oppenheimer–Snyder |
-| `long` (101–250 lines) | 186 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild, FLRW cosmology, Raychaudhuri–Penrose & Hawking (1974–1975) mechanics/radiation |
-| `very_long` (> 250 lines) | 43 | Deep constructions (e.g., `EqStars143`, `EqFlatSufficient`, `EqHamiltonIntegralGstar`, `EqKruskalSzekeres`, `EqBirkhoffTheorem`, `EqReissnerNordstrom`, `EqKerrVacuum`, `EqKerrNewmanEinsteinMaxwell`, `EqRWEinsteinEquations`, `EqBuchdahlCompactnessBound`) |
-| **Total** | **688** | **679 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
+| `long` (101–250 lines) | 189 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild, FLRW cosmology, Einstein–Rosen bridge, Raychaudhuri–Penrose & Hawking (1974–1975) mechanics/radiation |
+| `very_long` (> 250 lines) | 49 | Deep constructions (e.g., `EqStars143`, `EqFlatSufficient`, `EqHamiltonIntegralGstar`, `EqKruskalSzekeres`, `EqBirkhoffTheorem`, `EqReissnerNordstrom`, `EqKerrVacuum`, `EqKerrNewmanEinsteinMaxwell`, `EqRWEinsteinEquations`, `EqBuchdahlCompactnessBound`, `EqADMSchwarzschildAndFLRWFoliations`, `EqPenroseConformalCompactification`) |
+| **Total** | **697** | **688 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
 
 *(Amortized proof LOC divides each `Proofs*.lean` file's total line count across the statements proved in that file—taking the maximum with the wrapper theorem's own line count—so helper-lemma-heavy proofs are not misclassified as short.)*
 
-### Track 2: Formal Referee (`einstein_referee_v1.8.0.jsonl`)
+### Track 2: Formal Referee (`einstein_referee_v1.9.0.jsonl`)
 
 | Gold Verdict | Count | Included Kinds |
 |---|---:|---|
@@ -68,7 +73,7 @@ or `Traegheit1905.lean`. Consequently:
 
 ```sh
 python3 scripts/export_benchmark.py          # regenerate JSONLs and manifest.json
-python3 scripts/export_benchmark.py --check  # verify committed files match Lean sources
+python3 scripts/export_benchmark.py --check  # verify committed files match Lean sources & schema.json
 ```
 
 ### Grading Track 1 (Physics Proving)

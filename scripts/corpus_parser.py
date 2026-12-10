@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.8.0"
+RELEASE_VERSION = "1.9.0"
 
 PAPERS_META = [
     {
@@ -308,6 +308,19 @@ PAPERS_META = [
         "topic": "Quantum & Statistical",
     },
     {
+        "id": "einstein-rosen-1935",
+        "namespace": "Einstein1935.EinsteinRosen",
+        "short_title": "Einstein–Rosen (1935)",
+        "title": "The Particle Problem in the General Theory of Relativity (Einstein–Rosen Bridge & Kruskal Non-Traversability)",
+        "year": 1935,
+        "date_sort": "1935-07-01",
+        "citation": "Phys. Rev. 48 (1935), 73–77; Fuller & Wheeler, Phys. Rev. 128 (1962), 919–924",
+        "dir": "EinsteinRosen1935",
+        "release": "v1.9",
+        "errata_heading": "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935)",
+        "topic": "Exact Solutions",
+    },
+    {
         "id": "flrw-1935",
         "namespace": "Einstein1935.FLRW",
         "short_title": "FLRW Cosmology (1935–37)",
@@ -345,6 +358,32 @@ PAPERS_META = [
         "release": "v1.6",
         "errata_heading": "On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939)",
         "topic": "Exact Solutions",
+    },
+    {
+        "id": "adm-1959",
+        "namespace": "Einstein1959.ADM",
+        "short_title": "ADM 3+1 (1959)",
+        "title": "Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity",
+        "year": 1959,
+        "date_sort": "1959-11-15",
+        "citation": "Phys. Rev. 116 (1959), 1322–1330; Gravitation: An Introduction to Current Research (1962), 227–265",
+        "dir": "ADM1959",
+        "release": "v1.9",
+        "errata_heading": "Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (ADM, 1959–1962)",
+        "topic": "Foundations of GR",
+    },
+    {
+        "id": "weyl-penrose-1963",
+        "namespace": "Einstein1963.WeylPenrose",
+        "short_title": "Weyl & Penrose ℐ⁺ (1963)",
+        "title": "Weyl Conformal Curvature & Penrose Conformal Compactification of Null Infinity",
+        "year": 1963,
+        "date_sort": "1963-01-15",
+        "citation": "Weyl, Sitzungsber. Preuss. Akad. Wiss. (1918), 465; Penrose, Phys. Rev. Lett. 10 (1963), 66–68; Proc. Roy. Soc. A 284 (1965), 159",
+        "dir": "WeylPenrose1963",
+        "release": "v1.9",
+        "errata_heading": "Weyl Conformal Curvature & Penrose Conformal Compactification (1918/1963–1965)",
+        "topic": "Foundations of GR",
     },
     {
         "id": "kerr-1963",
@@ -452,6 +491,9 @@ DIRS = [
     "Hawking1975",
     "FLRW1935",
     "TOV1939",
+    "EinsteinRosen1935",
+    "ADM1959",
+    "WeylPenrose1963",
 ]
 
 CORE_FILES = [

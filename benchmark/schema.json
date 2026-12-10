@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scottdhughes.github.io/einstein-lean/schema.json",
+  "title": "EinsteinBench Data Exchange Schemas",
+  "description": "JSON Schema (Draft 2020-12) for EinsteinBench Track 1 proving JSONL records, Track 2 formal referee JSONL records, manifest.json, heuristic baseline reports, and live LLM evaluation reports.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/proving_target" },
+    { "$ref": "#/$defs/referee_item" },
+    { "$ref": "#/$defs/manifest" },
+    { "$ref": "#/$defs/baselines_report" },
+    { "$ref": "#/$defs/llm_eval_report" }
+  ],
+  "$defs": {
+    "difficulty_bucket": {
+      "type": "string",
+      "enum": ["short", "medium", "long", "very_long"]
+    },
+    "gold_verdict": {
+      "type": "string",
+      "enum": [
+        "false_as_printed",
+        "ill_formed",
+        "needs_premise_or_convention",
+        "notation_or_wording"
+      ]
+    },
+    "failure_category": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "unknown_identifier",
+        "type_or_elab_mismatch",
+        "unsolved_or_tactic_fail",
+        "syntax_or_parse",
+        "hygiene_rejection",
+        "timeout",
+        "api_error",
+        "other"
+      ]
+    },
+    "proving_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "track",
+        "kind",
+        "proof_isolated",
+        "paper_id",
+        "paper_title",
+        "year",
+        "namespace",
+        "leg",
+        "statement_name",
+        "statement_module",
+        "statement_file",
+        "statement_line",
+        "statement_end_line",
+        "eval_imports",
+        "docstring",
+        "lean_statement",
+        "reference_theorem",
+        "reference_proof_file",
+        "reference_proof_line",
+        "reference_theorem_loc",
+        "reference_proof_file_loc",
+        "reference_proof_file_statements",
+        "amortized_proof_loc",
+        "difficulty_bucket",
+        "linked_findings"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "track": { "const": "proving" },
+        "kind": { "type": "string", "enum": ["prop_statement", "indexed_theorem"] },
+        "proof_isolated": { "type": "boolean" },
+        "paper_id": { "type": "string" },
+        "paper_title": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1905 },
+        "namespace": { "type": "string" },
+        "leg": { "type": "integer", "minimum": 0 },
+        "statement_name": { "type": "string" },
+        "statement_module": { "type": "string" },
+        "statement_file": { "type": "string" },
+        "statement_line": { "type": "integer", "minimum": 1 },
+        "statement_end_line": { "type": "integer", "minimum": 1 },
+        "eval_imports": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "docstring": { "type": "string" },
+        "lean_statement": { "type": "string" },
+        "reference_theorem": { "type": "string" },
+        "reference_proof_file": { "type": "string" },
+        "reference_proof_line": { "type": "integer", "minimum": 1 },
+        "reference_theorem_loc": { "type": "integer", "minimum": 1 },
+        "reference_proof_file_loc": { "type": "integer", "minimum": 1 },
+        "reference_proof_file_statements": { "type": "integer", "minimum": 1 },
+        "amortized_proof_loc": { "type": "integer", "minimum": 1 },
+        "difficulty_bucket": { "$ref": "#/$defs/difficulty_bucket" },
+        "linked_findings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "referee_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "track",
+        "paper_id",
+        "paper_title",
+        "year",
+        "namespace",
+        "code",
+        "location",
+        "category",
+        "kind",
+        "gold_verdict",
+        "finding",
+        "effect",
+        "stated_in_lean",
+        "has_refutation_witness",
+        "lean_declarations",
+        "statement_ids"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "track": { "const": "referee" },
+        "paper_id": { "type": "string" },
+        "paper_title": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1905 },
+        "namespace": { "type": "string" },
+        "code": { "type": "string" },
+        "location": { "type": "string" },
+        "category": { "type": "string", "enum": ["erratum", "deviation"] },
+        "kind": { "type": "string" },
+        "gold_verdict": { "$ref": "#/$defs/gold_verdict" },
+        "finding": { "type": "string" },
+        "effect": { "type": "string" },
+        "stated_in_lean": { "type": "boolean" },
+        "has_refutation_witness": { "type": "boolean" },
+        "lean_declarations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "file"],
+            "properties": {
+              "name": { "type": "string" },
+              "file": { "type": "string" }
+            }
+          }
+        },
+        "statement_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": ["name", "version", "repo_url", "license", "lean_toolchain", "allowed_axioms", "tracks"],
+      "properties": {
+        "name": { "const": "EinsteinBench" },
+        "version": { "type": "string" },
+        "repo_url": { "type": "string" },
+        "license": { "type": "string" },
+        "lean_toolchain": { "type": "string" },
+        "allowed_axioms": { "type": "array", "items": { "type": "string" } },
+        "tracks": {
+          "type": "object",
+          "required": ["proving", "referee"],
+          "properties": {
+            "proving": {
+              "type": "object",
+              "required": ["file", "count", "prop_statements_isolated", "indexed_theorems", "difficulty_buckets", "sha256"]
+            },
+            "referee": {
+              "type": "object",
+              "required": ["file", "count", "errata", "deviations", "with_refutation_witness", "stated_in_lean", "gold_verdicts", "kinds", "sha256"]
+            }
+          }
+        }
+      }
+    },
+    "baselines_report": {
+      "type": "object",
+      "required": ["benchmark", "version", "track1_proving", "track2_referee"],
+      "properties": {
+        "benchmark": { "const": "EinsteinBench" },
+        "version": { "type": "string" },
+        "track1_proving": { "type": "object" },
+        "track2_referee": { "type": "object" }
+      }
+    },
+    "llm_eval_report": {
+      "type": "object",
+      "required": ["benchmark_version", "date", "harness", "track2_referee", "track1_proving"],
+      "properties": {
+        "benchmark_version": { "type": "string" },
+        "date": { "type": "string" },
+        "harness": { "type": "string" },
+        "track2_referee": { "type": "object" },
+        "track1_proving": { "type": "object" },
+        "track1_v160_new": { "type": "object" },
+        "track1_v170_new": { "type": "object" },
+        "track1_v180_new": { "type": "object" },
+        "failure_diagnostics": { "type": "object" },
+        "evaluated_targets": { "type": "object" }
+      }
+    }
+  }
+}
