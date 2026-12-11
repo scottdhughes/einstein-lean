@@ -15,11 +15,14 @@ statements: 602 from the comparison with the prints, and 18 added later (legs `2
 `59c`, `59d`, `59e`) that go beyond the print, for example by replacing a closed form that an earlier leg took as an
 input with the integral it stands for.
 
-**Eighteen further works, 1905–1975: selected results, not compared with the prints.** These directories hold 76
+**Eighteen further works, 1905–1975: selected results.** These directories hold 76
 statements of selected results from two more of Einstein's 1905 papers and from later papers by Einstein and by other
 authors. The statements are written in modern notation and in the conventions of this library. They are not the
-displayed equations of those papers, their docstrings do not quote the prints, and several state results that are
-later than the paper their directory is named after. Each directory name and each `Einstein<year>` namespace is a
+displayed equations of those papers, and several state results that are later than the paper their directory is
+named after. For six of these works (34 statements) each statement was compared clause by clause with the printed
+paper, and the docstrings say, with page and display, what of it is printed and what is not;
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The statements of the other twelve were not
+compared with the prints, and their docstrings do not quote them. Each directory name and each `Einstein<year>` namespace is a
 label for where a statement is filed, not a claim about who wrote the result. The second table below says for each of
 these works what is stated and what is not.
 
@@ -69,7 +72,7 @@ written into the definition or the statement and is not derived.
 | Einstein, Podolsky and Rosen, *Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?*, Phys. Rev. 47 (1935), 777–780; Bohm 1951; Bell 1964; Clauser, Horne, Shimony and Holt 1969; Tsirelson 1980 | `EPR1935` | 5 | The singlet correlations in Bohm's spin form, as real 4×4 matrices; the CHSH bound 2 over any probability space, and Bell's three-angle inequality when the two response functions are perfectly anticorrelated (`B = −A`); the violation by the singlet, and the bound 2√2 for real unit vectors and spin directions in one plane; Mathlib's Tsirelson inequality for ordered ★-algebras. The argument of the 1935 paper is not formalized. |
 | Einstein and Rosen, *The Particle Problem in the General Theory of Relativity*, Phys. Rev. 48 (1935), 73–77; Fuller and Wheeler 1962 | `EinsteinRosen1935` | 4 | The bridge metric, its vacuum equations for `u ≠ 0` computed from the metric, its pullback from the Kruskal form, the degeneracy at `u = 0`, and injectivity of the fixed-time slice maps. A light-cone lemma in the `(X, T)` plane: a curve with `|X′| ≤ T′` that starts in `X > |T|` does not reach `X < −|T|`. That no causal curve of the metric crosses the bridge is not stated. |
 | Tolman 1939; Oppenheimer and Volkoff, *On Massive Neutron Cores*, Phys. Rev. 55 (1939), 374–381; Buchdahl 1959 | `TOV1939` | 4 | The Tolman–Oppenheimer–Volkoff equations derived from the field equations of a static spherically symmetric perfect fluid; Schwarzschild's interior solution satisfies them; `2M/R < 8/9` for functions `m`, `ζ` under the statement's hypotheses, among them Buchdahl's identity, `m/r³` non-increasing, `ζ` continuous on `[0, R]`, the matching at the surface and `ζ(0) > 0`. The two parts are not joined into a statement about every fluid star. |
-| Oppenheimer and Snyder, *On Continued Gravitational Contraction*, Phys. Rev. 56 (1939), 455–459 | `OppenheimerSnyder1939` | 3 | A closed dust interior in cycloid form (the paper itself treats the marginally bound case `f² = 1`, p. 457) satisfies the Friedmann identities; scalar identities at the boundary (mass, speed, one component of the extrinsic curvature, normalization); the surface reaches `r = 2M` in finite proper time, and `dt/dτ` diverges there. No glued spacetime is built, and no event horizon or trapped surface is stated. |
+| Oppenheimer and Snyder, *On Continued Gravitational Contraction*, Phys. Rev. 56 (1939), 455–459 | `OppenheimerSnyder1939` | 3 | A closed dust interior in cycloid form (the paper itself treats the marginally bound case `f² = 1`, p. 457) satisfies the Friedmann identities; scalar identities at the boundary (mass, speed, one component of the extrinsic curvature, normalization); the surface reaches `r = 2M` in finite proper time, and `dt/dτ` diverges there. None of the three is printed in the paper, which matches the two sides by continuity (p. 458) and states the approach to `r = 2M` only as a limit (pp. 456, 459). No glued spacetime is built, and no event horizon or trapped surface is stated. |
 | Arnowitt, Deser and Misner, *Dynamical Structure and Definition of Energy in General Relativity*, Phys. Rev. 116 (1959), 1322–1330, and *The Dynamics of General Relativity* (1962) | `ADM1959` | 3 | The lapse and shift form of a metric with constant coefficients, its determinant and inverse; algebra of the extrinsic curvature and momentum, and `−2 G_nn` for a diagonal homogeneous metric; identities for Painlevé–Gullstrand and Robertson–Walker slices with supplied extrinsic curvature. No action, Hamiltonian, Poisson bracket, evolution equation or energy is stated. |
 | Weyl 1918; Penrose, *Asymptotic Properties of Fields and Space-Times*, Phys. Rev. Lett. 10 (1963), 66–68, and 1965 | `WeylPenrose1963` | 3 | The Weyl tensor: antisymmetry in its last two indices, vanishing traces, equality with the Riemann tensor in vacuum; it vanishes for the Robertson–Walker metric and has `C₀₃₀₃ = α/r³` for Schwarzschild. For Minkowski space the conformal pullback identity on the open diamond, `Ω = 0` with `∂_T Ω ≠ 0` on `T = π − χ` for `0 < χ < π`, and limits along outgoing rays. Not stated: that the map is a bijection, that the boundary is null, or anything about past null infinity. |
 | Kerr, *Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics*, Phys. Rev. Lett. 11 (1963), 237–238; Boyer and Lindquist 1967 | `Kerr1963` | 4 | The Kerr metric in Boyer–Lindquist coordinates: determinant, inverse, the limits `a = 0` and `M = 0`, and the vacuum equations computed from the metric on the chart; the roots of `Δ` and bounds on the ergosurface; at `r₊` the vector `∂_t + Ω_H ∂_φ` is null; a timelike vector of negative Killing energy in the ergoregion. The Penrose process is not stated: the vector is not shown to be tangent to a geodesic, and the energy balance is arithmetic. |
@@ -90,7 +93,29 @@ Lemaître 1927; Einstein, Podolsky and Rosen 1935, Bell 1964, and Clauser, Horne
 Rosen 1935; Oppenheimer and Snyder 1939; Weyl 1918; Penrose 1963 and 1965. Robertson 1935–1936 (parts I and II) and
 Tolman 1939 were read in part. The citations of the other sources named in these directories were not checked. That
 includes every source of `Kerr1963`, `KerrNewman1965`, `Hawking1974` and `Hawking1975`. This was a check of
-citations only: the statements of these directories are still not compared with the prints.
+citations only. For `v2.0.2` the statements themselves were compared with the prints for six directories:
+`Lichtquanten1905`, `Brownsche1905`, `Schwarzschild1916`, `Friedmann1922`, `Lemaitre1927` and
+`OppenheimerSnyder1939` (the table below and [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)). The statements of
+the other twelve directories are still not compared with the prints.
+
+Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
+printed only where the page states it in words or in a display; a clause that follows from the printed text by a
+computation counts as not in the print. The comparison also found citations and descriptions that the check of
+`v2.0.1` had passed; they are corrected in `v2.0.2` ([`CHANGELOG.md`](CHANGELOG.md)).
+
+| Directory | Statements | Clauses | Same | Special case | Generalization | Weaker | Stronger | Differs | Added hypothesis | Not in print | Print wrong |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Lichtquanten1905` | 4 | 12 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 |
+| `Brownsche1905` | 3 | 7 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
+| `Schwarzschild1916` | 11 | 62 | 7 | 0 | 4 | 3 | 0 | 0 | 1 | 47 | 0 |
+| `Friedmann1922` | 8 | 25 | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 14 | 1 |
+| `Lemaitre1927` | 5 | 14 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 |
+| `OppenheimerSnyder1939` | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 |
+| **Total** | **34** | **153** | **31** | **1** | **5** | **6** | **1** | **2** | **3** | **103** | **1** |
+
+"Print wrong" is the step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923. Most clauses not
+in the print are later material, such as the Eddington–Finkelstein and Kruskal–Szekeres statements filed under
+`Schwarzschild1916`, or the closed interior that `OppenheimerSnyder1939` uses where the paper has `f² = 1`.
 
 ## Layout
 
@@ -127,8 +152,8 @@ has Lean check each of the 696 theorems against its statement (`example : X := x
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
 These checks show that each statement is proved. They do not show that a statement says what its docstring or this
-README says; for the fifteen papers that was the comparison with the prints, and for the eighteen further works it is
-the table above.
+README says; for the fifteen papers that was the comparison with the prints, for six of the eighteen further works it
+is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md), and for the other twelve the table above.
 
 ## Errata and deviations
 
@@ -159,13 +184,16 @@ Slips in German words and equation numbering are not counted.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
-| The other further works | not compared | not compared |
+| Six further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
+| The other twelve further works | not compared | not compared |
 | **Total** | **102** | **45** |
 
 The ten papers of release `v1.0` account for 89 errata and 39 deviations (release `v1.0` listed 40 deviations; one
 entry is withdrawn, see the record's last section), and the five papers marked † for 12 and 6. The one entry outside
-the fifteen papers is the claim of Einstein's 1922 remark on Friedmann's paper. The eighteen further works were not
-compared with their prints, so "not compared" is not a finding that those prints are free of misprints.
+the fifteen papers is the claim of Einstein's 1922 remark on Friedmann's paper. For six of the eighteen further works
+the statements were compared with the prints; that comparison records where each statement departs from the print and
+lists no misprints ("not listed"). The other twelve were not compared. Neither "not listed" nor "not compared" is a
+finding that those prints are free of misprints.
 
 Three of the entries:
 
@@ -185,7 +213,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.0.1`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.0.2`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 705 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

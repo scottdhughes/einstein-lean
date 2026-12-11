@@ -15,13 +15,15 @@ Strictly proof-isolated statement file (imports only `Defs63`). Each statement i
 * `EqLemaitreRedshift`: exact radial null-geodesic cosmological redshift law (eqs. (20)–(22), pp. 54–55):
   for constant comoving distance `comovingDist R s (τ s) = χ`, the arrival-time rate satisfies
   `deriv τ t_e = R (τ t_e) / R t_e` (`1 + z = λ₀ / λ_e = R(t₀) / R(t_e)`).
-* `EqEinsteinStaticUnstable`: exact Eddington–Lemaître potential factorization (eq. (11), p. 53, unfactored there),
+* `EqEinsteinStaticUnstable`: exact Eddington–Lemaître potential factorization (the radicand of (11), p. 53, at
+  `β = 0`, `α = 2 R₀`, `λ = 1 / R₀²`, factored as in the integrand of the print's (16), p. 54), and, unprinted,
   the acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` at one instant (positive above, negative
-  below Einstein's static radius `R_E`), and the functions `A e^{t/R_E} + B e^{-t/R_E}` solving
+  below Einstein's static radius `R_E`) and the functions `A e^{t/R_E} + B e^{-t/R_E}` solving
   `δ'' = (1 / R_E²) δ` (no linearization is stated; these perturbation modes are not in Lemaître's 1927 paper,
-  and Eddington 1930 pointed out the instability).
-* `EqHubbleLemaitreLaw`: Lemaître's (1927, eq. (23), p. 55) first-order velocity-distance law:
-  as `t_e → t₀⁻`, the ratio of exact redshift `z = R(t₀)/R(t_e) − 1` to proper distance
+  and Eddington 1930 pointed out the instability). `R_E` is the print's `R₀` ((15), p. 54); the print's own `R_E`,
+  (17), p. 54, is a different radius.
+* `EqHubbleLemaitreLaw`: Lemaître's (1927, eq. (23), p. 55) first-order velocity-distance law, stated as an exact
+  limit: as `t_e → t₀⁻`, the ratio of exact redshift `z = R(t₀)/R(t_e) − 1` to proper distance
   `d = R(t₀) ∫_{t_e}^{t₀} dt / R(t)` converges to `H(t₀) = R'(t₀) / R(t₀)`.
 -/
 
@@ -56,14 +58,16 @@ def EqLemaitreRedshift : Prop :=
     (∀ᶠ s in 𝓝 t_e, comovingDist R s (τ s) = χ) →
     deriv τ t_e = R (τ t_e) / R t_e
 
-/-- Lemaître (1927) eq. (11), p. 53 (unfactored in the print):
-(1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²`,
-    with a double zero at `r = R_E` and positivity for `r > R_E`;
-(2) exact acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` for critical-mass dust
+/-- Lemaître (1927) eq. (11), p. 53, at `β = 0`, `α = 2 R_E`, `λ = 1 / R_E²` (`R_E` is the print's `R₀`, (15), p. 54):
+(1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²` (the print's
+    (16), p. 54, has the factored integrand), with a zero at `r = R_E` (double by the factorization; the statement
+    gives the zero) and positivity for `r > R_E` (unprinted);
+(2) unprinted: exact acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` for critical-mass dust
     (`κ ρ R³ = 2 R_E`, `p = 0`, `λ = 1 / R_E²`), with `R'' > 0` for `R > R_E` and `R'' < 0` for `0 < R < R_E` at that
     instant;
-(3) the functions `δ(t) = A exp(t/R_E) + B exp(−t/R_E)` solve `δ'' = (1/R_E²) δ` (no linearization is stated; these
-    perturbation modes are not in Lemaître's 1927 paper, and Eddington 1930 pointed out the instability). -/
+(3) unprinted: the functions `δ(t) = A exp(t/R_E) + B exp(−t/R_E)` solve `δ'' = (1/R_E²) δ` (no linearization is
+    stated; these perturbation modes are not in Lemaître's 1927 paper, and Eddington 1930 pointed out the
+    instability). -/
 def EqEinsteinStaticUnstable : Prop :=
   (∀ R_E r : ℝ, 0 < R_E → 0 < r →
     (1 / R_E ^ 2) / 3 * r ^ 2 - 1 + 2 * R_E / (3 * r) = eddLemaitrePotential R_E r ∧
@@ -82,9 +86,10 @@ def EqEinsteinStaticUnstable : Prop :=
     deriv (deriv δ) t = (1 / R_E ^ 2) * δ t)
 
 /-- Lemaître (1927) eq. (23), p. 55 (Hubble–Lemaître velocity-distance law):
-for a `C¹` scale factor `R` with `R(t₀) > 0`, as emission time `t_e → t₀⁻`, the ratio of exact
-redshift `z(t_e) = R(t₀)/R(t_e) − 1` to proper distance `d(t_e) = R(t₀) ∫_{t_e}^{t₀} dt / R(t)`
-converges to `H(t₀) = R'(t₀) / R(t₀)`. -/
+for a scale factor `R` that is continuous and positive everywhere and differentiable at `t₀`, as emission time
+`t_e → t₀⁻`, the ratio of exact redshift `z(t_e) = R(t₀)/R(t_e) − 1` to proper distance
+`d(t_e) = R(t₀) ∫_{t_e}^{t₀} dt / R(t)` converges to `H(t₀) = R'(t₀) / R(t₀)`. The print states the law to first
+order, for a source "suffisamment proche" (p. 55); this statement makes it an exact limit. -/
 def EqHubbleLemaitreLaw : Prop :=
   ∀ (R : ℝ → ℝ) (t₀ : ℝ),
     Continuous R → (∀ t, 0 < R t) → DifferentiableAt ℝ R t₀ →

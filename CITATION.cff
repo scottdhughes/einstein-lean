@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: fifteen papers of Einstein (1905–1918) and selected later results in Lean 4"
-version: 2.0.1
+version: 2.0.2
 date-released: "2026-12-11"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"

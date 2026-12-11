@@ -7,22 +7,30 @@ A. Einstein, Annalen der Physik **17** (1905), 549–560.
 
 Strictly proof-isolated statement file (imports only `Defs65`). Each statement is a `Prop`, proved in `Proofs65`:
 
-* `EqStokesEinstein1905`: § 3 dynamic equilibrium between van 't Hoff osmotic drift (with Stokes drag) and
-  Fick diffusion determines `D = (R T / N) / (6 π k P)` where `∂ν/∂x ≠ 0`.
-* `EqDiffusionKernel1905`: § 4 Einstein's Gaussian density `brownianDensity n D x t` is an exact classical
-  solution of the 1D diffusion PDE `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`, `x ∈ ℝ`.
-* `EqMeanSqDisplacement1905`: §§ 4–5 exact Lebesgue integrals proving total particle conservation
-  `∫ x, f(x, t) = n`, exact second moment `∫ x, x² f(x, t) = 2 D t n`, normalized mean-squared displacement
-  `⟨x²⟩ = 2 D t` for `n ≠ 0`, and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))`.
+* `EqStokesEinstein1905`: § 3 (pp. 554–555) dynamic equilibrium between the osmotic force balance (1) and the
+  diffusion balance (2) determines `D = (R T / N) / (6 π k P)`, at one point `x` where `∂ν/∂x ≠ 0` (a hypothesis
+  the print does not state: it divides tacitly). The converse direction is unprinted.
+* `EqDiffusionKernel1905`: § 4 (p. 558) Einstein's Gaussian density `brownianDensity n D x t` is a classical
+  solution of the 1D diffusion PDE `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`, `x ∈ ℝ`. The print calls it the
+  solution of (1) with its conditions at `t = 0`; neither that initial condition nor uniqueness is stated here.
+* `EqMeanSqDisplacement1905`: §§ 4–5 (pp. 558–559) Lebesgue integrals: `∫ x, f(x, t) = n` (p. 558, imposed by the
+  print as a condition on `f`), the second moment `∫ x, x² f(x, t) = 2 D t n` (unprinted: an intermediate step the
+  print does not display), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0` (p. 559), and Einstein's RMS
+  displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
+
+The names van 't Hoff, Stokes, Fick and Stokes–Einstein are later: the print names none of them (for the drag of a
+sphere its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
 -/
 
 namespace Einstein1905.Brownsche
 
 open MeasureTheory
 
-/-- § 3 (pp. 554–555): dynamic equilibrium between osmotic force balance `K ν = ∂p/∂x`, Stokes drift
-`v = K / (6 π k P)`, and Fick diffusive flux `D ∂ν/∂x` holds (`ν v = D ∂ν/∂x`, for `∂ν/∂x ≠ 0`) if and
-only if `D = stokesEinsteinD R T N k P = (R T / N) / (6 π k P)`. -/
+/-- § 3 (pp. 554–555): given the osmotic force balance `K ν = ∂p/∂x` (the "oder" form of (1), p. 554) at a
+point `x` with `∂ν/∂x ≠ 0`, the diffusion balance (2), `ν v = D ∂ν/∂x` with the drift `v = K / (6 π k P)` (p. 555),
+holds at `x` if and only if `D = stokesEinsteinD R T N k P = (R T / N) / (6 π k P)`. The print has (1) and (2) on
+the whole column and goes from them to `D` (p. 555); the hypothesis `∂ν/∂x ≠ 0` and the converse direction are not
+in the print. -/
 def EqStokesEinstein1905 : Prop :=
   ∀ (R T N k P D K x : ℝ) (ν : ℝ → ℝ),
     0 < R → 0 < T → 0 < N → 0 < k → 0 < P →
@@ -31,15 +39,18 @@ def EqStokesEinstein1905 : Prop :=
     (ν x * stokesVelocity K k P = D * deriv ν x ↔ D = stokesEinsteinD R T N k P)
 
 /-- § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))`
-is an exact classical solution of the 1D diffusion equation `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`. -/
+is a classical solution of the 1D diffusion equation `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`. The print
+says more (p. 558): `f` is the solution of (1) under its conditions at `t = 0` (`f(x, 0) = 0` for `x ≷ 0`,
+`∫ f dx = n`); neither the initial condition nor uniqueness is stated here. -/
 def EqDiffusionKernel1905 : Prop :=
   ∀ (n D x t : ℝ), 0 < D → 0 < t →
     deriv (fun τ => brownianDensity n D x τ) t =
       D * deriv (fun y => deriv (fun z => brownianDensity n D z t) y) x
 
-/-- §§ 4–5 (pp. 558–559): exact Gaussian normalization `∫ f(x, t) dx = n`, second moment
-`∫ x² f(x, t) dx = 2 D t n`, mean-squared displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`), and Einstein's RMS
-displacement formula `λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))`. -/
+/-- §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a
+condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` (unprinted: an intermediate step), mean-squared
+displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`; p. 559, `λ_x = √(2 D t)`), and Einstein's RMS displacement formula
+`λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559, § 5). -/
 def EqMeanSqDisplacement1905 : Prop :=
   (∀ (n D t : ℝ), 0 < D → 0 < t →
     (∫ x : ℝ, brownianDensity n D x t) = n ∧

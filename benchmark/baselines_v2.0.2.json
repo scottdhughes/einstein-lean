@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -97,15 +97,15 @@
         "answered": 147,
         "valid_answered": 147,
         "invalid_or_abstained": 0,
-        "verdict_accuracy": 0.4966,
-        "category_accuracy": 0.7959,
-        "exact_both_accuracy": 0.449,
-        "macro_f1": 0.4826,
+        "verdict_accuracy": 0.4898,
+        "category_accuracy": 0.7891,
+        "exact_both_accuracy": 0.4422,
+        "macro_f1": 0.4751,
         "per_verdict": {
           "false_as_printed": {
-            "precision": 0.6429,
-            "recall": 0.3333,
-            "f1": 0.439
+            "precision": 0.6296,
+            "recall": 0.3148,
+            "f1": 0.4198
           },
           "ill_formed": {
             "precision": 0.6667,
@@ -113,9 +113,9 @@
             "f1": 0.4444
           },
           "needs_premise_or_convention": {
-            "precision": 0.6667,
+            "precision": 0.6316,
             "recall": 0.4138,
-            "f1": 0.5106
+            "f1": 0.5
           },
           "notation_or_wording": {
             "precision": 0.4022,
@@ -174,7 +174,7 @@
           },
           "friedmann-1922": {
             "total": 1,
-            "verdict_correct": 1
+            "verdict_correct": 0
           }
         }
       },
@@ -185,7 +185,7 @@
         "valid_answered": 147,
         "invalid_or_abstained": 0,
         "verdict_accuracy": 0.4286,
-        "category_accuracy": 0.8367,
+        "category_accuracy": 0.8435,
         "exact_both_accuracy": 0.4014,
         "macro_f1": 0.4376,
         "per_verdict": {
@@ -579,23 +579,23 @@
         "controls_flagged": 26,
         "control_fpr": 0.5909,
         "control_specificity": 0.4091,
-        "defect_precision": 0.5873,
-        "defect_recall": 0.8409,
-        "defect_f1": 0.6916,
+        "defect_precision": 0.5806,
+        "defect_recall": 0.8182,
+        "defect_f1": 0.6792,
         "verdict_accuracy": 0.3295,
         "category_accuracy": 0.5227,
-        "exact_both_accuracy": 0.3068,
-        "macro_f1": 0.2583,
+        "exact_both_accuracy": 0.3182,
+        "macro_f1": 0.2567,
         "per_verdict": {
           "correct_as_printed": {
-            "precision": 0.72,
+            "precision": 0.6923,
             "recall": 0.4091,
-            "f1": 0.5217
+            "f1": 0.5143
           },
           "false_as_printed": {
-            "precision": 0.0385,
+            "precision": 0.0417,
             "recall": 0.0909,
-            "f1": 0.0541
+            "f1": 0.0571
           },
           "ill_formed": {
             "precision": 0.381,
@@ -603,9 +603,9 @@
             "f1": 0.5
           },
           "needs_premise_or_convention": {
-            "precision": 0.0909,
+            "precision": 0.0833,
             "recall": 0.0909,
-            "f1": 0.0909
+            "f1": 0.087
           },
           "notation_or_wording": {
             "precision": 0.2,

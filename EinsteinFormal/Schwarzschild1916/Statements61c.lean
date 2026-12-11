@@ -22,9 +22,11 @@ namespace Einstein1916.Schwarzschild
 open Filter Topology
 open EinsteinFormal.Core
 
-/-- Unprinted: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b)
-using `Core.Interop.pullbackMetric_einsteinTensor`, plus transport to the time-first `(+,-,-,-)` and MTW
-`(-,+,+,+)` sign conventions. -/
+/-- Unprinted route: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α`
+(leg 61b) using `Core.Interop.pullbackMetric_einsteinTensor`, plus transport to the time-first `(+,-,-,-)` and MTW
+`(-,+,+,+)` sign conventions. The Ricci clause of (1) states, on `0 < α < r`, the result the print states for (14)
+(p. 194; see `EqSchwarzschildVacuum`); the germ equality, the scalar and Einstein-tensor clauses, and the two
+convention clauses are unprinted. -/
 def EqGeometricVacuumTransport : Prop :=
   (∀ α : ℝ, ∀ x : Point 4, schwExtDomain α x →
     pullbackMetric (efCoordMapExt α) (gEF α) =ᶠ[𝓝 x] gSchw α ∧

@@ -3,8 +3,10 @@
 This record lists where the Lean statements depart from the papers as first printed, and why. It covers the fifteen
 papers of Einstein (1905–1918) whose displayed equations are stated in Lean and were compared with the first print,
 and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen further directories of the repository hold
-selected results in modern notation. Apart from that claim, they were not compared with their prints and have no entries here; the
-[README](../README.md) says for each of them what is stated and what is not.
+selected results in modern notation. Apart from that claim they have no entries here. For six of them the statements
+were compared clause by clause with the printed papers in release v2.0.2; that comparison is in
+[`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no misprints. The other twelve were not compared with
+their prints. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
@@ -65,14 +67,16 @@ unprinted go beyond the print.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
-| The other further works | not compared | not compared |
+| Six further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
+| The other twelve further works | not compared | not compared |
 | **Total** | **102** | **45** |
 
 The papers marked † were added in release v1.1. The ten papers of release v1.0 account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the section on the changes since v1.0), and
 the five papers marked † for 12 and 6. The one entry outside the fifteen papers is in the section on Friedmann's paper.
-"Not compared" means that the work was not compared with its print; it is not a finding that the print is free of
-misprints.
+"Not compared" means that the work was not compared with its print. "Not listed" means that the statements were
+compared with the print and the result is in `PRINT-COMPARISON.md`, which records where each statement departs from
+the print but does not list misprints. Neither is a finding that the print is free of misprints.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -425,7 +429,7 @@ A. Friedmann, *Zeitschrift für Physik* **10** (1922), 377–386; A. Einstein, *
 
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
-| S1 | Z. Phys. 11 (1922), p. 326 | false as stated | Einstein argues that the vanishing divergence `Div T = 0` applied to Friedmann's comoving dust tensor forces `∂ρ/∂x₄ = 0` and hence a static universe `R'(t) = 0`, declaring Friedmann's non-stationary solutions suspect (*„Die in der zitierten Arbeit enthaltenen Resultate bezüglich einer nichtstationären Welt schienen mir verdächtig“*); retracted by Einstein in Z. Phys. 16 (1923), p. 228 | [`EqEinstein1922Error`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannConservation`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannFieldEquations`](../EinsteinFormal/Friedmann1922/Statements60.lean) | `EqFriedmannConservation` proves `∇_μ T^μ_3 = ρ' + 3(R'/R)ρ = (ρR³)'/R³` (comoving mass conservation, not `ρ' = 0`); `EqEinstein1922Error` proves that a non-static positive-density closed universe `(R, ρ)` exists for every `κ > 0` and `λ ∈ ℝ` with `R'(0) ≠ 0` and `ρ'(0) ≠ 0` solving all 16 field equations and `∇_μ T^μ_ν = 0`, so Einstein's 1922 claim is shown false |
+| S1 | Z. Phys. 11 (1922), p. 326 | false as stated | Einstein argues that the vanishing divergence `Div T = 0` applied to Friedmann's comoving dust tensor gives `∂ρ/∂x₄ = 0`, which together with Friedmann's (8) requires a static universe `R'(t) = 0` (*„welche zusammen mit (8) die zeitliche Konstanz des Weltradius R erfordert“*), declaring Friedmann's non-stationary solutions suspect (*„Die in der zitierten Arbeit enthaltenen Resultate bezüglich einer nichtstationären Welt schienen mir verdächtig“*); retracted by Einstein in Z. Phys. 16 (1923), p. 228 | [`EqEinstein1922Error`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannConservation`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannFieldEquations`](../EinsteinFormal/Friedmann1922/Statements60.lean) | `EqFriedmannConservation` proves `∇_μ T^μ_3 = ρ' + 3(R'/R)ρ = (ρR³)'/R³` (comoving mass conservation, not `ρ' = 0`); `EqEinstein1922Error` proves that a non-static positive-density closed universe `(R, ρ)` exists for every `κ > 0` and `λ ∈ ℝ` with `R'(0) ≠ 0` and `ρ'(0) ≠ 0` solving all 16 field equations and `∇_μ T^μ_ν = 0`, so Einstein's 1922 claim is shown false |
 
 ## How the Lean proofs differ from the papers
 
@@ -447,7 +451,8 @@ statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 620, 602 come from the comparison
 with the prints and 18 were added later and go beyond the print. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record.
+Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record; for 34 of
+them, in six directories, the comparison with the prints is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md).
 
 ## Changes since release v1.0
 
@@ -514,3 +519,12 @@ Release v2.0.1 changes no Lean statement or proof. In this record:
   The quotation and the 1923 note were re-read on the prints (Z. Phys. 11, p. 326, and 16, p. 228).
 - The opening said that 8 entries are marked "not stated in Lean"; the tables have 7 (since v2.0.0, the entry S5 on
   p. 149 of the 1917 paper links the statements of leg `59d`).
+
+Release v2.0.2 changes no Lean statement or proof. In this record:
+
+- The opening, the table of counts and the section "Scope" point to [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) for
+  the six further directories whose statements were compared with their prints; for those works the table shows "not
+  listed".
+- S1 in the section on Friedmann's paper, Finding column: the printed step reads "welche zusammen mit (8) die zeitliche
+  Konstanz des Weltradius R erfordert" (Z. Phys. 11, p. 326). The finding said that `∂ρ/∂x₄ = 0` forces `R'(t) = 0`;
+  it now says that `∂ρ/∂x₄ = 0` does so together with Friedmann's (8), as the remark says, and quotes the sentence.

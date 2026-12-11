@@ -1,0 +1,522 @@
+# Statements compared with the printed papers
+
+Each clause of the 34 statements in the six directories below was compared with the printed pages of the paper it cites. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when the page states it in words or in a display. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal.
+
+Verdicts:
+
+- **SAME**: the clause states what the page states, up to notation.
+- **SPECIAL CASE**: the clause is a special case of the printed statement.
+- **GENERALIZATION**: the clause states the printed result on a larger domain or with fewer hypotheses.
+- **WEAKER**: the clause states less than the page: the printed statement implies it, not conversely.
+- **STRONGER**: the clause states more than the page.
+- **DIFFERS**: the page makes a claim about the same quantity, and neither claim implies the other.
+- **HYPOTHESIS NOT IN PRINT**: the clause matches the page but adds a hypothesis the page does not state at that point.
+- **NOT IN PRINT**: the page does not state the clause; the note gives the nearest printed passage.
+- **PRINT WRONG**: the page states something false, and the clause states the correct form.
+
+## References
+
+- A. Einstein, *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt*, Annalen der Physik 17 (1905), 132–148.
+- A. Einstein, *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560.
+- K. Schwarzschild, *Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie*, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften 1916, 189–196 (the exterior paper).
+- K. Schwarzschild, *Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit nach der Einsteinschen Theorie*, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften 1916, 424–434 (the interior paper).
+- A. Friedmann, *Über die Krümmung des Raumes*, Zeitschrift für Physik 10 (1922), 377–386.
+- A. Einstein, *Bemerkung zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 11 (1922), 326.
+- A. Einstein, *Notiz zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 16 (1923), 228.
+- G. Lemaître, *Un Univers homogène de masse constante et de rayon croissant rendant compte de la vitesse radiale des nébuleuses extra-galactiques*, Annales de la Société Scientifique de Bruxelles 47A (1927), 49–59.
+- J. R. Oppenheimer and H. Snyder, *On Continued Gravitational Contraction*, Physical Review 56 (1939), 455–459.
+
+## Lichtquanten1905
+
+The print writes L for the speed of light (the statements' c) and lg for the natural logarithm.
+
+### `EqRayleighJeansDiverge` (`Statements64.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| ∫₀^M ρ_RJ(ν) dν = (8πRT/(3Nc³))·M³ for every M, with ρ_RJ = (R/N)(8πν²/c³)T | p. 136 | unnumbered | NOT IN PRINT | nearest: p. 136, ∫₀^∞ ϱ_ν dν = (R/N)(8π/L³)T ∫₀^∞ ν² dν = ∞ (L is the speed of light); the integral up to a finite M is not printed. |
+| ∫₀^M ρ_RJ dν → +∞ as M → +∞ | p. 136 | unnumbered | SAME | The printed «= ∞» taken as the limit of the integrals up to M. Print L = statement c. |
+
+### `EqWienEntropyVolume` (`Statements64.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| ∂φ/∂ϱ = 1/T at Wien's ϱ = αν³·exp(−βν/T), for φ(ϱ) = −(ϱ/βν)(ln(ϱ/αν³) − 1) | pp. 138–139 | unnumbered (§ 3, § 4) | WEAKER | p. 138 states ∂φ/∂ϱ = 1/T; p. 139 integrates it along Wien's law and fixes φ «mit Rücksicht darauf, daß φ für ϱ = 0 verschwindet». The statement gives only the derivative of the printed φ, which fixes φ up to a function of ν. lg = ln. |
+| S(E, v) − S(E, v₀) = (E/βν)·ln(v/v₀), with S(E, v) = v·φ(E/v, ν) | p. 139; p. 142 | unnumbered | SAME | S − S₀ = (E/βν) lg(v/v₀), repeated on p. 142 (§ 6). lg = ln. |
+| (⟹) for v ≠ v₀: if S(E, v) − S(E, v₀) = (R/N)·n·ln(v/v₀), then n = E/((R/N)βν) | pp. 142–143 | unnumbered (§ 6) | HYPOTHESIS NOT IN PRINT | The print reads the quantum size off the exponent of W: the radiation behaves «so, wie wenn sie aus voneinander unabhängigen Energiequanten von der Größe Rβν/N bestünde» (p. 143). It compares the two laws for all v; the hypothesis v ≠ v₀, needed for a comparison at one v, is not stated. |
+| (⟸) if n = E/((R/N)βν), then S(E, v) − S(E, v₀) = (R/N)·n·ln(v/v₀) | p. 142 | unnumbered (§ 6) | SAME | S − S₀ = (R/N) lg[(v/v₀)^((N/R)(E/βν))], set against § 5's S − S₀ = R(n/N) lg(v/v₀). |
+
+### `EqStokesRule1905` (`Statements64.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| if (R/N)βν₁ = (R/N)βν₂ + Q with Q ≥ 0, then ν₂ ≤ ν₁ | p. 144 | unnumbered (§ 7) | SAME | (R/N)βν₂ ≤ (R/N)βν₁ «oder» ν₂ ≤ ν₁, «Dies ist die bekannte Stokessche Regel». Q is not a printed symbol; the print lets other energy arise as well. |
+| c/ν₁ ≤ c/ν₂ (the rule in wavelengths) | p. 144 | unnumbered (§ 7) | NOT IN PRINT | nearest: p. 144, the rule in frequencies, ν₂ ≤ ν₁; no wavelength appears in § 7. |
+
+### `EqPhotoelectric1905` (`Statements64.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| Π·ε = (R/N)βν − P, with Π := ((R/N)βν − P)/ε | p. 146 | unnumbered (§ 8) | SAME | Πε = (R/N)βν − P, with «ε die elektrische Masse des Elektrons». In the statement the clause holds by the definition of Π. |
+| (⟹) 0 < Π implies P/((R/N)β) < ν | p. 146 | unnumbered (§ 8) | NOT IN PRINT | nearest: p. 146, the body «zum positiven Potential Π geladen»; no threshold frequency is printed on pp. 145–147. |
+| (⟸) P/((R/N)β) < ν implies 0 < Π | p. 146 | unnumbered (§ 8) | NOT IN PRINT | nearest: p. 146, the body «zum positiven Potential Π geladen»; no threshold frequency is printed on pp. 145–147. |
+| dΠ/dν = (R/N)β/ε at every ν | p. 146 | unnumbered (§ 8) | STRONGER | The print: Π as a function of the frequency is «eine Gerade …, deren Neigung von der Natur der untersuchten Substanz unabhängig ist». It gives no value of the slope; the statement names it. |
+
+**Printed results no statement covers:**
+
+- p. 134: Ē = (R/N)T, the mean energy of a resonator per linear oscillation, from the kinetic theory of gases.
+- p. 135: Planck's Ē_ν = (L³/(8πν²))ϱ_ν, and footnote 2's description of the most disordered radiation process as a Fourier series with independent amplitude and phase probabilities.
+- p. 136: the equilibrium chain (R/N)T = Ē = Ē_ν = (L³/(8πν²))ϱ_ν (the statements take ϱ_ν as a definition), and the claim that it disagrees with experience and allows no definite distribution of energy between ether and matter.
+- p. 136 (§ 2): Planck's formula ϱ_ν = αν³/(exp(βν/T) − 1) with its two constants, and its limit ϱ_ν = (α/β)ν²T for large T/ν.
+- p. 137: the comparison of coefficients (R/N)(8π/L³) = α/β, the value of N it gives and the mass of the hydrogen atom; the conclusion that the theory fails for small wavelengths and densities.
+- pp. 137–138 (§ 3): S = v∫₀^∞ φ(ϱ, ν) dν and the variational derivation of ∂φ/∂ϱ = 1/T through dS = (∂φ/∂ϱ)dE and dS = dE/T.
+- p. 139: 1/T = −(1/βν) lg(ϱ/αν³) as an equation of its own, the integration that gives φ, and the claim that dilute monochromatic radiation changes its entropy with volume like an ideal gas or a dilute solution.
+- pp. 140–141 (§ 5): Boltzmann's principle derived, φ(W₁W₂) = φ₁(W₁) + φ₂(W₂), φ(W) = C lg W + konst., C = R/N, S − S₀ = (R/N) lg W.
+- p. 142: W = (v/v₀)ⁿ and the derivation of S − S₀ = R(n/N) lg(v/v₀) from it (the statements take the result as a definition); the footnote's derivation of the gas law pv = R(n/N)T.
+- p. 143: W = (v/v₀)^((N/R)(E/βν)), the probability that all the radiation energy is in the part v; the mean energy of a quantum, 3(R/N)T, against (3/2)(R/N)T for a molecule.
+- p. 144: at weak illumination the emitted light is proportional to the exciting intensity, with no lower threshold of intensity (prose).
+- p. 145: the two cases in which Stokes's rule may fail (prose).
+- p. 146: the per-gram-equivalent form ΠE = Rβν − P′, with E the charge of a gram-equivalent, and the order-of-magnitude estimate of the potential in volts for P′ = 0.
+- p. 147: the velocity distribution of the electrons is independent of the intensity and their number proportional to it (prose); ΠE + P′ ≤ Rβν for partial transfer; ΠE + P′ ≥ Rβν for cathode luminescence, where the energy of one electron goes into many quanta.
+- p. 148 (§ 9): Rβν ≥ J; Rβν = 6,4·10¹² Erg ≥ J; the upper bound 9,6·10¹² for J from Stark's 10 Volt; j = L/(Rβν), with L the absorbed quantity of light, not the speed of light.
+
+## Brownsche1905
+
+The print numbers two equations (1): the equilibrium condition of § 3 (p. 554) and the diffusion equation of § 4 (p. 558).
+
+### `EqStokesEinstein1905` (`Statements65.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) at a point x with ν′(x) ≠ 0: Kν = d/dx[(RT/N)ν] and νK/(6πkP) = D·ν′ imply D = (RT/N)/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | The print computes D = (RT/N)·1/(6πkP) from (1), p. 554, in its «oder» form, and (2), p. 555. It divides by ∂ν/∂x tacitly; the statement adds ∂ν/∂x ≠ 0 at x. |
+| (⟸) D = (RT/N)/(6πkP) implies νK/(6πkP) = D·ν′ | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the equilibrium condition, «Da dynamisches Gleichgewicht herrschen soll, so muß sein»; the converse is not printed. |
+
+### `EqDiffusionKernel1905` (`Statements65.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| f = (n/√(4πDt))·exp(−x²/(4Dt)) satisfies ∂f/∂t = D·∂²f/∂x² for D, t > 0 | p. 558 | (1) of § 4 | WEAKER | The print gives f as the solution of (1) with the conditions at t = 0 and calls the problem «mathematisch vollkommen bestimmt». The statement gives only that f satisfies (1). |
+
+### `EqMeanSqDisplacement1905` (`Statements65.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| ∫ f(x, t) dx = n | p. 558 | unnumbered | SAME | Printed as a condition on f: ∫ from −∞ to +∞ of f(x, t) dx = n. It holds for the printed f at every t > 0. |
+| ∫ x²·f(x, t) dx = 2Dtn | p. 559 | unnumbered | NOT IN PRINT | nearest: p. 559, λ_x = √(x̄²) = √(2Dt); the integral ∫ x²f dx itself is not printed. |
+| for n ≠ 0: ∫ x²f dx / ∫ f dx = 2Dt | p. 559 | unnumbered | SAME | The square of λ_x = √(x̄²) = √(2Dt), the root of the mean square displacement along the X axis. |
+| √(2Dt) = √t·√((RT/N)/(3πkP)) with D = (RT/N)/(6πkP) | p. 559 | unnumbered (§ 5) | SAME | «Durch Eliminieren von D erhalten wir:» λ_x = √t·√((RT/N)·1/(3πkP)). |
+
+**Printed results no statement covers:**
+
+- p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and the claim (pp. 550–551) that suspended bodies exert the same osmotic pressure as the same number of dissolved molecules.
+- p. 551: p = (RT/V∗)(n/N) = (RT/N)ν, which the statements use only as a definition.
+- pp. 551–553 (§ 2): the molecular-kinetic derivation of the osmotic pressure: S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l with 2ϰN = R; F = −(RT/N) lg B; dB/dB′ = J/J′ and J = J′; B = JV∗ⁿ; F = −(RT/N){lg J + n lg V∗}; p = −∂F/∂V∗.
+- p. 554: δF = δE − TδS = 0, δE = −∫₀ˡ Kν δx dx, δS = −(R/N)∫₀ˡ (∂ν/∂x) δx dx, and the first form of (1), −Kν + (RT/N)∂ν/∂x = 0 (the statements take the «oder» form as a hypothesis).
+- pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
+- pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
+- p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
+- p. 559: the root mean square of the total displacements is λ_x√3.
+- p. 559: λ_x = 8·10⁻⁵ cm = 0,8 Mikron for one second (N = 6·10²³, water at 17° C, k = 1,35·10⁻², particle diameter 0,001 mm), and about 6 Mikron in one minute.
+- p. 560: the closing formula for N in terms of t, λ_x², RT, k and P.
+
+## Schwarzschild1916
+
+In the exterior statements the radial coordinate `x 0` is the print's R of (14), p. 194. The exterior paper writes its field equations in the chart (7) with \|g_μν\| = −1; a change of chart or a four-dimensional trace reversal is treated as notation. The statements of `Statements61b.lean` use later charts (Eddington–Finkelstein, Kruskal–Szekeres) that neither paper has.
+
+### `EqSchwarzschildMetric` (`Statements61.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| gSchw is symmetric: g_μν = g_νμ | p. 189 | (1) | NOT IN PRINT | nearest: p. 189, (1), ds = √(Σ g_μν dx_μ dx_ν); the line element (14), p. 194, is diagonal. |
+| det gSchw = −R⁴ sin²ϑ for R ≠ 0, R ≠ α | p. 191 | unnumbered | NOT IN PRINT | nearest: p. 191, the sentence on the Funktionaldeterminante of flat polar coordinates; no determinant of (14) is printed. |
+| on schwChart: det gSchw ≠ 0 | p. 191 | unnumbered | NOT IN PRINT | nearest: p. 191, the sentence on the Funktionaldeterminante of flat polar coordinates. |
+| on schwChart: the inverse of gSchw is gSchwInv | p. 189 | (3) | NOT IN PRINT | nearest: p. 189, g^αβ as «die zu g_αβ koordinierte und normierte Subdeterminante»; no inverse of (14) is printed. |
+
+### `EqSchwarzschildVacuum` (`Statements61.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| on schwChart (R ≠ 0, R ≠ α, sin ϑ ≠ 0, every real α): Ricci(gSchw) = 0 | p. 190; p. 194 | (4), (5); (14) | GENERALIZATION | The print's field equations are (4) with (5) \|g_μν\| = −1; (14), p. 194, is «die strenge Lösung des Einsteinschen Problems». The statement holds in the R chart for every real α, and also for 0 < R < α and R < 0, which the print does not consider. |
+| Ricci scalar of gSchw = 0 | p. 190 | (4) | NOT IN PRINT | nearest: p. 190, (4); the exterior paper has no scalar curvature. |
+| Einstein tensor of gSchw = 0 | p. 190 | (4) | NOT IN PRINT | nearest: p. 190, (4); R_μν − ½g_μνR does not occur in the exterior paper. |
+
+### `EqSchwarzschildAuxCoord` (`Statements61.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for α ≥ 0: R(0) = α, with R(r) = ∛(r³ + α³) | p. 194 | (13) | HYPOTHESIS NOT IN PRINT | «Damit diese Unstetigkeit mit dem Nullpunkt zusammenfällt, muß ρ = α³ (13) sein», and R = ∛(r³ + α³), so R = α at r = 0. The print states no sign of α; the statement needs α ≥ 0. |
+| for r³ + α³ ≥ 0: R(r)³ = r³ + α³ | p. 194 | unnumbered | SAME | R = ∛(3x₁ + ρ) = ∛(r³ + α³); the hypothesis is the domain of the real cube root. |
+| for r³ + α³ > 0: R′(r) = r²/R² | p. 194 | unnumbered | NOT IN PRINT | nearest: p. 194, «und kehrt zugleich zu gewöhnlichen Polarkoordinaten zurück», which uses dx₁ = r² dr = R² dR tacitly. |
+| det gSchwUnimod = −1 (for 3u₀ + α³ > 0, R(u₀) ≠ α, 1 − u₁² ≠ 0) | pp. 190–194 | (5); condition 2; d) | GENERALIZATION | p. 190, (5) \|g_μν\| = −1; p. 191, condition 2, «Die Determinantengleichung»; p. 193, d); p. 194, the f. The statement also covers x₁ < 0, which the print does not consider. |
+| the Jacobian of schwCoordMap is diag(R², sin ϑ, 1, 1) | p. 191 | (7) | NOT IN PRINT | nearest: p. 191, the volume element r² dr sin ϑ dϑ dφ = dx₁dx₂dx₃ of the substitution (7). |
+| the pullback of gSchwUnimod by schwCoordMap is gSchw (R > 0, R ≠ α, sin ϑ ≠ 0) | p. 194 | (9), (14) | GENERALIZATION | «Setzt man diese Werte der Funktionen f im Ausdruck (9) des Linienelements ein» and returns to polar coordinates, which gives (14). The statement also covers 0 < R < α. |
+
+### `EqSchwarzschildKretschmann` (`Statements61.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| Kretschmann scalar of gSchw = 12α²/R⁶ on schwChart | p. 194 | (14) | NOT IN PRINT | nearest: p. 194, (14); neither paper has a curvature invariant. |
+
+### `EqEddingtonFinkelsteinRegular` (`Statements61b.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for 0 < α < R: the Jacobian of efCoordMapExt is efJac | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for 0 < α < R: the pullback of gEF by the Eddington–Finkelstein map is gSchw | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| gEF is symmetric | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| det gEF = −R⁴ sin²ϑ | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| on efChart (R > 0, sin ϑ ≠ 0): det gEF ≠ 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| on efChart: the inverse of gEF is gEFInv | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| on efChart, R = α included: Ricci(gEF) = 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| Ricci scalar of gEF = 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| Einstein tensor of gEF = 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+
+### `EqHorizonTrappedSurface` (`Statements61b.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) for u₁ = u₂ = 0, a null vector of gEF has u₃ = 0 or 2u₀ = (1 − α/R)u₃ | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| (⟸) the converse | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for 0 < α, R = α, u₃ > 0 and a causal vector: u₀ ≤ 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the same at R = α for a timelike vector: u₀ < 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the same for R < α: u₀ < 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for 0 < α: r(τ₀ − 2α/3) = α on the infall curve | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| r(τ) → 0 as τ → τ₀⁻ | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| r(τ) > 0 for τ < τ₀ | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| dr/dτ = −√(α/r) for τ < τ₀ | p. 433 | unnumbered | NOT IN PRINT | nearest: p. 433 (interior paper), the display for v_a, the speed at the surface of a fall from rest at infinity; no infall curve is printed. |
+| the tangent (−√(α/r), 0, 0, (1 + √(α/r))⁻¹) has unit norm in gEF | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+
+### `EqKruskalSzekeres` (`Statements61b.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| h is strictly increasing on (0, ∞) | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| h(α) = 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for T² − X² < 1, exactly one r > 0 has h(r) = X² − T² | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| F(r) > 0 for 0 < α, 0 < r | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| F(α) = 4α²/e | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| det gKruskal = −F(r)² r⁴ sin²θ | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| sin θ ≠ 0 ⟹ det gKruskal ≠ 0 | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for 0 < α < R: X² − T² = h(R) under the region I map | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the Jacobian of the region I map | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the pullback of gKruskal by the region I map is gSchw | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| for 0 < R < α: X² − T² = h(R) under the region II map | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the Jacobian of the region II map | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+| the pullback of gKruskal by the region II map is gSchw | p. 194 | (13), (14) | NOT IN PRINT | nearest: p. 194, (14) and (13); the print has no chart through R = α and puts R = α at the origin r = 0. |
+
+### `EqGeometricVacuumTransport` (`Statements61c.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| on 0 < α < R, sin ϑ ≠ 0: the pullback of gEF equals gSchw near x | p. 194 | (14) | NOT IN PRINT | nearest: p. 194, (14); the print has no Eddington–Finkelstein chart. |
+| on 0 < α < R, sin ϑ ≠ 0: Ricci(gSchw) = 0 | p. 190; p. 194 | (4), (5); (14) | SAME | The printed result of p. 190, (4) with (5), and p. 194, (14), on the print's own domain α > 0, R > α. The statement uses the covariant Ricci tensor in the R chart, the print (4) with \|g_μν\| = −1. |
+| Ricci scalar of gSchw = 0 on the same domain | p. 190 | (4) | NOT IN PRINT | nearest: p. 190, (4); no scalar curvature is printed. |
+| Einstein tensor of gSchw = 0 on the same domain | p. 190 | (4) | NOT IN PRINT | nearest: p. 190, (4); R_μν − ½g_μνR does not occur. |
+| Einstein tensor of gEF in time-first coordinates = 0 | p. 194 | (14) | NOT IN PRINT | nearest: p. 194, (14), with the time as the fourth coordinate. |
+| Einstein tensor of gSchw in time-first coordinates with signature (−, +, +, +) = 0 | p. 194 | (14) | NOT IN PRINT | nearest: p. 194, (14), with +dt², minus signs for space and the time as x₄. |
+
+**Printed results of the exterior paper (pp. 189–196) no statement covers:**
+
+- p. 189, (1)–(3): the variational principle, the geodesic equations and the Γ, the paper's law of motion.
+- p. 190: requirements 1–4, among them g₄₄ → 1 and g₁₁ = g₂₂ = g₃₃ → −1 at infinity (no statement has a limit at infinity).
+- p. 191, (6): «das allgemeinste Linienelement» meeting requirements 1–3, with F, G, H and their values at r = ∞.
+- p. 191, (8), (9) and conditions 1–4: the formulation in the f as a boundary-value problem.
+- p. 192: the Γ components for (9); pp. 192–193: the field equations a)–c) at the equator and d).
+- p. 193: the integration c′), c″), (10), (11), (12) with the two constants α and ρ; p. 194: (13), ρ = α³, from the continuity condition (the statements state only R = α at r = 0).
+- p. 194: the remark that equation (b) is then satisfied by itself.
+- p. 194 (§ 5): the uniqueness, «Die Eindeutigkeit der Lösung hat sich durch die vorstehende Rechnung von selbst ergeben».
+- pp. 194–195: the expansion f₁ = (1/r⁴)[1 + α/r − (4/3)ρ/r³] and the argument that an approximation leaves α and ρ undetermined, the discontinuity lying at r = ∛(α³ − ρ).
+- p. 195: (15)–(17), the integrals of the motion, and (18), the orbit equation (dx/dφ)² = (1 − h)/c² + (hα/c²)x − x² + αx³, identical with Einstein's (11) for c²/h = B, (1 − h)/h = 2A.
+- pp. 195–196: R = r(1 + α³/r³)^(1/3), which differs from r by about 10⁻¹² for Mercury.
+- p. 196: Kepler's third law in strict form for circular orbits, n = cx²(1 − αx), α = 2c²x(1 − αx)², n² = (α/2)x³ = α/(2R³) = α/(2(r³ + α³)).
+- p. 196: the limiting frequency n₀ = 1/(α√2), about 10⁴ per second for a solar mass.
+
+### `EqSchwarzschildInterior` (`Statements62.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| on schwIntChart with κρ₀ = 3/Rc²: Einstein tensor of gSchwInt = −κ·T for the static fluid with p = pSchwInt | pp. 424–425; pp. 430–431 | (1)–(5); (29), (30), (35) | GENERALIZATION | The print's field equations are (5), G_μν = −ϰ(T_μν − ½g_μνT), with the Ricci-type G_μν of (1); the solution is (29), (30), p. 430, and (35), p. 431, in χ with the curvature radius of p. 431. The statement also holds for Ra < r < Rc, outside the sphere, where the print uses the exterior solution (36), and needs neither ρ₀ > 0 nor κ > 0. |
+
+### `EqSchwarzschildJunction` (`Statements62.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| at r = Ra, with α = Ra³/Rc²: gSchwInt = gSchw | p. 426; p. 432 | unnumbered; (39), (40) | SAME | p. 426: «die Funktionen f nebst ihren ersten Derivierten müssen dort stetig in die außerhalb der Kugel geltenden Werte (9) übergehen»; (40), p. 432, gives α from the radii. The clause is the continuity of the f; the continuity of their derivatives is the subject of the next two clauses, which state one derivative. |
+| pSchwInt(Ra) = 0 | p. 426; p. 429 | unnumbered; (30) | SAME | «An der Kugeloberfläche muß p = 0 sein» (p. 426); p. 429 states that the condition is met. |
+| ∂_r g₃₃ of gSchwInt at r = Ra equals α/Ra² | p. 426; p. 429 | unnumbered | WEAKER | The print requires all the f and their first derivatives to be continuous at the surface (p. 426) and imposes it on p. 429, «Damit auch die Derivierten stetig bleiben». The clause gives the g₃₃ derivative only, in the areal chart. |
+| ∂_r g₃₃ of gSchw at r = Ra equals α/Ra² | p. 426; p. 431 | unnumbered; (36) | WEAKER | As the previous clause; the exterior form is (36), p. 431. |
+
+### `EqBuchdahlBound` (`Statements62.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) 0 < B(0) implies (9/8)α < Ra (α = Ra³/Rc²) | pp. 433–434 | (44); unnumbered | SAME | p. 433: «Im Kugelmittelpunkt (χ = 0) werden Lichtgeschwindigkeit und Druck unendlich» at the critical value of cos χₐ; p. 434 gives the limit nine eighths of α for a sphere of incompressible fluid. B(0) is half the denominator of (44) at χ = 0. |
+| (⟸) (9/8)α < Ra implies 0 < B(0) | pp. 433–434 | (44); unnumbered | SAME | As the previous clause: below the limit of p. 434 the light speed (44) stays finite at the centre, where it equals 2/(3 cos χₐ − 1). |
+| for ρ₀ > 0, 0 < Ra < Rc, (9/8)α < Ra: p ≥ 0 on [0, Ra] | pp. 429–433 | unnumbered | NOT IN PRINT | nearest: p. 433, «Die Druckgröße ρ₀ + p wächst nach (10) und (30) proportional der Lichtgeschwindigkeit», with p = 0 at the surface (p. 429); p. 430 says the central pressure stays finite and positive. Non-negativity on [0, Ra] is not stated. |
+| p is strictly decreasing on [0, Ra] | p. 433 | (44) | SAME | ρ₀ + p grows inward in proportion to the light speed (44), which grows from 1/cos χₐ at the surface to 2/(3 cos χₐ − 1) at the centre. |
+| ρ₀(1 − √(1 − u))/(3√(1 − u) − 1) → +∞ as u → (8/9)⁻ | p. 433 | unnumbered; (30) | WEAKER | p. 433: «Im Kugelmittelpunkt (χ = 0) werden Lichtgeschwindigkeit und Druck unendlich» at the limit. The statement gives the divergence of the expression in u and does not state that it is the central pressure of (30). |
+
+**Printed results of the interior paper (pp. 424–434) no statement covers:**
+
+- pp. 424–425, (1)–(6): the field equations with matter, the energy tensor, T, κ = 8πk², and the equilibrium conditions (6) (the statements use (5) only in its Einstein-tensor form and do not state (6)).
+- p. 425: the chart (7), and (8), (9), the ansatz in the f and the exterior values.
+- p. 426: the G rows, the field equations (a)–(c), (d), and the equilibrium equation (e).
+- p. 427: (10), (ρ₀ + p)√f₄ = γ, the integral of (e).
+- pp. 427–428, (11)–(20): the reduction with the variables η, ζ to quadratures.
+- p. 429, (21)–(25): the conditions at the surface, with (22) γ = ρ₀√(f₄)ₐ, and η = 0 at x = 0.
+- p. 430, (26), (27): the argument that λ = 0.
+- p. 430, (28)–(32): the solution in χ, with (31) 3x = r³ and (32), which fixes χₐ from ρ₀ and rₐ.
+- p. 431, (33), (34): the exterior constants ρ and α in χₐ; (36) has R³ = r³ + ρ with ρ from (33), not α³, and p. 434 recovers ρ = α³ only in the limit of a point mass.
+- p. 431, (35), (36): the interior and exterior line elements in the print's own variables.
+- pp. 431–432 (§ 7.1): the interior space is spherical with curvature radius √(3/ϰρ₀), about 500 solar radii for the Sun; (37)–(39), the natural lengths, the inner radius Pᵢ and the outer radius Pₐ, with Pₐ = Rₐ.
+- p. 432: (40) as a result (the statements use it only to define α), the volume, and (41) M = ρ₀V.
+- p. 433 (§ 7.2): the Newtonian limit, with α/(2k²) the gravitational mass; the fall speed vₐ = √(α/Rₐ) and (42) vₐ = sin χₐ, about 1/500 of the speed of light for the Sun.
+- p. 433: (43), the ratio of gravitational to substantial mass, and its decrease with concentration.
+- p. 433: (44), the speed of light in the sphere, from 1/cos χₐ at the surface to 2/(3 cos χₐ − 1) at the centre (the statements use only the sign of its denominator at the centre).
+- p. 433: the fall speed √(8/9) at the limit; p. 434: the solutions with λ ≠ 0 and K = 0.
+- p. 434: the bound Pₐ = α for a given gravitational mass, for an observer outside.
+- p. 434: the numbers, α about 3 km for the Sun and 1,5·10⁻²⁸ cm for 1 g.
+
+## Friedmann1922
+
+The statements put c = 1: their R is the print's R/c and their κρ the print's ϰc²ϱ. Pages without a journal name are Z. Phys. 10. Einstein's 1922 remark and its withdrawal are described in [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md).
+
+### `EqFriedmannMetric` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| gFLRW is symmetric | p. 381 | (D₃) | NOT IN PRINT | nearest: p. 381, (D₃), a diagonal line element; symmetry is not stated. |
+| det gFLRW = −R⁶ sin⁴x₁ sin²x₂ | p. 381 | (D₃) | NOT IN PRINT | nearest: p. 381, (D₃); no determinant is printed. |
+| R ≠ 0 on the chart ⟹ det gFLRW ≠ 0 | p. 381 | (D₃) | NOT IN PRINT | nearest: p. 381, (D₃), with the coordinate ranges of p. 379; no determinant is printed. |
+| R ≠ 0 on the chart ⟹ the inverse of gFLRW is gFLRWInv | p. 381 | (D₃) | NOT IN PRINT | nearest: p. 381, (D₃); g^ik is not displayed. |
+
+### `EqFriedmannFieldEquations` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) the 16 field equations imply (4): 2RR″ + R′² + 1 − λR² = 0 | p. 381 | (4) | SAME | «die Gleichungen (A) für i = k = 1, 2, 3 geben eine Beziehung:» (4), here multiplied by R², with c = 1 (print R/c = statement R). |
+| (⟹) the 16 field equations imply (5): 3R′² + 3 − λR² = κρR² | p. 381 | (5) | SAME | «die Gleichung (A) mit i = k = 4 liefert die Beziehung:» (5), multiplied by R²; statement κρ = print ϰc²ϱ. |
+| (⟸) (4) and (5) imply all 16 field equations | p. 381 | unnumbered | SAME | «Es ist klar, daß die Gleichungen (A) mit verschiedenen Indizes nichts liefern». |
+
+### `EqFriedmannConservation` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| ∇_μT^μ_ν = 0 for ν = 1, 2, 3 | Z. Phys. 11, p. 326 | unnumbered | NOT IN PRINT | nearest: Z. Phys. 11, p. 326, which states a relation for the time component only. |
+| ∇_μT^μ_4 = ρ′ + 3(R′/R)ρ | Z. Phys. 11, p. 326 | unnumbered | PRINT WRONG | The *Bemerkung* says that the vanishing divergence leads, for (C) and (D₃), to ∂ϱ/∂x₄ = 0; the statement gives the divergence ρ′ + 3(R′/R)ρ. Einstein withdrew the remark in Z. Phys. 16, p. 228, as resting «auf einem Rechenfehler». See [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md). |
+| (ρR³)′ = R³·∇_μT^μ_4 | p. 382 | (8) | NOT IN PRINT | nearest: p. 382, (8), the density obtained from (5). |
+
+### `EqFriedmannBianchiMass` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| κ ≠ 0; on (a, b), R C² and ≠ 0, ρ differentiable, (4) and (5) ⟹ ρR³ constant | pp. 381–382 | (6), (8) | GENERALIZATION | The print integrates (4) under R′ ≠ 0, «Da R′ nicht = 0 ist» (p. 381), to (6), and determines ϱ from (5) in (8), p. 382. The statement does not need R′ ≠ 0. |
+
+### `EqFriedmannStaticLimit` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) (4) and (5) at constant R₀, ρ₀ imply λ = κρ₀/2 = 1/R₀² | p. 380 | unnumbered | SAME | «so wird das bekannte Resultat Einsteins erhalten»: λ = c²/R², ϱ = 2/(ϰR²). |
+| (⟸) λ = κρ₀/2 = 1/R₀² implies (4) and (5) at constant R₀ | p. 380 | unnumbered | SAME | «Ist M gleich einer Konstanten, so ist die stationäre Welt die Zylinderwelt» (p. 380). |
+
+### `EqFriedmannDeSitter` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for λ > 0: R = √(3/λ)·cosh(√(λ/3)·t), ρ = 0 solves the 16 field equations | Lemaître p. 53; p. 381 | (12); (D₂) | NOT IN PRINT | nearest: Lemaître (1927), the de Sitter solution (12), p. 53; Friedmann's de Sitter world (D₂), p. 381, is static. |
+| R(t) > 0 | Lemaître p. 53 | (12) | NOT IN PRINT | nearest: Lemaître (1927), (12), p. 53. |
+| R′(t) ≠ 0 for t ≠ 0 | Lemaître p. 58 | unnumbered | NOT IN PRINT | nearest: Lemaître (1927), p. 58, «un minimum comme dans la solution (12) de de Sitter». |
+
+### `EqEinstein1922Error` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for κ > 0 and every λ: some ε > 0 and R, ρ (R C², ρ differentiable, R > 0, ρ > 0 on (−ε, ε)) | p. 382 | unnumbered | SAME | «Beschränken wir unsere Betrachtung auf positive Krümmungsradien» (p. 382); Friedmann's solutions have positive density. |
+| R′(0) ≠ 0 | p. 380; p. 381 | unnumbered | SAME | Friedmann's non-stationary world, «R′(x₄) nicht = 0 … dies soll die nichtstationäre Welt heißen» (p. 380); «Da R′ nicht = 0 ist» (p. 381). |
+| ρ′(0) ≠ 0 | p. 382 | (8) | NOT IN PRINT | nearest: p. 382, (8), the density from (5), and the remark of Z. Phys. 11, p. 326 (see [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md)); ρ′ ≠ 0 is not stated. |
+| the 16 field equations hold for x₄ ∈ (−ε, ε) | Z. Phys. 16, p. 228; pp. 381–385 | unnumbered | SAME | The *Notiz*: the field equations admit «neben den statischen dynamische (d. h. mit der Zeitkoordinate veränderliche) zentrisch-symmetrische Lösungen» (p. 228); Friedmann's solutions, pp. 381–385. |
+| ∇_μT^μ_ν = 0 for every ν | Z. Phys. 11, p. 326 | unnumbered | SPECIAL CASE | «Aus jenen Feldgleichungen folgt nämlich bekanntlich, daß die Divergenz des Tensors T_ik der Materie verschwindet»: for every solution; the clause states it for the one solution it constructs. |
+
+### `EqFriedmannCycloid` (`Statements60.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| R(η) = a(1 − cos η) > 0 for a > 0, η ∈ (0, 2π) | p. 385 | no. 6 | NOT IN PRINT | nearest: p. 385, no. 6, the periodic world, «Der Krümmungsradius variiert dabei zwischen 0 und x₀»; the cycloid is not printed. |
+| t(η) = a(η − sin η) has dt/dη = R(η) | p. 385 | no. 6 | NOT IN PRINT | nearest: p. 385, no. 6; the parametrization is not printed. |
+| (R′/t′)² + 1 = 2a/R | p. 381 | (6) | NOT IN PRINT | nearest: p. 381, (6) at λ = 0, with A = 2a. |
+| 2R·d²R/dt² + (dR/dt)² + 1 = 0 | p. 381 | (4) | NOT IN PRINT | nearest: p. 381, (4) at λ = 0, multiplied by R². |
+
+**Printed results of Friedmann's paper no statement covers:**
+
+- p. 379: the general form (D) with M(x₁, …, x₄), and (D₁), (D₂) as the worlds of Einstein and de Sitter.
+- p. 380 (§ 2): R′(x₄)·∂M/∂xᵢ = 0 for i = 1, 2, 3, and with it the division into stationary and non-stationary worlds (the statements fix M = 1).
+- p. 380: the three equations for M in the stationary case and their integral (1), M = A(x₃, x₄) sin x₁ sin x₂ + B(x₂, x₄) sin x₁ + C(x₁, x₄).
+- p. 380: (2) M = M₀ and (3) M = (A₀x₄ + B₀) cos x₁, the two stationary possibilities.
+- p. 380: M̄ = 4π²R/ϰ, the total mass of Einstein's world (λ and ϱ are in `EqFriedmannStaticLimit`).
+- p. 381: de Sitter's relations λ = 3c²/R², ϱ = 0, M̄ = 0, the footnote's dx̄₄ = √(A₀x₄ + B₀) dx₄, and «die stationäre Welt ist entweder die Einsteinsche Zylinderwelt oder die de Sittersche Kugelwelt».
+- p. 381: M = 1 by the choice of x₄ (the statements take (D₃) as given).
+- p. 381: (6), the first integral of (4) with a constant A, and (7), t as the inverse of an elliptic integral.
+- p. 382: the density (8) with its constant A, and (9) A = ϰM̄/(6π²); «Ist M̄ positiv, so wird A auch positiv».
+- p. 382: the family (10), yx³ − x + A = 0 with y = λ/3c², its maximum at x = 3A/2, y = 4/(27A²), and the figure.
+- p. 383: the roots x₀ = Θ(λ, A) and x₀′ = ϑ(λ, A) by the sign of λ, with their intervals and monotonicity, and no positive root for λ > 4c²/(9A²); the sign of the root fixed by t → −t.
+- pp. 383–384: (11), the monotone world of the first kind, R increasing for λ > 4c²/(9A²); (12), the time since creation t′, with properties 1–3, finite for A > 2R₀/3 and unbounded as λ → λ₁ = 4c²/(9A²) for A ≤ 2R₀/3.
+- p. 384: R₀ between x₀ and x₀′ is impossible; (13), the monotone world of the second kind.
+- p. 385: the periodic world for λ < 4c²/(9A²) and R₀ < x₀, with (14) the world period t_π, increasing with λ and unbounded as λ → λ₁, and (15) t_π = πA/c for small λ.
+- p. 385: the two interpretations of periodicity.
+- p. 386: with λ = 0 and M = 5·10²¹ solar masses, a world period of the order of 10 billion years; λ is left undetermined.
+
+**Printed results of Einstein's remark and note no statement covers:**
+
+- Z. Phys. 11, p. 326: «Die Bedeutung der Arbeit besteht also gerade darin, daß sie diese Konstanz beweist», withdrawn in Z. Phys. 16, p. 228 (see [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md)).
+
+## Lemaitre1927
+
+The statements put c = 1. Their R_E is the print's R₀ ((15), p. 54); the print's own R_E, (17), p. 54, is a different radius.
+
+### `EqLemaitreFieldEqs` (`Statements63.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) the 16 field equations of the closed perfect-fluid world imply (2): 3(R′² + 1)/R² − λ = κρ | p. 52 | (2) | SAME | «Les équations du champ de gravitation s'écrivent» (2) and (3); c = 1. |
+| (⟹) the same imply (3): 2R″/R + (R′² + 1)/R² − λ = −κp | p. 52 | (3) | SAME | (3), p. 52. |
+| (⟸) (2) and (3) imply all 16 field equations | p. 52 | (2), (3) | SAME | «Les équations du champ de gravitation s'écrivent» (2) and (3): the print gives the field equations of this world as the system (2), (3). |
+
+### `EqLemaitreEnergyCons` (`Statements63.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (ρR³)′ + p·(R³)′ = 0 | p. 52 | (5) | SAME | (5), d(Vρ) + p dV = 0: «Introduisant le volume de l'espace V = π²R³, elle peut s'écrire». |
+| ρ′ + 3(R′/R)(ρ + p) = 0 | p. 52 | (4) | SAME | (4), dρ/dt + (3R′/R)(ρ + p) = 0. The print's converse, «Cette équation peut donc remplacer (3)», is not stated. |
+
+### `EqLemaitreRedshift` (`Statements63.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| if ∫ from s to τ(s) of dt/R = χ near t_e, then τ′(t_e) = R(τ(t_e))/R(t_e) | pp. 54–55 | (20), (21), (22) | SAME | (20), σ₂ − σ₁ = ∫ from t₁ to t₂ of dt/R; (21), for a ray sent a little later; (22), the ratio of the intervals δt₂/δt₁ = R₂/R₁. |
+
+### `EqEinsteinStaticUnstable` (`Statements63.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for R_E, r > 0: (1/R_E²)r²/3 − 1 + 2R_E/(3r) = (r − R_E)²(r + 2R_E)/(3R_E²r) | pp. 53–54 | (11), (15), (16) | SAME | The radicand of (11), p. 53, at β = 0, α = 2R₀, λ = 1/R₀², factored as in the integrand of (16), p. 54. The statement's R_E is the print's R₀; the print's own R_E, (17), is a different radius. |
+| the potential vanishes at r = R_E | p. 58 | § 5 | WEAKER | p. 58: (14) is «la condition pour que l'expression sous le radical … admette une racine double R₀». The clause states the zero, not its multiplicity. |
+| the potential is positive for r > R_E | p. 54; p. 58 | (16); conclusion 2 | NOT IN PRINT | nearest: p. 54, (16), and p. 58, conclusion 2, R grows from the asymptotic value R₀ at t = −∞. |
+| for dust with λ = 1/R_E² and κρR³ = 2R_E: R″ = (R − R_E)(R² + RR_E + R_E²)/(3R_E²R²) | pp. 53–54 | (14), (15) | NOT IN PRINT | nearest: p. 53, (14), and p. 54, (15); no R″ is printed for this case. |
+| R″ > 0 for R > R_E | p. 58 | conclusion 2 | NOT IN PRINT | nearest: p. 58, conclusion 2, which concerns R′ (growth from R₀), not R″. |
+| R″ < 0 for 0 < R < R_E | pp. 53–54 | (14), (15) | NOT IN PRINT | nearest: p. 53, (14), and p. 54, (15); nothing is printed for R < R₀ in this case. |
+| δ = A·exp(t/R_E) + B·exp(−t/R_E) solves δ″ = δ/R_E² | p. 54; p. 57 | (16); (30) | NOT IN PRINT | nearest: p. 54, (16), and p. 57, (30), the time in closed form near R₀; no perturbation is printed. |
+
+### `EqHubbleLemaitreLaw` (`Statements63.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (R(t₀)/R(t_e) − 1)/(R(t₀)·∫ from t_e to t₀ of dt/R) → R′(t₀)/R(t₀) as t_e → t₀⁻ | pp. 55–56 | (23), (24) | SAME | «Lorsque la source est suffisamment proche» the print writes the first-order law (23), p. 55, with (24), p. 56; the statement makes the law an exact limit. |
+
+**Printed results no statement covers:**
+
+- p. 49: elliptic space, in which a line returns after πR and the volume is π²R³ (the statements use the hyperspherical chart only).
+- p. 52: δ = ρ − 3p and its identification with T; κ = 1,87·10⁻²⁷ in CGS units; «Cette équation peut donc remplacer (3)», the converse of `EqLemaitreEnergyCons`.
+- p. 53: (6) (by number); ρ = δ + 3p; (7) 3d(pR³) + 3pR²dR = 0; (8) κp = β/R⁴; (9) κρ = α/R³ + 3β/R⁴.
+- p. 53: (10) R′²/R² = λ/3 − 1/R² + α/(3R³) + β/R⁴, and (11), the general quadrature.
+- p. 53: Einstein's solution as a special case, (13) R = 1/√λ, κδ = 2/R², and (14) α = κδR³ = 2/√λ ((14) enters `EqEinsteinStaticUnstable` only as a hypothesis).
+- p. 54: Einstein's solution does not follow from (14) alone, «il faut en outre que la valeur initiale de R′ soit nulle».
+- p. 54: (16) as a law t(R) (only its integrand is in `EqEinsteinStaticUnstable`); (17) κδ = 2/R_E²; (18) R³ = R_E²R₀; (19) R_E = 8,5·10²⁸ cm = 2,7·10¹⁰ parsecs.
+- pp. 55–56: the distances, log r = 0,2m + 4,04, with weights 1/√(1 + r²); 42 nebulae at 0,95·10⁶ parsecs with 600 km/s, that is 625 km/s at 10⁶ parsecs.
+- p. 56: the value R′/R = 0,68·10⁻²⁷ cm⁻¹ in (24).
+- p. 56: (25) R′/R = (1/(R₀√3))·√(1 − 3y² + 2y³), (26) y = R₀/R, (27) R₀² = R_E²y³, (28); y = 0,0465, R = R_E√y = 0,215 R_E = 1,83·10²⁸ cm = 6·10⁹ parsecs, R₀ = R_E·y^(3/2) = 8,5·10²⁶ cm = 2,7·10⁸ parsecs = 9·10⁸ light years.
+- p. 57: (29) x² = R/(R + 2R₀), (30) t in closed form, (31) σ = log((√3x − 1)/(√3x + 1)) + C′; the table of t/R₀, σ and v/c against R/R₀; the error of (23), «cinq millièmes pour v/c = 1».
+- p. 58 (§ 5): the meaning of (14): a double root gives a logarithmic term, simple roots would give a minimum as in de Sitter's solution (12), at an epoch of the order of R₀.
+- p. 58: conclusions 1–4: √λ = 2π²/(κM) = 1/R₀; R grows from the asymptotic value R₀ at t = −∞; R₀ ≈ rc/(v√3); R = R_E·∛(R₀/R_E) = R_E/5.
+- p. 58: the reach of the Mount Wilson telescope, 5·10⁷ parsecs or R/120, and «Pour une distance de 0,087 R, il est égal à un».
+- p. 59: radiation pressure as a possible cause of the expansion (prose).
+
+## OppenheimerSnyder1939
+
+The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The statements use a closed (k = +1) dust interior; the print chooses f² = 1 (p. 457), so its interior is a different solution, and it matches interior and exterior by continuity (p. 458).
+
+### `EqOSCycloidInterior` (`Statements68.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| a(0) = a₀ | p. 458 | (27), (23) | NOT IN PRINT | nearest: p. 458, (27) with (23), for the print's interior with f² = 1; the closed interior a(η) = (a₀/2)(1 + cos η) is not printed. |
+| τ(0) = 0 | p. 458 | unnumbered | NOT IN PRINT | nearest: p. 458, “At a particular time, say τ equal zero”. |
+| a(π) = 0 | p. 458 | (27) | NOT IN PRINT | nearest: p. 458, (27), e^(ω/2) = (Fτ + G)^(2/3) = r. |
+| τ(π) = πa₀/2 | p. 455; p. 459 | abstract; unnumbered | NOT IN PRINT | nearest: the abstract, p. 455, and the finite time τ₀ of p. 459; the value πa₀/2 belongs to the closed interior. |
+| τ is strictly increasing on [0, π] | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and the choice f² = 1. |
+| a is strictly decreasing on [0, π] | p. 456 | unnumbered | NOT IN PRINT | nearest: p. 456, “its boundary r_b will necessarily approach the gravitational radius r₀”; p. 457, (19) with f² = 1. |
+| a > 0 on (0, π) | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and the choice f² = 1. |
+| dτ/dη = a | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and the choice f² = 1. |
+| da/dη = a·ȧ | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and the choice f² = 1. |
+| dȧ/dη = a·ä | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and the choice f² = 1. |
+| ȧ² + 1 = a₀/a | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19), Tolman's integral, and the choice f² = 1. |
+| 3(ȧ² + 1)/a² = κρ | pp. 457–458 | (17); (22) | NOT IN PRINT | nearest: p. 457, (17), and p. 458, (22), the density for f² = 1. |
+| 2aä + ȧ² + 1 = 0 | p. 457 | (15), (20) | NOT IN PRINT | nearest: p. 457, (15) and (20). |
+| ρa³ = 3a₀/κ | pp. 457–458 | (24) | NOT IN PRINT | nearest: p. 458, (24), and p. 457, “since the mass is constant”. |
+
+### `EqOSJunctionMatching` (`Statements68.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| 0 < M | p. 456; p. 458 | unnumbered | NOT IN PRINT | nearest: p. 456, r₀ = 2mg/c², and p. 458, r₀ in (26). |
+| 2M < R₀ | p. 456 | unnumbered | NOT IN PRINT | nearest: p. 456, the boundary “will necessarily approach the gravitational radius r₀”. |
+| √(1 − 2M/R₀) = cos χ₀ | p. 457 | (19) | NOT IN PRINT | nearest: p. 457, (19) and “we put f²(R) = 1”; the statement's surface has the energy cos χ₀ of a closed interior. |
+| R_s > 0 on (0, π) | p. 458 | (27) | NOT IN PRINT | nearest: p. 458, (27) at R = R_b. |
+| Ṙ² = 2M/R − 2M/R₀ | p. 458 | (29), (33) | NOT IN PRINT | nearest: p. 458, (29) and (33). |
+| R·√(1 − 2M/R + Ṙ²) = a·sin χ₀·cos χ₀ | p. 458 | unnumbered | NOT IN PRINT | nearest: p. 458, “At the surface of the star, R equal R_b, we must have L equal to M for all τ”; the print matches by continuity and computes no extrinsic curvature. |
+| (1 − 2M/R)·ṫ² − (1 − 2M/R)⁻¹·Ṙ² = 1 for R > 2M | p. 458 | (28), (30), (33), (34) | NOT IN PRINT | nearest: p. 458, (28), (30), (33) and (34). |
+
+### `EqOSHorizonFormation` (`Statements68.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| η_h = π − 2χ₀ ∈ (0, π) | p. 456 | unnumbered | NOT IN PRINT | nearest: p. 456, the boundary approaches r₀ only as t → ∞; no crossing angle is printed. |
+| R_s(η_h) = 2M (r = 2M reached at a finite η) | p. 456; p. 459 | unnumbered | DIFFERS | The print states an approach, not a crossing: the boundary approaches r₀ as t → ∞ (p. 456), and “for a fixed value of R as t tends toward infinity, τ tends to a finite limit” (p. 459). The statement has r = 2M reached at a finite η, for the closed interior. |
+| 0 < τ(η_h) | p. 456; p. 459 | unnumbered | NOT IN PRINT | nearest: p. 456, “for an observer comoving with the stellar matter this time is finite”; p. 459, τ₀. |
+| τ(η_h) < τ(π) | p. 459 | unnumbered | NOT IN PRINT | nearest: p. 459, “After this time τ₀ …”. |
+| 2M < R_s on (0, η_h) | p. 456 | unnumbered | NOT IN PRINT | nearest: p. 456, the boundary approaches r₀ from outside as t → ∞. |
+| R_s > 0 on (η_h, π) | p. 458 | (27) | NOT IN PRINT | nearest: p. 458, (27). |
+| R_s < 2M on (η_h, π) | p. 459 | unnumbered | NOT IN PRINT | nearest: p. 459, the prose on λ for r < r₀. |
+| cos χ₀ − Ṙ > 0 on (0, π) | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
+| dv/dτ = 1/(cos χ₀ − Ṙ) > 0 | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
+| the surface velocity has unit norm in gEF(2M), across R_s = 2M | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
+| dv/dτ at η_h equals 1/(2 cos χ₀) | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
+| dt/dτ → +∞ as η → η_h⁻ | p. 456; p. 459 | unnumbered | DIFFERS | The print: the boundary needs “an infinite time for this asymptotic isolation to be established” in the exterior time t (p. 456; p. 459). The statement gives a divergent rate dt/dτ at η_h, for the closed interior. Neither implies the other: a divergent rate can have a finite integral, and t can be unbounded without the rate tending to infinity. |
+
+**Printed results no statement covers:**
+
+- p. 456, (1): the exterior line element ds² = e^ν dt² − e^λ dr² − r²(dθ² + sin²θ dφ²), with e^ν = 1 − r₀/r, e^λ = (1 − r₀/r)⁻¹, r₀ = 2mg/c² (no statement of this file uses it).
+- p. 456 (Sect. I) and the abstract: for a distant observer the slow-down factor (1 − r₀/r_b), the red shift (1 − r₀/r_b)^(1/2), the shrinking cone of escape, “only its gravitational field persists”; the limit of about 0.7 solar masses quoted from Oppenheimer and Volkoff.
+- p. 456, (2)–(5): the field equations for (1) with λ and ν depending on r and t.
+- p. 456, (6) λ = −ln{1 − (8π/r)∫₀^r T₄⁴ r² dr}, and λ ≥ 0 since T₄⁴ ≥ 0.
+- p. 456, (7) ν′ ≥ 0 and (8) ν ≤ 0.
+- p. 457, (9)–(11): the relation (9) and its consequences (10) λ′ + ν′ ≥ 0 and (11) λ + ν ≤ 0.
+- p. 457: λ̇ > 0 for the collapsing parts, from (5); the alternatives (a) and (b); (12) V = 4π ∫ from 0 to r_b of e^(λ/2) r² dr; “for all values of r except r₀, λ approaches a finite limiting value”.
+- p. 457 (Sect. II): with p = 0 there are no static solutions unless all the T vanish.
+- p. 457, (13) ds² = dτ² − e^ω̄ dR² − e^ω(dθ² + sin²θ dφ²) and (14) T₄⁴ = ρ, the comoving form for dust; (15)–(18), the comoving field equations.
+- p. 457, (19): Tolman's integral of (18), with f²(R) arbitrary and positive, and the choice f² = 1; (20) ω̈ + ¾ω̇² = 0.
+- p. 458, (21) e^ω = (Fτ + G)^(4/3) with F, G arbitrary, the solution of the field equations; (19) in (16) gives a result equivalent to (20).
+- p. 458, (22), the density; (23) G = R^(3/2), by the freedom R → R∗.
+- p. 458, (24) FF′ = 9πR²ρ₀(R), and the remark that f² = 1 leaves only a one-parameter family for the initial ρ̇₀.
+- p. 458, (25) FF′ = const·R² for R < R_b and 0 for R > R_b; (26) F = −(3/2)r₀^(1/2)(R/R_b)^(3/2) for R < R_b and −(3/2)r₀^(1/2) for R > R_b, with r₀ the gravitational radius.
+- p. 458, (27) e^(ω/2) = (Fτ + G)^(2/3) = r.
+- p. 458, (28)–(30): the contravariant conditions for the form (1) in (r, t); (31) t′/ṫ = ṙr′ in two branches.
+- p. 458, (32): the general solution, with x for R > R_b and y for R < R_b.
+- p. 458, (33)–(35): the conditions for the exterior solution and t = x; (36): M(y), fixed by L = M at R = R_b for all τ, which “defines the transformation from R, τ to r and t”.
+- p. 459, (37): the relation for large t.
+- p. 459, (38) e^(−λ) ≃ 1 − (R/R_b)²{e^(−t/r₀) + ½[3 − (R/R_b)²]}⁻¹ and (39) e^ν ≃ e^(λ − 2t/r₀){e^(−t/r₀) + ½[3 − (R/R_b)²]}.
+- p. 459: e^λ tends to a finite limit for R < R_b and grows like e^(t/r₀) at R = R_b; e^ν tends to 0 like e^(−2t/r₀) for R < R_b and like e^(−t/r₀) at R = R_b; λ stays finite for r < r₀, and ν → −∞ for r ≤ r₀.
+- p. 459: τ tends to a finite limit as t → ∞, increasing with R; after the time τ₀ no light signal escapes; the expectation that collapsing stars behave so in general.
+
+## Counts
+
+Clauses by verdict and directory.
+
+| Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Lichtquanten1905 | 4 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 | 12 |
+| Brownsche1905 | 3 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 7 |
+| Schwarzschild1916 | 11 | 7 | 0 | 4 | 3 | 0 | 0 | 1 | 47 | 0 | 62 |
+| Friedmann1922 | 8 | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 14 | 1 | 25 |
+| Lemaitre1927 | 5 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 | 14 |
+| OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
+| **Total** | **34** | **31** | **1** | **5** | **6** | **1** | **2** | **3** | **103** | **1** | **153** |

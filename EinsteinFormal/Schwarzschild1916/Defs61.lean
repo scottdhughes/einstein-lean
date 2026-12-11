@@ -8,20 +8,23 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Primary historical source:
 * K. Schwarzschild, *Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie*,
   Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften **1916**, 189–196
-  (session of 13 January 1916; presented by A. Einstein).
+  (session of 13 January 1916; presented by A. Einstein, p. 42).
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` and `Einstein1922.Friedmann` (`c = 1`, signature `(−, −, −, +)`,
 coordinates `x = (x₀, x₁, x₂, x₃) = (r, θ, φ, t)` indexed by `Fin 4` with time in index `3`):
 
-* `gSchw α x`: the exterior Schwarzschild metric (eq. (14), p. 194, in areal radial coordinate `r = x 0` and
-  Schwarzschild radius parameter `α = 2 G M / c²`):
+* `gSchw α x`: the exterior Schwarzschild metric (eq. (14), p. 194, in areal radial coordinate `r = x 0`, which is
+  the print's `R`, and Schwarzschild radius parameter `α = 2 G M / c²`; this paper says only that `α` depends on
+  the mass at the origin, p. 194, and the interior paper has `α/2k²` as the attracting mass, p. 433):
   `diag(−(1 − α/r)⁻¹, −r², −r² sin² θ, 1 − α/r)`.
 * `gSchwInv α x`: explicit diagonal inverse of `gSchw α x`.
-* `schwChart α x`: chart regularity domain `r ≠ 0 ∧ r ≠ α ∧ sin θ ≠ 0`.
+* `schwChart α x`: chart regularity domain `r ≠ 0 ∧ r ≠ α ∧ sin θ ≠ 0` (larger than the print's range `r > α`).
 * `schwAuxR α r`: Schwarzschild's auxiliary radial function `R(r) = (r³ + α³)^{1/3}` (eq. (14), p. 194), which maps
-  Schwarzschild's origin `r = 0` to the event horizon `R = α`.
-* `gSchwUnimod α u`: Schwarzschild's original unimodular metric (`det g = −1`, eqs. (6)–(14), pp. 190–194) in polar
-  determinant-1 coordinates `u = (x₁, x₂, x₃, t)` with `x₁ = r³/3`, `x₂ = −cos θ`, `x₃ = φ`, `x₄ = t`.
+  Schwarzschild's origin `r = 0` to `R = α` (by (13), `ρ = α³`, the print puts the discontinuity of `f₁` at the
+  origin; "event horizon" is a later term).
+* `gSchwUnimod α u`: Schwarzschild's original unimodular metric (`det g = −1`, (5), p. 190; eqs. (6)–(14),
+  pp. 191–194) in polar determinant-1 coordinates `u = (x₁, x₂, x₃, t)` with `x₁ = r³/3`, `x₂ = −cos θ`, `x₃ = φ`,
+  `x₄ = t`.
 * `schwCoordMap α x` and `schwJac x`: the coordinate transformation `(R, θ, φ, t) ↦ ((R³ − α³)/3, −cos θ, φ, t)`
   and its diagonal Jacobian matrix `diag(R², sin θ, 1, 1)` pulling `gSchwUnimod` back to `gSchw`.
 * `kretschmann g x`: the full Kretschmann curvature scalar `K = R_{abcd} R^{abcd}` computed directly from
@@ -63,7 +66,7 @@ noncomputable def schwAuxR (α r : ℝ) : ℝ :=
 noncomputable def schwAuxR_of_x1 (α x₁ : ℝ) : ℝ :=
   (3 * x₁ + α ^ 3) ^ ((1 : ℝ) / 3)
 
-/-- Schwarzschild's original unimodular exterior metric (eqs. (6)–(14), pp. 190–194) in coordinates
+/-- Schwarzschild's original unimodular exterior metric (eqs. (6)–(14), pp. 191–194) in coordinates
 `u = (x₁, x₂, x₃, t)` (`x₁ = r³/3`, `x₂ = −cos θ`, `x₃ = φ`, `x₄ = t`), satisfying `det g = −1` (`√−g = 1`). -/
 noncomputable def gSchwUnimod (α : ℝ) : MetricField 4 :=
   fun u =>

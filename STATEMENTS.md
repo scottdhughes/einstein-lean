@@ -12,10 +12,10 @@ Namespace `Einstein1905.Lichtquanten`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 64 | `EqRayleighJeansDiverge` | `eqRayleighJeansDiverge` (Proofs64.lean) | Statements64.lean | § 1 (pp. 135–136): classical equipartition spectral energy density integrates on `[0, M]` to `(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all … |
-| 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 4–6 (pp. 139–144): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν`, obeys the volume-dependence law … |
+| 64 | `EqRayleighJeansDiverge` | `eqRayleighJeansDiverge` (Proofs64.lean) | Statements64.lean | § 1 (p. 136): classical equipartition spectral energy density integrates on `[0, M]` to `(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all … |
+| 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the relation is printed in § 3, p. 138; § 4, p. 139, obtains `φ` from … |
 | 64 | `EqStokesRule1905` | `eqStokesRule1905` (Proofs64.lean) | Statements64.lean | § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁` produces an emitted quantum of frequency `ν₂` with non-negative energy … |
-| 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (pp. 145–147): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), exact threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)`, and universal … |
+| 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (p. 146): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. … |
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
@@ -23,9 +23,9 @@ Namespace `Einstein1905.Brownsche`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 65 | `EqStokesEinstein1905` | `eqStokesEinstein1905` (Proofs65.lean) | Statements65.lean | § 3 (pp. 554–555): dynamic equilibrium between osmotic force balance `K ν = ∂p/∂x`, Stokes drift `v = K / (6 π k P)`, and Fick diffusive flux `D ∂ν/∂x` holds ( … |
-| 65 | `EqDiffusionKernel1905` | `eqDiffusionKernel1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))` is an exact classical solution of the 1D diffusion equation … |
-| 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | §§ 4–5 (pp. 558–559): exact Gaussian normalization `∫ f(x, t) dx = n`, second moment `∫ x² f(x, t) dx = 2 D t n`, mean-squared displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`), … |
+| 65 | `EqStokesEinstein1905` | `eqStokesEinstein1905` (Proofs65.lean) | Statements65.lean | § 3 (pp. 554–555): given the osmotic force balance `K ν = ∂p/∂x` (the "oder" form of (1), p. 554) at a point `x` with `∂ν/∂x ≠ 0`, the diffusion balance (2), … |
+| 65 | `EqDiffusionKernel1905` | `eqDiffusionKernel1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))` is a classical solution of the 1D diffusion equation `∂f/∂t = D ∂²f/∂x²` … |
+| 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 
@@ -252,16 +252,16 @@ Namespace `Einstein1916.Schwarzschild`, 11 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 61 | `EqSchwarzschildMetric` | `eqSchwarzschildMetric` (Proofs61.lean) | Statements61.lean | Metric symmetry, determinant `det g = −r⁴ sin² θ`, and exact diagonal inverse of the exterior Schwarzschild metric `gSchw α`. |
+| 61 | `EqSchwarzschildMetric` | `eqSchwarzschildMetric` (Proofs61.lean) | Statements61.lean | Unprinted: metric symmetry, determinant `det g = −r⁴ sin² θ`, and exact diagonal inverse of the exterior Schwarzschild metric `gSchw α`. The print gives (14), p. 194, as … |
 | 61 | `EqSchwarzschildVacuum` | `eqSchwarzschildVacuum` (Proofs61.lean) | Statements61.lean | Exact vacuum Einstein field equations (Schwarzschild 1916, pp. 189–194): all 16 components of the Ricci tensor, the Ricci scalar, and the Einstein tensor of `gSchw α` … |
-| 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 190–194): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has `R(0) = α` ( … |
+| 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 191–194, with (5), p. 190): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has … |
 | 61 | `EqSchwarzschildKretschmann` | `eqSchwarzschildKretschmann` (Proofs61.lean) | Statements61.lean | Unprinted: exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild metric on `schwChart α x`. |
 | 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Unprinted: Eddington (1924) coordinates; the horizon interpretation is Finkelstein's (1958), toward `r = α` as a coordinate singularity. `gEF α` matches `gSchw α` via … |
 | 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Unprinted: tangent-vector statements and a supplied infall curve, toward the one-way-membrane reading of `r = α` (no trapped surface is stated): (1) exact radial … |
 | 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Unprinted: Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime, toward its maximal analytic extension (maximality is not … |
-| 61 | `EqGeometricVacuumTransport` | `eqGeometricVacuumTransport` (Proofs61c.lean) | Statements61c.lean | Unprinted: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using `Core.Interop.pullbackMetric_einsteinTensor`, … |
-| 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` for Schwarzschild's Feb. 1916 incompressible fluid sphere (`κ ρ₀ = 3 / Rc²`). |
-| 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Matching identities at `r = Ra` (toward the junction conditions; no extrinsic-curvature condition is stated) with Schwarzschild radius `α = Ra³ / Rc²`: metric equality … |
+| 61 | `EqGeometricVacuumTransport` | `eqGeometricVacuumTransport` (Proofs61c.lean) | Statements61c.lean | Unprinted route: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using … |
+| 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` (`G` the Einstein tensor) for Schwarzschild's Feb. 1916 incompressible fluid sphere ( … |
+| 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Matching identities at `r = Ra` (toward the junction conditions; no extrinsic-curvature condition is stated) with Schwarzschild radius `α = Ra³ / Rc²` ((40), p. 432): … |
 | 62 | `EqBuchdahlBound` | `eqBuchdahlBound` (Proofs62.lean) | Statements62.lean | Schwarzschild's (1916, pp. 433–434, unnumbered) 9/8 limit `Ra > (9/8) α` for the uniform-density sphere (the special case later generalized by Buchdahl 1959): … |
 
 ## Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie (Reissner, Ann. Phys. 50, 1916), with a vacuum reduction toward Birkhoff's theorem
@@ -782,11 +782,11 @@ Namespace `Einstein1922.Friedmann`, 8 statements.
 | 60 | `EqFriedmannMetric` | `eqFriedmannMetric` (Proofs60.lean) | Statements60.lean | Closed FLRW metric `gFLRW R` (Friedmann 1922, eq. `(D₃)`, p. 381) is symmetric, has determinant `−R(t)⁶ sin⁴ χ sin² θ ≠ 0` on the chart domain with `R(t) ≠ 0`, and has … |
 | 60 | `EqFriedmannFieldEquations` | `eqFriedmannFieldEquations` (Proofs60.lean) | Statements60.lean | Exact reduction of the 16-component cosmological Einstein field equations `E_{μν} + λ g_{μν} = −κ T_{μν}` for the closed FLRW metric `gFLRW R` and comoving dust … |
 | 60 | `EqFriedmannConservation` | `eqFriedmannConservation` (Proofs60.lean) | Statements60.lean | Exact covariant conservation of Friedmann's comoving dust tensor `T^μ_ν = diag(0, 0, 0, ρ(t))`: `∇_μ T^μ_ν = 0` for `ν ∈ {0, 1, 2}`, and … |
-| 60 | `EqFriedmannBianchiMass` | `eqFriedmannBianchiMass` (Proofs60.lean) | Statements60.lean | Mass integral of Friedmann (1922), from the ODEs `(4)` and `(5)`: if `R` is `C²` with `R > 0`, `ρ` is `C¹`, and Friedmann's `(4)` and `(5)` hold on `(a, b)` with … |
-| 60 | `EqFriedmannStaticLimit` | `eqFriedmannStaticLimit` (Proofs60.lean) | Statements60.lean | Static specialization of Friedmann (1922) recovering Einstein's (1917) cylindrical static universe (`Kosmologie1917.Rel14`: `λ = κ ρ / 2 = 1 / R₀²`). |
-| 60 | `EqFriedmannDeSitter` | `eqFriedmannDeSitter` (Proofs60.lean) | Statements60.lean | Unprinted: explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field … |
+| 60 | `EqFriedmannBianchiMass` | `eqFriedmannBianchiMass` (Proofs60.lean) | Statements60.lean | Mass integral of Friedmann (1922), from the ODEs `(4)` and `(5)`: if, at every point of `(a, b)`, `R` is `C²` and nonzero, `ρ` is differentiable, and Friedmann's `(4)` … |
+| 60 | `EqFriedmannStaticLimit` | `eqFriedmannStaticLimit` (Proofs60.lean) | Statements60.lean | Static specialization of Friedmann (1922) recovering Einstein's (1917) cylindrical static universe (`Kosmologie1917.Rel14`: `λ = κ ρ / 2 = 1 / R₀²`), which Friedmann … |
+| 60 | `EqFriedmannDeSitter` | `eqFriedmannDeSitter` (Proofs60.lean) | Statements60.lean | Unprinted in Friedmann (1922): explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves … |
 | 60 | `EqEinstein1922Error` | `eqEinstein1922Error` (Proofs60.lean) | Statements60.lean | Unprinted: Lean refutation of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann* (Z. Phys. 11, 326), confirming Einstein (1923), *Notiz* (Z. Phys. 16, 228): for … |
-| 60 | `EqFriedmannCycloid` | `eqFriedmannCycloid` (Proofs60.lean) | Statements60.lean | Parametric cycloid identities in `η` (not stated via `FriedmannEq4`, `FriedmannEq5`) for Friedmann's `λ = 0` matter-dominated closed universe (the periodic world of … |
+| 60 | `EqFriedmannCycloid` | `eqFriedmannCycloid` (Proofs60.lean) | Statements60.lean | Unprinted: parametric cycloid identities in `η` (not stated via `FriedmannEq4`, `FriedmannEq5`) for Friedmann's `λ = 0` matter-dominated closed universe (the periodic … |
 
 ## Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)
 
@@ -797,8 +797,8 @@ Namespace `Einstein1927.Lemaitre`, 5 statements.
 | 63 | `EqLemaitreFieldEqs` | `eqLemaitreFieldEqs` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eqs. (2)–(3), p. 52: the full 16-component cosmological Einstein field equations for a closed FLRW spacetime with isotropic pressure `p` are equivalent … |
 | 63 | `EqLemaitreEnergyCons` | `eqLemaitreEnergyCons` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eqs. (4)–(5), p. 52: adiabatic conservation `d(ρ R³)/dt + p d(R³)/dt = 0` (and `ρ' + 3 (R'/R)(ρ + p) = 0`) follows from eqs. (2) and (3). |
 | 63 | `EqLemaitreRedshift` | `eqLemaitreRedshift` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eqs. (20)–(22), pp. 54–55: exact cosmological redshift `1 + z = δt₀ / δt_e = R(t₀) / R(t_e)` derived by differentiating the radial null-geodesic integral … |
-| 63 | `EqEinsteinStaticUnstable` | `eqEinsteinStaticUnstable` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (11), p. 53 (unfactored in the print): (1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²`, with a … |
-| 63 | `EqHubbleLemaitreLaw` | `eqHubbleLemaitreLaw` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (23), p. 55 (Hubble–Lemaître velocity-distance law): for a `C¹` scale factor `R` with `R(t₀) > 0`, as emission time `t_e → t₀⁻`, the ratio of exact … |
+| 63 | `EqEinsteinStaticUnstable` | `eqEinsteinStaticUnstable` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (11), p. 53, at `β = 0`, `α = 2 R_E`, `λ = 1 / R_E²` (`R_E` is the print's `R₀`, (15), p. 54): (1) exact factorization … |
+| 63 | `EqHubbleLemaitreLaw` | `eqHubbleLemaitreLaw` (Proofs63.lean) | Statements63.lean | Lemaître (1927) eq. (23), p. 55 (Hubble–Lemaître velocity-distance law): for a scale factor `R` that is continuous and positive everywhere and differentiable at `t₀`, as … |
 
 ## Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (Phys. Rev. 47, 1935), with Bohm 1951, Bell 1964, CHSH 1969, Tsirelson 1980
 
@@ -852,8 +852,8 @@ Namespace `Einstein1939.OppenheimerSnyder`, 3 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 68 | `EqOSCycloidInterior` | `eqOSCycloidInterior` (Proofs68.lean) | Statements68.lean | Unprinted: parametric closed (`k = +1`, `λ = 0`) dust FLRW interior (cycloid). Oppenheimer & Snyder (1939) put `f² = 1` (p. 457), the marginally bound case; the closed … |
-| 68 | `EqOSJunctionMatching` | `eqOSJunctionMatching` (Proofs68.lean) | Statements68.lean | Scalar boundary identities (mass, surface speed, angular extrinsic-curvature scalar, exterior normalization) relating the collapsing Oppenheimer–Snyder dust interior at … |
-| 68 | `EqOSHorizonFormation` | `eqOSHorizonFormation` (Proofs68.lean) | Statements68.lean | Crossing of `r = 2 M` in finite comoving proper time, Eddington–Finkelstein unit normalization of the surface velocity across `R_s = 2 M`, and divergence of the exterior … |
+| 68 | `EqOSJunctionMatching` | `eqOSJunctionMatching` (Proofs68.lean) | Statements68.lean | Unprinted: scalar boundary identities (mass, surface speed, angular extrinsic-curvature scalar, exterior normalization) relating the collapsing closed (`k = +1`) dust … |
+| 68 | `EqOSHorizonFormation` | `eqOSHorizonFormation` (Proofs68.lean) | Statements68.lean | Unprinted: crossing of `r = 2 M` in finite comoving proper time for the closed (`k = +1`) dust ball, Eddington–Finkelstein unit normalization of the surface velocity … |
 
 ## Dynamical Structure and Definition of Energy in General Relativity (Arnowitt, Deser & Misner 1959): lapse and shift algebra only
 

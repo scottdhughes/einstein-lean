@@ -275,8 +275,9 @@ FLAGSHIP_HIGHLIGHTS = [
             "A closed (k = +1, λ = 0) dust interior in cycloid form with boundary χ₀ ∈ (0, π/2) and exterior "
             "Schwarzschild mass M = (a₀/2) sin³ χ₀: scalar identities at the boundary (mass, speed, one "
             "component of the extrinsic curvature), the surface reaching R_s = 2 M at finite proper time, and "
-            "dt/dτ → +∞ there. The 1939 paper treats the marginally bound case (f² = 1), not this closed interior. "
-            "No glued spacetime and no event horizon is stated."
+            "dt/dτ → +∞ there. The 1939 paper treats the marginally bound case (f² = 1), not this closed interior, "
+            "matches the two sides by continuity (p. 458) and states the approach to r = 2M only as a limit "
+            "(pp. 456, 459); none of these statements is printed there. No glued spacetime and no event horizon is stated."
         ),
         "latex": r"M = \frac{a_0}{2}\sin^3\chi_0, \qquad \eta_h = \pi - 2\chi_0, \qquad \frac{dt}{d\tau}\xrightarrow{\eta\to\eta_h^-}+\infty",
         "formula_fallback": "M = (a₀/2) sin³ χ₀,   η_h = π − 2χ₀,   dt/dτ → +∞",
@@ -490,7 +491,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated Einstein in Lean 4: fifteen papers (1905–1918) and selected later results</title>
-  <meta name="description" content="Explorer of 696 Lean 4 statements and 9 E=mc² theorems: the displayed equations of fifteen papers of Einstein (1905–1918), compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975) that were not compared with the prints." />
+  <meta name="description" content="Explorer of 696 Lean 4 statements and 9 E=mc² theorems: the displayed equations of fifteen papers of Einstein (1905–1918), compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975), six of which had their statements compared with the prints." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -503,7 +504,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.1</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.2</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
@@ -537,8 +538,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           The displayed equations of fifteen papers of Albert Einstein (1905–1918) are stated in Lean 4 and proved,
           and each statement was compared with the first print; the errata tab lists where a statement departs from
           it. Eighteen further directories hold selected results, in modern notation, from two more of Einstein's 1905
-          papers and from later papers by Einstein and by other authors (to 1975). Those were not compared with the
-          prints, their statements are often narrower than the theorem their directory is named after, and the
+          papers and from later papers by Einstein and by other authors (to 1975). The statements of six of them were
+          compared with the prints in v2.0.2 (<code>docs/PRINT-COMPARISON.md</code>); the other twelve were not. Their
+          statements are often narrower than the theorem their directory is named after, and the
           repository's README says for each what is stated and what is not. Everything is proved with zero
           <code>sorry</code>.
         </p>
@@ -559,7 +561,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
           <h2>Fifteen Papers Compared with the Prints, Eighteen Further Works</h2>
         </div>
-        <span class="section-note">Select a work to see its statements; “n/c” marks a work not compared with its print</span>
+        <span class="section-note">Select a work to see its statements; “n/c” marks a work not compared with its print; “s/c”, a work whose statements were compared with it and whose misprints are not listed</span>
       </div>
       <div class="table-wrap">
         <table class="papers-table" id="papers-table">
@@ -719,7 +721,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,286 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,399 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -731,7 +733,7 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v2.0.1)</h3>
+          <h3>EinsteinBench (v2.0.2)</h3>
           <p>
             Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
@@ -740,9 +742,9 @@ python3 scripts/lean_audit.py --lean</code></pre>
             diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.1.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.1.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% for the lexical rubric.</li>
-            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.1.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.2.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.2.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.0.2</code> file.</li>
+            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.2.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -2106,9 +2108,12 @@ APP_JS = r"""(function () {
   const COMPARED = new Set(["elektrodynamik-1905", "traegheit-1905", "schwerkraft-1911", "nov4-1915", "nov11-1915",
     "nov18-1915", "nov25-1915", "grundlage-1916", "naeherung-1916", "hamilton-1916", "kosmologie-1917",
     "gravitationswellen-1918", "prinzipielles-1918", "desitter-1918", "energiesatz-1918"]);
+  // Six further works whose statements were compared with the prints in v2.0.2 (docs/PRINT-COMPARISON.md).
+  const STMT_COMPARED = new Set(["lichtquanten-1905", "brownsche-1905", "schwarzschild-1916", "friedmann-1922",
+    "lemaitre-1927", "oppenheimer-snyder-1939"]);
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "2.0.1";
+    const ver = state.data?.version || "2.0.2";
     const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2249,7 +2254,7 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
-    const tag = `v${state.data?.version || "2.0.1"}`;
+    const tag = `v${state.data?.version || "2.0.2"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
     return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
@@ -2395,8 +2400,8 @@ APP_JS = r"""(function () {
             <strong>${p.statement_count}</strong>
             <div class="bar-track"><div class="bar-fill" style="width:${stmtPct}%"></div></div>
           </td>
-          <td class="num">${p.errata_count ? `<span class="badge badge-err">${p.errata_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : "n/c"}</span>`}</td>
-          <td class="num">${p.deviation_count ? `<span class="badge badge-dev">${p.deviation_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : "n/c"}</span>`}</td>
+          <td class="num">${p.errata_count ? `<span class="badge badge-err">${p.errata_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : STMT_COMPARED.has(p.id) ? "statements compared with the print (docs/PRINT-COMPARISON.md); misprints not listed" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : STMT_COMPARED.has(p.id) ? "s/c" : "n/c"}</span>`}</td>
+          <td class="num">${p.deviation_count ? `<span class="badge badge-dev">${p.deviation_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : STMT_COMPARED.has(p.id) ? "statements compared with the print (docs/PRINT-COMPARISON.md); misprints not listed" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : STMT_COMPARED.has(p.id) ? "s/c" : "n/c"}</span>`}</td>
           <td class="num">
             ${p.loc.toLocaleString()}
             <div class="bar-track"><div class="bar-fill" style="width:${locPct}%;opacity:0.45"></div></div>
@@ -2920,7 +2925,7 @@ APP_JS = r"""(function () {
           <g class="g-node" data-pid="${esc(p.id)}" style="cursor:pointer" transform="translate(${pt.x - w / 2}, ${pt.y - h / 2})">
             <rect width="${w}" height="${h}" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
             <text class="g-title" x="${w / 2}" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.short_title)}</text>
-            <text class="g-sub" x="${w / 2}" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ink-muted)">${p.statement_count} stmts · ${COMPARED.has(p.id) || p.errata_count ? p.errata_count + " err" : "n/c"}</text>
+            <text class="g-sub" x="${w / 2}" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ink-muted)">${p.statement_count} stmts · ${COMPARED.has(p.id) || p.errata_count ? p.errata_count + " err" : STMT_COMPARED.has(p.id) ? "s/c" : "n/c"}</text>
           </g>`;
       })
       .join("");
@@ -3667,7 +3672,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99402, "Expected paper LOC sum 99402"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99515, "Expected paper LOC sum 99515"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

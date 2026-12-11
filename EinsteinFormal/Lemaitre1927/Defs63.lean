@@ -19,7 +19,8 @@ coordinates `x = (χ, θ, φ, t)` with `x 3 = t`):
 * `LemaitreEq4 R ρ p t`: Lemaître's conservation law, eqs. (4)–(5), in the form of (5): `d(ρ R³)/dt + p d(R³)/dt = 0`.
 * `comovingDist R t₁ t₂`: comoving radial distance `χ = ∫_{t₁}^{t₂} dt / R(t)` along a radial null geodesic.
 * `eddLemaitrePotential R_E r`: exact factored Friedmann–Lemaître potential
-  `(r − R_E)² (r + 2 R_E) / (3 R_E² r)` for Einstein's critical mass `κ M_E = 2 R_E` and `λ = 1 / R_E²`.
+  `(r − R_E)² (r + 2 R_E) / (3 R_E² r)` for Einstein's critical mass `κ M_E = 2 R_E` and `λ = 1 / R_E²` (`R_E` is
+  the print's `R₀`, (15), p. 54; the print's own `R_E`, (17), p. 54, is a different radius).
 -/
 
 namespace Einstein1927.Lemaitre

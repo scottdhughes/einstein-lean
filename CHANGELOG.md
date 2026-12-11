@@ -19,6 +19,88 @@ docstring and in the scope section of the [README](README.md).
 | `v1.9.0` | 688 | `EinsteinRosen1935` leg `76`; `ADM1959` leg `77`; `WeylPenrose1963` leg `78`; JSON Schema for the benchmark files. |
 | `v2.0.0` | 696 | `Kosmologie1917` leg `59e`; `Schwarzschild1916` leg `61c`; `EPR1935` leg `69b`; `FLRW1935` leg `74b`; `TOV1939` leg `75b`; `EinsteinRosen1935` leg `76b`; curvature pullback in `Core/Interop`; benchmark Track 3. |
 | `v2.0.1` | 696 | Corrections to wording, titles and citations. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.1`. See below. |
+| `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
+
+## `v2.0.2`
+
+`v2.0.1` checked the citations of the eighteen further directories against the prints. This release compares the
+statements themselves with the printed papers, clause by clause, for six of them: `Lichtquanten1905`,
+`Brownsche1905`, `Schwarzschild1916`, `Friedmann1922`, `Lemaitre1927` and `OppenheimerSnyder1939` (34 statements).
+The result is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): for each clause, the printed page and display, and
+whether the statement says the same as the print, a special case of it, more or less than it, or something the print
+does not contain. A clause counts as printed only where the page states it in words or in a display; a clause that
+follows from printed material by a computation counts as not in the print. Of the 153 clauses, 31 state what the
+print states and 103 are not in the print (later material, such as the Eddington–Finkelstein and Kruskal–Szekeres
+statements, and steps the print does not display); 18 state a special case, a generalization, less or more than the
+print, a different claim, or add a hypothesis; one corrects the step of Einstein's 1922 remark that he withdrew. No
+Lean statement and no proof
+changed: in the 15 Lean files that differ from `v2.0.1`, the differences are inside comments and docstrings only.
+
+**What the citation check of `v2.0.1` missed**
+
+The comparison found citations, attributions and descriptions that the check of `v2.0.1` had passed. They are
+corrected:
+
+- `Lichtquanten1905`: the relation `∂φ/∂ρ = 1/T` is printed in § 3, p. 138 (it was cited as §§ 4–6, pp. 139–144).
+  The docstrings called `c` Einstein's notation; the print writes `L` for the speed of light. `wienTotalEntropy` is
+  the print's `S = v φ(ϱ, ν) dν` at `dν = 1`, which was not said. The integrated energy is on p. 136 (was
+  pp. 135–136), the photoelectric relation on p. 146 (was pp. 145–147). The closed form of the energy for a finite
+  `M`, Stokes's rule in wavelengths and the threshold frequency are now marked unprinted. The print does not give the
+  value of the slope `dΠ/dν`; it says that the slope does not depend on the substance.
+- `Brownsche1905`: the print names neither van 't Hoff, Stokes, Fick nor Stokes–Einstein (for the drag of a sphere it
+  cites Kirchhoff, p. 555); the docstrings used those names as the paper's. The hypothesis `∂ν/∂x ≠ 0`, the converse
+  direction and the second moment `∫ x² f = 2Dtn` are now marked as not in the print, and the print's initial
+  condition, which the statement does not state, is named.
+- `Schwarzschild1916`: the symmetry, determinant and inverse of the metric, the scalar and Einstein-tensor clauses of
+  the vacuum statement, the derivative `R′` and the Jacobian of the coordinate change are now marked unprinted: the
+  paper gives (14) as a line element, and its field equations are (4) only. The unimodular form is (5), p. 190, and
+  (6)–(14), pp. 191–194 (was pp. 190–194). The paper does not write `α = 2GM/c²`, and "event horizon" is a later term.
+  The domains of the statements admit `0 < r < α`, outside the print's range `r > α`. The Kruskal docstring called the
+  function a bijection onto `(−1, ∞)`; the statement does not say that it takes no value `≤ −1`. In the interior
+  paper the field equations are printed in trace-reversed form, (5), p. 425; at the surface the print requires all
+  metric functions and their first derivatives to be continuous in its chart (7), p. 426, while the statement matches
+  one derivative, and in the areal chart of the statement the radial derivative of `g_rr` has opposite signs on the
+  two sides.
+- `Friedmann1922`: `v2.0.1` quoted Friedmann's (8) as `ρ = 3A/(κR³)`; the docstring now obtains that form from (5) and
+  the first integral (6), and says that the print reaches (6) under `R′ ≠ 0`, which the statement does not need. The
+  hypotheses of that statement were described as `R > 0` and `ρ` of class `C¹`; the statement has `R ≠ 0` and `ρ`
+  differentiable. The de Sitter solution in `cosh` form, marked unprinted, is printed in Lemaître 1927, (12), p. 53.
+  For the claim against Einstein's remark: that non-static solutions exist is Friedmann's printed result, which the
+  1923 note accepts; the witness and the refutation are unprinted. The remark reaches a constant `R` from
+  `∂ρ/∂x₄ = 0` "zusammen mit (8)", which the docstring left out. The symmetry, determinant and inverse of the metric,
+  and the cycloid, are now marked unprinted.
+- `Lemaitre1927`: `v2.0.1` said that (11), p. 53, is not factored in the print; the factored form is the integrand
+  of (16), p. 54. The radius the statements call `R_E` is the print's `R₀`; the print's own `R_E`, (17), p. 54, is a
+  different radius. The acceleration and the exponential functions are now marked unprinted. The print states the
+  velocity–distance law to first order, for a nearby source; the statement is an exact limit, for `R` continuous and
+  positive everywhere and differentiable at `t₀` (the docstring said `C¹` with `R(t₀) > 0`).
+- `OppenheimerSnyder1939`: none of the three statements is printed in the paper; `v2.0.1` marked only the closed
+  interior. The paper matches interior and exterior by continuity, `L = M` at `R = R_b` (p. 458), with no extrinsic
+  curvature. It states the approach to `r₀ = 2M` as a limit, the exterior time `t → ∞` (p. 456) and a finite comoving
+  `τ₀` (p. 459), and no crossing. The divergence of `dt/dτ` stated here and its `t → ∞` are different claims;
+  neither implies the other.
+
+**Record, README, explorer**
+
+- Friedmann S1 in the record: the finding now says that `∂ρ/∂x₄ = 0` gives a constant `R` together with Friedmann's
+  (8), and quotes the remark's sentence.
+- The record, the README and the explorer say that the statements of six further works were compared with the
+  prints. In the tables of counts those works show "not listed" (the record lists no misprints for them) where they
+  showed "not compared"; the explorer marks them "s/c". The README has a table of the verdicts by directory, and the
+  row and card on Oppenheimer–Snyder say that none of its statements is printed in the paper.
+
+**Benchmark**
+
+- The three data files are exported again as `v2.0.2`. Proving track: 26 docstrings and the line numbers of 31
+  statements differ from `v2.0.1`; every `lean_statement` and title is identical. Referee track: one `finding` cell
+  (Friedmann S1, above). Blind track: one passage, the Friedmann one, now quotes "welche zusammen mit (8) die zeitliche
+  Konstanz des Weltradius R erfordert"; its gold verdict is unchanged.
+- The Track 2 and Track 3 baselines were run again. Two changed because of those two texts: `lexical_rubric` on
+  Track 2 (verdict accuracy 49.7% → 49.0%) and `loocv_multinomial_nb` (Track 2 category accuracy 83.7% → 84.4%;
+  Track 3 defect F₁ 0.692 → 0.679). The Track 1 baselines are carried over from `v2.0.0`.
+- The archived model evaluations were measured on the `v1.8.0` files. Of the 36 Track 1 prompts of that run, 29
+  differ from the `v2.0.2` prompts (docstrings) and 7 are identical; of the 147 Track 2 prompts, 145 are identical
+  (Friedmann S1 and the 1917 entry D:S1 differ). The run had no Track 3. It was not repeated.
 
 ## `v2.0.1`
 

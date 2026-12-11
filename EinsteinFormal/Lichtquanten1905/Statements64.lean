@@ -7,34 +7,45 @@ A. Einstein, Annalen der Physik **17** (1905), 132–148.
 
 Strictly proof-isolated statement file (imports only `Defs64`). Each statement is a `Prop`, proved in `Proofs64`:
 
-* `EqRayleighJeansDiverge`: § 1 exact integrated energy `∫₀^M ρ_RJ(ν) dν = (8 π R T / (3 N c³)) M³` and ultraviolet
-  divergence `→ +∞` as `M → +∞`.
-* `EqWienEntropyVolume`: §§ 4–6 thermodynamic consistency `∂φ/∂ρ = 1/T` along Wien's law, exact volume law
-  `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and equality with the supplied Boltzmann form
-  `(R / N) n ln(v / v₀)` (the § 5 counting argument is not formalized) iff `n = E / ((R / N) β ν)`
-  (quantum energy `ε = (R / N) β ν`).
-* `EqStokesRule1905`: § 7 Stokes's rule of photoluminescence: single-quantum energy conservation
-  `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` and `λ₂ ≥ λ₁`.
-* `EqPhotoelectric1905`: § 8 `Π ε = (R / N) β ν − P` (true by the definition of `Π`), threshold frequency
-  `ν₀ = P / ((R / N) β)` (`Π > 0 ↔ ν > ν₀`), and universal linear frequency slope `dΠ/dν = (R / N) β / ε`.
+* `EqRayleighJeansDiverge`: § 1 (p. 136) integrated energy `∫₀^M ρ_RJ(ν) dν = (8 π R T / (3 N c³)) M³` and
+  divergence `→ +∞` as `M → +∞`. The print has only `∫₀^∞ ϱ_ν dν = ∞`; the closed form for a finite `M` is
+  unprinted.
+* `EqWienEntropyVolume`: `∂φ/∂ρ = 1/T` (§ 3, p. 138) along Wien's law (§ 4, p. 139), the volume law
+  `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)` (§ 4, p. 139), and equality with the supplied Boltzmann form
+  `(R / N) n ln(v / v₀)` (§ 5, p. 142; the § 5 counting argument is not formalized) iff `n = E / ((R / N) β ν)`
+  (§ 6, pp. 142–143: quanta of energy `R β ν / N`).
+* `EqStokesRule1905`: § 7 (p. 144) Stokes's rule: single-quantum energy conservation
+  `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` (printed) and `λ₂ ≥ λ₁` (unprinted: § 7 states
+  the rule in frequencies only).
+* `EqPhotoelectric1905`: § 8 (p. 146) `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold
+  `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. 145–147 give no threshold frequency), and the slope
+  `dΠ/dν = (R / N) β / ε` (the print says only that `Π` as a function of `ν` is a straight line whose slope does
+  not depend on the substance).
+
+The name Rayleigh–Jeans is later: pp. 133–137 derive the density from Maxwell's theory, electron theory and Planck's
+relation and name neither Rayleigh nor Jeans.
 -/
 
 namespace Einstein1905.Lichtquanten
 
 open Filter Topology
 
-/-- § 1 (pp. 135–136): classical equipartition spectral energy density integrates on `[0, M]` to
-`(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all `R, N, c, T > 0`. -/
+/-- § 1 (p. 136): classical equipartition spectral energy density integrates on `[0, M]` to
+`(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all `R, N, c, T > 0`. The print states the
+divergence as `∫₀^∞ ϱ_ν dν = ∞`; the closed form for a finite `M` is unprinted. -/
 def EqRayleighJeansDiverge : Prop :=
   ∀ R N c T : ℝ, 0 < R → 0 < N → 0 < c → 0 < T →
     (∀ M : ℝ, ∫ ν in (0 : ℝ)..M, rayleighJeansDensity R N c T ν =
       (8 * Real.pi * R * T / (3 * N * c ^ 3)) * M ^ 3) ∧
     Tendsto (fun M : ℝ => ∫ ν in (0 : ℝ)..M, rayleighJeansDensity R N c T ν) atTop atTop
 
-/-- §§ 4–6 (pp. 139–144): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν`,
-obeys the volume-dependence law `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and agrees with the supplied
-Boltzmann form `boltzmannGasEntropyDiff R N n v v₀` (for `v ≠ v₀`) if and only if
-`n = E / ((R / N) β ν)` (Einstein's reading: independent light quanta of energy `(R / N) β ν`). -/
+/-- §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the
+relation is printed in § 3, p. 138; § 4, p. 139, obtains `φ` from it by integration with `φ = 0` at `ρ = 0`, a
+normalization this statement does not state), obeys the volume-dependence law
+`S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)` (p. 139, restated p. 142), and agrees with the supplied Boltzmann form
+`boltzmannGasEntropyDiff R N n v v₀` if and only if `n = E / ((R / N) β ν)` (Einstein's reading, p. 143:
+independent light quanta of energy `R β ν / N`). The hypothesis `v ≠ v₀` is not in the print; at `v = v₀` both
+sides vanish for every `n`. -/
 def EqWienEntropyVolume : Prop :=
   (∀ α β T ν : ℝ, 0 < α → 0 < β → 0 < T → 0 < ν →
     deriv (wienEntropyDensity α β ν) (wienDensity α β T ν) = 1 / T) ∧
@@ -49,15 +60,17 @@ def EqWienEntropyVolume : Prop :=
 
 /-- § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁`
 produces an emitted quantum of frequency `ν₂` with non-negative energy loss `Q ≥ 0`, then `ν₂ ≤ ν₁`,
-and for `c, ν₁, ν₂ > 0`, the emitted wavelength `c / ν₂` is at least the incident wavelength `c / ν₁`. -/
+and for `c, ν₁, ν₂ > 0`, the emitted wavelength `c / ν₂` is at least the incident wavelength `c / ν₁`. The
+wavelength form is unprinted: § 7 states the rule in frequencies only. -/
 def EqStokesRule1905 : Prop :=
   ∀ R N β c ν₁ ν₂ Q : ℝ, 0 < R → 0 < N → 0 < β → 0 ≤ Q →
     (R / N) * β * ν₁ = (R / N) * β * ν₂ + Q →
     ν₂ ≤ ν₁ ∧ (0 < c → 0 < ν₁ → 0 < ν₂ → c / ν₁ ≤ c / ν₂)
 
-/-- § 8 (pp. 145–147): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`),
-exact threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)`, and universal work-function-independent
-derivative `dΠ/dν = (R / N) β / ε`. -/
+/-- § 8 (p. 146): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the
+threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. 145–147 give no threshold frequency), and the
+derivative `dΠ/dν = (R / N) β / ε`, independent of `P`. The print does not write the slope's value; it says that
+`Π` as a function of `ν` is a straight line whose slope does not depend on the substance. -/
 def EqPhotoelectric1905 : Prop :=
   ∀ R N β ε P ν : ℝ, 0 < R → 0 < N → 0 < β → 0 < ε →
     stoppingPotential R N β ε P ν * ε = (R / N) * β * ν - P ∧

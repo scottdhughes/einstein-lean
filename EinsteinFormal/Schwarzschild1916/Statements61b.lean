@@ -83,8 +83,8 @@ def EqHorizonTrappedSurface : Prop :=
 
 /-- Unprinted: Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime,
 toward its maximal analytic extension (maximality is not stated):
-(1) `kruskalImplicit α` gives a strictly increasing bijection `(0, ∞) → (-1, ∞)`, uniquely assigning `r > 0`
-    to every `(X, T)` with `T² − X² < 1`;
+(1) `kruskalImplicit α` is strictly increasing on `(0, ∞)` and takes every value in `(-1, ∞)` exactly once,
+    uniquely assigning `r > 0` to every `(X, T)` with `T² − X² < 1` (that it takes no value `≤ −1` is not stated);
 (2) the matrix `gKruskal α r θ` is nondegenerate for all `r > 0`, `sin θ ≠ 0` (including `r = α`, the value at
     `X = T = 0`, `kruskalFactor α α = 4 α² e⁻¹`);
 (3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) satisfy

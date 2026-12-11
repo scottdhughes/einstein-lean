@@ -22,7 +22,8 @@ coordinates `x = (r, θ, φ, t)`):
   `ρ₀ (√(1 − r²/Rc²) − √(1 − Ra²/Rc²)) / (3 √(1 − Ra²/Rc²) − √(1 − r²/Rc²))`
   (the print's (30), p. 430, in `χ`).
 * `TfluidStatic g ρ p`: covariant energy-momentum tensor `T_{μν} = (ρ + p) u_μ u_ν − p g_{μν}` for a
-  static perfect fluid in diagonal metric `g` (`T_{ii} = −p g_{ii}` for `i = 0,1,2`, `T_{33} = ρ g_{33}`).
+  static perfect fluid in diagonal metric `g` (`T_{ii} = −p g_{ii}` for `i = 0,1,2`, `T_{33} = ρ g_{33}`): the
+  print's (2), p. 424, `T₁¹ = T₂² = T₃³ = −p`, `T₄⁴ = ρ₀`, lowered with `g` (p. 426: `T₁₁ = T₁¹ g₁₁`, …).
 -/
 
 namespace Einstein1916.Schwarzschild
