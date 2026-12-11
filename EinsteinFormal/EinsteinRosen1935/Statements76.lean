@@ -11,8 +11,8 @@ Strictly proof-isolated statement file (imports only `Defs76`). Each statement i
 * `EqEinsteinRosenVacuumAndThroat`: proves all 16 vacuum Einstein field equations (`ricci = 0`, `ricciScalar = 0`,
   `einsteinTensor = 0`) directly for `gER α` on `erChart α x`, plus the minimal-area throat `A(u) ≥ 4 π α²`
   (achieved iff `u = 0`) and strict Morris–Thorne-style flaring-out condition `A'(0) = 0, A''(0) = 16 π α > 0`.
-* `EqEinsteinRosenKruskalNonTraversable`: embeds both bridge sheets smoothly into `gKruskal` (`X² − T² = kruskalImplicit`,
-  mapping `u > 0` into Region I `X > |T|`, `u = 0` to `(0, 0)`, and `u < 0` into Region III `X < −|T|`) and proves
+* `EqEinsteinRosenKruskalNonTraversable`: maps both bridge sheets smoothly into `gKruskal` (`X² − T² = kruskalImplicit`,
+  sending `u > 0` into Region I `X > |T|`, `u = 0` collapsed in `t` to `(0, 0)`, and `u < 0` into Region III `X < −|T|`) and proves
   the Fuller–Wheeler (1962) causal non-traversability theorem: no future-directed causal curve `|X'(s)| ≤ T'(s)`
   starting in Region I can ever reach Region III.
 -/
@@ -59,8 +59,8 @@ def EqEinsteinRosenVacuumAndThroat : Prop :=
     deriv (deriv (erSphereArea α)) 0 = 16 * Real.pi * α ∧
     0 < deriv (deriv (erSphereArea α)) 0)
 
-/-- Global Kruskal–Szekeres embedding and Fuller–Wheeler (1962) causal non-traversability of the
-Einstein–Rosen bridge:
+/-- Global Kruskal–Szekeres pullback (collapsing the `t`-direction at the throat `u = 0`) and
+Fuller–Wheeler (1962) causal non-traversability of the Einstein–Rosen bridge:
 (1) for all `(u, θ, φ, t)` (`α > 0`), `erKruskalMap` satisfies `X² − T² = kruskalImplicit α (u² + α)`,
     matches `erKruskalJac`, and pulls `gKruskal` back identically to `gER α` across `u > 0`, `u = 0`, and `u < 0`;
 (2) `u > 0` lands in Region I (`|T| < X` and equals `kruskalMapI (erToSchwMap x)`), `u = 0` sits at `(0, 0)`,

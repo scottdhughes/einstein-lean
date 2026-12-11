@@ -248,7 +248,7 @@ Namespace `Einstein1915.Nov25`, 14 statements.
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916; horizons 1924/1960)
 
-Namespace `Einstein1916.Schwarzschild`, 10 statements.
+Namespace `Einstein1916.Schwarzschild`, 11 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -259,6 +259,7 @@ Namespace `Einstein1916.Schwarzschild`, 10 statements.
 | 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Eddington (1924) / Finkelstein (1958): the event horizon `r = α` is a pure coordinate singularity. `gEF α` matches `gSchw α` via pullback on `r > α`, remains smooth and … |
 | 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Event horizon as a one-way membrane and trapped region inside `r &lt; α`: (1) exact radial null-ray split (`v̇ = 0` or `2 ṙ = (1 − α/r) v̇`), freezing outgoing light at … |
 | 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Kruskal (1960) & Szekeres (1960) maximal analytic extension of the Schwarzschild spacetime: (1) `kruskalImplicit α` gives a strictly increasing bijection … |
+| 61 | `EqGeometricVacuumTransport` | `eqGeometricVacuumTransport` (Proofs61c.lean) | Statements61c.lean | Exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using `Core.Interop.pullbackMetric_einsteinTensor`, plus PhysLib … |
 | 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` for Schwarzschild's Feb. 1916 incompressible fluid sphere (`κ ρ₀ = 3 / Rc²`). |
 | 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Exact boundary junction conditions at `r = Ra` with Schwarzschild radius `α = Ra³ / Rc²`: metric continuity `gSchwInt = gSchw`, zero surface pressure `p(Ra) = 0`, and … |
 | 62 | `EqBuchdahlBound` | `eqBuchdahlBound` (Proofs62.lean) | Statements62.lean | Schwarzschild's (1916, eq. (35), p. 432) compactness limit `Ra > (9/8) α` (later generalized by Buchdahl 1959): characterization of positive central lapse, … |
@@ -606,7 +607,7 @@ Namespace `Einstein1916.Hamilton`, 14 statements.
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
-Namespace `Einstein1917.Kosmologie`, 32 statements.
+Namespace `Einstein1917.Kosmologie`, 34 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -642,6 +643,8 @@ Namespace `Einstein1917.Kosmologie`, 32 statements.
 | 59 | `EqStars143` | `eqStars143` (Proofs59c.lean) | Statements59c.lean | pp. 142–143 and footnote 1 of p. 143: an explicit discrete system of point stars of equal mass `m > 0` refuting the unqualified implication "finite potential limit at … |
 | 59 | `EqEllipticQuotient149` | `eqEllipticQuotient149` (Proofs59d.lean) | Statements59d.lean | Deviation S5, p. 149 ("ein sphärischer Raum"): for every `R > 0`, the elliptic quotient `RP3 R = S3 R / {±1}` is a compact space covered 2-to-1 locally homeomorphically … |
 | 59 | `EqEllipticVolume152` | `eqEllipticVolume152` (Proofs59d.lean) | Statements59d.lean | Deviation S5 & eq. (15), pp. 149–152: for every `R > 0`, (i) at every point of `openBall3 R`, `det (Matrix.of (gam11 R ξ)) = R² / (R² − ρ²)` so … |
+| 59 | `EqStarsScaleRegimes` | `eqStarsScaleRegimes` (Proofs59e.lean) | Statements59e.lean | Complete two-regime uniform phase transition of the normalized discrete mean density `normedCubeMean m n x (starScale β n)` over all admissible intermediate scale … |
+| 59 | `EqStarsCriticalScaleBoundary` | `eqStarsCriticalScaleBoundary` (Proofs59e.lean) | Statements59e.lean | At the critical shell-thickness exponent `β = 4/5` (`a_n = W_n = R_n^{4/5}`), `normedCubeMean` converges to `1` for centered middle-shell cubes (`critMidCenter n`) and … |
 
 ## Über Gravitationswellen (Sitzungsberichte 1918)
 
@@ -799,43 +802,48 @@ Namespace `Einstein1927.Lemaitre`, 5 statements.
 
 ## EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)
 
-Namespace `Einstein1935.EPR`, 3 statements.
+Namespace `Einstein1935.EPR`, 5 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 69 | `EqEPRSingletCorrelations` | `eqEPRSingletCorrelations` (Proofs69.lean) | Statements69.lean | Exact spin-½ singlet correlations, rotational invariance, EPR perfect anti-correlation, and vanishing single-particle marginals. |
 | 69 | `EqBellCHSHBound` | `eqBellCHSHBound` (Proofs69.lean) | Statements69.lean | Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary probability space `(Ω, μ)`. |
 | 69 | `EqBellViolationAndTsirelson` | `eqBellViolationAndTsirelson` (Proofs69.lean) | Statements69.lean | Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local hidden-variable model reproducing `singletCorr`) and Tsirelson's … |
+| 69 | `EqGeneralStarAlgebraTsirelson` | `eqGeneralStarAlgebraTsirelson` (Proofs69b.lean) | Statements69b.lean | General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with its commutative classical `≤ 2` corollary via … |
+| 69 | `EqMatrixCHSHTupleAndSingletRecovery` | `eqMatrixCHSHTupleAndSingletRecovery` (Proofs69b.lean) | Statements69b.lean | Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of `vecExpectLinear ψ`, state-independent Tsirelson bound over … |
 
 ## Unified Robertson–Walker Cosmology & Etherington Distance-Duality (Robertson 1935–1936; Walker 1937; Etherington 1933)
 
-Namespace `Einstein1935.FLRW`, 3 statements.
+Namespace `Einstein1935.FLRW`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 74 | `EqRWEinsteinEquations` | `eqRWEinsteinEquations` (Proofs74.lean) | Statements74.lean | Full 16-component unified FLRW Einstein field equations over `Core.CoordinateGR` for arbitrary spatial curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration … |
 | 74 | `EqRWCurvaturePullbacks` | `eqRWCurvaturePullbacks` (Proofs74.lean) | Statements74.lean | Exact pullbacks of `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic ( … |
 | 74 | `EqRWRedshiftAndEtherington` | `eqRWRedshiftAndEtherington` (Proofs74.lean) | Statements74.lean | Exact Etherington (1933) distance-duality law `d_L = (1 + z)² d_A`, null-geodesic cosmological redshift `dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`, and curvature-independent … |
+| 74 | `EqFLRWLorentzianDomain` | `eqFLRWLorentzianDomain` (Proofs74b.lean) | Statements74b.lean | Exact Lorentzian-signature characterization and exterior split-signature witness beyond the `1 − k r² = 0` algebraic chart boundary for `gRW k a`. |
 
 ## The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935; Fuller & Wheeler 1962)
 
-Namespace `Einstein1935.EinsteinRosen`, 3 statements.
+Namespace `Einstein1935.EinsteinRosen`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 76 | `EqEinsteinRosenBridgeMetric` | `eqEinsteinRosenBridgeMetric` (Proofs76.lean) | Statements76.lean | Einstein–Rosen (1935) two-sheeted bridge geometry: symmetry, `ℤ₂` reflection invariance (`u ↦ −u`), throat metric values at `u = 0`, determinant … |
 | 76 | `EqEinsteinRosenVacuumAndThroat` | `eqEinsteinRosenVacuumAndThroat` (Proofs76.lean) | Statements76.lean | Vacuum Einstein field equations and throat flare-out for the Einstein–Rosen bridge (`erChart α x`, `0 &lt; α`): (1) all 16 components `ricci (gER α) x μ ν = 0`, … |
-| 76 | `EqEinsteinRosenKruskalNonTraversable` | `eqEinsteinRosenKruskalNonTraversable` (Proofs76.lean) | Statements76.lean | Global Kruskal–Szekeres embedding and Fuller–Wheeler (1962) causal non-traversability of the Einstein–Rosen bridge: (1) for all `(u, θ, φ, t)` (`α > 0`), `erKruskalMap` … |
+| 76 | `EqEinsteinRosenKruskalNonTraversable` | `eqEinsteinRosenKruskalNonTraversable` (Proofs76.lean) | Statements76.lean | Global Kruskal–Szekeres pullback (collapsing the `t`-direction at the throat `u = 0`) and Fuller–Wheeler (1962) causal non-traversability of the Einstein–Rosen bridge: … |
+| 76 | `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` | `eqEinsteinRosenThroatDegeneracyAndSliceEmbedding` (Proofs76b.lean) | Statements76b.lean | Exact Jacobian determinant, throat non-injectivity, and fixed-time 3D spatial slice embedding for `erKruskalMap`: clarifies that the 4D bridge map collapses the time … |
 
 ## Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)
 
-Namespace `Einstein1939.TOV`, 3 statements.
+Namespace `Einstein1939.TOV`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 75 | `EqTOVFieldEquationsAndODE` | `eqTOVFieldEquationsAndODE` (Proofs75.lean) | Statements75.lean | Derivation of the exact Tolman–Oppenheimer–Volkoff (1939) mass, potential, and hydrostatic-equilibrium equations directly from all 16 components of `Core.einsteinTensor` … |
 | 75 | `EqTOVSchwarzschildInteriorMatch` | `eqTOVSchwarzschildInteriorMatch` (Proofs75.lean) | Statements75.lean | Exact identification of Schwarzschild's (1916) incompressible fluid sphere as an analytic constant-density solution of the Tolman–Oppenheimer–Volkoff equations matching … |
 | 75 | `EqBuchdahlCompactnessBound` | `eqBuchdahlCompactnessBound` (Proofs75.lean) | Statements75.lean | Buchdahl's (1959) Universal Compactness Theorem (`2 M / R &lt; 8/9`): (1) exact derivation of Buchdahl's differential identity `d/dr (f ζ' / r) = (ζ / f) d/dr (m / r³)` … |
+| 75 | `EqBuchdahlQuantitativeMargin` | `eqBuchdahlQuantitativeMargin` (Proofs75b.lean) | Statements75b.lean | Sharp quantitative central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and exact saturation by Schwarzschild's constant-density interior solution. |
 
 ## On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)
 

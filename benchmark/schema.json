@@ -2,11 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scottdhughes.github.io/einstein-lean/schema.json",
   "title": "EinsteinBench Data Exchange Schemas",
-  "description": "JSON Schema (Draft 2020-12) for EinsteinBench Track 1 proving JSONL records, Track 2 formal referee JSONL records, manifest.json, heuristic baseline reports, and live LLM evaluation reports.",
+  "description": "JSON Schema (Draft 2020-12) for EinsteinBench Track 1 proving JSONL records, Track 2 formal referee JSONL records, Track 3 blinded primary-source referee JSONL records, manifest.json, heuristic baseline reports, and live LLM evaluation reports.",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/proving_target" },
     { "$ref": "#/$defs/referee_item" },
+    { "$ref": "#/$defs/blind_referee_item" },
     { "$ref": "#/$defs/manifest" },
     { "$ref": "#/$defs/baselines_report" },
     { "$ref": "#/$defs/llm_eval_report" }
@@ -19,6 +20,16 @@
     "gold_verdict": {
       "type": "string",
       "enum": [
+        "false_as_printed",
+        "ill_formed",
+        "needs_premise_or_convention",
+        "notation_or_wording"
+      ]
+    },
+    "blind_gold_verdict": {
+      "type": "string",
+      "enum": [
+        "correct_as_printed",
         "false_as_printed",
         "ill_formed",
         "needs_premise_or_convention",
@@ -151,27 +162,111 @@
         "statement_ids": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "blind_referee_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "track",
+        "paper_id",
+        "paper_title",
+        "year",
+        "location",
+        "source_excerpt",
+        "mathematical_claim",
+        "gold_verdict",
+        "gold_category",
+        "linked_finding_code",
+        "linked_statement_ids"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^blind-[0-9a-f]{8}$" },
+        "track": { "const": "blind_referee" },
+        "paper_id": { "type": "string" },
+        "paper_title": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1905, "maximum": 1922 },
+        "location": { "type": "string" },
+        "source_excerpt": { "type": "string", "minLength": 10 },
+        "mathematical_claim": { "type": "string", "minLength": 10 },
+        "gold_verdict": { "$ref": "#/$defs/blind_gold_verdict" },
+        "gold_category": { "type": "string", "enum": ["control", "erratum", "deviation"] },
+        "linked_finding_code": { "type": ["string", "null"] },
+        "linked_statement_ids": { "type": "array", "items": { "type": "string" } }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "gold_verdict": { "const": "correct_as_printed" } },
+            "required": ["gold_verdict"]
+          },
+          "then": {
+            "properties": {
+              "gold_category": { "const": "control" },
+              "linked_finding_code": { "type": "null" },
+              "linked_statement_ids": { "type": "array", "minItems": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "gold_category": { "type": "string", "enum": ["erratum", "deviation"] },
+              "linked_finding_code": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
     "manifest": {
       "type": "object",
       "required": ["name", "version", "repo_url", "license", "lean_toolchain", "allowed_axioms", "tracks"],
       "properties": {
         "name": { "const": "EinsteinBench" },
-        "version": { "type": "string" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
         "repo_url": { "type": "string" },
         "license": { "type": "string" },
         "lean_toolchain": { "type": "string" },
-        "allowed_axioms": { "type": "array", "items": { "type": "string" } },
+        "allowed_axioms": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "tracks": {
           "type": "object",
-          "required": ["proving", "referee"],
+          "required": ["proving", "referee", "blind_referee"],
           "properties": {
             "proving": {
               "type": "object",
-              "required": ["file", "count", "prop_statements_isolated", "indexed_theorems", "difficulty_buckets", "sha256"]
+              "required": ["file", "count", "prop_statements_isolated", "indexed_theorems", "difficulty_buckets", "sha256"],
+              "properties": {
+                "file": { "type": "string", "minLength": 1 },
+                "count": { "type": "integer", "minimum": 1 },
+                "prop_statements_isolated": { "type": "integer", "minimum": 0 },
+                "indexed_theorems": { "type": "integer", "minimum": 0 },
+                "difficulty_buckets": { "type": "object", "minProperties": 4 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
             },
             "referee": {
               "type": "object",
-              "required": ["file", "count", "errata", "deviations", "with_refutation_witness", "stated_in_lean", "gold_verdicts", "kinds", "sha256"]
+              "required": ["file", "count", "errata", "deviations", "with_refutation_witness", "stated_in_lean", "gold_verdicts", "kinds", "sha256"],
+              "properties": {
+                "file": { "type": "string", "minLength": 1 },
+                "count": { "type": "integer", "minimum": 1 },
+                "errata": { "type": "integer", "minimum": 0 },
+                "deviations": { "type": "integer", "minimum": 0 },
+                "with_refutation_witness": { "type": "integer", "minimum": 0 },
+                "stated_in_lean": { "type": "integer", "minimum": 0 },
+                "gold_verdicts": { "type": "object", "minProperties": 4 },
+                "kinds": { "type": "object", "minProperties": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            },
+            "blind_referee": {
+              "type": "object",
+              "required": ["file", "count", "controls", "defects", "gold_verdicts", "sha256"],
+              "properties": {
+                "file": { "type": "string", "minLength": 1 },
+                "count": { "type": "integer", "minimum": 1 },
+                "controls": { "type": "integer", "minimum": 1 },
+                "defects": { "type": "integer", "minimum": 1 },
+                "gold_verdicts": { "type": "object", "minProperties": 5 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
             }
           }
         }
@@ -179,12 +274,38 @@
     },
     "baselines_report": {
       "type": "object",
-      "required": ["benchmark", "version", "track1_proving", "track2_referee"],
+      "required": ["benchmark", "version", "track1_proving", "track2_referee", "track3_blind_referee"],
       "properties": {
         "benchmark": { "const": "EinsteinBench" },
-        "version": { "type": "string" },
-        "track1_proving": { "type": "object" },
-        "track2_referee": { "type": "object" }
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "track1_proving": {
+          "type": "object",
+          "required": ["slice_size", "per_bucket", "slice_ids", "baselines"],
+          "properties": {
+            "slice_size": { "type": "integer", "minimum": 1 },
+            "per_bucket": { "type": "integer", "minimum": 1 },
+            "slice_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "baselines": { "type": "object", "minProperties": 1 }
+          }
+        },
+        "track2_referee": {
+          "type": "object",
+          "required": ["total_items", "baselines"],
+          "properties": {
+            "total_items": { "type": "integer", "minimum": 1 },
+            "baselines": { "type": "object", "minProperties": 1 }
+          }
+        },
+        "track3_blind_referee": {
+          "type": "object",
+          "required": ["total_items", "controls", "defects", "baselines"],
+          "properties": {
+            "total_items": { "type": "integer", "minimum": 1 },
+            "controls": { "type": "integer", "minimum": 1 },
+            "defects": { "type": "integer", "minimum": 1 },
+            "baselines": { "type": "object", "minProperties": 1 }
+          }
+        }
       }
     },
     "llm_eval_report": {

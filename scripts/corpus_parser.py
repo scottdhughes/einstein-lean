@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "1.9.0"
+RELEASE_VERSION = "2.0.0"
 
 PAPERS_META = [
     {
@@ -147,7 +147,7 @@ PAPERS_META = [
         "date_sort": "1916-01-13",
         "citation": "Sitzungsberichte 1916, 189–196 & 424–434 (+ Eddington 1924, Finkelstein 1958, Kruskal–Szekeres 1960)",
         "dir": "Schwarzschild1916",
-        "release": "v1.4 + v1.5",
+        "release": "v1.4–v1.5 + v2.0",
         "errata_heading": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916)",
         "topic": "Exact Solutions",
     },
@@ -212,7 +212,7 @@ PAPERS_META = [
         "date_sort": "1917-02-08",
         "citation": "Sitzungsberichte 1917, 142–152",
         "dir": "Kosmologie1917",
-        "release": "v1.0–v1.4",
+        "release": "v1.0–v1.4 + v2.0",
         "errata_heading": "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917)",
         "topic": "Cosmology",
     },
@@ -303,7 +303,7 @@ PAPERS_META = [
         "date_sort": "1935-05-15",
         "citation": "Phys. Rev. 47 (1935), 777–780; Bell 1964; CHSH 1969; Tsirelson 1980",
         "dir": "EPR1935",
-        "release": "v1.6",
+        "release": "v1.6 + v2.0",
         "errata_heading": "EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980)",
         "topic": "Quantum & Statistical",
     },
@@ -316,7 +316,7 @@ PAPERS_META = [
         "date_sort": "1935-07-01",
         "citation": "Phys. Rev. 48 (1935), 73–77; Fuller & Wheeler, Phys. Rev. 128 (1962), 919–924",
         "dir": "EinsteinRosen1935",
-        "release": "v1.9",
+        "release": "v1.9 + v2.0",
         "errata_heading": "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935)",
         "topic": "Exact Solutions",
     },
@@ -329,7 +329,7 @@ PAPERS_META = [
         "date_sort": "1935-10-01",
         "citation": "Robertson, ApJ 82 (1935), 284; 83 (1936), 187/257; Walker, PLMS 42 (1937), 90; Etherington, Phil. Mag. 15 (1933), 761",
         "dir": "FLRW1935",
-        "release": "v1.8",
+        "release": "v1.8 + v2.0",
         "errata_heading": "Unified FLRW Cosmology & Etherington Reciprocity (1933–1937)",
         "topic": "Cosmology",
     },
@@ -342,7 +342,7 @@ PAPERS_META = [
         "date_sort": "1939-02-15",
         "citation": "Tolman, Phys. Rev. 55 (1939), 364; Oppenheimer & Volkoff, Phys. Rev. 55 (1939), 374; Buchdahl, Phys. Rev. 116 (1959), 1027",
         "dir": "TOV1939",
-        "release": "v1.8",
+        "release": "v1.8 + v2.0",
         "errata_heading": "Tolman–Oppenheimer–Volkoff Equations & Buchdahl Compactness Bound (1939/1959)",
         "topic": "Exact Solutions",
     },
@@ -545,6 +545,11 @@ def _leg_of(fname: str) -> int:
     return int(m.group(1) or 1)
 
 
+def _leg_label_of(fname: str) -> str:
+    m = re.search(r"(\d+[a-z]?)\.lean$", fname)
+    return m.group(1) if m else "1"
+
+
 def _namespace_of(text: str) -> str:
     m = re.search(r"^namespace (\S+)", text, re.M)
     return m.group(1) if m else ""
@@ -648,6 +653,7 @@ def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]
     leg_docs: Dict[str, dict] = {}
 
     for leg, d, fname in stmt_files:
+        leg_label = _leg_label_of(fname)
         fpath = os.path.join(root, "EinsteinFormal", d, fname)
         relpath = f"EinsteinFormal/{d}/{fname}"
         text = _read(fpath)
@@ -660,6 +666,7 @@ def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]
             "file": relpath,
             "module": _module_of_relpath(relpath),
             "leg": leg,
+            "leg_label": leg_label,
             "namespace": ns,
             "paper_id": paper["id"],
             "not_formalized": _extract_not_formalized(mod_doc),
@@ -683,6 +690,7 @@ def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]
                     "year": paper["year"],
                     "namespace": ns,
                     "leg": leg,
+                    "leg_label": leg_label,
                     "statement": prop_name,
                     "theorem": pinfo.get("theorem", ""),
                     "statement_file": relpath,
@@ -734,6 +742,7 @@ def _parse_statements_and_proofs(root: str) -> Tuple[List[dict], Dict[str, dict]
                 "year": tr_paper["year"],
                 "namespace": tr_ns,
                 "leg": 0,
+                "leg_label": "0",
                 "statement": tname,
                 "theorem": tname,
                 "statement_file": tr_rel,
@@ -802,7 +811,7 @@ def _has_refutation_witness(effect: str, lean_decls: List[dict]) -> bool:
 
 
 def _parse_errata(root: str) -> List[dict]:
-    """Parse all 101 errata and 45 deviations from docs/ERRATA-AND-DEVIATIONS.md."""
+    """Parse all 102 errata and 45 deviations from docs/ERRATA-AND-DEVIATIONS.md."""
     heading_to_paper = {p["errata_heading"]: p for p in PAPERS_META}
     md_path = os.path.join(root, "docs", "ERRATA-AND-DEVIATIONS.md")
     text = _read(md_path)
@@ -859,6 +868,10 @@ def _parse_errata(root: str) -> List[dict]:
 def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dict], dict]:
     """Compute per-paper LOC/file counts and paper-to-paper dependency edges."""
     ns_to_paper = {p["namespace"]: p for p in PAPERS_META}
+    dir_counts: Dict[str, int] = {}
+    for p in PAPERS_META:
+        dir_counts[p["dir"]] = dir_counts.get(p["dir"], 0) + 1
+    dir_to_unique_paper = {p["dir"]: p for p in PAPERS_META if dir_counts[p["dir"]] == 1}
     module_to_paper: Dict[str, str] = {}
     file_imports: List[Tuple[str, str, List[str]]] = []
 
@@ -884,6 +897,10 @@ def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dic
         ns = _namespace_of(text)
         paper = ns_to_paper.get(ns)
         if not paper:
+            parts = rel.split("/")
+            if len(parts) >= 3:
+                paper = dir_to_unique_paper.get(parts[1])
+        if not paper:
             continue
         pid = paper["id"]
         mod = _module_of_relpath(rel)
@@ -893,9 +910,10 @@ def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dic
         imps = [imp for imp in _imports_of(text) if imp.startswith("EinsteinFormal.")]
         file_imports.append((pid, mod, imps))
 
-    # Include EinsteinFormal.lean in total_loc
+    # Include root EinsteinFormal.lean in library file and LOC totals
     root_lean = _read(os.path.join(root, "EinsteinFormal.lean"))
-    total_loc += root_lean.count("\n") + (0 if root_lean.endswith("\n") else 1)
+    root_loc = root_lean.count("\n") + (0 if root_lean.endswith("\n") else 1)
+    total_loc += root_loc
 
     edge_map: Dict[Tuple[str, str], set] = {}
     for src_pid, src_mod, imps in file_imports:
@@ -914,7 +932,10 @@ def _compute_file_metrics_and_deps(root: str) -> Tuple[Dict[str, dict], List[dic
         for pid in per_paper_files
     }
     totals = {
-        "lean_files": len(all_files),
+        "subdir_lean_files": len(all_files),
+        "lean_files": len(all_files) + 1,
+        "subdir_loc": total_loc - root_loc,
+        "root_loc": root_loc,
         "total_loc": total_loc,
     }
     return metrics, edges, totals
@@ -1065,7 +1086,9 @@ def load_corpus(root: str = ROOT) -> dict:
             "total_findings": len(findings),
             "refutation_witnesses": sum(1 for f in findings if f["has_refutation_witness"]),
             "lean_files": totals["lean_files"] + core_files,
+            "subdir_lean_files": totals["subdir_lean_files"] + core_files,
             "total_loc": totals["total_loc"] + core_loc,
+            "subdir_loc": totals["subdir_loc"] + core_loc,
             "core_files": core_files,
             "core_loc": core_loc,
             "core_declarations": core_decls,

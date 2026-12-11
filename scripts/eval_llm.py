@@ -52,11 +52,14 @@ if SCRIPT_DIR not in sys.path:
 from corpus_parser import ROOT  # noqa: E402
 from grade_benchmark import (  # noqa: E402
     BENCH_DIR,
+    VALID_BLIND_CATEGORIES,
+    VALID_BLIND_VERDICTS,
     VALID_CATEGORIES,
     VALID_VERDICTS,
     _load_jsonl,
     _load_manifest,
     grade_proving_one,
+    score_blind_referee,
     score_referee,
 )
 from run_baselines import select_stratified_proving_slice  # noqa: E402
@@ -95,37 +98,157 @@ REFEREE_SYSTEM_PROMPT = (
 )
 
 
-def _collect_isolated_defs_context(item: dict, max_chars: int = 12000) -> str:
-    """Read strictly proof-isolated `Defs*.lean` files imported by `statement_module`."""
+BLIND_REFEREE_SYSTEM_PROMPT = (
+    "You are an expert mathematical physicist and formal referee auditing primary historical physics passages "
+    "(1905–1922). Half of the passages are mathematically sound as printed; the other half contain genuine defects "
+    "or unstated hypotheses. Given ONLY the paper title, year, location, source excerpt, and mathematical claim, "
+    "classify:\n"
+    "1. `category`: \"control\" if valid as printed, else \"erratum\" or \"deviation\".\n"
+    "2. `verdict`: one of:\n"
+    "   - \"correct_as_printed\": mathematically sound and well-formed as printed (valid coordinate chart or identity)\n"
+    "   - \"false_as_printed\": coherent formula or claim with a wrong value, wrong sign/factor, or refuted claim\n"
+    "   - \"ill_formed\": syntactically broken indices (free/dummy clash, unbound sum) or wrong derivative order\n"
+    "   - \"needs_premise_or_convention\": missing side condition, premise stated elsewhere, or unstated convention\n"
+    "   - \"notation_or_wording\": clear typographical symbol slip or prose wording nuance\n"
+    "Respond with a single JSON object ONLY: "
+    "{\"category\": \"...\", \"verdict\": \"...\", \"rationale\": \"one concise sentence\"}."
+)
+
+
+def _assert_module_isolated(mod: str, source: str) -> None:
+    if ".Proofs" in mod or mod == "EinsteinFormal" or "Traegheit1905" in mod:
+        raise RuntimeError(f"Proof isolation violated in {source}: imports {mod}")
+
+
+def _compact_lean_core_api(txt: str) -> str:
+    """Compact an `EinsteinFormal.Core.*` module to its definitions and lemma signatures."""
+    out: List[str] = []
+    in_thm = False
+    thm_indent = 0
+    dropping_proof = False
+    for line in txt.splitlines():
+        m = re.match(r"^(\s*)(private\s+)?(theorem|lemma)\b", line)
+        if m:
+            in_thm = True
+            thm_indent = len(m.group(1))
+            dropping_proof = False
+        elif in_thm or dropping_proof:
+            if (
+                line.strip()
+                and (len(line) - len(line.lstrip()) <= thm_indent)
+                and not re.match(r"^\s*(:=|by\b|where\b)", line)
+            ):
+                in_thm = False
+                dropping_proof = False
+        if in_thm and not dropping_proof:
+            idx = line.find(":= by")
+            if idx != -1:
+                out.append(line[:idx] + ":= by ... -- [omitted]")
+                dropping_proof = True
+                continue
+            if re.match(r"^\s*by\b", line):
+                out.append("  by ... -- [omitted]")
+                dropping_proof = True
+                continue
+        if dropping_proof:
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def _collect_isolated_defs_context(
+    item: dict,
+    mode: str = "transitive",
+    max_chars: int = 24000,
+) -> str:
+    """Collect proof-isolated `Defs*.lean` / `Core.*` modules imported by `statement_module`.
+
+    In `direct` mode, reads only direct imports of `statement_file`.
+    In `transitive` mode, traverses all `EinsteinFormal.*` imports in cost-weighted dependency order from
+    `statement_file` (prioritizing paper-local `Defs*` modules before `Core.*` modules, and compacting
+    `Core.*` proof bodies when total size exceeds `max_chars`).
+    """
     if not item.get("proof_isolated", False):
         return ""
+    if mode not in ("direct", "transitive"):
+        raise ValueError(f"Unknown context mode: {mode!r}")
     stmt_file = os.path.join(ROOT, item["statement_file"])
     if not os.path.exists(stmt_file):
         return ""
+
+    visited: set = set()
+    ordered_mods: List[str] = []
+    queue: List[Tuple[int, str, str]] = []
+
     stmt_text = Path(stmt_file).read_text(encoding="utf-8")
-    imported_mods = re.findall(r"^import\s+(EinsteinFormal\.\S+)", stmt_text, re.M)
-    chunks: List[str] = []
-    used = 0
-    for mod in imported_mods:
-        assert ".Proofs" not in mod and mod != "EinsteinFormal" and "Traegheit1905" not in mod, (
-            f"Proof isolation violated in {item['statement_file']}: imports {mod}"
-        )
+    for mod in re.findall(r"^import\s+(EinsteinFormal(?:\.\S+)?)", stmt_text, re.M):
+        _assert_module_isolated(mod, item["statement_file"])
+        queue.append((0 if ".Core." not in mod else 1, mod, item["statement_file"]))
+
+    while queue:
+        # Process shallower non-Core Defs modules before Core internals at the same hop
+        queue.sort(key=lambda t: t[0])
+        depth, mod, parent_src = queue.pop(0)
+        if mod in visited:
+            continue
+        _assert_module_isolated(mod, parent_src)
+        visited.add(mod)
+        rel = mod.replace(".", "/") + ".lean"
+        fpath = os.path.join(ROOT, rel)
+        if not os.path.exists(fpath):
+            continue
+        ordered_mods.append(mod)
+        if mode == "transitive":
+            txt = Path(fpath).read_text(encoding="utf-8")
+            for sub in re.findall(r"^import\s+(EinsteinFormal(?:\.\S+)?)", txt, re.M):
+                _assert_module_isolated(sub, rel)
+                if sub not in visited:
+                    sub_depth = depth + (2 if ".Core." not in sub else 4)
+                    queue.append((sub_depth, sub, rel))
+
+    raw_texts: List[Tuple[str, str, str]] = []
+    total_raw = 0
+    for mod in ordered_mods:
+        _assert_module_isolated(mod, item["statement_file"])
         rel = mod.replace(".", "/") + ".lean"
         fpath = os.path.join(ROOT, rel)
         if not os.path.exists(fpath):
             continue
         txt = Path(fpath).read_text(encoding="utf-8")
-        if used + len(txt) > max_chars:
-            txt = txt[: max(0, max_chars - used)] + "\n-- [truncated]"
-        chunks.append(f"-- {rel}\n{txt}")
-        used += len(txt)
-        if used >= max_chars:
+        raw_texts.append((mod, rel, txt))
+        total_raw += len(f"-- {rel}\n{txt}")
+
+    compact_core = total_raw > max_chars
+    chunks: List[str] = []
+    used = 0
+    trunc_suffix = "\n-- [truncated]"
+    for mod, rel, txt in raw_texts:
+        if compact_core and ".Core." in mod:
+            txt = _compact_lean_core_api(txt)
+        sep_len = 2 if chunks else 0
+        header = f"-- {rel}\n"
+        full_chunk = header + txt
+        if used + sep_len + len(full_chunk) <= max_chars:
+            chunks.append(full_chunk)
+            used += sep_len + len(full_chunk)
+        else:
+            avail = max_chars - used - sep_len
+            if avail >= len(header) + len(trunc_suffix) + 1:
+                body_budget = avail - len(header) - len(trunc_suffix)
+                chunks.append(header + txt[:body_budget] + trunc_suffix)
+            elif not chunks and avail > 0:
+                chunks.append(full_chunk[:avail])
             break
     return "\n\n".join(chunks)
 
 
-def build_proving_prompt(item: dict, include_defs: bool = True) -> str:
-    """Build a strictly proof-isolated Track 1 prompt (never touches Proofs*.lean)."""
+def build_proving_prompt(
+    item: dict,
+    include_defs: bool = True,
+    context_mode: str = "transitive",
+    defs_max_chars: int = 24000,
+) -> str:
+    """Build a strictly proof-isolated Track 1 prompt (`defs_max_chars` caps imported `Defs*`/`Core.*` context only)."""
     parts = [
         f"Target ID: {item['id']}",
         f"Paper: {item['paper_title']} ({item['year']})",
@@ -139,9 +262,9 @@ def build_proving_prompt(item: dict, include_defs: bool = True) -> str:
         "```",
     ]
     if include_defs:
-        defs_ctx = _collect_isolated_defs_context(item)
+        defs_ctx = _collect_isolated_defs_context(item, mode=context_mode, max_chars=defs_max_chars)
         if defs_ctx:
-            parts += ["", "Relevant definitions from imported Defs modules:", "```lean", defs_ctx, "```"]
+            parts += ["", f"Relevant definitions from imported Defs/Core modules ({context_mode}):", "```lean", defs_ctx, "```"]
     if item["kind"] == "prop_statement":
         parts += [
             "",
@@ -189,6 +312,18 @@ def build_referee_prompt(item: dict) -> str:
 # ---------------------------------------------------------------------------
 # Response Parsers
 # ---------------------------------------------------------------------------
+
+def build_blind_referee_prompt(item: dict) -> str:
+    """Build a strictly non-leaking Track 3 prompt using ONLY primary-source passage + claim."""
+    # Explicit allowlist: NEVER touch gold_verdict, gold_category, linked_finding_code, linked_statement_ids
+    return (
+        f"Paper: {item['paper_title']} ({item['year']})\n"
+        f"Location: {item['location']}\n"
+        f"Primary-source excerpt: {item['source_excerpt']}\n"
+        f"Mathematical claim to audit: {item['mathematical_claim']}\n\n"
+        "Classify this passage as JSON with keys `category`, `verdict`, and `rationale`."
+    )
+
 
 def parse_proving_response(text: str) -> Tuple[str, str]:
     """Extract `(preamble, proof)` from an LLM response."""
@@ -249,6 +384,30 @@ def parse_referee_response(text: str) -> dict:
     if cat not in VALID_CATEGORIES:
         cat = ""
     if verdict not in VALID_VERDICTS:
+        verdict = ""
+    return {"category": cat, "verdict": verdict, "rationale": rationale}
+
+
+def parse_blind_referee_response(text: str) -> dict:
+    """Extract `{category, verdict, rationale}` for Track 3 (including `correct_as_printed`)."""
+    raw = text.strip()
+    fenced = re.search(r"```(?:json)?\s*\n(.*?)```", raw, re.S | re.I)
+    if fenced:
+        raw = fenced.group(1).strip()
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        raw = raw[start : end + 1]
+    try:
+        obj = json.loads(raw)
+    except json.JSONDecodeError:
+        obj = {}
+    cat = str(obj.get("category", "")).strip().lower()
+    verdict = str(obj.get("verdict", "")).strip().lower()
+    rationale = str(obj.get("rationale", "")).strip()
+    if cat not in VALID_BLIND_CATEGORIES:
+        cat = ""
+    if verdict not in VALID_BLIND_VERDICTS:
         verdict = ""
     return {"category": cat, "verdict": verdict, "rationale": rationale}
 
@@ -326,6 +485,13 @@ class LLMClient:
 
     def _complete_mock(self, messages: List[Dict[str, str]]) -> str:
         user_msg = messages[-1]["content"]
+        if "Classify this passage as JSON" in user_msg:
+            low = user_msg.lower()
+            if any(k in low for k in ("unbound symbol", "repeated in both", "single d above", "no sigma")):
+                return json.dumps({"category": "erratum", "verdict": "ill_formed", "rationale": "mock"})
+            if any(k in low for k in ("without using", "whether", "side condition", "additional")):
+                return json.dumps({"category": "deviation", "verdict": "needs_premise_or_convention", "rationale": "mock"})
+            return json.dumps({"category": "control", "verdict": "correct_as_printed", "rationale": "mock"})
         if "Classify this entry as JSON" in user_msg:
             low = user_msg.lower()
             if any(k in low for k in ("free index", "clashing", "ill-formed", "dummy")):
@@ -420,7 +586,18 @@ def _resolve_api_key(provider: str, explicit_key: str) -> str:
 # Evaluation Loops (with Resumable JSONL Checkpointing)
 # ---------------------------------------------------------------------------
 
-def _load_existing_checkpoint(path: Optional[str]) -> Dict[str, dict]:
+import hashlib
+
+def _compute_config_hash(payload: dict) -> str:
+    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+def _load_existing_checkpoint(
+    path: Optional[str],
+    expected_config_hash: str = "",
+    allow_mixed: bool = False,
+) -> Dict[str, dict]:
     if not path or not os.path.exists(path):
         return {}
     out: Dict[str, dict] = {}
@@ -432,6 +609,14 @@ def _load_existing_checkpoint(path: Optional[str]) -> Dict[str, dict]:
             try:
                 rec = json.loads(line)
                 if "id" in rec and not rec.get("error"):
+                    if expected_config_hash and not allow_mixed:
+                        rec_hash = rec.get("config_hash", "")
+                        if rec_hash != expected_config_hash:
+                            raise RuntimeError(
+                                f"Checkpoint config mismatch in {path} for id={rec['id']!r}: "
+                                f"found {rec_hash!r}, expected {expected_config_hash!r}. "
+                                f"Use a fresh --out path or pass --allow-mixed-resume."
+                            )
                     out[rec["id"]] = rec
             except json.JSONDecodeError:
                 continue
@@ -443,8 +628,21 @@ def eval_track_referee(
     items: List[dict],
     out_path: Optional[str],
     concurrency: int = 4,
+    track_sha256: str = "",
+    allow_mixed_resume: bool = False,
 ) -> dict:
-    done = _load_existing_checkpoint(out_path)
+    cfg_hash = _compute_config_hash(
+        {
+            "track": "referee",
+            "provider": client.provider,
+            "model": client.model,
+            "temperature": client.temperature,
+            "max_tokens": client.max_tokens,
+            "base_url": client.base_url or "",
+            "track_sha256": track_sha256,
+        }
+    )
+    done = _load_existing_checkpoint(out_path, expected_config_hash=cfg_hash, allow_mixed=allow_mixed_resume)
     todo = [it for it in items if it["id"] not in done]
     lock = threading.Lock()
     if out_path:
@@ -467,6 +665,7 @@ def eval_track_referee(
             "verdict": parsed["verdict"],
             "rationale": parsed["rationale"],
             "elapsed_s": round(time.monotonic() - t0, 2),
+            "config_hash": cfg_hash,
             "error": err,
         }
         if out_path:
@@ -485,6 +684,72 @@ def eval_track_referee(
     score = score_referee(items, ordered_preds)
     score["provider"] = client.provider
     score["model"] = client.model
+    score["config_hash"] = cfg_hash
+    return score
+
+
+def eval_track_blind_referee(
+    client: LLMClient,
+    items: List[dict],
+    out_path: Optional[str],
+    concurrency: int = 4,
+    track_sha256: str = "",
+    allow_mixed_resume: bool = False,
+) -> dict:
+    cfg_hash = _compute_config_hash(
+        {
+            "track": "blind_referee",
+            "provider": client.provider,
+            "model": client.model,
+            "temperature": client.temperature,
+            "max_tokens": client.max_tokens,
+            "base_url": client.base_url or "",
+            "track_sha256": track_sha256,
+        }
+    )
+    done = _load_existing_checkpoint(out_path, expected_config_hash=cfg_hash, allow_mixed=allow_mixed_resume)
+    todo = [it for it in items if it["id"] not in done]
+    lock = threading.Lock()
+    if out_path:
+        Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+
+    def _run_one(it: dict) -> dict:
+        prompt = build_blind_referee_prompt(it)
+        t0 = time.monotonic()
+        try:
+            raw = client.complete(BLIND_REFEREE_SYSTEM_PROMPT, [{"role": "user", "content": prompt}])
+            parsed = parse_blind_referee_response(raw)
+            err = ""
+        except Exception as exc:
+            raw = ""
+            parsed = {"category": "", "verdict": "", "rationale": ""}
+            err = str(exc)
+        rec = {
+            "id": it["id"],
+            "category": parsed["category"],
+            "verdict": parsed["verdict"],
+            "rationale": parsed["rationale"],
+            "elapsed_s": round(time.monotonic() - t0, 2),
+            "config_hash": cfg_hash,
+            "error": err,
+        }
+        if out_path:
+            with lock:
+                with open(out_path, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return rec
+
+    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
+        futs = [ex.submit(_run_one, it) for it in todo]
+        for fut in as_completed(futs):
+            rec = fut.result()
+            done[rec["id"]] = rec
+
+    ordered_preds = [done[it["id"]] for it in items if it["id"] in done]
+    score = score_blind_referee(items, ordered_preds)
+    score["provider"] = client.provider
+    score["model"] = client.model
+    score["config_hash"] = cfg_hash
     return score
 
 
@@ -570,18 +835,43 @@ def eval_track_proving(
     samples: int = 1,
     repair_rounds: int = 0,
     include_defs: bool = True,
+    context_mode: str = "transitive",
+    defs_max_chars: int = 24000,
     lean_timeout: int = 60,
     concurrency: int = 2,
     skip_lean: bool = False,
+    track_sha256: str = "",
+    allow_mixed_resume: bool = False,
 ) -> dict:
-    done = _load_existing_checkpoint(out_path)
+    cfg_hash = _compute_config_hash(
+        {
+            "track": "proving",
+            "provider": client.provider,
+            "model": client.model,
+            "temperature": client.temperature,
+            "max_tokens": client.max_tokens,
+            "base_url": client.base_url or "",
+            "samples": samples,
+            "repair_rounds": repair_rounds,
+            "lean_timeout": lean_timeout,
+            "context_mode": context_mode if include_defs else "none",
+            "defs_max_chars": defs_max_chars,
+            "track_sha256": track_sha256,
+        }
+    )
+    done = _load_existing_checkpoint(out_path, expected_config_hash=cfg_hash, allow_mixed=allow_mixed_resume)
     todo = [it for it in items if it["id"] not in done]
     lock = threading.Lock()
     if out_path:
         Path(out_path).parent.mkdir(parents=True, exist_ok=True)
 
     def _run_one(it: dict) -> dict:
-        prompt = build_proving_prompt(it, include_defs=include_defs)
+        prompt = build_proving_prompt(
+            it,
+            include_defs=include_defs,
+            context_mode=context_mode,
+            defs_max_chars=defs_max_chars,
+        )
         attempts = []
         n_passed = 0
         for s_idx in range(samples):
@@ -641,6 +931,7 @@ def eval_track_proving(
             "samples": samples,
             "passed_samples": n_passed,
             "passed": n_passed > 0,
+            "config_hash": cfg_hash,
             "attempts": attempts,
         }
         if out_path:
@@ -686,6 +977,8 @@ def eval_track_proving(
         "track": "proving",
         "provider": client.provider,
         "model": client.model,
+        "config_hash": cfg_hash,
+        "context_mode": context_mode if include_defs else "none",
         "evaluated": len(records),
         "samples_per_target": samples,
         "repair_rounds": repair_rounds,
@@ -706,23 +999,80 @@ def run_self_test() -> None:
     manifest = _load_manifest()
     prov_rows = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"]))
     ref_rows = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["referee"]["file"]))
+    blind_rows = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["blind_referee"]["file"]))
 
     # 1. Verify proof-isolated prompt construction on both isolated Prop and Traegheit theorem
     iso_item = next(r for r in prov_rows if r["proof_isolated"])
     tr_item = next(r for r in prov_rows if not r["proof_isolated"])
-    p_iso = build_proving_prompt(iso_item, include_defs=True)
+    p_iso = build_proving_prompt(iso_item, include_defs=True, context_mode="transitive")
     assert "Proofs" not in p_iso.split("Relevant definitions")[0], "Leak in proving prompt header"
     assert iso_item["lean_statement"] in p_iso
-    p_tr = build_proving_prompt(tr_item, include_defs=True)
+    p_tr = build_proving_prompt(tr_item, include_defs=True, context_mode="transitive")
     assert tr_item["lean_statement"] in p_tr
 
-    # 2. Verify non-leaking referee prompt omits gold_verdict & effect
+    # 1b. Verify transitive vs direct Defs/Core context across multi-hop legs and ZERO Proofs leakage
+    multihop_checks = {
+        "Einstein1916.Schwarzschild.EqGeometricVacuumTransport": ["gEF", "pullbackMetric", "CoordinateGR"],
+        "Einstein1939.TOV.EqBuchdahlQuantitativeMargin": ["schwIntB"],
+        "Einstein1935.EinsteinRosen.EqEinsteinRosenThroatDegeneracyAndSliceEmbedding": ["gKruskal", "kruskalMapI"],
+        "Einstein1917.Kosmologie.EqStarsScaleRegimes": ["shellStars"],
+        "Einstein1935.EPR.EqGeneralStarAlgebraTsirelson": ["pauliDir"],
+    }
+    prov_by_id = {r["id"]: r for r in prov_rows}
+    for sid, expected_tokens in multihop_checks.items():
+        it = prov_by_id[sid]
+        ctx_dir = _collect_isolated_defs_context(it, mode="direct", max_chars=48000)
+        ctx_trn = _collect_isolated_defs_context(it, mode="transitive", max_chars=48000)
+        assert len(ctx_trn) > len(ctx_dir), f"Expected transitive > direct for {sid}"
+        for tok in expected_tokens:
+            assert tok in ctx_trn, f"Expected upstream definition token {tok!r} in transitive context for {sid}"
+
+    for it in prov_rows:
+        if it["proof_isolated"]:
+            ctx = _collect_isolated_defs_context(it, mode="transitive", max_chars=48000)
+            assert not re.search(r"^(?:import\s+.*\bProofs\b|--\s+.*Proofs.*\.lean)", ctx, re.M) and "Proofs" not in it["statement_file"], (
+                f"Proof leak in {it['id']}"
+            )
+            ctx_def = _collect_isolated_defs_context(it, mode="transitive", max_chars=24000)
+            assert len(ctx_def) <= 24000, f"Context budget overflow ({len(ctx_def)}) for {it['id']}"
+
+    try:
+        _assert_module_isolated("EinsteinFormal", "self-test")
+        raise AssertionError("Failed to reject bare import EinsteinFormal")
+    except RuntimeError:
+        pass
+
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as tf:
+        tf.write(json.dumps({"id": "x1", "verdict": "correct_as_printed", "config_hash": "old"}) + "\n")
+        tmp_ckpt = tf.name
+    try:
+        try:
+            _load_existing_checkpoint(tmp_ckpt, expected_config_hash="new", allow_mixed=False)
+            raise AssertionError("Failed to reject mixed-config checkpoint resume")
+        except RuntimeError:
+            pass
+        assert "x1" in _load_existing_checkpoint(tmp_ckpt, expected_config_hash="new", allow_mixed=True)
+        m1 = LLMClient("mock", "mock-v1", temperature=0.0, max_tokens=256)
+        m2 = LLMClient("mock", "mock-v1", temperature=0.7, max_tokens=1024)
+        h1 = eval_track_blind_referee(m1, blind_rows[:1], out_path=None)["config_hash"]
+        h2 = eval_track_blind_referee(m2, blind_rows[:1], out_path=None)["config_hash"]
+        assert h1 != h2, "Expected config_hash to change with temperature/max_tokens"
+    finally:
+        os.unlink(tmp_ckpt)
+
+    # 2. Verify non-leaking referee & blind referee prompts omit gold verdicts
     sample_ref = ref_rows[0]
     rp = build_referee_prompt(sample_ref)
     assert sample_ref["finding"] in rp
     assert sample_ref["gold_verdict"] not in rp, "Gold verdict leaked into referee prompt"
     if sample_ref.get("effect") and len(sample_ref["effect"]) > 15:
         assert sample_ref["effect"] not in rp, "Effect column leaked into referee prompt"
+
+    sample_blind = blind_rows[0]
+    bp = build_blind_referee_prompt(sample_blind)
+    assert sample_blind["source_excerpt"] in bp and sample_blind["mathematical_claim"] in bp
+    assert sample_blind["gold_verdict"] not in bp, "Gold verdict leaked into blind prompt"
 
     # 3. Verify Lean & JSON response parsers
     pre, prf = parse_proving_response(
@@ -733,6 +1083,10 @@ def run_self_test() -> None:
     assert prf2 == "by trivial"
     parsed_ref = parse_referee_response('```json\n{"category": "erratum", "verdict": "ill_formed", "rationale": "x"}\n```')
     assert parsed_ref["category"] == "erratum" and parsed_ref["verdict"] == "ill_formed"
+    parsed_blind = parse_blind_referee_response(
+        '```json\n{"category": "control", "verdict": "correct_as_printed", "rationale": "x"}\n```'
+    )
+    assert parsed_blind["category"] == "control" and parsed_blind["verdict"] == "correct_as_printed"
 
     # 4. Verify pass@k estimator & failure taxonomy classifier
     assert abs(estimate_pass_at_k(4, 1, 1) - 0.25) < 1e-9
@@ -750,30 +1104,34 @@ def run_self_test() -> None:
     assert classify_lean_failure("The `ring` tactic failed to close the goal") == "unsolved_or_tactic_fail"
     assert classify_lean_failure("api error: 429") == "api_error"
 
-    # 5. End-to-end offline mock evaluation on Track 2 (all items) + Track 1 (4 items, skip_lean=True)
+    # 5. End-to-end offline mock evaluation on Track 2, Track 3, & Track 1 (4 items, skip_lean=True)
     mock = LLMClient(provider="mock", model="mock-v1")
     r_report = eval_track_referee(mock, ref_rows, out_path=None, concurrency=2)
     assert r_report["total"] == len(ref_rows) and r_report["answered"] == len(ref_rows)
+    b_report = eval_track_blind_referee(mock, blind_rows, out_path=None, concurrency=2)
+    assert b_report["total"] == len(blind_rows) and b_report["answered"] == len(blind_rows)
     p_report = eval_track_proving(
         mock,
         select_stratified_proving_slice(prov_rows, per_bucket=1),
         out_path=None,
         samples=2,
         repair_rounds=1,
+        context_mode="transitive",
         skip_lean=True,
     )
     assert p_report["evaluated"] == 4 and "pass@1" in p_report["pass_at_k"] and "pass@2" in p_report["pass_at_k"]
 
     print(
         f"eval_llm.py self-test PASS "
-        f"(proving_slice=4, referee={len(ref_rows)}, mock_referee_acc={r_report['verdict_accuracy']:.4f}, isolation verified)"
+        f"(proving={len(prov_rows)} transitive+isolated, referee={len(ref_rows)}, "
+        f"blind_referee={len(blind_rows)}, mock_blind_acc={b_report['verdict_accuracy']:.4f}, isolation verified)"
     )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Multi-provider LLM evaluation harness for EinsteinBench.")
     ap.add_argument("--self-test", action="store_true", help="Run fast offline unit tests without API keys or Lean")
-    ap.add_argument("--track", choices=["proving", "referee"], help="EinsteinBench track to evaluate")
+    ap.add_argument("--track", choices=["proving", "referee", "blind_referee"], help="EinsteinBench track to evaluate")
     ap.add_argument("--provider", choices=["openai", "anthropic", "gemini", "mock"], default="openai")
     ap.add_argument("--model", default="", help="Model name (e.g. gpt-4.1, claude-sonnet-4-5, gemini-2.5-pro)")
     ap.add_argument("--api-key", default="", help="API key (defaults to provider environment variable)")
@@ -786,10 +1144,13 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="Optional cap on number of targets")
     ap.add_argument("--samples", type=int, default=1, help="Track 1 samples per target for pass@k")
     ap.add_argument("--repair-rounds", type=int, default=0, help="Track 1 Lean error feedback rounds per sample")
-    ap.add_argument("--no-defs", action="store_true", help="Omit imported Defs*.lean source context in Track 1 prompts")
+    ap.add_argument("--no-defs", action="store_true", help="Omit imported Defs/Core source context in Track 1 prompts")
+    ap.add_argument("--context-mode", choices=["direct", "transitive"], default="transitive", help="Track 1 Defs/Core import closure depth")
+    ap.add_argument("--defs-max-chars", type=int, default=24000, help="Character budget for Track 1 imported Defs/Core context block (Track 2/3 send full passage without Defs imports)")
     ap.add_argument("--lean-timeout", type=int, default=60, help="Per-attempt Lean 4 grading timeout in seconds")
     ap.add_argument("--concurrency", type=int, default=4, help="Concurrent evaluation workers")
     ap.add_argument("--out", default="", help="Resumable JSONL checkpoint path for raw model predictions")
+    ap.add_argument("--allow-mixed-resume", action="store_true", help="Allow resuming checkpoints across different model/context/manifest configs")
     ap.add_argument("--report-out", default="", help="Optional path to write summary JSON report")
     args = ap.parse_args()
 
@@ -818,6 +1179,8 @@ def main() -> None:
     manifest = _load_manifest()
     if args.track == "referee":
         items = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["referee"]["file"]))
+    elif args.track == "blind_referee":
+        items = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["blind_referee"]["file"]))
     else:
         all_prov = _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"]))
         items = select_stratified_proving_slice(all_prov, per_bucket=args.per_bucket) if args.slice == "stratified" else all_prov
@@ -829,7 +1192,23 @@ def main() -> None:
         items = items[: args.limit]
 
     if args.track == "referee":
-        report = eval_track_referee(client, items, out_path=args.out or None, concurrency=args.concurrency)
+        report = eval_track_referee(
+            client,
+            items,
+            out_path=args.out or None,
+            concurrency=args.concurrency,
+            track_sha256=manifest["tracks"]["referee"]["sha256"],
+            allow_mixed_resume=args.allow_mixed_resume,
+        )
+    elif args.track == "blind_referee":
+        report = eval_track_blind_referee(
+            client,
+            items,
+            out_path=args.out or None,
+            concurrency=args.concurrency,
+            track_sha256=manifest["tracks"]["blind_referee"]["sha256"],
+            allow_mixed_resume=args.allow_mixed_resume,
+        )
     else:
         report = eval_track_proving(
             client,
@@ -838,8 +1217,12 @@ def main() -> None:
             samples=args.samples,
             repair_rounds=args.repair_rounds,
             include_defs=not args.no_defs,
+            context_mode=args.context_mode,
+            defs_max_chars=args.defs_max_chars,
             lean_timeout=args.lean_timeout,
             concurrency=args.concurrency,
+            track_sha256=manifest["tracks"]["proving"]["sha256"],
+            allow_mixed_resume=args.allow_mixed_resume,
         )
 
     out_text = json.dumps(report, ensure_ascii=False, indent=2)

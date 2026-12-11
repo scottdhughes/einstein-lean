@@ -24,7 +24,7 @@ with bridge radial coordinate `u = x 0 ∈ ℝ` satisfying `u² = r − α`):
 * `erReflect x`: sheet involution `(u, θ, φ, t) ↦ (−u, θ, φ, t)`.
 * `erToSchwMap α x`, `erToSchwJac x`: map `(u, θ, φ, t) ↦ (u² + α, θ, φ, t)` onto `gSchw α` and Jacobian.
 * `erSphereArea α u`: surface area `4 π (u² + α)²` of the constant-`(t, u)` 2-sphere (throat minimum at `u = 0`).
-* `erKruskalMap α x`, `erKruskalJac α x`: global analytic embedding of both bridge sheets `u > 0` (Region I),
+* `erKruskalMap α x`, `erKruskalJac α x`: global smooth two-sheeted Kruskal–Szekeres pullback map (collapsing the `t`-direction at the throat `u = 0`) of both bridge sheets `u > 0` (Region I),
   `u = 0` (bifurcation 2-sphere), and `u < 0` (Region III) into Kruskal–Szekeres coordinates `(X, θ, φ, T)`.
 -/
 
@@ -74,14 +74,16 @@ def erToSchwJac (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ :=
 noncomputable def erSphereArea (α u : ℝ) : ℝ :=
   4 * Real.pi * (u ^ 2 + α) ^ 2
 
-/-- Global two-sheeted Kruskal–Szekeres embedding `(u, θ, φ, t) ↦ (X, θ, φ, T)`:
+/-- Global two-sheeted Kruskal–Szekeres pullback map `(u, θ, φ, t) ↦ (X, θ, φ, T)` (smooth everywhere;
+collapsing the `t`-direction at the throat `u = 0`):
 `X = (u / √α) exp((u² + α)/(2α)) cosh(t/(2α))`, `T = (u / √α) exp((u² + α)/(2α)) sinh(t/(2α))`. -/
 noncomputable def erKruskalMap (α : ℝ) (x : Point 4) : Point 4 :=
   let r := x 0 ^ 2 + α
   let S := (x 0 / Real.sqrt α) * Real.exp (r / (2 * α))
   ![S * Real.cosh (x 3 / (2 * α)), x 1, x 2, S * Real.sinh (x 3 / (2 * α))]
 
-/-- Jacobian matrix `∂(X, θ, φ, T) / ∂(u, θ, φ, t)` of `erKruskalMap α` (everywhere regular at `u = 0`). -/
+/-- Jacobian matrix `∂(X, θ, φ, T) / ∂(u, θ, φ, t)` of `erKruskalMap α` (smooth everywhere; non-degenerate off
+the throat `u ≠ 0`, rank 3 with vanishing `t`-column at `u = 0`). -/
 noncomputable def erKruskalJac (α : ℝ) (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ :=
   let r := x 0 ^ 2 + α
   let S := (x 0 / Real.sqrt α) * Real.exp (r / (2 * α))

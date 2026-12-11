@@ -1,6 +1,6 @@
 {
   "name": "EinsteinBench",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "repo_url": "https://github.com/scottdhughes/einstein-lean",
   "license": "Apache-2.0",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
@@ -11,25 +11,25 @@
   ],
   "tracks": {
     "proving": {
-      "file": "einstein_proving_v1.9.0.jsonl",
-      "count": 697,
-      "prop_statements_isolated": 688,
+      "file": "einstein_proving_v2.0.0.jsonl",
+      "count": 705,
+      "prop_statements_isolated": 696,
       "indexed_theorems": 9,
       "difficulty_buckets": {
-        "long": 189,
-        "medium": 368,
+        "long": 194,
+        "medium": 369,
         "short": 91,
-        "very_long": 49
+        "very_long": 51
       },
-      "sha256": "5ba6f1df9476799479961f95bb7cf1b77f82610f44054de8dbcb417987ba31c0"
+      "sha256": "d670a3006e594a77b2a60cff90319fe326934b04e50258c9660943ed2c08080d"
     },
     "referee": {
-      "file": "einstein_referee_v1.9.0.jsonl",
+      "file": "einstein_referee_v2.0.0.jsonl",
       "count": 147,
       "errata": 102,
       "deviations": 45,
       "with_refutation_witness": 40,
-      "stated_in_lean": 139,
+      "stated_in_lean": 140,
       "gold_verdicts": {
         "false_as_printed": 54,
         "ill_formed": 18,
@@ -48,7 +48,21 @@
         "wording": 12,
         "wrong value": 41
       },
-      "sha256": "5216c379ce6460adfe2d99c9d52cb3b82ca052d0ad9f670a51d9a9d12f2a98b9"
+      "sha256": "8c0e2ca2c1dc2013f78d8a45a4dae2bca125643b25e4245f779d0cafc9e3885e"
+    },
+    "blind_referee": {
+      "file": "einstein_blind_referee_v2.0.0.jsonl",
+      "count": 88,
+      "controls": 44,
+      "defects": 44,
+      "gold_verdicts": {
+        "correct_as_printed": 44,
+        "false_as_printed": 11,
+        "ill_formed": 11,
+        "needs_premise_or_convention": 11,
+        "notation_or_wording": 11
+      },
+      "sha256": "62fa56a914db031bce6028fec173d00abdaec2ee31922dec42b219c88c2cddc7"
     }
   }
 }

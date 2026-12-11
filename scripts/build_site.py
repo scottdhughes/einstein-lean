@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -378,8 +379,8 @@ FLAGSHIP_HIGHLIGHTS = [
         "summary": (
             "Derives the exact Tolman–Oppenheimer–Volkoff hydrostatic equilibrium ODE directly from all "
             "16 components of Core.einsteinTensor, proves Schwarzschild's 1916 constant-density interior "
-            "is an exact TOV solution, and proves Buchdahl's (1959) universal compactness theorem "
-            "2M/R < 8/9 for EVERY static relativistic fluid sphere with non-increasing average density."
+            "is an exact TOV solution, and proves Buchdahl's (1959) compactness bound 2M/R < 8/9 for "
+            "supplied positive C² lapse profiles on (0, R] with (m/r³)' ≤ 0 and boundary matching."
         ),
         "latex": r"\frac{dp}{dr} = -\frac{(\rho + p)(m + 4\pi r^3 p)}{r(r - 2m)}, \qquad \zeta(0) > 0 \;\Longrightarrow\; \frac{2M}{R} < \frac{8}{9}",
         "formula_fallback": "dp/dr = −(ρ + p)(m + 4πr³p)/(r(r − 2m)),   ζ(0) > 0 ⇒ 2M/R < 8/9",
@@ -392,8 +393,8 @@ FLAGSHIP_HIGHLIGHTS = [
         "statement_id": "Einstein1935.EinsteinRosen.EqEinsteinRosenKruskalNonTraversable",
         "summary": (
             "Constructs the ℤ₂-symmetric two-sheeted Einstein–Rosen bridge gER (smooth throat g_uu = −4α, g_tt = 0), "
-            "verifies all 16 vacuum Einstein equations and strict Morris–Thorne flare-out A''(0) = 16πα > 0, embeds both "
-            "sheets into Kruskal–Szekeres, and proves no future causal curve starting in Region I can traverse to Region III."
+            "verifies all 16 vacuum Einstein equations on u ≠ 0 and strict flare-out A''(0) = 16πα > 0, pulls back "
+            "Kruskal–Szekeres across both sheets, and proves no differentiable causal curve from Region I reaches Region III."
         ),
         "latex": r"ds^2_{\mathrm{ER}} = \frac{u^2}{u^2+\alpha}dt^2 - 4(u^2+\alpha)du^2 - (u^2+\alpha)^2 d\Omega^2, \qquad |X'(s)| \le T'(s) \implies \neg(X(s_1) < -|T(s_1)|)",
         "formula_fallback": "ds²_ER = (u²/(u²+α))dt² − 4(u²+α)du² − (u²+α)²dΩ²,   |X'| ≤ T' ⇒ Region I cannot reach Region III",
@@ -426,6 +427,48 @@ FLAGSHIP_HIGHLIGHTS = [
         "latex": r"J^\top g_{\mathrm{Mink}} J = \Omega^{-2} g_{\mathrm{cyl}}, \qquad \Omega(T,\chi) = \cos T + \cos\chi, \qquad (r, u+r) \xrightarrow{r\to\infty} (\tfrac{\pi}{2}+\arctan u,\, \tfrac{\pi}{2}-\arctan u)",
         "formula_fallback": "Jᵀ g_Mink J = Ω⁻² g_cyl,   Ω = cos T + cos χ,   (r, u+r) → (π/2 + arctan u, π/2 − arctan u)",
     },
+    {
+        "title": "Curvature Pullback Covariance & Schwarzschild Transport",
+        "tag": "v2.0 · Core/Interop",
+        "paper_id": "schwarzschild-1916",
+        "finding_id": "",
+        "statement_id": "Einstein1916.Schwarzschild.EqGeometricVacuumTransport",
+        "summary": (
+            "Completes nonlinear Riemann, Ricci, and Einstein curvature pullback covariance plus Levi-Civita "
+            "connections in Core/Interop: derives all 16 vacuum Einstein equations of gSchw strictly by "
+            "pullback from Eddington–Finkelstein gEF without importing Proofs61, and transports vacuum across PhysLib and MTW."
+        ),
+        "latex": r"G_{\mu\nu}(\varphi^* g_{\mathrm{EF}})(x) = \bigl(J(x)^\top G(g_{\mathrm{EF}})(\varphi(x))\, J(x)\bigr)_{\mu\nu} = 0",
+        "formula_fallback": "G_μν(φ* g_EF)(x) = (J(x)ᵀ G(g_EF)(φ(x)) J(x))_μν = 0,   G(einsteinToPhysLib g) = G(einsteinToMTW g) = 0",
+    },
+    {
+        "title": "1917 Discrete Star Scale Regimes & Critical β = 4/5 Threshold",
+        "tag": "v2.0 · Phase Transition",
+        "paper_id": "kosmologie-1917",
+        "finding_id": "kosmologie-1917:D:S1",
+        "statement_id": "Einstein1917.Kosmologie.EqStarsScaleRegimes",
+        "summary": (
+            "Sweeps the discrete footnote-1 power-law cube side L_n = R_n^β continuously across ALL β ∈ (2/3, 1) on "
+            "shellStars m n: middle-half density |x_n|² ρ̄(x_n) converges uniformly to 1 for β < 4/5, decays uniformly "
+            "≤ 112 R_n^{4/5−β} → 0 for β > 4/5, and splits between critInnerCenter (1) and critOuterCenter (3/4) at β = 4/5."
+        ),
+        "latex": r"\lim_{n\to\infty} |x_n|^2 \bar{\rho}_{R_n^\beta}(x_n) = \begin{cases}1 & \tfrac{2}{3} < \beta < \tfrac{4}{5},\\ 1 \text{ vs.\ } \tfrac{3}{4} & \beta = \tfrac{4}{5},\\ 0 & \tfrac{4}{5} < \beta < 1.\end{cases}",
+        "formula_fallback": "lim |x_n|² ρ̄(R_n^β, x_n) = 1 (β < 4/5), 1 vs. 3/4 (β = 4/5), 0 (β > 4/5)",
+    },
+    {
+        "title": "Mathlib Ordered ★-Algebra CHSH & Two-Qubit Tsirelson Bridge",
+        "tag": "v2.0 · Mathlib CHSH",
+        "paper_id": "epr-1935",
+        "finding_id": "",
+        "statement_id": "Einstein1935.EPR.EqGeneralStarAlgebraTsirelson",
+        "summary": (
+            "Pairs the general noncommutative StarOrderedRing theorem tsirelson_inequality and commutative "
+            "CHSH_inequality_of_comm (EqGeneralStarAlgebraTsirelson) with its real Matrix (Fin 4) (Fin 4) ℝ, "
+            "real unit vector, and planar Pauli specialization recovering the EPR singlet (EqMatrixCHSHTupleAndSingletRecovery)."
+        ),
+        "latex": r"-(2\sqrt{2}\cdot 1) \le S_{\mathrm{CHSH}} \le 2\sqrt{2}\cdot 1 \quad (\text{StarOrderedRing}), \qquad |\omega(S_{\mathrm{comm}})| \le 2",
+        "formula_fallback": "−2√2·1 ≤ S_CHSH ≤ 2√2·1 (StarOrderedRing),   |ω(S_comm)| ≤ 2",
+    },
 ]
 
 INDEX_HTML = r"""<!DOCTYPE html>
@@ -434,7 +477,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated Einstein in Lean 4 — Thirty-Three Historical Works (1905–1975)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 688 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, and a reusable GR Core & Mathlib smooth-manifold bridge across thirty-three foundational works (1905–1975)." />
+  <meta name="description" content="Interactive monochrome archival explorer of 696 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, EinsteinBench (Track 1–3), and a reusable GR Core & Mathlib smooth-manifold bridge across thirty-three foundational works (1905–1975)." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -447,12 +490,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v1.9.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">697</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">705</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
         <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">5</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
@@ -539,15 +582,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="">All statements</option>
           <option value="has-errata">Linked to erratum / deviation</option>
           <option value="has-witness">Linked to refutation witness</option>
-          <option value="v1.1">Added in v1.1 (5 papers)</option>
-          <option value="v1.2">Added in v1.2 (legs 59/59b/59c)</option>
-          <option value="v1.3">Added in v1.3 (legs 20b/29b/38b/60)</option>
+          <option value="v1.1">Added in v1.1 (74 · 5 works + Hamilton 51/51b)</option>
+          <option value="v1.2">Added in v1.2 (2 · legs 59 &amp; 59b)</option>
+          <option value="v1.3">Added in v1.3 (18 · legs 20b/29b/38b/59c/60)</option>
           <option value="v1.4">Added in v1.4 (legs 28b/59d/51c/61–65)</option>
           <option value="v1.5">Added in v1.5 (legs 61b &amp; 66)</option>
           <option value="v1.6">Added in v1.6 (legs 67–69)</option>
           <option value="v1.7">Added in v1.7 (legs 70–72)</option>
           <option value="v1.8">Added in v1.8 (legs 73–75)</option>
           <option value="v1.9">Added in v1.9 (legs 76–78)</option>
+          <option value="v2.0">Added in v2.0 (legs 59e/61c/69b/74b/75b/76b)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -662,9 +706,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 275 Lean files under <code>EinsteinFormal/</code></li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,214 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
-            <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>ChartConnection</code> / geodesic invariance, and PhysLib / MTW / <code>BilinForm</code> interop)</li>
+            <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>ChartConnection</code> / geodesic invariance, nonlinear curvature pullback covariance, and PhysLib / MTW / <code>BilinForm</code> interop)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
           </ul>
           <pre class="code-block"><code>lake exe cache get
@@ -674,20 +718,87 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v1.9.0)</h3>
+          <h3>EinsteinBench (v2.0.0)</h3>
           <p>
-            Two machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
+            Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
-            a stdlib-only multi-provider LLM evaluation harness (<code>scripts/eval_llm.py</code>), and live Gemini
-            frontier evaluations with 46-run compiler failure-mode diagnostics (see full leaderboard below):
+            a stdlib-only multi-provider LLM evaluation harness supporting transitive <code>Defs*</code>/<code>Core.*</code> context
+            (<code>scripts/eval_llm.py --context-mode transitive</code>), and live Gemini evaluations + compiler failure
+            diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v1.9.0.jsonl</code>):</strong> 697 targets (688 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v1.9.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.0.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
+            <li><strong>Track 3 — Blind Primary-Source Referee (<code>einstein_blind_referee_v2.0.0.jsonl</code>):</strong> 88 paper-stratified passages across 13 works (1905–1922): 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
 python3 scripts/eval_llm.py --self-test</code></pre>
+        </div>
+
+        <div class="card full-span" id="scope-disclosure-card">
+          <div class="card-kicker">FORMAL SCOPE &amp; SUPPLIED PREMISES</div>
+          <h3>Exact Mathematical Scope of Key Formalized Theorems</h3>
+          <p style="color:var(--ink-2);font-size:0.88rem;margin-bottom:0.8rem">
+            Every Lean 4 declaration documents its exact chart domain, regularity assumptions, and supplied boundary-value premises inline.
+            In the seven flagship areas below, <code>v2.0.0</code> adds new companion characterizations for four areas (<code>76b</code>, <code>74b</code>, <code>75b</code>, <code>69b</code>) and states exact supplied premises for three prior legs (<code>66</code>, <code>68</code>, <code>78</code>):
+          </p>
+          <div class="table-wrap">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Leg(s)</th>
+                  <th>Exact Formal Scope &amp; Supplied Premises</th>
+                  <th>Primary Statement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Einstein–Rosen Bridge</strong></td>
+                  <td><code>76</code>, <code>76b</code></td>
+                  <td><code>erKruskalMap</code> is a smooth 4D map / metric pullback (non-injective at <code>u = 0</code>: <code>(0, θ, φ, t) ↦ (0, θ, φ, 0)</code>, <code>det J₄ = 0</code>; 16 vacuum eqs on <code>erChart</code> with <code>α &gt; 0, u ≠ 0, sin θ ≠ 0</code>), while every fixed-<code>t</code> 3D slice map is injective with <code>0 &lt; det J₃</code> across <code>u = 0</code>.</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1935.EinsteinRosen.EqEinsteinRosenThroatDegeneracyAndSliceEmbedding">EqEinsteinRosenThroatDegeneracyAndSliceEmbedding →</button></td>
+                </tr>
+                <tr>
+                  <td><strong>FLRW Radial Domain</strong></td>
+                  <td><code>74</code>, <code>74b</code></td>
+                  <td>For <code>a(t) ≠ 0, r ≠ 0, sin θ ≠ 0</code>, reduced-circumference FLRW coordinates carry signature <code>(−,−,−,+)</code> iff <code>0 &lt; 1 − k r²</code> (<code>|r| &lt; 1/√k</code> for <code>k &gt; 0</code>), with an algebraic exterior witness at <code>k = 1, r = 2, a = 1</code> beyond <code>1 − k r² = 0</code>.</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1935.FLRW.EqFLRWLorentzianDomain">EqFLRWLorentzianDomain →</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Buchdahl Compactness</strong></td>
+                  <td><code>75</code>, <code>75b</code></td>
+                  <td>Assumes <code>ζ</code> continuous on <code>[0, R]</code> and positive <code>C²</code> on <code>(0, R]</code>, differentiable <code>m</code> with <code>(m/r³)' ≤ 0</code>, the isotropic Buchdahl ODE, and both boundary matchings at <code>R</code>; yields <code>2M/R ≤ 8/9 − (4/9) ζ₀(1 + ζ₀)</code> (strictly <code>&lt; 8/9</code> when <code>ζ₀ &gt; 0</code>; equality holds in constant-density interiors).</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1939.TOV.EqBuchdahlQuantitativeMargin">EqBuchdahlQuantitativeMargin →</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Birkhoff Reduction</strong></td>
+                  <td><code>66</code></td>
+                  <td>Vacuum reduction within a supplied diagonal areal-radius ansatz (<code>A, B &gt; 0</code>, <code>C²</code> on a <code>(t, r)</code> rectangle), deriving <code>f(t) &gt; 0</code> and constant <code>α</code> with <code>B = 1 − α/r</code>, <code>A = f(t) B</code>, and pointwise congruence by <code>diag(1,1,1,√f)</code>.</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1916.ReissnerNordstrom.EqBirkhoffTheorem">EqBirkhoffTheorem →</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Oppenheimer–Snyder Collapse</strong></td>
+                  <td><code>68</code></td>
+                  <td>Proves scalar matching identities (mass/radius, boundary speed, angular extrinsic-curvature scalar, exterior 4-velocity normalization) and horizon/redshift bounds in the supplied cycloidal parametrization.</td>
+                  <td><div style="display:flex;flex-wrap:wrap;gap:0.35rem"><button class="pill-btn" data-scope-stmt="Einstein1939.OppenheimerSnyder.EqOSJunctionMatching">EqOSJunctionMatching →</button><button class="pill-btn" data-scope-stmt="Einstein1939.OppenheimerSnyder.EqOSHorizonFormation">EqOSHorizonFormation →</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Penrose Conformal Infinity</strong></td>
+                  <td><code>78</code></td>
+                  <td>Proves conformal metric pullback <code>Jᵀ g_Mink J = Ω⁻² g_cyl</code>, <code>ℐ⁺</code> regularity (<code>Ω = 0, ∂_T Ω ≠ 0</code>), and outgoing radial null-ray (<code>t = u + r</code>) endpoint limits on Minkowski spacetime.</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1963.WeylPenrose.EqPenroseConformalCompactification">EqPenroseConformalCompactification →</button></td>
+                </tr>
+                <tr>
+                  <td><strong>EPR–Bell–Tsirelson</strong></td>
+                  <td><code>69</code>, <code>69b</code></td>
+                  <td>Abstract <code>StarOrderedRing</code> <code>tsirelson_inequality</code> &amp; commutative <code>≤ 2</code> specialization paired with concrete <code>Matrix (Fin 4) (Fin 4) ℝ</code>, real unit vectors <code>ψ : Fin 4 → ℝ</code>, and planar Pauli directions.</td>
+                  <td><button class="pill-btn" data-scope-stmt="Einstein1935.EPR.EqGeneralStarAlgebraTsirelson">EqGeneralStarAlgebraTsirelson →</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="card full-span" id="bench-leaderboard-card">
@@ -1974,17 +2085,21 @@ APP_JS = r"""(function () {
     }
   }
 
+  function texEsc(str) {
+    return String(str ?? "").replace(/[\\_{}&%#$]/g, (ch) => (ch === "\\" ? "\\textbackslash{}" : "\\" + ch));
+  }
+
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "1.9.0";
-    const key = `hughes2026einsteinlean_${s.statement.replace(/[^A-Za-z0-9_]/g, "")}`;
+    const ver = state.data?.version || "2.0.0";
+    const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
       `@misc{${key},`,
       `  author       = {Hughes, Scott D.},`,
-      `  title        = {{einstein-lean} (v${ver}): \\texttt{${s.id}} (${p.short_title})},`,
+      `  title        = {{einstein-lean} (v${ver}): \\texttt{${texEsc(s.id)}} (${texEsc(p.short_title)})},`,
       `  year         = {2026},`,
       `  howpublished = {\\url{${url}}},`,
-      `  note         = {Lean 4 formalization in ${s.statement_file} (lines ${s.statement_line}--${s.statement_end_line}), proved by ${s.namespace}.${s.theorem} in ${s.proof_file}}`,
+      `  note         = {Lean 4 formalization in ${texEsc(s.statement_file)} (lines ${s.statement_line}--${s.statement_end_line}), proved by ${texEsc(s.namespace)}.${texEsc(s.theorem)} in ${texEsc(s.proof_file)}}`,
       `}`,
     ].join("\n");
   }
@@ -2116,8 +2231,9 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
+    const tag = `v${state.data?.version || "2.0.0"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
-    return `${repoUrl}/blob/main/${file}${anchor}`;
+    return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
 
   function setTab(tab, pushHash = true) {
@@ -2213,7 +2329,7 @@ APP_JS = r"""(function () {
     $("highlights-grid").innerHTML = highlights
       .map((h, idx) => {
         const num = String(idx + 1).padStart(2, "0");
-        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v1.9") || h.tag.toLowerCase().includes("v1.8") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
+        const isSolid = h.tag.toLowerCase().includes("refuted") || h.tag.toLowerCase().includes("v2.0") || h.tag.toLowerCase().includes("v1.9") || h.tag.toLowerCase().includes("v1.8") || h.tag.toLowerCase().includes("v1.7") || h.tag.toLowerCase().includes("v1.6") || h.tag.toLowerCase().includes("v1.5") || h.tag.toLowerCase().includes("v1.4");
         const formulaHtml = h.latex
           ? `<div class="formula-strip" data-latex="${esc(h.latex)}">${esc(h.formula_fallback || h.latex)}</div>`
           : "";
@@ -2336,15 +2452,16 @@ APP_JS = r"""(function () {
       if (paper && s.paper_id !== paper) return false;
       if (flag === "has-errata" && s.errata_ids.length === 0) return false;
       if (flag === "has-witness" && !s.errata_ids.some((id) => findingMap[id]?.has_refutation_witness)) return false;
-      if (flag === "v1.1" && paperMap[s.paper_id]?.release !== "v1.1") return false;
-      if (flag === "v1.2" && s.leg !== 59) return false;
-      if (flag === "v1.3" && !(s.leg === 60 || /Statements(20b|29b|38b)\.lean$/.test(s.statement_file))) return false;
+      if (flag === "v1.1" && !(paperMap[s.paper_id]?.release === "v1.1" || (s.paper_id === "hamilton-1916" && !/Statements51c\.lean$/.test(s.statement_file)))) return false;
+      if (flag === "v1.2" && !/Statements59b?\.lean$/.test(s.statement_file)) return false;
+      if (flag === "v1.3" && !(s.leg === 60 || /Statements(20b|29b|38b|59c)\.lean$/.test(s.statement_file))) return false;
       if (flag === "v1.4" && !([62, 63, 64, 65].includes(s.leg) || /Statements(28b|51c|59d|61)\.lean$/.test(s.statement_file))) return false;
       if (flag === "v1.5" && !(s.leg === 66 || /Statements61b\.lean$/.test(s.statement_file))) return false;
-      if (flag === "v1.6" && ![67, 68, 69].includes(s.leg)) return false;
+      if (flag === "v1.6" && !/Statements(67|68|69)\.lean$/.test(s.statement_file)) return false;
       if (flag === "v1.7" && ![70, 71, 72].includes(s.leg)) return false;
-      if (flag === "v1.8" && ![73, 74, 75].includes(s.leg)) return false;
-      if (flag === "v1.9" && ![76, 77, 78].includes(s.leg)) return false;
+      if (flag === "v1.8" && !/Statements(73|74|75)\.lean$/.test(s.statement_file)) return false;
+      if (flag === "v1.9" && !/Statements(76|77|78)\.lean$/.test(s.statement_file)) return false;
+      if (flag === "v2.0" && !/Statements(59e|61c|69b|74b|75b|76b)\.lean$/.test(s.statement_file)) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -2386,7 +2503,7 @@ APP_JS = r"""(function () {
                 <span class="badge badge-neutral" title="Amortized proof LOC">~${s.amortized_proof_loc}L</span>
               </div>
             </div>
-            <div class="stmt-paper-tag">${p.year} · ${esc(p.short_title)} · ${s.leg ? `Leg ${s.leg}` : "E=mc²"}</div>
+            <div class="stmt-paper-tag">${p.year} · ${esc(p.short_title)} · ${s.leg ? `Leg ${esc(s.leg_label || s.leg)}` : "E=mc²"}</div>
             <div class="stmt-snippet">${fmtText(s.docstring || "(No docstring)")}</div>
           </div>`;
       })
@@ -2433,7 +2550,7 @@ APP_JS = r"""(function () {
       <div class="detail-meta">
         <span class="badge badge-ok">✓ Proved · 0 sorry</span>
         <span class="badge badge-neutral">${esc(p.short_title)}</span>
-        ${s.leg ? `<span class="badge badge-neutral">Leg ${s.leg}</span>` : ""}
+        ${s.leg ? `<span class="badge badge-neutral">Leg ${esc(s.leg_label || s.leg)}</span>` : ""}
         <a href="${esc(stmtUrl)}" target="_blank" rel="noopener">Statement source ↗</a>
         <a href="${esc(proofUrl)}" target="_blank" rel="noopener">Proof: <code>${esc(s.theorem)}</code> (${s.proof_loc}L / ${s.proof_file_loc}L file) ↗</a>
         <button class="link-btn" id="copy-permalink">Copy link</button>
@@ -3100,7 +3217,7 @@ APP_JS = r"""(function () {
         </div>`;
     })();
 
-    // Helper for rendering targeted zero-contamination showcase slices (v1.6.0, v1.7.0)
+    // Helper for rendering post-1927 showcase slices (v1.6.0, v1.7.0, v1.8.0)
     const renderShowcaseSlice = (sliceObj, title) => {
       const models = sliceObj?.models || [];
       if (!models.length) return "";
@@ -3148,8 +3265,8 @@ APP_JS = r"""(function () {
 
     const newSliceHtml =
       renderShowcaseSlice(llm.track1_v160_new, "Track 1 Showcase — v1.6.0 Targets (Kerr, Oppenheimer–Snyder, EPR–Bell)") +
-      renderShowcaseSlice(llm.track1_v170_new, "Track 1 Showcase — v1.7.0 Zero-Contamination Targets (Penrose, Hawking, Kerr–Newman)") +
-      renderShowcaseSlice(llm.track1_v180_new, "Track 1 Showcase — v1.8.0 Zero-Contamination Targets (FLRW, TOV–Buchdahl, Hawking 1975)");
+      renderShowcaseSlice(llm.track1_v170_new, "Track 1 Showcase — v1.7.0 Post-1927 Targets (Penrose, Hawking, Kerr–Newman)") +
+      renderShowcaseSlice(llm.track1_v180_new, "Track 1 Showcase — v1.8.0 Post-1927 Targets (FLRW, TOV–Buchdahl, Hawking 1975)");
 
     const fdiag = llm.failure_diagnostics;
     const failureDiagHtml = (() => {
@@ -3266,6 +3383,71 @@ APP_JS = r"""(function () {
       })
       .join("");
 
+    // Track 3 Blind Referee rows
+    const t3Rows = [];
+    const baseT3 = base.track3_blind_referee?.baselines || {};
+    Object.entries(baseT3).forEach(([name, b]) => {
+      const hasCtrls = Number(b.controls || 0) > 0 && b.controls_flagged != null;
+      const exactFpr = hasCtrls ? Number(b.controls_flagged) / Number(b.controls) : b.control_fpr;
+      const exactSpec = hasCtrls ? 1 - Number(b.controls_flagged) / Number(b.controls) : b.control_specificity;
+      t3Rows.push({
+        name,
+        kind: "Deterministic",
+        solid: false,
+        verdict_acc: b.verdict_accuracy,
+        macro_f1: b.macro_f1,
+        defect_f1: b.defect_f1,
+        control_fpr: exactFpr,
+        control_spec: exactSpec,
+      });
+    });
+    t3Rows.sort((a, b) => b.verdict_acc - a.verdict_acc || b.macro_f1 - a.macro_f1);
+
+    const t3Html = t3Rows
+      .map((r) => {
+        const barW = Math.min(100, Math.max(0, Math.round(r.verdict_acc * 100)));
+        return `
+          <tr>
+            <td><strong><code>${esc(r.name)}</code></strong></td>
+            <td><span class="badge badge-neutral">${esc(r.kind)}</span></td>
+            <td class="num">
+              <div class="lb-bar-wrap">
+                <span><strong>${pct(r.verdict_acc)}</strong></span>
+                <div class="lb-bar"><div class="lb-bar-fill muted" style="width:${barW}%"></div></div>
+              </div>
+            </td>
+            <td class="num"><strong>${f3(r.macro_f1)}</strong></td>
+            <td class="num">${f3(r.defect_f1)}</td>
+            <td class="num">${pct(r.control_fpr)}</td>
+            <td class="num" style="color:var(--ink-muted)">${pct(r.control_spec)}</td>
+          </tr>`;
+      })
+      .join("");
+
+    const t3SectionHtml = t3Rows.length
+      ? `
+      <div class="lb-subhead">
+        <h4>Track 3 — Blind Primary-Source Referee (88 Passages · 44 Controls / 44 Defects across 13 Works)</h4>
+        <span>Paper-matched 1905–1922 passages · neutral declarative claims · opaque hash IDs</span>
+      </div>
+      <div class="table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>System / Baseline</th>
+              <th>Type</th>
+              <th class="num">5-Class Acc.</th>
+              <th class="num">Macro-F₁</th>
+              <th class="num">Defect F₁</th>
+              <th class="num">Control FPR</th>
+              <th class="num">Control Spec.</th>
+            </tr>
+          </thead>
+          <tbody>${t3Html}</tbody>
+        </table>
+      </div>`
+      : "";
+
     host.innerHTML = `
       <div class="lb-subhead">
         <h4>Track 1 — Physics Theorem Proving (Stratified Slice)</h4>
@@ -3313,6 +3495,7 @@ APP_JS = r"""(function () {
           <tbody>${t2Html}</tbody>
         </table>
       </div>
+      ${t3SectionHtml}
       <p class="lb-note">
         ${esc(llm.provider_notes || "Deterministic baselines evaluated via scripts/run_baselines.py; live models via scripts/eval_llm.py.")}
         Click any verified pass badge above to inspect its Lean 4 specification and proof provenance.
@@ -3398,6 +3581,9 @@ APP_JS = r"""(function () {
       renderErrata();
     });
 
+    document.querySelectorAll("[data-scope-stmt]").forEach((btn) => {
+      btn.addEventListener("click", () => openStatement(btn.dataset.scopeStmt));
+    });
     window.addEventListener("hashchange", applyHashRoute);
   }
 
@@ -3430,13 +3616,18 @@ APP_JS = r"""(function () {
 """
 
 
+def _semver_tuple(p: Path) -> tuple:
+    m = re.search(r"v(\d+)\.(\d+)\.(\d+)", p.name)
+    return tuple(int(g) for g in m.groups()) if m else (0, 0, 0)
+
+
 def _load_benchmark_results(root: str) -> dict:
     bench_dir = Path(root) / "benchmark"
     out: dict = {}
-    base_files = sorted(bench_dir.glob("baselines_v*.json"))
+    base_files = sorted(bench_dir.glob("baselines_v*.json"), key=_semver_tuple)
     if base_files:
         out["baselines"] = json.loads(base_files[-1].read_text(encoding="utf-8"))
-    llm_files = sorted(bench_dir.glob("llm_eval_v*.json"))
+    llm_files = sorted(bench_dir.glob("llm_eval_v*.json"), key=_semver_tuple)
     if llm_files:
         out["llm_eval"] = json.loads(llm_files[-1].read_text(encoding="utf-8"))
     return out
@@ -3450,19 +3641,56 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
     if verify:
         s = corpus["summary"]
         assert s["papers"] == 33, f"Expected 33 papers, got {s['papers']}"
-        assert s["prop_statements"] == 688, f"Expected 688 Prop statements, got {s['prop_statements']}"
+        assert s["prop_statements"] == 696, f"Expected 696 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
+        assert s["lean_files"] == 294, f"Expected 294 Lean files, got {s['lean_files']}"
+        assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
+        assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99333, "Expected paper LOC sum 99333"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}
+        paper_rels = {p["id"]: p["release"] for p in corpus["papers"]}
         for h in FLAGSHIP_HIGHLIGHTS:
             assert h["paper_id"] in paper_ids, f"Highlight paper missing: {h['paper_id']}"
             assert h["statement_id"] in stmt_ids, f"Highlight statement missing: {h['statement_id']}"
             if h["finding_id"]:
                 assert h["finding_id"] in find_ids, f"Highlight finding missing: {h['finding_id']}"
+        scope_btns = re.findall(r'data-scope-stmt="([^"]+)"', INDEX_HTML)
+        assert len(scope_btns) == 8, f"Expected 8 scope buttons across 7 areas, got {len(scope_btns)}"
+        for scope_sid in scope_btns:
+            assert scope_sid in stmt_ids, f"Scope statement missing: {scope_sid}"
+        rel_counts = {
+            "v1.1": sum(
+                1 for x in corpus["statements"]
+                if paper_rels[x["paper_id"]] == "v1.1"
+                or (x["paper_id"] == "hamilton-1916" and not x["statement_file"].endswith("Statements51c.lean"))
+            ),
+            "v1.2": sum(1 for x in corpus["statements"] if re.search(r"Statements59b?\.lean$", x["statement_file"])),
+            "v1.3": sum(
+                1 for x in corpus["statements"]
+                if x["leg"] == 60 or re.search(r"Statements(20b|29b|38b|59c)\.lean$", x["statement_file"])
+            ),
+            "v1.4": sum(
+                1 for x in corpus["statements"]
+                if x["leg"] in {62, 63, 64, 65} or re.search(r"Statements(28b|51c|59d|61)\.lean$", x["statement_file"])
+            ),
+            "v1.5": sum(1 for x in corpus["statements"] if x["leg"] == 66 or x["statement_file"].endswith("Statements61b.lean")),
+            "v1.6": sum(1 for x in corpus["statements"] if re.search(r"Statements(67|68|69)\.lean$", x["statement_file"])),
+            "v1.7": sum(1 for x in corpus["statements"] if x["leg"] in {70, 71, 72}),
+            "v1.8": sum(1 for x in corpus["statements"] if re.search(r"Statements(73|74|75)\.lean$", x["statement_file"])),
+            "v1.9": sum(1 for x in corpus["statements"] if re.search(r"Statements(76|77|78)\.lean$", x["statement_file"])),
+            "v2.0": sum(1 for x in corpus["statements"] if re.search(r"Statements(59e|61c|69b|74b|75b|76b)\.lean$", x["statement_file"])),
+        }
+        expected_rel = {
+            "v1.1": 74, "v1.2": 2, "v1.3": 18, "v1.4": 25, "v1.5": 6,
+            "v1.6": 10, "v1.7": 9, "v1.8": 9, "v1.9": 9, "v2.0": 8,
+        }
+        assert rel_counts == expected_rel, f"Release filter counts mismatch: {rel_counts} != {expected_rel}"
+        assert len(corpus["benchmark"].get("baselines", {}).get("track3_blind_referee", {}).get("baselines", {})) >= 4, "Missing Track 3 baselines"
         missing_thms = [x["id"] for x in corpus["statements"] if not x["theorem"]]
         assert not missing_thms, f"Statements missing theorem pairing: {missing_thms[:5]}"
 

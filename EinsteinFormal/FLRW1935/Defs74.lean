@@ -22,7 +22,8 @@ Conventions match `EinsteinFormal.Core.CoordinateGR`, `Einstein1922.Friedmann`, 
   flat `k = 0`, and open `k = −1` simultaneously):
   `diag(−a(t)² / (1 − k r²), −a(t)² r², −a(t)² r² sin² θ, 1)`.
 * `gRWInv k a x`: explicit diagonal inverse of `gRW k a x`.
-* `rwChart k x`: reduced-circumference chart regularity domain `r ≠ 0 ∧ 1 − k r² ≠ 0 ∧ sin θ ≠ 0`.
+* `rwChart k x`: radial/angular non-vanishing domain `r ≠ 0 ∧ 1 − k r² ≠ 0 ∧ sin θ ≠ 0` (metric invertibility
+  requires additionally `a(t) ≠ 0`, enforced in `rwLorentzianChart` in `Defs74b`).
 * `TfluidRW k a ρ p x`: covariant perfect-fluid energy-momentum tensor `T_{μν} = (ρ + p) u_μ u_ν − p g_{μν}`
   in `gRW k a`.
 * `RWEq1 κ lam k a ρ t`, `RWEq2 κ lam k a p t`: unified Friedmann–Robertson–Walker energy and pressure ODEs
@@ -59,7 +60,8 @@ noncomputable def gRWInv (k : ℝ) (a : ℝ → ℝ) : MetricField 4 :=
       -(a (x 3) ^ 2 * x 0 ^ 2 * Real.sin (x 1) ^ 2)⁻¹,
       1]
 
-/-- Chart regularity domain for `gRW k a`: `r ≠ 0`, `1 − k r² ≠ 0`, and `sin θ ≠ 0`. -/
+/-- Reduced-circumference radial/angular regularity domain for `gRW k a`: `r ≠ 0`, `1 − k r² ≠ 0`, and `sin θ ≠ 0`
+(full metric invertibility further requires `a(t) ≠ 0`, and for `k > 0` physical Lorentzian signature requires `0 < 1 − k r²`, see `rwLorentzianChart`). -/
 def rwChart (k : ℝ) (x : Point 4) : Prop :=
   x 0 ≠ 0 ∧ 1 - k * x 0 ^ 2 ≠ 0 ∧ Real.sin (x 1) ≠ 0
 

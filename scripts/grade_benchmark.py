@@ -1,20 +1,27 @@
-"""Verification and scoring harness for EinsteinBench (Track 1: Proving, Track 2: Referee).
+"""Verification and scoring harness for EinsteinBench (Track 1: Proving, Track 2: Referee, Track 3: Blind Referee).
 
 Python 3 standard library only.
 
 Track 1 (Physics Proving) isolates each candidate proof in a temporary Lean 4 file that
 imports ONLY the target's `Statements*.lean` module (never `Proofs*.lean`), rejects
 forbidden cheat tokens/imports, checks that the candidate proves the exact target `Prop`,
-and runs `Lean.collectAxioms` to forbid `sorryAx` or custom axioms.
+and runs `Lean.collectAxioms` to forbid `sorryAx` or custom axioms. (Note: Track 1 invokes
+local `lake env lean` directly in the repository working directory; it is designed for CI
+and developer workflows rather than an OS sandbox for untrusted hostile code.)
 
 Track 2 (Formal Referee) scores predicted verdicts (`false_as_printed`, `ill_formed`,
 `needs_premise_or_convention`, `notation_or_wording`) and categories (`erratum`,
-`deviation`) against `benchmark/einstein_referee_v1.9.0.jsonl`.
+`deviation`) against `benchmark/einstein_referee_v2.0.0.jsonl`.
+
+Track 3 (Blind Primary-Source Referee) scores 5-class verdicts (`correct_as_printed` plus
+the 4 defect/nuance classes) against `benchmark/einstein_blind_referee_v2.0.0.jsonl`,
+reporting macro-F1, binary defect F1, and control false-positive rate (`control_fpr`).
 
 Usage:
     python3 scripts/grade_benchmark.py --self-test
     python3 scripts/grade_benchmark.py --track proving --submissions preds.jsonl [--timeout 120]
     python3 scripts/grade_benchmark.py --track referee --submissions preds.jsonl
+    python3 scripts/grade_benchmark.py --track blind_referee --submissions preds.jsonl
 """
 
 from __future__ import annotations
@@ -43,6 +50,8 @@ VALID_VERDICTS = {
     "notation_or_wording",
 }
 VALID_CATEGORIES = {"erratum", "deviation"}
+VALID_BLIND_VERDICTS = VALID_VERDICTS | {"correct_as_printed"}
+VALID_BLIND_CATEGORIES = {"control", "erratum", "deviation"}
 
 # Static hygiene rules for candidate Lean proofs (complemented by kernel Lean.collectAxioms).
 FORBIDDEN_PATTERNS = [
@@ -196,12 +205,27 @@ def grade_proving_one(item: dict, submission: dict, timeout: int = 120) -> dict:
     return {"id": item["id"], "passed": passed, "reason": reason, "elapsed_s": elapsed}
 
 
+def _index_predictions_strict(pred_rows: List[dict]) -> Dict[str, dict]:
+    """Index predictions by `id`, failing fast on duplicate submission IDs."""
+    out: Dict[str, dict] = {}
+    for idx, r in enumerate(pred_rows, 1):
+        rid = r.get("id")
+        if not rid:
+            raise ValueError(f"Submission row {idx} missing non-empty 'id'")
+        if rid in out:
+            raise ValueError(f"Duplicate submission id: {rid!r}")
+        out[rid] = r
+    return out
+
+
 def score_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
     gold_by_id = {r["id"]: r for r in gold_rows}
-    pred_by_id = {r["id"]: r for r in pred_rows if "id" in r}
+    pred_by_id = _index_predictions_strict(pred_rows)
 
     total = len(gold_rows)
     answered = 0
+    valid_answered = 0
+    invalid_or_abstained = 0
     verdict_correct = 0
     category_correct = 0
     exact_both = 0
@@ -222,6 +246,10 @@ def score_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
         answered += 1
         pv = p.get("verdict", "")
         pc = p.get("category", "")
+        if pv in VALID_VERDICTS:
+            valid_answered += 1
+        else:
+            invalid_or_abstained += 1
         v_ok = pv == gv
         c_ok = pc == gc
         if v_ok:
@@ -250,6 +278,117 @@ def score_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
         "track": "referee",
         "total": total,
         "answered": answered,
+        "valid_answered": valid_answered,
+        "invalid_or_abstained": invalid_or_abstained,
+        "verdict_accuracy": round(verdict_correct / total, 4) if total else 0.0,
+        "category_accuracy": round(category_correct / total, 4) if total else 0.0,
+        "exact_both_accuracy": round(exact_both / total, 4) if total else 0.0,
+        "macro_f1": round(macro_f1, 4),
+        "per_verdict": per_class_f1,
+        "by_paper": dict(by_paper),
+    }
+
+
+def score_blind_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
+    """Score Track 3 blinded primary-source referee predictions with control FPR diagnostics."""
+    gold_by_id = {r["id"]: r for r in gold_rows}
+    pred_by_id = _index_predictions_strict(pred_rows)
+
+    total = len(gold_rows)
+    answered = 0
+    valid_answered = 0
+    invalid_or_abstained = 0
+    verdict_correct = 0
+    category_correct = 0
+    exact_both = 0
+
+    tp: Counter = Counter()
+    fp: Counter = Counter()
+    fn: Counter = Counter()
+    by_paper = defaultdict(lambda: {"total": 0, "verdict_correct": 0})
+
+    total_controls = 0
+    controls_correct = 0
+    controls_flagged = 0
+    def_tp = 0
+    def_fp = 0
+    def_fn = 0
+
+    for gid, g in gold_by_id.items():
+        p = pred_by_id.get(gid)
+        by_paper[g["paper_id"]]["total"] += 1
+        gv = g["gold_verdict"]
+        gc = g["gold_category"]
+        is_control = gv == "correct_as_printed"
+        if is_control:
+            total_controls += 1
+        if not p:
+            fn[gv] += 1
+            if not is_control:
+                def_fn += 1
+            continue
+        answered += 1
+        pv = p.get("verdict", "")
+        pc = p.get("category", "")
+        if pv in VALID_BLIND_VERDICTS:
+            valid_answered += 1
+        else:
+            invalid_or_abstained += 1
+        v_ok = pv == gv
+        c_ok = pc == gc
+        if v_ok:
+            verdict_correct += 1
+            by_paper[g["paper_id"]]["verdict_correct"] += 1
+            tp[gv] += 1
+        else:
+            fn[gv] += 1
+            if pv:
+                fp[pv] += 1
+        if c_ok:
+            category_correct += 1
+        if v_ok and c_ok:
+            exact_both += 1
+
+        pred_defect = pv in VALID_VERDICTS
+        if is_control:
+            if pv == "correct_as_printed":
+                controls_correct += 1
+            elif pred_defect:
+                controls_flagged += 1
+                def_fp += 1
+        else:
+            if pred_defect:
+                def_tp += 1
+            else:
+                def_fn += 1
+
+    per_class_f1 = {}
+    for cls in sorted(VALID_BLIND_VERDICTS):
+        prec = tp[cls] / (tp[cls] + fp[cls]) if (tp[cls] + fp[cls]) else 0.0
+        rec = tp[cls] / (tp[cls] + fn[cls]) if (tp[cls] + fn[cls]) else 0.0
+        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+        per_class_f1[cls] = {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4)}
+
+    macro_f1 = sum(x["f1"] for x in per_class_f1.values()) / len(VALID_BLIND_VERDICTS)
+    d_prec = def_tp / (def_tp + def_fp) if (def_tp + def_fp) else 0.0
+    d_rec = def_tp / (def_tp + def_fn) if (def_tp + def_fn) else 0.0
+    d_f1 = (2 * d_prec * d_rec / (d_prec + d_rec)) if (d_prec + d_rec) else 0.0
+    control_fpr = controls_flagged / total_controls if total_controls else 0.0
+    control_specificity = controls_correct / total_controls if total_controls else 0.0
+
+    return {
+        "track": "blind_referee",
+        "total": total,
+        "answered": answered,
+        "valid_answered": valid_answered,
+        "invalid_or_abstained": invalid_or_abstained,
+        "controls": total_controls,
+        "controls_flagged": controls_flagged,
+        "control_fpr": round(control_fpr, 4),
+        "control_specificity": round(control_specificity, 4),
+        "defect_precision": round(d_prec, 4),
+        "defect_recall": round(d_rec, 4),
+        "defect_f1": round(d_f1, 4),
         "verdict_accuracy": round(verdict_correct / total, 4) if total else 0.0,
         "category_accuracy": round(category_correct / total, 4) if total else 0.0,
         "exact_both_accuracy": round(exact_both / total, 4) if total else 0.0,
@@ -263,11 +402,14 @@ def run_self_test() -> None:
     manifest = _load_manifest()
     proving_path = os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"])
     referee_path = os.path.join(BENCH_DIR, manifest["tracks"]["referee"]["file"])
+    blind_path = os.path.join(BENCH_DIR, manifest["tracks"]["blind_referee"]["file"])
     proving_rows = _load_jsonl(proving_path)
     referee_rows = _load_jsonl(referee_path)
+    blind_rows = _load_jsonl(blind_path)
 
     assert len(proving_rows) == manifest["tracks"]["proving"]["count"]
     assert len(referee_rows) == manifest["tracks"]["referee"]["count"]
+    assert len(blind_rows) == manifest["tracks"]["blind_referee"]["count"]
 
     # 1. Hygiene checks catch cheats and allow clean tactics
     assert check_proof_hygiene("by sorry"), "Failed to reject sorry"
@@ -293,16 +435,35 @@ def run_self_test() -> None:
     s_half = score_referee(referee_rows, half)
     assert 0.4 < s_half["verdict_accuracy"] < 0.6
 
+    # 4. Track 3 blind referee scorer checks (perfect vs all-defect vs all-control)
+    b_perf = [{"id": r["id"], "verdict": r["gold_verdict"], "category": r["gold_category"]} for r in blind_rows]
+    sb_perf = score_blind_referee(blind_rows, b_perf)
+    assert sb_perf["verdict_accuracy"] == 1.0 and sb_perf["macro_f1"] == 1.0 and sb_perf["control_fpr"] == 0.0
+    b_all_def = [{"id": r["id"], "verdict": "false_as_printed", "category": "erratum"} for r in blind_rows]
+    sb_all_def = score_blind_referee(blind_rows, b_all_def)
+    assert sb_all_def["control_fpr"] == 1.0
+    b_all_ctrl = [{"id": r["id"], "verdict": "correct_as_printed", "category": "control"} for r in blind_rows]
+    sb_all_ctrl = score_blind_referee(blind_rows, b_all_ctrl)
+    assert sb_all_ctrl["control_fpr"] == 0.0 and sb_all_ctrl["defect_f1"] == 0.0
+    b_empty = [{"id": r["id"], "verdict": "", "category": ""} for r in blind_rows]
+    sb_empty = score_blind_referee(blind_rows, b_empty)
+    assert sb_empty["answered"] == len(blind_rows) and sb_empty["valid_answered"] == 0 and sb_empty["invalid_or_abstained"] == len(blind_rows)
+    try:
+        score_blind_referee(blind_rows, [b_perf[0], b_perf[0]])
+        raise AssertionError("Failed to reject duplicate blind submission ID")
+    except ValueError:
+        pass
+
     print(
         f"grade_benchmark.py self-test PASS "
-        f"(proving={len(proving_rows)}, referee={len(referee_rows)}, hygiene+scoring verified)"
+        f"(proving={len(proving_rows)}, referee={len(referee_rows)}, blind_referee={len(blind_rows)}, hygiene+scoring verified)"
     )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Grade EinsteinBench submissions.")
     ap.add_argument("--self-test", action="store_true", help="Run fast unit checks without invoking Lean")
-    ap.add_argument("--track", choices=["proving", "referee"], help="Benchmark track to grade")
+    ap.add_argument("--track", choices=["proving", "referee", "blind_referee"], help="Benchmark track to grade")
     ap.add_argument("--submissions", help="Path to submissions JSONL file")
     ap.add_argument("--timeout", type=int, default=120, help="Per-problem Lean timeout in seconds (Track 1)")
     ap.add_argument("--limit", type=int, default=0, help="Optional cap on number of submissions to grade")
@@ -320,12 +481,16 @@ def main() -> None:
     if args.track == "referee":
         gold_path = os.path.join(BENCH_DIR, manifest["tracks"]["referee"]["file"])
         report = score_referee(_load_jsonl(gold_path), _load_jsonl(args.submissions))
+    elif args.track == "blind_referee":
+        gold_path = os.path.join(BENCH_DIR, manifest["tracks"]["blind_referee"]["file"])
+        report = score_blind_referee(_load_jsonl(gold_path), _load_jsonl(args.submissions))
     else:
         gold_path = os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"])
         gold_by_id = {r["id"]: r for r in _load_jsonl(gold_path)}
         subs = _load_jsonl(args.submissions)
         if args.limit > 0:
             subs = subs[: args.limit]
+        _index_predictions_strict(subs)
         results = []
         for sub in subs:
             sid = sub.get("id", "")

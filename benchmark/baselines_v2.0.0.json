@@ -1,0 +1,799 @@
+{
+  "benchmark": "EinsteinBench",
+  "version": "2.0.0",
+  "track2_referee": {
+    "total_items": 147,
+    "baselines": {
+      "majority_class": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "valid_answered": 147,
+        "invalid_or_abstained": 0,
+        "verdict_accuracy": 0.3673,
+        "category_accuracy": 0.6939,
+        "exact_both_accuracy": 0.3673,
+        "macro_f1": 0.1343,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.3673,
+            "recall": 1.0,
+            "f1": 0.5373
+          },
+          "ill_formed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "notation_or_wording": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 7
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 1
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 7
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 13
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 12
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 1
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 1
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 5
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "lexical_rubric": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "valid_answered": 147,
+        "invalid_or_abstained": 0,
+        "verdict_accuracy": 0.4966,
+        "category_accuracy": 0.7959,
+        "exact_both_accuracy": 0.449,
+        "macro_f1": 0.4826,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.6429,
+            "recall": 0.3333,
+            "f1": 0.439
+          },
+          "ill_formed": {
+            "precision": 0.6667,
+            "recall": 0.3333,
+            "f1": 0.4444
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.6667,
+            "recall": 0.4138,
+            "f1": 0.5106
+          },
+          "notation_or_wording": {
+            "precision": 0.4022,
+            "recall": 0.8043,
+            "f1": 0.5362
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 6
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 0
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 8
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 18
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 12
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 5
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 6
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 10
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 0
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "loocv_multinomial_nb": {
+        "track": "referee",
+        "total": 147,
+        "answered": 147,
+        "valid_answered": 147,
+        "invalid_or_abstained": 0,
+        "verdict_accuracy": 0.4286,
+        "category_accuracy": 0.8367,
+        "exact_both_accuracy": 0.4014,
+        "macro_f1": 0.4376,
+        "per_verdict": {
+          "false_as_printed": {
+            "precision": 0.7222,
+            "recall": 0.4815,
+            "f1": 0.5778
+          },
+          "ill_formed": {
+            "precision": 0.1311,
+            "recall": 0.4444,
+            "f1": 0.2025
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.7647,
+            "recall": 0.4483,
+            "f1": 0.5652
+          },
+          "notation_or_wording": {
+            "precision": 0.4848,
+            "recall": 0.3478,
+            "f1": 0.4051
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 18,
+            "verdict_correct": 11
+          },
+          "nov4-1915": {
+            "total": 7,
+            "verdict_correct": 1
+          },
+          "nov11-1915": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "nov18-1915": {
+            "total": 13,
+            "verdict_correct": 6
+          },
+          "grundlage-1916": {
+            "total": 40,
+            "verdict_correct": 11
+          },
+          "naeherung-1916": {
+            "total": 19,
+            "verdict_correct": 9
+          },
+          "hamilton-1916": {
+            "total": 5,
+            "verdict_correct": 4
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 5
+          },
+          "gravitationswellen-1918": {
+            "total": 18,
+            "verdict_correct": 9
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 3,
+            "verdict_correct": 2
+          },
+          "energiesatz-1918": {
+            "total": 8,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 1,
+            "verdict_correct": 0
+          }
+        }
+      }
+    }
+  },
+  "track3_blind_referee": {
+    "total_items": 88,
+    "controls": 44,
+    "defects": 44,
+    "baselines": {
+      "always_correct": {
+        "track": "blind_referee",
+        "total": 88,
+        "answered": 88,
+        "valid_answered": 88,
+        "invalid_or_abstained": 0,
+        "controls": 44,
+        "controls_flagged": 0,
+        "control_fpr": 0.0,
+        "control_specificity": 1.0,
+        "defect_precision": 0.0,
+        "defect_recall": 0.0,
+        "defect_f1": 0.0,
+        "verdict_accuracy": 0.5,
+        "category_accuracy": 0.5,
+        "exact_both_accuracy": 0.5,
+        "macro_f1": 0.1333,
+        "per_verdict": {
+          "correct_as_printed": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667
+          },
+          "false_as_printed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ill_formed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "notation_or_wording": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 14,
+            "verdict_correct": 7
+          },
+          "nov18-1915": {
+            "total": 6,
+            "verdict_correct": 3
+          },
+          "energiesatz-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "naeherung-1916": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "nov4-1915": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "grundlage-1916": {
+            "total": 20,
+            "verdict_correct": 10
+          },
+          "nov11-1915": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 5
+          },
+          "desitter-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "gravitationswellen-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "hamilton-1916": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 2,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "always_false_as_printed": {
+        "track": "blind_referee",
+        "total": 88,
+        "answered": 88,
+        "valid_answered": 88,
+        "invalid_or_abstained": 0,
+        "controls": 44,
+        "controls_flagged": 44,
+        "control_fpr": 1.0,
+        "control_specificity": 0.0,
+        "defect_precision": 0.5,
+        "defect_recall": 1.0,
+        "defect_f1": 0.6667,
+        "verdict_accuracy": 0.125,
+        "category_accuracy": 0.3295,
+        "exact_both_accuracy": 0.125,
+        "macro_f1": 0.0444,
+        "per_verdict": {
+          "correct_as_printed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "false_as_printed": {
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.2222
+          },
+          "ill_formed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "notation_or_wording": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 14,
+            "verdict_correct": 3
+          },
+          "nov18-1915": {
+            "total": 6,
+            "verdict_correct": 1
+          },
+          "energiesatz-1918": {
+            "total": 4,
+            "verdict_correct": 0
+          },
+          "naeherung-1916": {
+            "total": 8,
+            "verdict_correct": 2
+          },
+          "nov4-1915": {
+            "total": 8,
+            "verdict_correct": 1
+          },
+          "grundlage-1916": {
+            "total": 20,
+            "verdict_correct": 0
+          },
+          "nov11-1915": {
+            "total": 2,
+            "verdict_correct": 0
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 0
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 1
+          },
+          "desitter-1918": {
+            "total": 4,
+            "verdict_correct": 1
+          },
+          "gravitationswellen-1918": {
+            "total": 4,
+            "verdict_correct": 0
+          },
+          "hamilton-1916": {
+            "total": 4,
+            "verdict_correct": 1
+          },
+          "friedmann-1922": {
+            "total": 2,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "defect_biased_rubric": {
+        "track": "blind_referee",
+        "total": 88,
+        "answered": 88,
+        "valid_answered": 88,
+        "invalid_or_abstained": 0,
+        "controls": 44,
+        "controls_flagged": 11,
+        "control_fpr": 0.25,
+        "control_specificity": 0.75,
+        "defect_precision": 0.4762,
+        "defect_recall": 0.2273,
+        "defect_f1": 0.3077,
+        "verdict_accuracy": 0.4432,
+        "category_accuracy": 0.4773,
+        "exact_both_accuracy": 0.4432,
+        "macro_f1": 0.2594,
+        "per_verdict": {
+          "correct_as_printed": {
+            "precision": 0.4925,
+            "recall": 0.75,
+            "f1": 0.5946
+          },
+          "false_as_printed": {
+            "precision": 0.6667,
+            "recall": 0.1818,
+            "f1": 0.2857
+          },
+          "ill_formed": {
+            "precision": 0.1538,
+            "recall": 0.1818,
+            "f1": 0.1667
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.4,
+            "recall": 0.1818,
+            "f1": 0.25
+          },
+          "notation_or_wording": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 14,
+            "verdict_correct": 8
+          },
+          "nov18-1915": {
+            "total": 6,
+            "verdict_correct": 3
+          },
+          "energiesatz-1918": {
+            "total": 4,
+            "verdict_correct": 1
+          },
+          "naeherung-1916": {
+            "total": 8,
+            "verdict_correct": 4
+          },
+          "nov4-1915": {
+            "total": 8,
+            "verdict_correct": 1
+          },
+          "grundlage-1916": {
+            "total": 20,
+            "verdict_correct": 10
+          },
+          "nov11-1915": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 5
+          },
+          "desitter-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "gravitationswellen-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "hamilton-1916": {
+            "total": 4,
+            "verdict_correct": 0
+          },
+          "friedmann-1922": {
+            "total": 2,
+            "verdict_correct": 1
+          }
+        }
+      },
+      "loocv_multinomial_nb": {
+        "track": "blind_referee",
+        "total": 88,
+        "answered": 88,
+        "valid_answered": 88,
+        "invalid_or_abstained": 0,
+        "controls": 44,
+        "controls_flagged": 26,
+        "control_fpr": 0.5909,
+        "control_specificity": 0.4091,
+        "defect_precision": 0.5873,
+        "defect_recall": 0.8409,
+        "defect_f1": 0.6916,
+        "verdict_accuracy": 0.3295,
+        "category_accuracy": 0.5227,
+        "exact_both_accuracy": 0.3068,
+        "macro_f1": 0.2583,
+        "per_verdict": {
+          "correct_as_printed": {
+            "precision": 0.72,
+            "recall": 0.4091,
+            "f1": 0.5217
+          },
+          "false_as_printed": {
+            "precision": 0.0385,
+            "recall": 0.0909,
+            "f1": 0.0541
+          },
+          "ill_formed": {
+            "precision": 0.381,
+            "recall": 0.7273,
+            "f1": 0.5
+          },
+          "needs_premise_or_convention": {
+            "precision": 0.0909,
+            "recall": 0.0909,
+            "f1": 0.0909
+          },
+          "notation_or_wording": {
+            "precision": 0.2,
+            "recall": 0.0909,
+            "f1": 0.125
+          }
+        },
+        "by_paper": {
+          "elektrodynamik-1905": {
+            "total": 14,
+            "verdict_correct": 1
+          },
+          "nov18-1915": {
+            "total": 6,
+            "verdict_correct": 0
+          },
+          "energiesatz-1918": {
+            "total": 4,
+            "verdict_correct": 1
+          },
+          "naeherung-1916": {
+            "total": 8,
+            "verdict_correct": 5
+          },
+          "nov4-1915": {
+            "total": 8,
+            "verdict_correct": 3
+          },
+          "grundlage-1916": {
+            "total": 20,
+            "verdict_correct": 9
+          },
+          "nov11-1915": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "prinzipielles-1918": {
+            "total": 2,
+            "verdict_correct": 1
+          },
+          "kosmologie-1917": {
+            "total": 10,
+            "verdict_correct": 3
+          },
+          "desitter-1918": {
+            "total": 4,
+            "verdict_correct": 1
+          },
+          "gravitationswellen-1918": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "hamilton-1916": {
+            "total": 4,
+            "verdict_correct": 2
+          },
+          "friedmann-1922": {
+            "total": 2,
+            "verdict_correct": 0
+          }
+        }
+      }
+    }
+  },
+  "track1_proving": {
+    "slice_size": 64,
+    "per_bucket": 16,
+    "slice_ids": [
+      "Einstein1905.Elektrodynamik.Eq898",
+      "Einstein1905.Elektrodynamik.Eq902Even",
+      "Einstein1916.Grundlage.Eq12To13",
+      "Einstein1916.Grundlage.Eq15HigherRank",
+      "Einstein1916.Grundlage.Eq19",
+      "Einstein1916.Grundlage.Eq5",
+      "Einstein1916.Grundlage.Eq787CovariantFundamental",
+      "Einstein1916.Grundlage.Eq788Jacobi",
+      "Einstein1916.Grundlage.Eq790GupComplement",
+      "Einstein1916.Grundlage.Eq9Count",
+      "Einstein1905.Lichtquanten.EqRayleighJeansDiverge",
+      "Einstein1915.Nov11.EqScalar",
+      "Einstein1915.Nov4.Eq16a",
+      "Einstein1911.Schwerkraft.Eq899",
+      "Einstein1905.Traegheit.energy_ratio_section8",
+      "Einstein1905.Traegheit.two_complexes",
+      "Einstein1905.Brownsche.EqDiffusionKernel1905",
+      "Einstein1905.Elektrodynamik.Eq907Transformed",
+      "Einstein1905.Elektrodynamik.Eq918Chain",
+      "Einstein1916.Grundlage.Eq20d",
+      "Einstein1916.Grundlage.Eq37Antisym",
+      "Einstein1916.Grundlage.Eq49aField",
+      "Einstein1916.Grundlage.Eq72",
+      "Einstein1916.Grundlage.EqBr817",
+      "Einstein1916.Grundlage.EqDirectionsControl",
+      "Einstein1916.Grundlage.EqMaxwell813",
+      "Einstein1916.Grundlage.EqSatz",
+      "Einstein1916.Naeherung.Eq12",
+      "Einstein1916.Naeherung.EqRows693",
+      "Einstein1915.Nov18.EqExpand",
+      "Einstein1915.Nov4.Eq784a",
+      "Einstein1911.Schwerkraft.Eq908Theta",
+      "Einstein1935.EinsteinRosen.EqEinsteinRosenBridgeMetric",
+      "Einstein1918.Energiesatz.Eq19a",
+      "Einstein1918.Energiesatz.EqBall459",
+      "Einstein1918.Energiesatz.EqSub459",
+      "Einstein1922.Friedmann.EqFriedmannStaticLimit",
+      "Einstein1918.Gravitationswellen.Eq29",
+      "Einstein1918.Gravitationswellen.Eq6",
+      "Einstein1918.Gravitationswellen.EqNichts167",
+      "Einstein1916.Grundlage.EqContained812",
+      "Einstein1916.Hamilton.Eq21",
+      "Einstein1917.Kosmologie.Eq13a",
+      "Einstein1917.Kosmologie.EqCons151",
+      "Einstein1915.Nov18.Cond4b",
+      "Einstein1915.Nov18.HalfOrbitExists",
+      "Einstein1915.Nov4.Eq6",
+      "Einstein1939.TOV.EqBuchdahlQuantitativeMargin",
+      "Einstein1959.ADM.EqADMExtrinsicCurvatureAndConstraints",
+      "Einstein1918.DeSitter.Eq2",
+      "Einstein1918.Energiesatz.Eq6",
+      "Einstein1918.Energiesatz.EqVec451",
+      "Einstein1935.FLRW.EqRWRedshiftAndEtherington",
+      "Einstein1916.Grundlage.EqRetardedBallPot",
+      "Einstein1916.Hamilton.Eq13",
+      "Einstein1916.Hamilton.EqEulerLagrangeIntegral",
+      "Einstein1963.Kerr.EqKerrMetricAndLimits",
+      "Einstein1965.KerrNewman.EqKerrNewmanMaxwell",
+      "Einstein1917.Kosmologie.EqEllipticVolume152",
+      "Einstein1917.Kosmologie.EqStarsCriticalScaleBoundary",
+      "Einstein1916.ReissnerNordstrom.EqReissnerNordstrom",
+      "Einstein1916.Schwarzschild.EqHorizonTrappedSurface",
+      "Einstein1939.TOV.EqTOVSchwarzschildInteriorMatch",
+      "Einstein1963.WeylPenrose.EqWeylTensorSymmetriesAndTraceFree"
+    ],
+    "baselines": {
+      "tactic_direct": {
+        "name": "tactic_direct",
+        "evaluated": 64,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "avg_elapsed_s": 7.75,
+        "by_bucket": {
+          "short": {
+            "total": 16,
+            "passed": 0
+          },
+          "medium": {
+            "total": 16,
+            "passed": 0
+          },
+          "long": {
+            "total": 16,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 16,
+            "passed": 0
+          }
+        },
+        "passed_ids": []
+      },
+      "tactic_unfold_aesop": {
+        "name": "tactic_unfold_aesop",
+        "evaluated": 64,
+        "passed": 1,
+        "pass_rate": 0.0156,
+        "avg_elapsed_s": 6.77,
+        "by_bucket": {
+          "short": {
+            "total": 16,
+            "passed": 1
+          },
+          "medium": {
+            "total": 16,
+            "passed": 0
+          },
+          "long": {
+            "total": 16,
+            "passed": 0
+          },
+          "very_long": {
+            "total": 16,
+            "passed": 0
+          }
+        },
+        "passed_ids": [
+          "Einstein1916.Grundlage.Eq9Count"
+        ]
+      }
+    }
+  }
+}

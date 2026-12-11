@@ -1,4 +1,4 @@
-"""Reproducible reference baselines for EinsteinBench (Track 1: Proving, Track 2: Referee).
+"""Reproducible reference baselines for EinsteinBench (Track 1: Proving, Track 2: Referee, Track 3: Blind Referee).
 
 Python 3 standard library only. Evaluates honest, non-leaking baselines directly through
 `scripts/grade_benchmark.py`:
@@ -8,13 +8,19 @@ Track 2 (Formal Referee — all 147 items, using ONLY `finding`, `location`, `pa
   2. lexical_rubric    — deterministic zero-fit domain-keyword rubric
   3. loocv_tfidf_nb    — leave-one-out cross-validated Multinomial Naive Bayes (unigrams+bigrams)
 
+Track 3 (Blind Primary-Source Referee — 88 balanced passages: 44 controls + 44 defects):
+  1. always_correct          — always predicts (control, correct_as_printed) [0% defect recall]
+  2. always_false_as_printed — always predicts (erratum, false_as_printed) [100% control FPR]
+  3. defect_biased_rubric    — domain-cue heuristic without algebraic verification
+  4. loocv_multinomial_nb    — leave-one-out Multinomial Naive Bayes on passage + claim tokens
+
 Track 1 (Physics Proving — 64-target stratified slice: 16 per difficulty bucket, real Lean 4 kernel):
   1. tactic_direct     — `by intro; ...` single-shot standard tactic portfolio (`rfl`/`norm_num`/`ring`/`linarith`/`simp`)
   2. tactic_unfold     — unfolds the target `Prop` definition, introduces binders, and tries standard automation
                          (`rfl`, `norm_num`, `ring`, `linarith`, `nlinarith`, `simp_all`, `aesop`)
 
 Usage:
-    python3 scripts/run_baselines.py --out benchmark/baselines_v1.9.0.json
+    python3 scripts/run_baselines.py --out benchmark/baselines_v2.0.0.json
 """
 
 from __future__ import annotations
@@ -38,6 +44,7 @@ from corpus_parser import RELEASE_VERSION, ROOT  # noqa: E402
 from grade_benchmark import (  # noqa: E402
     VALID_VERDICTS,
     grade_proving_one,
+    score_blind_referee,
     score_referee,
 )
 
@@ -126,6 +133,15 @@ def _nb_predict_loo(docs: List[List[str]], labels: List[str], alpha: float = 0.5
         lbl_i = labels[i]
         cnt_i = Counter(toks_i)
         len_i = len(toks_i)
+        # Count distinct vocabulary terms appearing in at least one training document
+        v_size_i = sum(
+            1 for t in vocab
+            if any(
+                (class_tok_count[c][t] - (cnt_i[t] if c == lbl_i else 0)) > 0
+                for c in classes
+            )
+        )
+        v_size_i = max(1, v_size_i)
         best_c = classes[0]
         best_score = -1e18
         for c in classes:
@@ -133,7 +149,7 @@ def _nb_predict_loo(docs: List[List[str]], labels: List[str], alpha: float = 0.5
             if doc_c <= 0:
                 continue
             log_p = math.log(doc_c / (n - 1))
-            denom = (class_total_toks[c] - (len_i if c == lbl_i else 0)) + alpha * v_size
+            denom = (class_total_toks[c] - (len_i if c == lbl_i else 0)) + alpha * v_size_i
             log_denom = math.log(denom)
             tc = class_tok_count[c]
             for t, freq in cnt_i.items():
@@ -150,6 +166,60 @@ def baseline_referee_loocv_nb(rows: List[dict]) -> List[dict]:
     docs = [_tokenize(f"{r.get('location', '')} {r.get('finding', '')}") for r in rows]
     verdicts = _nb_predict_loo(docs, [r["gold_verdict"] for r in rows], alpha=0.5)
     cats = _nb_predict_loo(docs, [r["category"] for r in rows], alpha=0.5)
+    return [
+        {"id": r["id"], "category": c, "verdict": v}
+        for r, c, v in zip(rows, cats, verdicts)
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Track 3 (Blind Primary-Source Referee) Baselines — passage + claim only
+# ---------------------------------------------------------------------------
+
+def baseline_blind_always_correct(rows: List[dict]) -> List[dict]:
+    return [{"id": r["id"], "category": "control", "verdict": "correct_as_printed"} for r in rows]
+
+
+def baseline_blind_always_false(rows: List[dict]) -> List[dict]:
+    return [{"id": r["id"], "category": "erratum", "verdict": "false_as_printed"} for r in rows]
+
+
+def baseline_blind_defect_biased_rubric(rows: List[dict]) -> List[dict]:
+    """Input-only lexical heuristic flagging formal-pattern cues without algebraic checking."""
+    preds = []
+    for r in rows:
+        txt = f"{r.get('location', '')} {r.get('source_excerpt', '')} {r.get('mathematical_claim', '')}".lower()
+        if any(k in txt for k in (
+            "free and", "repeated", "unbound", "single d above", "no sigma", "unindexed",
+            "g^{mu nu}", "dx_nu/ds)(dx_nu", "without the partial",
+        )):
+            verdict, cat = "ill_formed", "erratum"
+        elif any(k in txt for k in (
+            "determinant", "side condition", "additional", "whether", "depends only",
+            "algebraically", "v = -infinity", "singularity", "kappa m / r",
+        )):
+            verdict, cat = (
+                ("false_as_printed", "erratum")
+                if any(w in txt for w in ("v = -infinity", "kappa m / r", "singularity", "r'(t) = 0"))
+                else ("needs_premise_or_convention", "deviation")
+            )
+        elif any(k in txt for k in (
+            "subscript", "letter consistency", "prime glyph", "capital theta", "double role", "rho^",
+        )):
+            verdict, cat = "notation_or_wording", "erratum"
+        else:
+            verdict, cat = "correct_as_printed", "control"
+        preds.append({"id": r["id"], "category": cat, "verdict": verdict})
+    return preds
+
+
+def baseline_blind_loocv_nb(rows: List[dict]) -> List[dict]:
+    docs = [
+        _tokenize(f"{r.get('location', '')} {r.get('source_excerpt', '')} {r.get('mathematical_claim', '')}")
+        for r in rows
+    ]
+    verdicts = _nb_predict_loo(docs, [r["gold_verdict"] for r in rows], alpha=0.5)
+    cats = _nb_predict_loo(docs, [r["gold_category"] for r in rows], alpha=0.5)
     return [
         {"id": r["id"], "category": c, "verdict": v}
         for r, c, v in zip(rows, cats, verdicts)
@@ -238,13 +308,16 @@ def main() -> None:
     ap.add_argument("--per-bucket", type=int, default=16, help="Track 1 targets per difficulty bucket (default: 16)")
     ap.add_argument("--timeout", type=int, default=30, help="Per-target Lean timeout in seconds")
     ap.add_argument("--workers", type=int, default=4, help="Parallel Lean grader workers")
-    ap.add_argument("--skip-proving", action="store_true", help="Run Track 2 baselines only")
+    ap.add_argument("--skip-proving", action="store_true", help="Skip re-running Track 1 tactics")
+    ap.add_argument("--reuse-proving", default="", help="Optional JSON baseline file to reuse verified track1_proving results when --skip-proving is set")
     ap.add_argument("--out", default=os.path.join(BENCH_DIR, f"baselines_v{RELEASE_VERSION}.json"))
     args = ap.parse_args()
 
     ref_path = os.path.join(BENCH_DIR, f"einstein_referee_v{RELEASE_VERSION}.jsonl")
+    blind_path = os.path.join(BENCH_DIR, f"einstein_blind_referee_v{RELEASE_VERSION}.jsonl")
     prov_path = os.path.join(BENCH_DIR, f"einstein_proving_v{RELEASE_VERSION}.jsonl")
     ref_rows = load_jsonl(ref_path)
+    blind_rows = load_jsonl(blind_path)
     prov_rows = load_jsonl(prov_path)
 
     # Track 2
@@ -258,17 +331,41 @@ def main() -> None:
         score = score_referee(ref_rows, preds)
         ref_results[bname] = score
         print(
-            f"[Track 2 | {bname:22s}] verdict_acc={score['verdict_accuracy']:.4f} "
+            f"[Track 2 | {bname:24s}] verdict_acc={score['verdict_accuracy']:.4f} "
             f"macro_f1={score['macro_f1']:.4f} cat_acc={score['category_accuracy']:.4f} "
             f"exact_both={score['exact_both_accuracy']:.4f}"
+        )
+
+    # Track 3
+    blind_results = {}
+    for bname, fn in [
+        ("always_correct", baseline_blind_always_correct),
+        ("always_false_as_printed", baseline_blind_always_false),
+        ("defect_biased_rubric", baseline_blind_defect_biased_rubric),
+        ("loocv_multinomial_nb", baseline_blind_loocv_nb),
+    ]:
+        preds = fn(blind_rows)
+        score = score_blind_referee(blind_rows, preds)
+        blind_results[bname] = score
+        print(
+            f"[Track 3 | {bname:24s}] verdict_acc={score['verdict_accuracy']:.4f} "
+            f"macro_f1={score['macro_f1']:.4f} defect_f1={score['defect_f1']:.4f} "
+            f"control_fpr={score['control_fpr']:.4f}"
         )
 
     # Track 1
     prov_results = {}
     slice_ids = []
-    if not args.skip_proving:
-        sample = select_stratified_proving_slice(prov_rows, per_bucket=args.per_bucket)
-        slice_ids = [r["id"] for r in sample]
+    sample = select_stratified_proving_slice(prov_rows, per_bucket=args.per_bucket)
+    expected_slice_ids = [r["id"] for r in sample]
+    if args.skip_proving and args.reuse_proving:
+        prev = json.loads(Path(args.reuse_proving).read_text(encoding="utf-8"))["track1_proving"]
+        assert prev.get("slice_ids") == expected_slice_ids, "Track 1 slice_ids mismatch on --reuse-proving"
+        slice_ids = list(prev["slice_ids"])
+        prov_results = prev["baselines"]
+        print(f"Reused verified Track 1 baselines ({len(slice_ids)} targets) from {args.reuse_proving}")
+    elif not args.skip_proving:
+        slice_ids = expected_slice_ids
         print(f"Evaluating Track 1 baselines on {len(sample)} stratified targets ({args.per_bucket}/bucket)...")
         for bname, fn in [
             ("tactic_direct", proof_tactic_direct),
@@ -277,7 +374,7 @@ def main() -> None:
             res = run_proving_baseline(sample, bname, fn, timeout=args.timeout, workers=args.workers)
             prov_results[bname] = res
             print(
-                f"[Track 1 | {bname:22s}] passed={res['passed']}/{res['evaluated']} "
+                f"[Track 1 | {bname:24s}] passed={res['passed']}/{res['evaluated']} "
                 f"({res['pass_rate']:.4f}) avg={res['avg_elapsed_s']}s buckets={res['by_bucket']}"
             )
 
@@ -287,6 +384,12 @@ def main() -> None:
         "track2_referee": {
             "total_items": len(ref_rows),
             "baselines": ref_results,
+        },
+        "track3_blind_referee": {
+            "total_items": len(blind_rows),
+            "controls": sum(1 for r in blind_rows if r["gold_verdict"] == "correct_as_printed"),
+            "defects": sum(1 for r in blind_rows if r["gold_verdict"] != "correct_as_printed"),
+            "baselines": blind_results,
         },
         "track1_proving": {
             "slice_size": len(slice_ids),

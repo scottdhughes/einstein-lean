@@ -77,9 +77,9 @@ unprinted go beyond the print.
 | Particle Creation by Black Holes (Hawking 1975) ∗ | 0 | 0 |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0; and the three works marked ◊ (Einstein–Rosen bridge & Kruskal non-traversability 1935/1962, ADM 3+1 Hamiltonian decomposition & Painlevé–Gullstrand foliation 1959–1962, and Weyl conformal curvature & Penrose conformal infinity 1918/1963–1965) were added in release v1.9.0. The original ten papers account for 89 errata and 39
+The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0; and the three works marked ◊ (Einstein–Rosen bridge & Kruskal non-traversability 1935/1962, ADM 3+1 Hamiltonian decomposition & Painlevé–Gullstrand foliation 1959–1962, and Weyl conformal curvature & Penrose conformal infinity 1918/1963–1965) were added in release v1.9.0; release v2.0.0 adds 8 scope-sharpening & bridge statements across 6 new sub-legs without changing the errata ledger. The original ten papers account for 89 errata and 39
 deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v1.9.0 works for 0 and 0.
+v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v2.0.0 works for 0 and 0.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -329,11 +329,11 @@ None.
 
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
-| S1 | pp. 142–143 | premise absent | 'die mittlere Dichte ρ … rascher als 1/r²' read as: a finite limit of φ requires ρr² → 0 (ρ a local mean over stars by footnote 1): true if ρ is nonincreasing beyond some radius; for every nonnegative density a finite limit gives only liminf ρr² = 0; ρr² → 0 is not sufficient for one; for a continuous function ρ the requirement fails (`EqShells143`, `EqShells143Mean`), and it also fails for an explicit discrete system of equal-mass point stars in cubic-lattice shells (`EqStars143`, where the exact discrete cube mean over side `2^(11n)` satisfies ρ̄r² ≥ 1/2 while both the 3D discrete Newtonian potential and the radial Gauss potential converge to finite limits at infinity, whereas over wider cubes of side `2^(14n)` the discrete mean times r² tends to 0: footnote 1 does not fix the region size; dynamical equilibrium is not formalized) | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean), [`EqShells143`](../EinsteinFormal/Kosmologie1917/Statements59.lean), [`EqShells143Mean`](../EinsteinFormal/Kosmologie1917/Statements59b.lean), [`eqMean_wide_ball`](../EinsteinFormal/Kosmologie1917/Proofs59b.lean), [`EqStars143`](../EinsteinFormal/Kosmologie1917/Statements59c.lean) | for φ to have a finite limit: ρr² → 0 proved necessary for nonnegative densities nonincreasing beyond some radius, liminf ρr² = 0 for every nonnegative density; non-sufficiency proved; refuted for continuous densities (`EqShells143`, `EqShells143Mean`) and for an explicit discrete system of equal-mass point stars (`EqStars143`, exact discrete cube average on side `2^(11n)` gives ρ̄r² ≥ 1/2 while the 3D discrete Newtonian potential tends to 0 outside balls of radius `2^n` and the radial Gauss potential has a finite limit; wider cubes of side `2^(14n)` give ρ̄r² → 0); dynamical equilibrium of the stars is not formalized |
+| S1 | pp. 142–143 | premise absent | 'die mittlere Dichte ρ … rascher als 1/r²' read as: a finite limit of φ requires ρr² → 0 (ρ a local mean over stars by footnote 1): true if ρ is nonincreasing beyond some radius; for every nonnegative density a finite limit gives only liminf ρr² = 0; ρr² → 0 is not sufficient for one; for a continuous function ρ the requirement fails (`EqShells143`, `EqShells143Mean`), and it also fails for an explicit discrete system of equal-mass point stars in cubic-lattice shells (`EqStars143`, where the exact discrete cube mean over side `2^(11n)` satisfies ρ̄r² ≥ 1/2 while the 3D discrete Newtonian potential tends to `0` outside excluded balls of radius `2^n` around shell stars and the radial Gauss potential converges to a finite limit at infinity, whereas over wider cubes of side `2^(14n)` the discrete mean times r² tends to 0: footnote 1 does not fix the region size; dynamical equilibrium is not formalized) | [`Eq1`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`eq1_monotone_necessity`](../EinsteinFormal/Kosmologie1917/Proofs48.lean), [`EqShells143`](../EinsteinFormal/Kosmologie1917/Statements59.lean), [`EqShells143Mean`](../EinsteinFormal/Kosmologie1917/Statements59b.lean), [`eqMean_wide_ball`](../EinsteinFormal/Kosmologie1917/Proofs59b.lean), [`EqStars143`](../EinsteinFormal/Kosmologie1917/Statements59c.lean) | for φ to have a finite limit: ρr² → 0 proved necessary for nonnegative densities nonincreasing beyond some radius, liminf ρr² = 0 for every nonnegative density; non-sufficiency proved; refuted for continuous densities (`EqShells143`, `EqShells143Mean`) and for an explicit discrete system of equal-mass point stars (`EqStars143`, exact discrete cube average on side `2^(11n)` gives ρ̄r² ≥ 1/2 while the 3D discrete Newtonian potential tends to 0 outside balls of radius `2^n` and the radial Gauss potential has a finite limit; wider cubes of side `2^(14n)` give ρ̄r² → 0); dynamical equilibrium of the stars is not formalized |
 | S2 | p. 149 | wording | 'nur dann in Ruhe' holds for a region; not a particle | [`EqMotion149`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`rest_point_not_region`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | regional reading proved; one resting particle does not force it |
 | S3 | p. 149 | convention unstated | (8) is not implied by x₄-independence | [`Eq8`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`shear_stationary`](../EinsteinFormal/Kosmologie1917/Proofs49.lean) | time-reversal criterion stated; x₄-independence alone shown insufficient |
 | S4 | p. 149 | derivation omitted | constant curvature: no argument printed | not stated in Lean | none: the inference is not formalized; constant curvature is computed for the chosen metric in [`EqCurv150`](../EinsteinFormal/Kosmologie1917/Statements49.lean) |
-| S5 | p. 149 | premise absent | 'ein sphärischer Raum': the elliptic space (antipodal points identified) has the same metric (11); the sphere needs simple connectedness (not stated); (15) uses the sphere's volume 2π²R³ | not stated in Lean | none: global topology is not formalized; [`Eq11`](../EinsteinFormal/Kosmologie1917/Statements49.lean) shows (11) invariant under ξ ↦ −ξ, so the elliptic space has the same metric |
+| S5 | p. 149 | premise absent | 'ein sphärischer Raum': the elliptic space (antipodal points identified) has the same metric (11); the sphere needs simple connectedness (not stated); (15) uses the sphere's volume 2π²R³ | [`Eq11`](../EinsteinFormal/Kosmologie1917/Statements49.lean), [`EqEllipticQuotient149`](../EinsteinFormal/Kosmologie1917/Statements59d.lean), [`EqEllipticVolume152`](../EinsteinFormal/Kosmologie1917/Statements59d.lean) | 2-to-1 antipodal quotient `S³ → ℝP³` (continuous projection, compactness), antipodal invariance of `(11)`, non-null-homotopic half-meridian loop, and hemisphere coordinate volume `π²R³` vs `2π²R³` stated (global Riemannian quotient measure not formalized) |
 | S6 | p. 151 | wording | 'so müßten wir wohl schließen' excludes only the static ansatz | [`Eq13`](../EinsteinFormal/Kosmologie1917/Statements50.lean) | stated for the static ansatz; the broader inference not formalized |
 | S7 | p. 152 | wording | 'auch dann resultiert' (λ = 0): the spatial rows of the static ansatz give it (its 44 row then forces ϰρ = 0); a flat dust solution of (13) has none | [`EqEnd152`](../EinsteinFormal/Kosmologie1917/Statements50.lean) | static ansatz, λ = 0: the spatial rows give 1/R² = ϰρ/4 and the 44 row forces ϰρ = 0; outside it a flat dust solution of (13), ρ > 0 for ϰ > 0 |
 | S8 | pp. 144, 151 | wording | 'vollkommen analog' holds in purpose (for ϰ > 0 and λ > 0 a uniform static dust solution exists on the ball) and not as a constant-field analogy: (2) has the constant solution (3) for λ ≠ 0; with uniform dust (13a) holds in the flat metric only for λ = ρ = 0 (ϰ ≠ 0) | [`Eq13a`](../EinsteinFormal/Kosmologie1917/Statements50.lean), [`flat_source_witness`](../EinsteinFormal/Kosmologie1917/Proofs50.lean), [`Eq3`](../EinsteinFormal/Kosmologie1917/Statements48.lean), [`EqEnd152`](../EinsteinFormal/Kosmologie1917/Statements50.lean) | for ϰ ≠ 0 the flat metric with uniform dust solves (13a) only for λ = ρ = 0, and a constant stressed source for every λ; (3) solves (2) for λ ≠ 0; a uniform static dust solution of (13a) on the ball for ϰ, λ > 0 |
@@ -698,9 +698,9 @@ deviations:
 
 Release v1.9.0 adds 9 strictly proof-isolated `Prop` statements across three foundational works deepening the
 wormhole, Hamiltonian, and conformal-infinity pillars of general relativity (bringing the corpus from 679 to 688
-`Prop` statements + 9 `Traegheit1905` theorems = 697 targets across 33 historical works, 275 Lean files, and 99,184 LOC),
+`Prop` statements + 9 `Traegheit1905` theorems = 697 targets across 33 historical work groups, 276 Lean library files (275 under `EinsteinFormal/` + `EinsteinFormal.lean`), and 99,184 LOC),
 archives live `v1.8.0` Gemini evaluations (`benchmark/llm_eval_v1.8.0.json`: 0/9 on `FLRW1935` + `TOV1939` +
-`Hawking1975`, 0/28 across all post-1927 zero-contamination showcase targets), introduces a 46-run Lean 4 compiler
+`Hawking1975`, 0/28 passes on the post-1927 showcase targets), introduces a 46-run Lean 4 compiler
 failure-mode taxonomy in `scripts/eval_llm.py`, validates benchmark artifacts against Draft 2020-12 `benchmark/schema.json`,
 and upgrades the Explorer UI with per-statement benchmark provenance badges and a 33-node transitive dependency graph while
 keeping the errata ledger unchanged at 102 errata and 45 deviations:
@@ -709,10 +709,10 @@ keeping the errata ledger unchanged at 102 errata and 45 deviations:
   proves `EqEinsteinRosenBridgeMetric` (`ℤ₂` sheet reflection invariance `u ↦ −u`, smooth throat values `g_uu = −4α`
   and `g_tt = 0` at `u = 0`, exact determinant `−4(u² + α)⁴ u² sin² θ`, inverse `gERInv α`, and isometric pullback
   from Schwarzschild `gSchw α` on both exterior sheets `u > 0` and `u < 0`), `EqEinsteinRosenVacuumAndThroat` (all 16
-  vacuum Einstein equations `ricci = 0`, `ricciScalar = 0`, `einsteinTensor = 0` for `gER α`, minimal 2-sphere throat
+  vacuum Einstein equations `ricci = 0`, `ricciScalar = 0`, `einsteinTensor = 0` for `gER α` on `erChart` where `u ≠ 0`, minimal 2-sphere throat
   area `A(u) = 4π(u² + α)² ≥ 4πα²`, and strict flare-out `A'(0) = 0, A''(0) = 16πα > 0`), and
-  `EqEinsteinRosenKruskalNonTraversable` (global `C^∞` embedding into `gKruskal` covering Region I `u > 0`, bifurcation
-  sphere `u = 0`, and Region III `u < 0`, plus the Fuller–Wheeler theorem that no future-directed causal curve
+  `EqEinsteinRosenKruskalNonTraversable` (global `C^∞` coordinate map / metric pullback from `gKruskal` covering Region I `u > 0`, bifurcation
+  sphere `u = 0`, and Region III `u < 0`, plus the Fuller–Wheeler theorem that no differentiable causal curve
   `|X'(s)| ≤ T'(s)` starting in Region I can reach Region III).
 - **Arnowitt, Deser, & Misner (1959–1962) 3+1 Hamiltonian GR (`ADM1959` leg `77`, 3 statements):** proves
   `EqADMLapseShiftDecomposition` (exact symmetry, upper-unitriangular block Schur/Cholesky congruence
@@ -732,3 +732,46 @@ keeping the errata ledger unchanged at 102 errata and 45 deviations:
   (conformal embedding of 4D Minkowski space onto Einstein's static cylinder with `Ω = cos T + cos χ`, Jacobian pullback
   `Jᵀ gMink J = Ω⁻² gEinstein`, non-degenerate future null infinity `ℐ⁺` where `Ω = 0, ∂_T Ω = −sin χ ≠ 0`, and outgoing
   radial null-ray limit `(r, u + r) → (π/2 + arctan u, π/2 − arctan u)` as `r → +∞`).
+
+## Changes since release v1.9.0
+
+Release v2.0.0 adds 8 strictly proof-isolated `Prop` statements across 6 new sub-legs (bringing the corpus from 688 to
+696 `Prop` statements + 9 `Traegheit1905` theorems = 705 targets across 33 historical work groups, 294 Lean library files
+[293 under `EinsteinFormal/` + root `EinsteinFormal.lean`], 103,214 LOC [295 first-party `.lean` files / 103,237 LOC
+including `scripts/Axioms.lean`], and 11,762 audited constants), deepens `EinsteinFormal/Core/Interop.lean` (`2,058` LOC,
+`59` public declarations) to full nonlinear curvature pullback covariance, adds `EinsteinBench` Track 3 Blind Referee
+(`88` paper-stratified primary-source passages across 13 works [1905–1922]: `44` controls + `44` balanced defects),
+upgrades `scripts/eval_llm.py` to transitive `Defs*`/`Core.*` context resolution, updates Track 2 `S5` (`140` stated in
+Lean out of 102 errata + 45 deviations), and documents formal scope explicitly across seven flagship theorems:
+
+- **Nonlinear Curvature Pullback & Schwarzschild Pure-Pullback Vacuum (`Core/Interop`, `Schwarzschild1916` leg `61c`):**
+  completes `pullbackMetric_christoffel2`, `pullbackMetric_covDerivTensor2`, `pullbackMetric_riemann`,
+  `pullbackMetric_ricci`, `pullbackMetric_ricciScalar`, `pullbackMetric_einsteinTensor`,
+  `einsteinToPhysLib_einsteinTensor`, `einsteinToMTW_einsteinTensor`, and `ChartCovTensor2.toLeviCivitaConnection` in
+  `Core/Interop.lean`; `EqGeometricVacuumTransport` proves exterior Schwarzschild `gSchw α` vacuum on `schwExtDomain`
+  purely by curvature pullback from `gEF α` (`Proofs61b`) without importing `Proofs61`, plus PhysLib/MTW transport.
+- **`Kosmologie1917` Continuous Averaging-Scale Phase Transition (`Kosmologie1917` leg `59e`, 2 statements):**
+  `EqStarsScaleRegimes` characterizes the power-law family `L_n = R_n^β` across `2/3 < β < 1` on `shellStars m n`
+  (uniform limit `1` for `2/3 < β < 4/5` vs. uniform quantitative decay `≤ 112 R_n^{4/5 − β}` to `0` for `4/5 < β < 1`),
+  and `EqStarsCriticalScaleBoundary` proves center-dependent splitting (`1` vs. `3/4` along named center sequences) at `β = 4/5`.
+- **Mathlib Ordered `★`-Algebra CHSH Bridge (`EPR1935` leg `69b`, 2 statements):**
+  `EqGeneralStarAlgebraTsirelson` instantiates Mathlib's abstract `tsirelson_inequality` and `CHSH_inequality_of_comm`
+  over arbitrary `StarOrderedRing` observables, while `EqMatrixCHSHTupleAndSingletRecovery` specializes to `Matrix (Fin 4) (Fin 4) ℝ`,
+  real unit four-vectors `ψ : Fin 4 → ℝ`, planar Pauli directions `pauliDir`, and the spin-½ singlet correlation.
+- **Explicit Domain & Margin Sharpenings (`76b`, `74b`, `75b`):**
+  `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` proves `det J₄ = 0` and `(0, θ, φ, t) ↦ (0, θ, φ, 0)` throat collapse at `u = 0`
+  alongside coordinate-injective fixed-`t` 3D slice maps (`0 < det J₃`); `EqFLRWLorentzianDomain` proves that for
+  `a(t) ≠ 0, r ≠ 0, sin θ ≠ 0`, diagonal Lorentzian signature `(−,−,−,+)` holds iff `0 < 1 − k r²` (`|r| < 1/√k` for `k > 0`)
+  with a split-signature `(+,−,−,+)` algebraic extension witness at `k = 1, r = 2, a = 1`; and
+  `EqBuchdahlQuantitativeMargin` proves the sharp quadratic central-lapse margin `2M/R ≤ 8/9 − (4/9) ζ₀ (1 + ζ₀)` and
+  exact saturation by Schwarzschild's constant-density interior sphere.
+
+### Formal Scope & Supplied Premises Summary
+
+1. **Einstein–Rosen Bridge (`76` / `76b`):** global smooth 4D map / metric pullback (`erKruskalMap`, vacuum on `u ≠ 0`), proving non-injectivity at `u = 0` (`(0, θ, φ, t) ↦ (0, θ, φ, 0)`, `det J₄ = 0`) alongside coordinate-injective fixed-`t` 3D slice maps with `0 < det J₃`.
+2. **FLRW Radial Domain (`74` / `74b`):** for `a(t) ≠ 0`, `r ≠ 0`, `sin θ ≠ 0`, diagonal Lorentzian signature `(−,−,−,+)` holds iff `0 < 1 − k r²` (`|r| < 1/√k` for `k > 0`), with algebraic split-signature extension witness at `k = 1, r = 2, a = 1`.
+3. **Buchdahl Compactness (`75` / `75b`):** `ζ` continuous on `[0, R]`, positive and `C²` on `(0, R]`, `m` differentiable on `(0, R]` with `(m(r)/r³)' ≤ 0`, the isotropic Buchdahl ODE, and both surface matching conditions at `R`, yielding quadratic central-lapse margin `2M/R ≤ 8/9 − (4/9) ζ₀ (1 + ζ₀)` (strict `< 8/9` when `ζ₀ > 0`).
+4. **Birkhoff Vacuum Reduction (`66`):** within a supplied diagonal areal-radius ansatz (`A, B > 0`, `C²` on a `(t, r)` rectangle), vacuum derives `f(t) > 0` and constant `α` with `B = 1 − α/r`, `A = f(t) B`, and pointwise matrix congruence by `diag(1, 1, 1, √f)`.
+5. **Oppenheimer–Snyder Collapse (`68`):** scalar junction identities (mass/radius, boundary radial speed, angular extrinsic-curvature scalar, exterior 4-velocity normalization) and horizon/redshift bounds in the supplied cycloidal parametrization.
+6. **Penrose Conformal Infinity (`78`):** conformal metric pullback `Jᵀ g_Mink J = Ω⁻² g_cyl`, `ℐ⁺` regularity (`Ω = 0, ∂_T Ω ≠ 0`), and outgoing radial null-ray (`t = u + r`) endpoint limits on Minkowski space.
+7. **EPR–Bell–Tsirelson (`69` / `69b`):** general `StarOrderedRing` Tsirelson/classical theorem (`EqGeneralStarAlgebraTsirelson`) paired with concrete `Matrix (Fin 4) (Fin 4) ℝ`, real `Fin 4 → ℝ` unit vectors, and planar Pauli directions (`EqMatrixCHSHTupleAndSingletRecovery`).

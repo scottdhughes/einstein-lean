@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: Formalizing Foundational Physics from Einstein's Annus Mirabilis to Hawking Radiation (1905–1975) in Lean 4"
-version: 1.9.0
-date-released: "2026-12-10"
+version: 2.0.0
+date-released: "2026-12-11"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
 url: "https://scottdhughes.github.io/einstein-lean/"
@@ -27,9 +27,10 @@ abstract: >-
   and closed trapped surfaces, Bardeen–Carter–Hawking (1971–1974) black-hole mechanics, and Hawking's
   (1975) Bogoliubov quantum particle creation and black-hole evaporation, together with a 5-module
   reusable coordinate GR, Mathlib smooth-manifold (`C²` covariant derivatives, parallel transport,
-  geodesics), and PhysLib/MTW interoperability core, a formal-refereeing catalogue of 102 errata and
-  45 deviations, an interactive web explorer, and the two-track EinsteinBench suite with Draft 2020-12
-  JSON schemas and live frontier LLM evaluations.
+  geodesics, Levi-Civita connection & nonlinear curvature pullback covariance), and PhysLib/MTW
+  interoperability core, a formal-refereeing catalogue of 102 errata and 45 deviations, an interactive
+  web explorer, and the three-track EinsteinBench suite (including blinded primary-source refereeing)
+  with Draft 2020-12 JSON schemas and live frontier LLM evaluations.
 keywords:
   - Lean 4
   - Mathlib

@@ -1,9 +1,10 @@
-"""Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus.
+"""Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus (v2.0.0).
 
-Python 3 standard library only. Produces two machine-checkable tracks:
-  1. benchmark/einstein_proving_v1.9.0.jsonl  (697 targets: 688 Prop statements + 9 E=mc² theorems)
-  2. benchmark/einstein_referee_v1.9.0.jsonl  (147 findings: 102 errata + 45 deviations)
-  3. benchmark/manifest.json                  (counts, distributions, and SHA-256 checksums)
+Python 3 standard library only. Produces three machine-checkable tracks:
+  1. benchmark/einstein_proving_v2.0.0.jsonl        (705 targets: 696 Prop statements + 9 E=mc² theorems)
+  2. benchmark/einstein_referee_v2.0.0.jsonl        (147 findings: 102 errata + 45 deviations)
+  3. benchmark/einstein_blind_referee_v2.0.0.jsonl  (88 blinded primary-source passages: 44 controls + 44 defects)
+  4. benchmark/manifest.json                        (counts, distributions, and SHA-256 checksums)
 
 Usage:
     python3 scripts/export_benchmark.py          # write/refresh benchmark files
@@ -16,6 +17,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -25,9 +27,30 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from corpus_parser import ROOT, load_corpus  # noqa: E402
+from blind_referee_passages import BLIND_REFEREE_PASSAGES  # noqa: E402
+from corpus_parser import PAPERS_META, ROOT, load_corpus  # noqa: E402
 
 BENCH_DIR = os.path.join(ROOT, "benchmark")
+
+ANTI_LEAKAGE_WORDS = [
+    "typo", "misprint", "erratum", "errata", "error", "mistake", "wrong", "false",
+    "incorrect", "invalid", "bug", "flaw", "defect", "ill-formed", "missing",
+    "omits", "omitted", "unstated", "tacit", "fails", "refuted", "counterexample",
+    "deviation", "discrepancy", "corrigendum", "erroneous", "omitting", "omission",
+    "spurious", "stray", "syntactically", "well-formed", "multi-index",
+    "summation dummy", "summation dummies", "unambiguously", "derivative order",
+    "differential order", "properly contracted", "same symbol", "symbol case",
+    "without invoking", "supplementary symmetry", "unconditionally",
+]
+ANTI_LEAKAGE_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in ANTI_LEAKAGE_WORDS) + r")\b", re.I)
+IMPERATIVE_VERB_START_RE = re.compile(
+    r"^(?:Assess|Audit|Check|Compare|Compute|Determine|Evaluate|Examine|Identify|Inspect|Substitute|Take|Test|Verify)\b"
+)
+
+
+def _semver_key(path: Path) -> tuple:
+    m = re.search(r"v(\d+)\.(\d+)\.(\d+)", path.name)
+    return tuple(int(g) for g in m.groups()) if m else (0, 0, 0)
 
 
 def _difficulty_bucket(amortized_loc: int) -> str:
@@ -56,14 +79,38 @@ def _validate_against_schema(obj: object, schema: dict, defs: dict, path: str = 
         errs.append(f"{path}: expected const {schema['const']!r}, got {obj!r}")
     if "enum" in schema and obj not in schema["enum"]:
         errs.append(f"{path}: value {obj!r} not in enum {schema['enum']!r}")
+    for sub in schema.get("allOf", []):
+        errs.extend(_validate_against_schema(obj, sub, defs, path))
+    if "if" in schema:
+        cond_errs = _validate_against_schema(obj, schema["if"], defs, path)
+        if not cond_errs and "then" in schema:
+            errs.extend(_validate_against_schema(obj, schema["then"], defs, path))
+        elif cond_errs and "else" in schema:
+            errs.extend(_validate_against_schema(obj, schema["else"], defs, path))
 
     expected_type = schema.get("type")
+    if isinstance(expected_type, list):
+        ok_types = []
+        for t in expected_type:
+            if t == "null" and obj is None:
+                ok_types.append(True)
+            elif t == "string" and isinstance(obj, str):
+                ok_types.append(True)
+            elif t == "integer" and not isinstance(obj, bool) and isinstance(obj, int):
+                ok_types.append(True)
+            elif t == "boolean" and isinstance(obj, bool):
+                ok_types.append(True)
+        if not ok_types:
+            errs.append(f"{path}: expected one of {expected_type!r}, got {type(obj).__name__}")
+        return errs
     if expected_type == "object":
         if not isinstance(obj, dict):
             return errs + [f"{path}: expected object, got {type(obj).__name__}"]
         for req in schema.get("required", []):
             if req not in obj:
                 errs.append(f"{path}: missing required key {req!r}")
+        if "minProperties" in schema and len(obj) < schema["minProperties"]:
+            errs.append(f"{path}: expected >= {schema['minProperties']} properties, got {len(obj)}")
         props = schema.get("properties", {})
         if schema.get("additionalProperties") is False:
             extra = sorted(set(obj.keys()) - set(props.keys()))
@@ -84,14 +131,26 @@ def _validate_against_schema(obj: object, schema: dict, defs: dict, path: str = 
     elif expected_type == "string":
         if not isinstance(obj, str):
             errs.append(f"{path}: expected string, got {type(obj).__name__}")
+        else:
+            if "minLength" in schema and len(obj) < schema["minLength"]:
+                errs.append(f"{path}: expected length >= {schema['minLength']}, got {len(obj)}")
+            if "pattern" in schema and not re.search(schema["pattern"], obj):
+                errs.append(f"{path}: {obj!r} does not match pattern {schema['pattern']!r}")
     elif expected_type == "integer":
         if isinstance(obj, bool) or not isinstance(obj, int):
             errs.append(f"{path}: expected integer, got {type(obj).__name__}")
-        elif "minimum" in schema and obj < schema["minimum"]:
-            errs.append(f"{path}: expected >= {schema['minimum']}, got {obj}")
+        else:
+            if "minimum" in schema and obj < schema["minimum"]:
+                errs.append(f"{path}: expected >= {schema['minimum']}, got {obj}")
+            if "maximum" in schema and obj > schema["maximum"]:
+                errs.append(f"{path}: expected <= {schema['maximum']}, got {obj}")
     elif expected_type == "boolean":
         if not isinstance(obj, bool):
             errs.append(f"{path}: expected boolean, got {type(obj).__name__}")
+    elif "properties" in schema and isinstance(obj, dict):
+        for k, sub in schema["properties"].items():
+            if k in obj:
+                errs.extend(_validate_against_schema(obj[k], sub, defs, f"{path}.{k}"))
     return errs
 
 
@@ -109,27 +168,81 @@ def _validate_benchmark_schemas(out: Path, artifacts: Dict[str, str]) -> int:
     errors.extend(_validate_against_schema(manifest, {"$ref": "#/$defs/manifest"}, defs, "manifest.json"))
 
     checked_records = 1
+    proving_by_id = {}
     proving_name = f"einstein_proving_v{ver}.jsonl"
     for i, line in enumerate(artifacts[proving_name].splitlines(), 1):
         if not line.strip():
             continue
-        errors.extend(_validate_against_schema(json.loads(line), {"$ref": "#/$defs/proving_target"}, defs, f"{proving_name}:{i}"))
+        rec = json.loads(line)
+        proving_by_id[rec["id"]] = rec
+        errors.extend(_validate_against_schema(rec, {"$ref": "#/$defs/proving_target"}, defs, f"{proving_name}:{i}"))
         checked_records += 1
 
+    referee_by_key = {}
     referee_name = f"einstein_referee_v{ver}.jsonl"
     for i, line in enumerate(artifacts[referee_name].splitlines(), 1):
         if not line.strip():
             continue
-        errors.extend(_validate_against_schema(json.loads(line), {"$ref": "#/$defs/referee_item"}, defs, f"{referee_name}:{i}"))
+        rec = json.loads(line)
+        referee_by_key[(rec["paper_id"], rec["code"])] = rec
+        errors.extend(_validate_against_schema(rec, {"$ref": "#/$defs/referee_item"}, defs, f"{referee_name}:{i}"))
         checked_records += 1
 
-    base_files = sorted(out.glob("baselines_v*.json"))
+    blind_name = f"einstein_blind_referee_v{ver}.jsonl"
+    blind_items = []
+    for i, line in enumerate(artifacts[blind_name].splitlines(), 1):
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        blind_items.append(rec)
+        errors.extend(_validate_against_schema(rec, {"$ref": "#/$defs/blind_referee_item"}, defs, f"{blind_name}:{i}"))
+        if IMPERATIVE_VERB_START_RE.match(rec.get("mathematical_claim", "")):
+            errors.append(f"{blind_name}:{i} ({rec.get('id')}): imperative verb start in mathematical_claim")
+        hits = ANTI_LEAKAGE_RE.findall(f"{rec.get('source_excerpt', '')} {rec.get('mathematical_claim', '')}")
+        if hits:
+            errors.append(f"{blind_name}:{i} ({rec.get('id')}): anti-leakage cue word(s) {hits!r}")
+        for sid in rec.get("linked_statement_ids", []):
+            if sid not in proving_by_id:
+                errors.append(f"{blind_name}:{i} ({rec.get('id')}): unknown linked_statement_id {sid!r}")
+        if rec.get("gold_verdict") == "correct_as_printed":
+            if rec.get("gold_category") != "control":
+                errors.append(f"{blind_name}:{i}: control must have gold_category='control'")
+            if rec.get("linked_finding_code") is not None:
+                errors.append(f"{blind_name}:{i}: control must have linked_finding_code=null")
+            if not rec.get("linked_statement_ids"):
+                errors.append(f"{blind_name}:{i}: control must link >= 1 statement id")
+        else:
+            frec = referee_by_key.get((rec.get("paper_id"), rec.get("linked_finding_code")))
+            if not frec:
+                errors.append(f"{blind_name}:{i}: unknown Track 2 finding {(rec.get('paper_id'), rec.get('linked_finding_code'))!r}")
+            else:
+                if frec["gold_verdict"] != rec.get("gold_verdict"):
+                    errors.append(f"{blind_name}:{i}: verdict mismatch vs Track 2")
+                if frec["category"] != rec.get("gold_category"):
+                    errors.append(f"{blind_name}:{i}: category mismatch vs Track 2")
+        checked_records += 1
+
+    if len({r["id"] for r in blind_items}) != len(blind_items):
+        errors.append(f"{blind_name}: duplicate blind IDs")
+    n_ctrl = sum(1 for r in blind_items if r["gold_verdict"] == "correct_as_printed")
+    if n_ctrl * 2 != len(blind_items):
+        errors.append(f"{blind_name}: controls={n_ctrl} != total/2 ({len(blind_items)})")
+    ctrl_by_paper = Counter(r["paper_id"] for r in blind_items if r["gold_verdict"] == "correct_as_printed")
+    def_by_paper = Counter(r["paper_id"] for r in blind_items if r["gold_verdict"] != "correct_as_printed")
+    if ctrl_by_paper != def_by_paper:
+        errors.append(f"{blind_name}: per-paper control/defect imbalance: ctrl={dict(ctrl_by_paper)} def={dict(def_by_paper)}")
+    for q in (0, 22, 44, 66):
+        q_ctrl = sum(1 for r in blind_items[q:q + 22] if r["gold_verdict"] == "correct_as_printed")
+        if not (9 <= q_ctrl <= 13):
+            errors.append(f"{blind_name}: quartile {q}:{q+22} has skewed controls={q_ctrl}")
+
+    base_files = sorted(out.glob("baselines_v*.json"), key=_semver_key)
     if base_files:
         bf = base_files[-1]
         errors.extend(_validate_against_schema(json.loads(bf.read_text(encoding="utf-8")), {"$ref": "#/$defs/baselines_report"}, defs, bf.name))
         checked_records += 1
 
-    llm_files = sorted(out.glob("llm_eval_v*.json"))
+    llm_files = sorted(out.glob("llm_eval_v*.json"), key=_semver_key)
     if llm_files:
         lf = llm_files[-1]
         errors.extend(_validate_against_schema(json.loads(lf.read_text(encoding="utf-8")), {"$ref": "#/$defs/llm_eval_report"}, defs, lf.name))
@@ -212,15 +325,39 @@ def build_benchmark_artifacts(root: str = ROOT) -> Dict[str, str]:
             }
         )
 
+    paper_map = {p["id"]: p for p in PAPERS_META}
+    blind_rows: List[dict] = []
+    for it in BLIND_REFEREE_PASSAGES:
+        pm = paper_map[it["paper_id"]]
+        blind_rows.append(
+            {
+                "id": it["id"],
+                "track": "blind_referee",
+                "paper_id": it["paper_id"],
+                "paper_title": pm["title"],
+                "year": pm["year"],
+                "location": it["location"],
+                "source_excerpt": it["source_excerpt"],
+                "mathematical_claim": it["mathematical_claim"],
+                "gold_verdict": it["gold_verdict"],
+                "gold_category": it["gold_category"],
+                "linked_finding_code": it["linked_finding_code"],
+                "linked_statement_ids": list(it["linked_statement_ids"]),
+            }
+        )
+
     proving_name = f"einstein_proving_v{ver}.jsonl"
     referee_name = f"einstein_referee_v{ver}.jsonl"
+    blind_name = f"einstein_blind_referee_v{ver}.jsonl"
 
     proving_text = "\n".join(json.dumps(r, ensure_ascii=False) for r in proving_rows) + "\n"
     referee_text = "\n".join(json.dumps(r, ensure_ascii=False) for r in referee_rows) + "\n"
+    blind_text = "\n".join(json.dumps(r, ensure_ascii=False) for r in blind_rows) + "\n"
 
     diff_counts = dict(sorted(Counter(r["difficulty_bucket"] for r in proving_rows).items()))
     verdict_counts = dict(sorted(Counter(r["gold_verdict"] for r in referee_rows).items()))
     kind_counts = dict(sorted(Counter(r["kind"] for r in referee_rows).items()))
+    blind_verdict_counts = dict(sorted(Counter(r["gold_verdict"] for r in blind_rows).items()))
 
     toolchain = Path(root, "lean-toolchain").read_text(encoding="utf-8").strip()
     manifest = {
@@ -250,6 +387,14 @@ def build_benchmark_artifacts(root: str = ROOT) -> Dict[str, str]:
                 "kinds": kind_counts,
                 "sha256": _sha256(referee_text),
             },
+            "blind_referee": {
+                "file": blind_name,
+                "count": len(blind_rows),
+                "controls": sum(1 for r in blind_rows if r["gold_verdict"] == "correct_as_printed"),
+                "defects": sum(1 for r in blind_rows if r["gold_verdict"] != "correct_as_printed"),
+                "gold_verdicts": blind_verdict_counts,
+                "sha256": _sha256(blind_text),
+            },
         },
     }
     manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
@@ -257,6 +402,7 @@ def build_benchmark_artifacts(root: str = ROOT) -> Dict[str, str]:
     return {
         proving_name: proving_text,
         referee_name: referee_text,
+        blind_name: blind_text,
         "manifest.json": manifest_text,
     }
 
@@ -288,10 +434,12 @@ def main() -> None:
         manifest = json.loads(artifacts["manifest.json"])
         p = manifest["tracks"]["proving"]
         r = manifest["tracks"]["referee"]
+        b = manifest["tracks"]["blind_referee"]
         print(
             f"EinsteinBench v{manifest['version']} OK: "
             f"proving={p['count']} ({p['prop_statements_isolated']} strictly isolated), "
             f"referee={r['count']} ({r['errata']} errata, {r['deviations']} deviations), "
+            f"blind_referee={b['count']} ({b['controls']} controls, {b['defects']} defects), "
             f"schema_validated={schema_count} records"
         )
         return
@@ -303,10 +451,12 @@ def main() -> None:
     manifest = json.loads(artifacts["manifest.json"])
     p = manifest["tracks"]["proving"]
     r = manifest["tracks"]["referee"]
+    b = manifest["tracks"]["blind_referee"]
     print(
         f"Wrote EinsteinBench v{manifest['version']} to {out}: "
         f"proving={p['count']} ({p['prop_statements_isolated']} isolated), "
-        f"referee={r['count']} ({r['errata']} errata, {r['deviations']} deviations)"
+        f"referee={r['count']} ({r['errata']} errata, {r['deviations']} deviations), "
+        f"blind_referee={b['count']} ({b['controls']} controls, {b['defects']} defects)"
     )
 
 

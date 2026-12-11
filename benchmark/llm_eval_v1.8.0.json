@@ -627,7 +627,7 @@
     ]
   },
   "failure_diagnostics": {
-    "sample_note": "Aggregated across all 46 archived post-1927 zero-contamination showcase evaluations with raw Lean compiler traces: Gemini 3 Flash on v1.7.0+v1.8.0 (18 targets) and Gemini 3.1 Pro on v1.6.0+v1.7.0+v1.8.0 (28 targets), each run with 1 sample + 2 repair rounds (8,192 max tokens, 45s Lean timeout).",
+    "sample_note": "Aggregated across all 46 archived post-1927 showcase evaluations with raw Lean compiler traces: Gemini 3 Flash on v1.7.0+v1.8.0 (18 runs) and Gemini 3.1 Pro on v1.6.0+v1.7.0+v1.8.0 (28 runs), each run with 1 sample + 2 repair rounds (8,192 max tokens, 45s Lean timeout).",
     "total_runs": 46,
     "flash_runs": 18,
     "pro_runs": 28,

@@ -1,0 +1,65 @@
+import EinsteinFormal.EPR1935.Defs69b
+
+/-!
+# Statements for General Ordered ★-Algebra & Mathlib CHSH Tsirelson Bridge, leg 69b
+
+Strictly proof-isolated statement file (imports only `Defs69b`). Connects `Einstein1935.EPR` to Mathlib's
+general noncommutative ordered ★-algebra theorem `tsirelson_inequality` (`Mathlib.Algebra.Star.CHSH`):
+
+* `EqGeneralStarAlgebraTsirelson`:
+  (1) General noncommutative Tsirelson operator & state bound: for ANY ordered ★-algebra `R` over `ℝ` and ANY
+      CHSH tuple `IsCHSHTuple A₀ A₁ B₀ B₁`, `-(2 * √2 • 1) ≤ chshOperator A₀ A₁ B₀ B₁ ≤ 2 * √2 • 1`, and for
+      EVERY positive normalized linear functional `ω` (`IsQuantumState ω`), `|ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2 √2`.
+  (2) Commutative classical Bell–CHSH corollary (via Mathlib's `CHSH_inequality_of_comm`): whenever `R` is
+      commutative, `|ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2`.
+* `EqMatrixCHSHTupleAndSingletRecovery`:
+  (1) For EVERY unit state `ψ : Fin 4 → ℝ` (`∑ i, ψ i ^ 2 = 1`), `IsQuantumState (vecExpectLinear ψ)` holds in the
+      matrix Loewner order `MatrixOrder`, and `vecExpectLinear psiSinglet = singletExpect`.
+  (2) For ALL angles `a, a', b, b' : ℝ`, the two-qubit operators
+      `(pauliDir a ⊗ I, pauliDir a' ⊗ I, I ⊗ pauliDir b, I ⊗ pauliDir b')` satisfy `IsCHSHTuple` in
+      `Matrix (Fin 4) (Fin 4) ℝ`, multiplying cleanly to `kron2 (pauliDir a) (pauliDir b)`.
+  (3) Universal two-qubit state-independent Tsirelson bound (`≤ 2 √2` for ALL `ψ` with `∑ i, ψ i ^ 2 = 1`) and
+      explicit recovery of `|chshVal singletCorr a a' b b'| ≤ 2 * √2`.
+-/
+
+namespace Einstein1935.EPR
+
+open Matrix Finset
+open scoped MatrixOrder
+
+/-- General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with
+its commutative classical `≤ 2` corollary via `CHSH_inequality_of_comm`. -/
+def EqGeneralStarAlgebraTsirelson : Prop :=
+  (∀ (R : Type) [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+      [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R]
+      (A₀ A₁ B₀ B₁ : R),
+    IsCHSHTuple A₀ A₁ B₀ B₁ →
+    (-((2 * Real.sqrt 2) • (1 : R)) ≤ chshOperator A₀ A₁ B₀ B₁ ∧
+      chshOperator A₀ A₁ B₀ B₁ ≤ (2 * Real.sqrt 2) • (1 : R)) ∧
+    ∀ ω : R →ₗ[ℝ] ℝ, IsQuantumState ω → |ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2 * Real.sqrt 2) ∧
+  (∀ (R : Type) [CommRing R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+      [Algebra ℝ R] [IsOrderedModule ℝ R]
+      (A₀ A₁ B₀ B₁ : R),
+    IsCHSHTuple A₀ A₁ B₀ B₁ →
+    ∀ ω : R →ₗ[ℝ] ℝ, IsQuantumState ω → |ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2)
+
+/-- Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of
+`vecExpectLinear ψ`, state-independent Tsirelson bound over ALL unit 2-qubit states, and recovery of the singlet bound. -/
+def EqMatrixCHSHTupleAndSingletRecovery : Prop :=
+  (∀ ψ : Fin 4 → ℝ, (∑ i : Fin 4, ψ i ^ 2 = 1) →
+    IsQuantumState (vecExpectLinear ψ)) ∧
+  (∀ M : Matrix (Fin 4) (Fin 4) ℝ, vecExpectLinear psiSinglet M = singletExpect M) ∧
+  (∀ a a' b b' : ℝ,
+    IsCHSHTuple
+      (kron2 (pauliDir a) id2)
+      (kron2 (pauliDir a') id2)
+      (kron2 id2 (pauliDir b))
+      (kron2 id2 (pauliDir b'))) ∧
+  (∀ a b : ℝ, kron2 (pauliDir a) id2 * kron2 id2 (pauliDir b) = kron2 (pauliDir a) (pauliDir b)) ∧
+  (∀ (ψ : Fin 4 → ℝ), (∑ i : Fin 4, ψ i ^ 2 = 1) →
+    ∀ a a' b b' : ℝ,
+      |chshVal (fun α β => vecExpectLinear ψ (kron2 (pauliDir α) (pauliDir β))) a a' b b'| ≤
+        2 * Real.sqrt 2) ∧
+  (∀ a a' b b' : ℝ, |chshVal singletCorr a a' b b'| ≤ 2 * Real.sqrt 2)
+
+end Einstein1935.EPR
