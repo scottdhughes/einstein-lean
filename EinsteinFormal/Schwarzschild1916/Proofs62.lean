@@ -569,7 +569,7 @@ theorem eqSchwarzschildInterior : EqSchwarzschildInterior := by
   all_goals try field_simp
   all_goals try ring
 
-/-! ## 5. Boundary junction matching at `r = Ra` -/
+/-! ## 5. Matching identities at `r = Ra` -/
 
 theorem eqSchwarzschildJunction : EqSchwarzschildJunction := by
   intro ρ₀ Rc Ra x hRc hRa hRa_lt hx0
@@ -600,7 +600,7 @@ theorem eqSchwarzschildJunction : EqSchwarzschildJunction := by
     rw [hfn, pderiv_coord2 _ 0 0 x hd.differentiableAt, hd.deriv]
     simp [hx0]
 
-/-! ## 6. Schwarzschild (1916) / Buchdahl (1959) compactness bound `Ra > (9/8) α` -/
+/-! ## 6. Schwarzschild (1916) uniform-density 9/8 limit `Ra > (9/8) α` (generalized by Buchdahl 1959) -/
 
 theorem eqBuchdahlBound : EqBuchdahlBound := by
   refine ⟨?_, ?_, ?_⟩

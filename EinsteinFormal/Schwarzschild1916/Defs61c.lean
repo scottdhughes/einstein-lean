@@ -15,8 +15,8 @@ namespace Einstein1916.Schwarzschild
 
 open EinsteinFormal.Core
 
-/-- Exterior Schwarzschild coordinate chart domain `(r > α > 0, sin θ ≠ 0)` on which `efCoordMapExt α` is a local
-`C³` diffeomorphism into the exterior region `(r > α)` of `efChart`. -/
+/-- Exterior Schwarzschild coordinate chart domain `(r > α > 0, sin θ ≠ 0)` on which `efCoordMapExt α` maps into
+the exterior region `(r > α)` of `efChart`. -/
 def schwExtDomain (α : ℝ) (x : Point 4) : Prop :=
   0 < α ∧ α < x 0 ∧ Real.sin (x 1) ≠ 0
 

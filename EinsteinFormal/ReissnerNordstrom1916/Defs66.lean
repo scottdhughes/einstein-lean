@@ -1,21 +1,22 @@
 import EinsteinFormal.Schwarzschild1916.Defs61
 
 /-!
-# Definitions for Birkhoff's theorem (1923) and Reissner–Nordström (1916/1918) charged black holes, leg 66
+# Definitions toward Birkhoff's theorem (1923) and for the Reissner–Nordström (1916/1918) charged metric, leg 66
 
 Primary historical sources:
 * H. Reissner, *Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie*,
   Annalen der Physik **50** (1916), 106–120.
-* G. Nordström, *On the Energy of the Gravitational Field in Einstein's Theory*,
+* G. Nordström, *On the Energy of the Gravitation Field in Einstein's Theory*,
   Proc. Kon. Ned. Akad. Wet. **20** (1918), 1238–1245.
-* J. T. Jebsen, *Über die allgemeinen kugelsymmetrischen Lösungen der Einsteinschen Gravitationsgleichungen im Vakuum*,
+* J. T. Jebsen, *Über die allgemeinen kugelsymmetrischen Lösungen der Einstein'schen Gravitationsgleichungen im
+  Vakuum*,
   Ark. Mat. Astron. Fys. **15** (1921), no. 18.
 * G. D. Birkhoff, *Relativity and Modern Physics*, Harvard University Press (1923), Ch. XV.
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` and `Einstein1916.Schwarzschild` (`c = 1`, signature `(−, −, −, +)`,
 coordinates `x = (r, θ, φ, t)` with `x 0 = r`, `x 1 = θ`, `x 2 = φ`, `x 3 = t`):
 
-* `gSphDyn A B x`: general time-dependent spherically symmetric metric
+* `gSphDyn A B x`: time-dependent spherically symmetric metric of diagonal areal-radius form
   `diag(−(B r t)⁻¹, −r², −r² sin² θ, A r t)`.
 * `gSphDynInv A B x`: explicit diagonal inverse of `gSphDyn A B x`.
 * `rnFactor α Q r`: Reissner–Nordström metric function `f(r) = 1 − α/r + Q²/r²` (`α = 2 M`).
@@ -32,7 +33,7 @@ open Matrix Finset
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw kretschmann)
 
-/-- General dynamical spherically symmetric metric in areal radius `r = x 0` and time `t = x 3`:
+/-- Dynamical spherically symmetric metric of diagonal form in areal radius `r = x 0` and time `t = x 3`:
 `ds² = −B(r, t)⁻¹ dr² − r² dθ² − r² sin² θ dφ² + A(r, t) dt²`. -/
 noncomputable def gSphDyn (A B : ℝ → ℝ → ℝ) : MetricField 4 :=
   fun x => Matrix.diagonal
@@ -53,7 +54,7 @@ noncomputable def gSphDynInv (A B : ℝ → ℝ → ℝ) : MetricField 4 :=
 noncomputable def rnFactor (α Q r : ℝ) : ℝ :=
   1 - α / r + Q ^ 2 / r ^ 2
 
-/-- Reissner–Nordström (1916/1918) charged black-hole metric in coordinates `(r, θ, φ, t)`
+/-- Reissner–Nordström (1916/1918) charged mass-point metric in coordinates `(r, θ, φ, t)`
 (`signature (−, −, −, +)`, `c = 1`): `diag(−f(r)⁻¹, −r², −r² sin² θ, f(r))`. -/
 noncomputable def gRN (α Q : ℝ) : MetricField 4 :=
   fun x => Matrix.diagonal

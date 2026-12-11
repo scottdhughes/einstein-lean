@@ -314,12 +314,12 @@ def build_referee_prompt(item: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def build_blind_referee_prompt(item: dict) -> str:
-    """Build a strictly non-leaking Track 3 prompt using ONLY primary-source passage + claim."""
+    """Build a strictly non-leaking Track 3 prompt using ONLY the passage + claim."""
     # Explicit allowlist: NEVER touch gold_verdict, gold_category, linked_finding_code, linked_statement_ids
     return (
         f"Paper: {item['paper_title']} ({item['year']})\n"
         f"Location: {item['location']}\n"
-        f"Primary-source excerpt: {item['source_excerpt']}\n"
+        f"Passage (an English paraphrase written for this benchmark): {item['source_excerpt']}\n"
         f"Mathematical claim to audit: {item['mathematical_claim']}\n\n"
         "Classify this passage as JSON with keys `category`, `verdict`, and `rationale`."
     )

@@ -360,7 +360,7 @@ theorem eqWeylTensorSymmetriesAndTraceFree : EqWeylTensorSymmetriesAndTraceFree 
                 g x a e * invMetric g x b q * invMetric g x c r * invMetric g x d s *
                   riemann g x e b c d * riemann g x a q r s := Finset.sum_comm]
 
-/-! ## 3. FLRW conformal flatness and Schwarzschild Petrov Type D Weyl scalar -/
+/-! ## 3. FLRW vanishing Weyl tensor and Schwarzschild Weyl component and scalar -/
 
 private lemma isOpen_rwChart (k : ℝ) : IsOpen {x : Point 4 | rwChart k x} := by
   have h1 : IsOpen {x : Point 4 | x 0 ≠ 0} := isOpen_ne.preimage (continuous_apply 0)
@@ -949,7 +949,7 @@ theorem eqWeylFLRWFlatAndSchwarzschildTidal : EqWeylFLRWFlatAndSchwarzschildTida
       rw [hweyl_sq]
       exact div_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hα0)) (pow_ne_zero 6 hr)⟩
 
-/-! ## 4. Penrose (1963/1965) conformal compactification of Minkowski space onto Einstein's cylinder -/
+/-! ## 4. Penrose (1963/1965) conformal pullback of Minkowski space on the open diamond in Einstein's cylinder -/
 
 theorem eqPenroseConformalCompactification : EqPenroseConformalCompactification := by
   refine ⟨?_, ?_, ?_, ?_⟩

@@ -1,20 +1,20 @@
 import EinsteinFormal.EinsteinRosen1935.Defs76
 
 /-!
-# Statements for Einstein & Rosen (1935): Bridge Metric & Kruskal Non-Traversability, leg 76
+# Statements for Einstein & Rosen (1935): Bridge Metric & Kruskal Light-Cone Lemma, leg 76
 
 Strictly proof-isolated statement file (imports only `Defs76`). Each statement is a `Prop`, proved in `Proofs76`:
 
 * `EqEinsteinRosenBridgeMetric`: proves symmetry, `ℤ₂` sheet-reflection invariance `gER α (erReflect x) = gER α x`,
-  smooth metric values at the throat `u = 0`, exact determinant `−4 (u² + α)⁴ u² sin² θ`, inverse `gERInv α`,
+  finite metric values at the throat `u = 0`, exact determinant `−4 (u² + α)⁴ u² sin² θ`, inverse `gERInv α`,
   and isometric pullback `(erToSchwJac x)ᵀ * gSchw α (erToSchwMap α x) * erToSchwJac x = gER α x` on BOTH sheets.
 * `EqEinsteinRosenVacuumAndThroat`: proves all 16 vacuum Einstein field equations (`ricci = 0`, `ricciScalar = 0`,
   `einsteinTensor = 0`) directly for `gER α` on `erChart α x`, plus the minimal-area throat `A(u) ≥ 4 π α²`
   (achieved iff `u = 0`) and strict Morris–Thorne-style flaring-out condition `A'(0) = 0, A''(0) = 16 π α > 0`.
-* `EqEinsteinRosenKruskalNonTraversable`: maps both bridge sheets smoothly into `gKruskal` (`X² − T² = kruskalImplicit`,
+* `EqEinsteinRosenKruskalNonTraversable`: maps both bridge sheets into `gKruskal` (`X² − T² = kruskalImplicit`,
   sending `u > 0` into Region I `X > |T|`, `u = 0` collapsed in `t` to `(0, 0)`, and `u < 0` into Region III `X < −|T|`) and proves
-  the Fuller–Wheeler (1962) causal non-traversability theorem: no future-directed causal curve `|X'(s)| ≤ T'(s)`
-  starting in Region I can ever reach Region III.
+  a light-cone lemma (setting of Fuller–Wheeler 1962 non-traversability): no curve `(X(s), T(s))` in the coordinate
+  plane with `|X'(s)| ≤ T'(s)` starting in Region I can ever reach Region III.
 -/
 
 namespace Einstein1935.EinsteinRosen
@@ -60,13 +60,13 @@ def EqEinsteinRosenVacuumAndThroat : Prop :=
     0 < deriv (deriv (erSphereArea α)) 0)
 
 /-- Global Kruskal–Szekeres pullback (collapsing the `t`-direction at the throat `u = 0`) and
-Fuller–Wheeler (1962) causal non-traversability of the Einstein–Rosen bridge:
+a light-cone lemma in the setting of Fuller–Wheeler (1962) non-traversability:
 (1) for all `(u, θ, φ, t)` (`α > 0`), `erKruskalMap` satisfies `X² − T² = kruskalImplicit α (u² + α)`,
     matches `erKruskalJac`, and pulls `gKruskal` back identically to `gER α` across `u > 0`, `u = 0`, and `u < 0`;
 (2) `u > 0` lands in Region I (`|T| < X` and equals `kruskalMapI (erToSchwMap x)`), `u = 0` sits at `(0, 0)`,
     and `u < 0` lands in Region III (`X < −|T|`);
-(3) no future-directed causal curve (`|X'(s)| ≤ T'(s)` on `[s₀, s₁]`) beginning in Region I (`|T(s₀)| < X(s₀)`)
-    can cross the bridge into Region III (`¬ (X(s₁) < −|T(s₁)|)`). -/
+(3) no curve `(X(s), T(s))` with `|X'(s)| ≤ T'(s)` on `[s₀, s₁]` beginning in Region I (`|T(s₀)| < X(s₀)`)
+    ends in Region III (`¬ (X(s₁) < −|T(s₁)|)`). -/
 def EqEinsteinRosenKruskalNonTraversable : Prop :=
   (∀ (α : ℝ) (x : Point 4), 0 < α →
     erKruskalMap α x 0 ^ 2 - erKruskalMap α x 3 ^ 2 = kruskalImplicit α (x 0 ^ 2 + α) ∧

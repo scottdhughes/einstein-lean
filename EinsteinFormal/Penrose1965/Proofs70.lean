@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Proofs for Raychaudhuri (1955) focusing and Penrose (1965) singularity theorem, leg 70
+# Proofs for Raychaudhuri (1955) focusing comparison and trapped round spheres (setting of Penrose 1965), leg 70
 
 Proves all three statements of `EinsteinFormal.Penrose1965.Statements70`:
 * `eqRaychaudhuriDecomposition`
@@ -161,7 +161,7 @@ theorem eqRaychaudhuriDecomposition : EqRaychaudhuriDecomposition := by
       rw [(frobNormSq_eq_zero_iff _).mpr hσ0]
       ring
 
-/-! ## 2. Raychaudhuri finite-affine-parameter conjugate-point focusing theorem -/
+/-! ## 2. Riccati finite-affine-parameter focusing comparison lemma -/
 
 theorem eqConjugatePointFocusing : EqConjugatePointFocusing := by
   intro d θ₀ hd hθ₀
@@ -296,7 +296,7 @@ theorem eqConjugatePointFocusing : EqConjugatePointFocusing := by
       rw [hfn]
       exact hbot
 
-/-! ## 3. Penrose (1965) closed trapped surfaces in Eddington–Finkelstein & Oppenheimer–Snyder -/
+/-! ## 3. Trapped round spheres (setting of Penrose 1965) in Eddington–Finkelstein & Oppenheimer–Snyder -/
 
 theorem eqPenroseTrappedFocusing : EqPenroseTrappedFocusing := by
   refine ⟨?_, ?_, ?_⟩

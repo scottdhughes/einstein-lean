@@ -15,13 +15,15 @@ Primary historical sources:
 Conventions match `Einstein1916.Schwarzschild` (`c = 1`, signature `(−, −, −, +)`, Schwarzschild radius `α = 2 G M`):
 
 * `gEF α y`: ingoing Eddington–Finkelstein metric in coordinates `y = (r, θ, φ, v)`:
-  `ds² = −2 dr dv − r² dθ² − r² sin² θ dφ² + (1 − α/r) dv²`. Regular for all `r > 0`, including `r = α`.
+  `ds² = −2 dr dv − r² dθ² − r² sin² θ dφ² + (1 − α/r) dv²`. Its components are smooth for `r > 0`, including
+  `r = α`; it is invertible where also `sin θ ≠ 0`.
 * `gEFInv α y`: explicit inverse of `gEF α y`.
 * `efChart y`: horizon-crossing regularity domain `r > 0 ∧ sin θ ≠ 0` (explicitly allows `r = α`).
 * `efCoordMapExt α x`, `efJac α x`: ingoing Eddington–Finkelstein coordinate map
   `(r, θ, φ, t) ↦ (r, θ, φ, t + r + α log (r / α − 1))` and its Jacobian on the exterior `r > α`.
 * `efLineElem α y u`: quadratic line-element form `∑_{μ,ν} gEF α y μ ν · u μ · u ν`.
-* `infallRadius α τ₀ τ`: radially infalling free-fall trajectory `r(τ) = (9 α / 4)^{1/3} (τ₀ − τ)^{2/3}`.
+* `infallRadius α τ₀ τ`: closed-form curve of radial free fall from rest at infinity (supplied; the geodesic
+  equation is not stated) `r(τ) = (9 α / 4)^{1/3} (τ₀ − τ)^{2/3}`.
 * `kruskalImplicit α r`: implicit radial map `(r / α − 1) exp(r / α)` equating to `X² − T²`.
 * `kruskalFactor α r`: Kruskal–Szekeres conformal factor `(4 α³ / r) exp(−r / α)`.
 * `gKruskal α r θ`: Kruskal–Szekeres metric `diag(−F, −r², −r² sin² θ, F)` in coordinates `(X, θ, φ, T)`.
@@ -72,7 +74,8 @@ noncomputable def efJac (α : ℝ) (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ :=
 noncomputable def efLineElem (α : ℝ) (y : Point 4) (u : Fin 4 → ℝ) : ℝ :=
   ∑ μ : Fin 4, ∑ ν : Fin 4, gEF α y μ ν * u μ * u ν
 
-/-- Radially infalling free-fall trajectory from rest at infinity reaching `r = 0` at proper time `τ₀`:
+/-- Closed-form curve of radial free fall from rest at infinity (supplied; the geodesic equation is not stated),
+reaching `r = 0` at proper time `τ₀`:
 `r(τ) = (9 α / 4)^{1/3} (τ₀ − τ)^{2/3}`. -/
 noncomputable def infallRadius (α τ₀ τ : ℝ) : ℝ :=
   (9 * α / 4) ^ ((1 : ℝ) / 3) * (τ₀ - τ) ^ ((2 : ℝ) / 3)

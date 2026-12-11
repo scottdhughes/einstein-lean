@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Definitions for Hawking (1975): Particle Creation by Black Holes (Bogoliubov derivation), leg 73
+# Definitions for Hawking (1975): Particle Creation by Black Holes (Bogoliubov occupation algebra), leg 73
 
 Primary historical source:
 * S. W. Hawking, *Particle Creation by Black Holes*,
@@ -22,7 +22,7 @@ and Stefan–Boltzmann constant `σ` in the thermal spectrum and evaporation law
 * `peelingRetarded κ v₀ C v`, `peelingIngoing κ v₀ C u`: exact exponential horizon peeling map
   `u(v) = v₀ − (1/κ) log((v₀ − v)/C)` and inverse `v(u) = v₀ − C exp(−κ (u − v₀))`.
 * `hawkingModeUpper ω κ v`, `hawkingModeAnalyticCont ω κ v`: late-time oscillatory mode `exp(i (ω/κ) log v)`
-  and its lower-half-plane analytic continuation across the horizon (`log(−v) ↦ log v − i π`).
+  and the defined continued mode, with the lower-half-plane rule `log(−v) ↦ log v − i π` built into its definition.
 * `bosonOccupation ω κ`, `fermionOccupation ω κ`: exact Bose–Einstein `(e^{2π ω / κ} − 1)⁻¹` and
   Fermi–Dirac `(e^{2π ω / κ} + 1)⁻¹` Bogoliubov occupation numbers.
 * `planckOccupation E kB T`: Planck thermal occupation number `(e^{E / (k_B T)} − 1)⁻¹`.
@@ -61,8 +61,8 @@ noncomputable def peelingIngoing (κ v₀ C u : ℝ) : ℝ :=
 noncomputable def hawkingModeUpper (ω κ v : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((ω / κ : ℝ) : ℂ) * (Real.log v : ℂ))
 
-/-- Lower-half-plane analytic continuation of `(-v)^{i ω / κ}` across the branch point `v = 0`
-via `log(−v) ↦ log v − i π` (Hawking 1975, §2, pp. 207–208). -/
+/-- Defined continued mode for `(-v)^{i ω / κ}` across the branch point `v = 0`: the lower-half-plane rule
+`log(−v) ↦ log v − i π` is written into the definition (Hawking 1975, §2, pp. 207–208). -/
 noncomputable def hawkingModeAnalyticCont (ω κ v : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((ω / κ : ℝ) : ℂ) * ((Real.log v : ℂ) - Complex.I * (Real.pi : ℂ)))
 

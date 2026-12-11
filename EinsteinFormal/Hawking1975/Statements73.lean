@@ -1,7 +1,7 @@
 import EinsteinFormal.Hawking1975.Defs73
 
 /-!
-# Statements for Hawking (1975): Particle Creation by Black Holes (Bogoliubov derivation), leg 73
+# Statements for Hawking (1975): Particle Creation by Black Holes (Bogoliubov occupation algebra), leg 73
 
 Primary historical source:
 * S. W. Hawking, *Particle Creation by Black Holes*,
@@ -19,22 +19,23 @@ Strictly proof-isolated statement file (imports only `Defs73`). Each statement i
       `du/dv = 1 / (κ (v₀ − v))`, exponential frequency redshift `ω · (du/dv)(v(u)) = (ω / (κ C)) exp(κ (u − v₀))`,
       and late-time piling onto the last escaping ray `v₀ − v(u) → 0` as `u → +∞`.
 * `EqBogoliubovThermalRatio`:
-  (1) exact lower-half-plane complex analytic continuation of `(-v)^{i ω / κ}` across `v = 0` yielding
+  (1) for the defined continued mode of `(-v)^{i ω / κ}` (lower-half-plane rule built into its definition):
       `hawkingModeAnalyticCont ω κ v = exp(π ω / κ) · hawkingModeUpper ω κ v` and squared-modulus Boltzmann
       factor `exp(2 π ω / κ)`;
-  (2) bosonic Bogoliubov unitarity (`‖α‖² − ‖β‖² = 1`) + Boltzmann ratio (`‖β‖² = e^{-2π ω/κ} ‖α‖²`) uniquely
-      forces the Bose–Einstein occupation number `‖β‖² = (e^{2π ω/κ} − 1)⁻¹`;
-  (3) fermionic Bogoliubov CAR relation (`‖α‖² + ‖β‖² = 1`) + Boltzmann ratio uniquely forces the Fermi–Dirac
+  (2) for complex `α, β`, the supplied bosonic normalization (`‖α‖² − ‖β‖² = 1`) + supplied Boltzmann ratio
+      (`‖β‖² = e^{-2π ω/κ} ‖α‖²`) force the Bose–Einstein occupation number `‖β‖² = (e^{2π ω/κ} − 1)⁻¹`;
+  (3) the supplied fermionic normalization (`‖α‖² + ‖β‖² = 1`) + supplied Boltzmann ratio force the Fermi–Dirac
       occupation number `‖β‖² = (e^{2π ω/κ} + 1)⁻¹ ∈ (0, 1/2)`;
-  (4) greybody barrier transmission `Γ ∈ [0, 1]` (`‖α‖² − ‖β‖² = Γ`) yields `‖β‖² = Γ · bosonOccupation ω κ ≤ bosonOccupation ω κ`.
+  (4) the supplied greybody normalization `‖α‖² − ‖β‖² = Γ`, `Γ ∈ [0, 1]`, + supplied ratio yields
+      `‖β‖² = Γ · bosonOccupation ω κ ≤ bosonOccupation ω κ`.
 * `EqHawkingPlanckSpectrumAndEvaporation`:
-  (1) universal Kerr–Newman thermal equivalence `bosonOccupation ω κ = planckOccupation (ℏ ω) k_B T_H` for every
-      non-extremal black hole (`a² + Q² < M²`);
+  (1) the identity `2π ω / κ = ℏ ω / (k_B T_H)`, hence `bosonOccupation ω κ = planckOccupation (ℏ ω) k_B T_H`,
+      for the closed-form Kerr–Newman `κ` and `T_H = ℏ κ / (2π k_B)` with `a² + Q² < M²`;
   (2) Wien high-frequency tail (`exp(ℏ ω / (k_B T)) · N_ω → 1` as `ω → +∞`) and Rayleigh–Jeans low-frequency limit
       (`(ℏ ω / (k_B T)) · N_ω → 1` as `ω → 0⁺`);
   (3) Schwarzschild Stefan–Boltzmann luminosity scaling `P(M) = (σ ℏ⁴ / (256 π³ k_B⁴)) / M²`, closed-form
-      evaporation ODE solution `dM/dt = −γ / M²` with finite lifetime `t_evap = M₀³ / (3 γ)`, and final runaway
-      blow-up `M(t) → 0`, `T_H(M(t)) → +∞` as `t → t_evap⁻`.
+      solution of a supplied `dM/dt = −γ / M²` (`γ` not tied to `P(M)`) with finite lifetime
+      `t_evap = M₀³ / (3 γ)`, and final runaway blow-up `M(t) → 0`, `T_H(M(t)) → +∞` as `t → t_evap⁻`.
 -/
 
 namespace Einstein1975.HawkingRadiation
@@ -63,9 +64,9 @@ def EqHorizonPeelingAndRedshift : Prop :=
       (ω / (κ * C)) * Real.exp (κ * (u - v₀))) ∧
     Tendsto (fun u => v₀ - peelingIngoing κ v₀ C u) atTop (𝓝 0))
 
-/-- Exact complex analytic continuation across the horizon yielding the Boltzmann factor `e^{2π ω / κ}`,
-and unique determination of the bosonic (Planck), fermionic (Fermi–Dirac), and greybody-attenuated
-Bogoliubov occupation spectra. -/
+/-- The defined continued mode (lower-half-plane rule built into `hawkingModeAnalyticCont`) with squared modulus
+`e^{2π ω / κ}`, and, from a supplied normalization and a supplied Boltzmann ratio, unique determination of the
+bosonic (Planck), fermionic (Fermi–Dirac), and greybody-attenuated Bogoliubov occupation numbers. -/
 def EqBogoliubovThermalRatio : Prop :=
   (∀ ω κ v : ℝ, κ ≠ 0 → 0 < v →
     hawkingModeAnalyticCont ω κ v =
@@ -92,7 +93,7 @@ def EqBogoliubovThermalRatio : Prop :=
 
 /-- Exact equivalence between Bogoliubov occupation and the Planck spectrum at `T_H = ℏ κ / (2 π k_B)`,
 Wien and Rayleigh–Jeans asymptotics, inverse-square Stefan–Boltzmann luminosity `P(M) ∝ M⁻²`,
-and closed-form finite-lifetime Schwarzschild evaporation with runaway `T_H → +∞`. -/
+and the closed-form finite-lifetime solution of a supplied `dM/dt = −γ / M²`, with Schwarzschild `T_H → +∞`. -/
 def EqHawkingPlanckSpectrumAndEvaporation : Prop :=
   (∀ M a Q hbar kB ω : ℝ, 0 < M → a ^ 2 + Q ^ 2 < M ^ 2 → 0 < hbar → 0 < kB → 0 < ω →
     2 * Real.pi * ω / bhSurfaceGravity M a Q =

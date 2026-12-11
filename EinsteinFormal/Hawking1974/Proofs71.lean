@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
-# Proofs for Black-Hole Mechanics (1971–1973) and Hawking Thermodynamics (1974), leg 71
+# Proofs for Kerr–Newman horizon identities (setting of black-hole mechanics, 1971–1973, and Hawking 1974), leg 71
 
 Proves all three statements of `EinsteinFormal.Hawking1974.Statements71`:
 * `eqSmarrAndChristodoulouRuffini`
@@ -145,7 +145,7 @@ theorem eqSmarrAndChristodoulouRuffini : EqSmarrAndChristodoulouRuffini := by
       field_simp [hrP_pos.ne']
       ring
 
-/-! ## 3. First Law of Black Hole Mechanics (exact multivariate `HasFDerivAt`) -/
+/-! ## 3. Differential of the Christodoulou–Ruffini mass formula (exact multivariate `HasFDerivAt`) -/
 
 theorem eqFirstLawBlackHoleMechanics : EqFirstLawBlackHoleMechanics := by
   intro M a Q hM hsub
@@ -248,7 +248,7 @@ theorem eqFirstLawBlackHoleMechanics : EqFirstLawBlackHoleMechanics := by
     exact ⟨mul_nonneg_iff_of_pos_left hcoeff_pos,
       ⟨fun h0 => (mul_eq_zero.mp h0).resolve_left hcoeff_pos.ne', fun h0 => by rw [h0, mul_zero]⟩⟩
 
-/-! ## 4. Hawking (1971) Area Theorem bound, Hawking (1974) temperature & Third Law -/
+/-! ## 4. Hawking (1971) merger bound assuming area increase, Hawking (1974) temperature & extremal `κ = 0` -/
 
 theorem eqHawkingAreaTempAndLaws : EqHawkingAreaTempAndLaws := by
   have hpi := Real.pi_pos

@@ -8,7 +8,7 @@ Track 2 (Formal Referee — all 147 items, using ONLY `finding`, `location`, `pa
   2. lexical_rubric    — deterministic zero-fit domain-keyword rubric
   3. loocv_tfidf_nb    — leave-one-out cross-validated Multinomial Naive Bayes (unigrams+bigrams)
 
-Track 3 (Blind Primary-Source Referee — 88 balanced passages: 44 controls + 44 defects):
+Track 3 (Blind Referee — 88 balanced passages: 44 controls + 44 defects):
   1. always_correct          — always predicts (control, correct_as_printed) [0% defect recall]
   2. always_false_as_printed — always predicts (erratum, false_as_printed) [100% control FPR]
   3. defect_biased_rubric    — domain-cue heuristic without algebraic verification
@@ -20,7 +20,7 @@ Track 1 (Physics Proving — 64-target stratified slice: 16 per difficulty bucke
                          (`rfl`, `norm_num`, `ring`, `linarith`, `nlinarith`, `simp_all`, `aesop`)
 
 Usage:
-    python3 scripts/run_baselines.py --out benchmark/baselines_v2.0.0.json
+    python3 scripts/run_baselines.py --out benchmark/baselines_v2.0.1.json
 """
 
 from __future__ import annotations
@@ -173,7 +173,7 @@ def baseline_referee_loocv_nb(rows: List[dict]) -> List[dict]:
 
 
 # ---------------------------------------------------------------------------
-# Track 3 (Blind Primary-Source Referee) Baselines — passage + claim only
+# Track 3 (Blind Referee) Baselines — passage + claim only
 # ---------------------------------------------------------------------------
 
 def baseline_blind_always_correct(rows: List[dict]) -> List[dict]:

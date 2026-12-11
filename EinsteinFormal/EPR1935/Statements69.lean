@@ -20,14 +20,16 @@ Strictly proof-isolated statement file (imports only `Defs69`). Each statement i
       `|chshVal (lhvCorr μ A B) a a' b b'| ≤ 2`;
   (3) original Bell (1964) 3-angle inequality: if `B θ ω = −A θ ω` (perfect anti-correlation), then
       `|lhvCorr μ A B a b − lhvCorr μ A B a c| ≤ 1 + lhvCorr μ A B b c`.
-* `EqBellViolationAndTsirelson`: Bell's theorem (impossibility of local hidden variables) and Tsirelson's bound:
-  (1) explicit CHSH violation by the EPR singlet at `(0, π/2, π/4, 3π/4)`:
+* `EqBellViolationAndTsirelson`: Bell's theorem (impossibility of local hidden variables) and the singlet's
+  `2 √2` bound:
+  (1) explicit CHSH violation by the singlet (Bohm's 1951 spin version of the EPR state) at `(0, π/2, π/4, 3π/4)`:
       `|chshVal singletCorr 0 (π/2) (π/4) (3*π/4)| = 2 * √2` and `2 < 2 * √2`;
-  (2) original Bell (1964) 3-angle violation at `(0, π/3, 2π/3)`:
+  (2) violation of Bell's (1964) three-setting inequality at `(0, π/3, 2π/3)` (Bell's own example, p. 199,
+      takes `a·c = 0`, `a·b = b·c = 1/√2`):
       `1 + singletCorr (π/3) (2*π/3) < |singletCorr 0 (π/3) − singletCorr 0 (2*π/3)|`;
   (3) Bell's no-go theorem: NO probability space `(Ω, μ)` and measurable bounded local response functions
       `A, B : ℝ → Ω → ℝ` (`|A θ ω| ≤ 1`, `|B θ ω| ≤ 1`) can reproduce `singletCorr`;
-  (4) Tsirelson's (1980) universal quantum upper bound: for ALL angles `a, a', b, b' : ℝ`,
+  (4) the `2 √2` bound on the singlet's CHSH value (singlet case of Tsirelson 1980): for ALL angles `a, a', b, b' : ℝ`,
       `|chshVal singletCorr a a' b b'| ≤ 2 * √2`.
 -/
 
@@ -35,8 +37,8 @@ namespace Einstein1935.EPR
 
 open Matrix Finset MeasureTheory
 
-/-- Exact spin-½ singlet correlations, rotational invariance, EPR perfect anti-correlation, and vanishing
-single-particle marginals. -/
+/-- Unprinted: exact spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state), rotational
+invariance, EPR perfect anti-correlation, and vanishing single-particle marginals. -/
 def EqEPRSingletCorrelations : Prop :=
   (∑ i : Fin 4, psiSinglet i ^ 2 = 1) ∧
   (∀ θ : ℝ, (pauliDir θ)ᵀ = pauliDir θ ∧ pauliDir θ * pauliDir θ = 1) ∧
@@ -59,7 +61,8 @@ def EqBellCHSHBound : Prop :=
       ∀ a b c : ℝ, |lhvCorr μ A B a b - lhvCorr μ A B a c| ≤ 1 + lhvCorr μ A B b c))
 
 /-- Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local
-hidden-variable model reproducing `singletCorr`) and Tsirelson's (1980) exact upper bound `2 √2`. -/
+hidden-variable model reproducing `singletCorr`) and the exact `2 √2` bound on the singlet's CHSH value (singlet case
+of Tsirelson 1980). -/
 def EqBellViolationAndTsirelson : Prop :=
   |chshVal singletCorr 0 (Real.pi / 2) (Real.pi / 4) (3 * Real.pi / 4)| = 2 * Real.sqrt 2 ∧
   2 < 2 * Real.sqrt 2 ∧

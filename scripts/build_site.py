@@ -80,8 +80,8 @@ FLAGSHIP_HIGHLIGHTS = [
         "statement_id": "Einstein1918.DeSitter.EqEcht",
         "summary": (
             "Einstein argues r = πR/2 is a genuine singularity requiring surface matter. Lean exhibits "
-            "a regular chart at every point of r = πR/2 where the field equations with λ = 3/R² hold "
-            "for T = 0 only."
+            "a regular chart at every point of r = πR/2 in which, for ϰ ≠ 0, the field equations with "
+            "λ = 3/R² hold only with T = 0."
         ),
     },
     {
@@ -118,8 +118,9 @@ FLAGSHIP_HIGHLIGHTS = [
             "Einstein claims Poisson's equation forces the local star-average density ρ to drop faster "
             "than 1/r² for φ to have a finite limit at infinity. Leg 59c constructs an explicit infinite "
             "discrete system of equal-mass point stars in cubic-lattice shells whose exact discrete cube "
-            "mean satisfies ρ̄r² ≥ 1/2 while both the 3D discrete Newtonian potential and radial Gauss "
-            "potential converge at infinity (and wider cubes of side 2^(14n) give ρ̄r² → 0)."
+            "mean satisfies ρ̄r² ≥ 1/2, while the 3D discrete Newtonian potential tends to 0 at infinity at "
+            "points at distance at least 2^n from every star of shell n, and the radial Gauss potential has a "
+            "limit (wider cubes of side 2^(14n) give ρ̄r² → 0)."
         ),
     },
     {
@@ -140,9 +141,10 @@ FLAGSHIP_HIGHLIGHTS = [
         "finding_id": "friedmann-1922:E:S1",
         "statement_id": "Einstein1922.Friedmann.EqEinstein1922Error",
         "summary": (
-            "In his 1922 Bemerkung (Z. Phys. 11, 326), Einstein argued Div T = 0 forces ∂ρ/∂x₄ = 0 "
-            "and R' = 0. Lean proves ∇_μ T^μ_3 = (ρR³)'/R³ and constructs an expanding positive-density "
-            "closed universe solving all 16 field equations, confirming Einstein's 1923 Notiz retraction."
+            "In his 1922 Bemerkung (Z. Phys. 11, 326), Einstein argued Div T = 0 forces ∂ρ/∂x₄ = 0 and R' = "
+            "0. Lean proves ∇_μ T^μ_3 = (ρR³)'/R³ and that a closed solution of the field equations with "
+            "positive density, R'(0) ≠ 0 and ρ'(0) ≠ 0 exists, in line with Einstein's 1923 Notiz withdrawing "
+            "the remark."
         ),
     },
     {
@@ -152,9 +154,8 @@ FLAGSHIP_HIGHLIGHTS = [
         "finding_id": "grundlage-1916:E:S10",
         "statement_id": "Einstein1916.Grundlage.EqFootnoteLam",
         "summary": (
-            "The footnote on p. 802 claims no other linear combination of Ricci and trace terms "
-            "yields a distinct curvature relation; Lean explicitly refutes the footnote's second "
-            "sentence at λ = −¼."
+            "Footnote 1 of p. 804 says that setting B_μν + λ g_μν (g^αβ B_αβ) = 0 leads back to "
+            "B_μν = 0; Lean shows that this second sentence is false at λ = −¼."
         ),
     },
     {
@@ -164,7 +165,7 @@ FLAGSHIP_HIGHLIGHTS = [
         "finding_id": "grundlage-1916:D:S11",
         "statement_id": "Einstein1916.Grundlage.EqCosmoTerm",
         "summary": (
-            "The uniqueness remark 'keinen Tensor zweiten Ranges' on p. 802 omits c g_μν—the exact "
+            "The uniqueness remark 'keinen Tensor zweiten Ranges' on pp. 803–804 omits c g_μν—the exact "
             "cosmological term Einstein introduced in 1917—which is excluded only by p. 803's "
             "condition that constant Minkowski metrics solve the vacuum equations."
         ),
@@ -172,299 +173,311 @@ FLAGSHIP_HIGHLIGHTS = [
         "formula_fallback": "G_μν + λ g_μν = −ϰ T_μν",
     },
     {
-        "title": "1916 Schwarzschild Exterior, Kretschmann & Buchdahl Bound",
+        "title": "1916 Schwarzschild: Exterior, Interior & the 9/8 Limit",
         "tag": "v1.4 · Exact Solutions",
         "paper_id": "schwarzschild-1916",
         "finding_id": "",
         "statement_id": "Einstein1916.Schwarzschild.EqBuchdahlBound",
         "summary": (
-            "Formalizes both Schwarzschild (1916) papers over Core.CoordinateGR: full 16-component "
-            "vacuum solution, unimodular auxiliary coordinate transform, exact Kretschmann scalar "
-            "K = 12 α²/r⁶, incompressible-fluid interior with C¹ junction matching, and the compactness "
-            "limit R_a > (9/8) α with central pressure divergence p(0) → +∞ as R_a²/R_c² → (8/9)⁻."
+            "Both Schwarzschild (1916) solutions over Core.CoordinateGR: the 16 vacuum equations of the "
+            "exterior metric, the transformation to Schwarzschild's auxiliary coordinates, the Kretschmann "
+            "scalar K = 12 α²/r⁶ (not in the print), the interior solution of uniform density with the metric "
+            "values matched at the surface, and Schwarzschild's limit R_a > (9/8) α."
         ),
         "latex": r"K = \frac{12\alpha^2}{r^6}, \qquad R_a > \frac{9}{8}\,\alpha",
         "formula_fallback": "K = 12 α² / r⁶,   R_a > (9/8) α",
     },
     {
-        "title": "1927 Lemaître Expanding Universe & Hubble–Lemaître Law",
+        "title": "1927 Lemaître: Field Equations, Redshift & the Velocity–Distance Law",
         "tag": "v1.4 · Cosmology",
         "paper_id": "lemaitre-1927",
         "finding_id": "",
         "statement_id": "Einstein1927.Lemaitre.EqHubbleLemaitreLaw",
         "summary": (
-            "Derives Lemaître's pressure-coupled closed FLRW field equations, adiabatic conservation "
-            "d(ρR³)/dt + p d(R³)/dt = 0, exact null-geodesic redshift 1 + z = R(t₀)/R(t_e), nonlinear "
-            "and linearized instability of Einstein's static radius R_E, and the small-distance limit "
-            "z / d → R'(t₀)/R(t₀) = H(t₀)."
+            "Lemaître's field equations with pressure for the closed model, the conservation law d(ρR³)/dt + "
+            "p d(R³)/dt = 0, the redshift relation 1 + z = R(t₀)/R(t_e) for rays with a fixed value of "
+            "∫dt/R, the sign of R'' on either side of Einstein's static radius R_E for dust with its λ and mass (the instability is not stated as a statement about solutions), and "
+            "the small-distance limit z / d → R'(t₀)/R(t₀) = H(t₀)."
         ),
         "latex": r"\lim_{t_e \to t_0^-}\frac{R(t_0)/R(t_e) - 1}{R(t_0)\int_{t_e}^{t_0} dt/R(t)} = \frac{R'(t_0)}{R(t_0)}",
         "formula_fallback": "lim (z / d) = R'(t₀) / R(t₀)",
     },
     {
-        "title": "1905 Annus Mirabilis Complete: Photoelectric & Brownian Motion",
-        "tag": "v1.4 · 1905 Complete",
+        "title": "1905 Light Quanta & Brownian Motion: Selected Results",
+        "tag": "v1.4 · 1905",
         "paper_id": "brownsche-1905",
         "finding_id": "",
         "statement_id": "Einstein1905.Brownsche.EqMeanSqDisplacement1905",
         "summary": (
-            "Completes all four 1905 Annus Mirabilis papers: Rayleigh–Jeans UV divergence, Wien entropy "
-            "volume law & light-quantum equivalence, Stokes rule, photoelectric stopping potential "
-            "Π ε = (R/N) β ν − P, Stokes–Einstein relation D = (RT/N)/(6πkP), 1D diffusion PDE, and "
-            "exact Lebesgue Gaussian integrals proving ∫ f = n and ⟨x²⟩ = 2Dt."
+            "Selected results of Einstein's two other 1905 papers: the divergence of the Rayleigh–Jeans "
+            "energy, the volume dependence of the entropy in Wien's regime, Stokes's rule, the relation Π ε = "
+            "(R/N) β ν − P (true here by the definition of Π), D = (RT/N)/(6πkP), the 1D diffusion equation, "
+            "and the Lebesgue integrals ∫ f = n and ⟨x²⟩ = 2Dt. The counting argument for light quanta is not "
+            "formalized."
         ),
         "latex": r"\Pi\,\varepsilon = \frac{R}{N}\beta\nu - P, \qquad \langle x^2 \rangle = 2Dt = \frac{RT}{N}\frac{t}{3\pi k P}",
         "formula_fallback": "Π ε = (R/N) β ν − P,   ⟨x²⟩ = 2 D t = (RT/N) t / (3 π k P)",
     },
     {
-        "title": "Black-Hole Horizons: Eddington–Finkelstein & Kruskal–Szekeres",
-        "tag": "v1.5 · Horizons",
+        "title": "Schwarzschild in Eddington–Finkelstein & Kruskal–Szekeres Coordinates",
+        "tag": "v1.5 · Coordinates",
         "paper_id": "schwarzschild-1916",
         "finding_id": "",
         "statement_id": "Einstein1916.Schwarzschild.EqKruskalSzekeres",
         "summary": (
-            "Resolves the r = α coordinate singularity directly in Lean 4: ingoing Eddington–Finkelstein "
-            "coordinates solve all 16 vacuum Einstein equations smoothly across r = α, radial light rays "
-            "and finite proper-time free-fall trajectories are trapped inside r < α, and the Kruskal–Szekeres "
-            "extension covers the entire domain X² − T² > −1 with smooth positive conformal factor."
+            "In ingoing Eddington–Finkelstein coordinates the metric satisfies the 16 vacuum equations at "
+            "every point with r > 0 and sin θ ≠ 0, including r = α; at and inside r = α every future-directed causal vector "
+            "has dr ≤ 0; and the closed-form curve of radial infall passes r = α at finite proper time (its "
+            "geodesic equation is not stated). The Kruskal–Szekeres map is given on regions I and II with its "
+            "pullback identity; the maximal extension is not stated."
         ),
         "latex": r"X^2 - T^2 = \left(\frac{r}{\alpha} - 1\right)e^{r/\alpha} > -1, \qquad \tau_{\mathrm{infall}} = \frac{2}{3}\alpha",
         "formula_fallback": "X² − T² = (r/α − 1) exp(r/α) > −1,   τ_infall = (2/3) α",
     },
     {
-        "title": "Jebsen–Birkhoff Uniqueness & Reissner–Nordström Charged Black Holes",
+        "title": "Reissner–Nordström Metric & a Vacuum Reduction toward Birkhoff's Theorem",
         "tag": "v1.5 · Exact Solutions",
         "paper_id": "reissner-nordstrom-1916",
         "finding_id": "",
         "statement_id": "Einstein1916.ReissnerNordstrom.EqBirkhoffTheorem",
         "summary": (
-            "Proves the Jebsen–Birkhoff uniqueness theorem for C² dynamical spherically symmetric vacuum "
-            "spacetimes via Schwarz mixed-partial symmetry, solves all 16 coupled Einstein–Maxwell equations "
-            "for Reissner–Nordström with exact Kretschmann scalar K = 12α²/r⁶ − 48αQ²/r⁷ + 56Q⁴/r⁸, and "
-            "classifies sub-extremal, extremal (f'(M) = 0), and super-extremal horizons."
+            "Inside a supplied diagonal ansatz in the areal radius, a C² vacuum solution has B = 1 − α/r and "
+            "A = f(t) B (Birkhoff's theorem for a general spherically symmetric metric is not stated). The "
+            "Reissner–Nordström metric satisfies the 16 Einstein–Maxwell equations, with Kretschmann scalar K "
+            "= 12α²/r⁶ − 48αQ²/r⁷ + 56Q⁴/r⁸, and the zeros of f are worked out for M > 0, Q ≠ 0."
         ),
         "latex": r"f(r) = 1 - \frac{2M}{r} + \frac{Q^2}{r^2}, \qquad r_\pm = M \pm \sqrt{M^2 - Q^2}",
         "formula_fallback": "f(r) = 1 − 2M/r + Q²/r²,   r_± = M ± √(M² − Q²)",
     },
     {
-        "title": "1963 Kerr Rotating Black Hole, Ergosphere & Penrose Process",
-        "tag": "v1.6 · Rotating BH",
+        "title": "1963 Kerr Metric in Boyer–Lindquist Coordinates",
+        "tag": "v1.6 · Kerr",
         "paper_id": "kerr-1963",
         "finding_id": "",
         "statement_id": "Einstein1963.Kerr.EqKerrVacuum",
         "summary": (
-            "Verifies all 16 vacuum Einstein equations of the rotating Kerr metric in Boyer–Lindquist "
-            "coordinates over Core.CoordinateGR, together with its exact determinant −Σ² sin² θ, "
-            "Schwarzschild (a = 0) and oblate Minkowski (M = 0) limits, horizon/ergosphere geometry "
-            "(r_E(θ) = M + √(M² − a² cos² θ)), ZAMO frame dragging, forced corotation, explicit "
-            "timelike negative-energy Penrose orbits, and the Christodoulou–Ruffini irreducible-mass bound."
+            "The 16 vacuum equations of the Kerr metric in Boyer–Lindquist coordinates over "
+            "Core.CoordinateGR, its determinant −Σ² sin² θ, the limits a = 0 (Schwarzschild) and M = 0 "
+            "(flat), the roots of Δ and the ergosurface r_E(θ) = M + √(M² − a² cos² θ), the angular velocity "
+            "Ω_H for which ∂_t + Ω_H ∂_φ is null at r₊, and a timelike vector of negative Killing energy in "
+            "the ergoregion. The Penrose process itself is not stated."
         ),
         "latex": r"R_{\mu\nu}(g_{\mathrm{Kerr}}) = 0, \qquad \Omega_H = \frac{a}{2 M r_+}, \qquad M_{\mathrm{irr}}^2 = \frac{M r_+}{2}",
         "formula_fallback": "R_μν(g_Kerr) = 0,   Ω_H = a / (2 M r_+),   M_irr² = M r_+ / 2",
     },
     {
-        "title": "1939 Oppenheimer–Snyder Gravitational Collapse to a Black Hole",
+        "title": "1939 Oppenheimer–Snyder: Dust Surface Reaching r = 2M",
         "tag": "v1.6 · Collapse",
         "paper_id": "oppenheimer-snyder-1939",
         "finding_id": "",
         "statement_id": "Einstein1939.OppenheimerSnyder.EqOSHorizonFormation",
         "summary": (
-            "Unites cosmology and black holes by matching a closed (k = +1, λ = 0) Friedmann dust "
-            "cycloid interior at comoving boundary χ₀ ∈ (0, π/2) smoothly across the Darmois–Israel "
-            "junction to exterior Schwarzschild mass M = (a₀/2) sin³ χ₀: the stellar surface crosses "
-            "R_s = 2 M in finite proper time smoothly in Eddington–Finkelstein coordinates while dt/dτ → +∞."
+            "A closed (k = +1, λ = 0) dust interior in cycloid form with boundary χ₀ ∈ (0, π/2) and exterior "
+            "Schwarzschild mass M = (a₀/2) sin³ χ₀: scalar identities at the boundary (mass, speed, one "
+            "component of the extrinsic curvature), the surface reaching R_s = 2 M at finite proper time, and "
+            "dt/dτ → +∞ there. The 1939 paper treats the marginally bound case (f² = 1), not this closed interior. "
+            "No glued spacetime and no event horizon is stated."
         ),
         "latex": r"M = \frac{a_0}{2}\sin^3\chi_0, \qquad \eta_h = \pi - 2\chi_0, \qquad \frac{dt}{d\tau}\xrightarrow{\eta\to\eta_h^-}+\infty",
         "formula_fallback": "M = (a₀/2) sin³ χ₀,   η_h = π − 2χ₀,   dt/dτ → +∞",
     },
     {
-        "title": "1935 EPR Singlet, Measure-Theoretic Bell–CHSH & Tsirelson Bound",
+        "title": "Singlet Correlations, Bell–CHSH Bounds & the 2√2 Bound",
         "tag": "v1.6 · Quantum Foundations",
         "paper_id": "epr-1935",
         "finding_id": "",
         "statement_id": "Einstein1935.EPR.EqBellViolationAndTsirelson",
         "summary": (
-            "Formalizes the EPR–Bohm spin-½ singlet correlation E_QM(a, b) = −cos(a − b), proves "
-            "measure-theoretic CHSH (|S| ≤ 2) and original Bell 3-angle bounds over arbitrary "
-            "probability spaces (Ω, μ), proves quantum violations (2√2 > 2 and 3/2 > 1) ruling out "
-            "all local hidden-variable models, and proves Tsirelson's universal upper bound |S| ≤ 2√2."
+            "The singlet correlation E_QM(a, b) = −cos(a − b) in Bohm's spin form, the CHSH bound |S| ≤ 2 and "
+            "over any probability space (Ω, μ), Bell's three-angle inequality for perfectly anticorrelated "
+            "responses (B = −A), the violations 2√2 > 2 and 3/2 "
+            "> 1 by the singlet (so no local hidden-variable model reproduces it), and |S| ≤ 2√2 for the "
+            "singlet with spin directions in one plane. The argument of the 1935 paper is not formalized."
         ),
         "latex": r"|S_{\mathrm{LHV}}| \le 2 \;<\; 2\sqrt{2} = \max_{a,a',b,b'} |S_{\mathrm{QM}}|",
         "formula_fallback": "|S_LHV| ≤ 2 < 2√2 = max |S_QM|",
     },
     {
-        "title": "1965 Raychaudhuri–Penrose Focusing & Closed Trapped Surfaces",
-        "tag": "v1.7 · Singularities",
+        "title": "1965 Focusing Comparison & Trapped Round Spheres",
+        "tag": "v1.7 · Focusing",
         "paper_id": "penrose-1965",
         "finding_id": "",
         "statement_id": "Einstein1965.Penrose.EqPenroseTrappedFocusing",
         "summary": (
-            "Formalizes the algebraic Raychaudhuri–Sachs decomposition tr(B²) = θ²/d + ‖σ‖² − ‖ω‖² "
-            "for arbitrary transverse dimension d ≥ 1, proves the finite-affine-parameter conjugate-point "
-            "blow-up theorem (L < −d/θ₀ with θ_exact → −∞), and characterizes Penrose closed trapped "
-            "2-spheres (θ_- < 0, θ_+ < 0) across both Eddington–Finkelstein horizons and Oppenheimer–Snyder collapse."
+            "The algebraic decomposition tr(B²) = θ²/d + ‖σ‖² − ‖ω‖² for d ≥ 1, a comparison lemma (a real "
+            "function with θ' ≤ −θ²/d and θ₀ < 0 on [0, L] has L < −d/θ₀), and the signs of the two null "
+            "expansions of round spheres in Eddington–Finkelstein coordinates (both negative for r < α). "
+            "Penrose's singularity theorem is not stated."
         ),
         "latex": r"\frac{d\theta}{d\lambda} \le -\frac{\theta^2}{d} \;\Longrightarrow\; \lambda_* \le -\frac{d}{\theta_0}, \qquad \theta_+ = \frac{1 - \alpha/r}{r} < 0",
         "formula_fallback": "dθ/dλ ≤ −θ²/d ⇒ λ_* ≤ −d/θ₀,   θ_+ = (1 − α/r)/r < 0",
     },
     {
-        "title": "1965 Kerr–Newman 16-Component Charged Rotating Black Hole",
+        "title": "1965 Kerr–Newman Metric: Einstein–Maxwell Equations",
         "tag": "v1.7 · Einstein–Maxwell",
         "paper_id": "kerr-newman-1965",
         "finding_id": "",
         "statement_id": "Einstein1965.KerrNewman.EqKerrNewmanEinsteinMaxwell",
         "summary": (
-            "Unifies Kerr (Q = 0) and Reissner–Nordström (a = 0) in Boyer–Lindquist coordinates: "
-            "verifies F_μν = ∂_μ A_ν − ∂_ν A_μ, all 64 homogeneous Bianchi identities, source-free "
-            "covariant Maxwell equations ∇_μ F^μν = 0, trace-free T^EM, vanishing Ricci scalar, "
-            "horizon classification, and all 16 coupled rotating Einstein–Maxwell equations G_μν = −8π T^EM_μν."
+            "In Boyer–Lindquist coordinates: F_μν = ∂_μ A_ν − ∂_ν A_μ, dF = 0 for all 64 index triples, ∇_μ "
+            "F^μν = 0, a trace-free stress tensor, vanishing Ricci scalar, and the 16 equations G_μν = −8π "
+            "T^EM_μν, with the limits Q = 0 (Kerr) and a = 0 (Reissner–Nordström)."
         ),
         "latex": r"G_{\mu\nu}(g_{\mathrm{KN}}) = -8\pi\,T^{\mathrm{EM}}_{\mu\nu}, \qquad \nabla_\mu F^{\mu\nu} = 0, \qquad \Delta = r^2 - 2Mr + a^2 + Q^2",
         "formula_fallback": "G_μν(g_KN) = −8π T^EM_μν,   ∇_μ F^μν = 0,   Δ = r² − 2Mr + a² + Q²",
     },
     {
-        "title": "1971–1974 Four Laws of Black Hole Mechanics & Hawking Temperature",
-        "tag": "v1.7 · BH Thermodynamics",
+        "title": "1971–1974 Identities among the Kerr–Newman Horizon Formulas",
+        "tag": "v1.7 · Horizon formulas",
         "paper_id": "hawking-1974",
         "finding_id": "",
         "statement_id": "Einstein1974.Hawking.EqFirstLawBlackHoleMechanics",
         "summary": (
-            "Proves the exact Christodoulou–Ruffini mass identity and Smarr (1973) formula, derives "
-            "the Bardeen–Carter–Hawking First Law dM = (κ/8π)dA + Ω_H dJ + Φ_H dQ as an exact "
-            "multivariate Fréchet derivative (HasFDerivAt), proves Hawking's (1971) 29.3% binary-merger "
-            "efficiency ceiling, Bekenstein–Hawking entropy, Hawking temperature T_H = ℏκ/(2π k_B) "
-            "with negative Schwarzschild heat capacity dT_H/dM < 0, and Third-Law extremal vanishing."
+            "For the closed-form horizon quantities of Kerr–Newman: the Christodoulou–Ruffini mass formula "
+            "and Smarr's formula, the differential dM = (κ/8π)dA + Ω_H dJ + Φ_H dQ of the mass formula "
+            "(HasFDerivAt), the 29.3% bound on the energy radiated when two Schwarzschild black holes merge, "
+            "under the hypothesis that the "
+            "area does not decrease, T_H = ℏκ/(2π k_B) with dT_H/dM < 0 for Schwarzschild, and κ = 0 at "
+            "extremality. The quantities are not computed from the metric, and the laws of black-hole "
+            "mechanics are not proved."
         ),
-        "latex": r"dM = \frac{\kappa}{8\pi}\,dA + \Omega_H\,dJ + \Phi_H\,dQ = T_H\,dS_{\mathrm{BH}} + \Omega_H\,dJ + \Phi_H\,dQ",
-        "formula_fallback": "dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ",
+        "latex": r"dM = \frac{\kappa}{8\pi}\,dA + \Omega_H\,dJ + \Phi_H\,dQ = T_H\,dS_{\mathrm{BH}} + \Omega_H\,dJ + \Phi_H\,dQ \quad (\ell_P^2 = \hbar)",
+        "formula_fallback": "dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ   (ℓ_P² = ℏ)",
     },
     {
-        "title": "1975 Hawking Radiation: Bogoliubov Derivation & Black-Hole Evaporation",
-        "tag": "v1.8 · Quantum Gravity",
+        "title": "1975 Occupation Numbers from Supplied Bogoliubov Relations",
+        "tag": "v1.8 · Occupation numbers",
         "paper_id": "hawking-1975",
         "finding_id": "",
         "statement_id": "Einstein1975.HawkingRadiation.EqBogoliubovThermalRatio",
         "summary": (
-            "Bridges Schwarzschild Kruskal null coordinates (U = −e^{−κ u}) and Hawking thermodynamics "
-            "to quantum field theory in curved spacetime: proves lower-half-plane complex analytic "
-            "continuation across the horizon (‖α‖²/‖β‖² = e^{2π ω/κ}), exact Bose–Einstein, Fermi–Dirac, "
-            "and greybody Bogoliubov spectra, Wien & Rayleigh–Jeans limits, Stefan–Boltzmann P(M) ∝ M⁻², "
-            "and finite evaporation lifetime t_evap = M₀³/(3γ) with runaway T_H → +∞."
+            "Identities for the Kruskal null coordinates of Schwarzschild (U = −e^{−κ u}); from a supplied "
+            "normalization and a supplied ratio ‖α‖²/‖β‖² = e^{2π ω/κ}, the Bose–Einstein occupation number "
+            "and its Fermi–Dirac and greybody variants; the Wien and Rayleigh–Jeans limits; P(M) ∝ M⁻²; and "
+            "the lifetime M₀³/(3γ) for a supplied law dM/dt = −γ/M². No quantum field is defined, and the "
+            "ratio is not derived."
         ),
-        "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1 \;\Longrightarrow\; \langle N_\omega \rangle = |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
-        "formula_fallback": "|α|² − |β|² = 1 ⇒ ⟨N_ω⟩ = |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
+        "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1,\; |\alpha_\omega|^2 = e^{\hbar\omega/(k_B T_H)}|\beta_\omega|^2 \;\Longrightarrow\; |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
+        "formula_fallback": "|α|² − |β|² = 1 and |α|² = exp(ℏω/(k_B T_H)) |β|² ⇒ |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
     },
     {
-        "title": "1935–1937 Unified FLRW Cosmology & Etherington Reciprocity",
+        "title": "1935–1937 Robertson–Walker Metric: Field Equations & Distances",
         "tag": "v1.8 · Cosmology",
         "paper_id": "flrw-1935",
         "finding_id": "",
         "statement_id": "Einstein1935.FLRW.EqRWEinsteinEquations",
         "summary": (
-            "Solves all 16 cosmological Einstein equations over Core.CoordinateGR for arbitrary spatial "
-            "curvature k ∈ ℝ simultaneously (bridging closed k = +1 Friedmann–Lemaître, flat k = 0 "
-            "Einstein–de Sitter, and open k = −1 Milne), proves Etherington's (1933) exact distance-duality "
-            "theorem d_L = (1 + z)² d_A, null-geodesic redshift dt₀/dt_e = 1 + z, and the curvature-independent "
-            "second-order Hubble–deceleration law d²d_L/dz²|_{z=0} = (1 − q₀)/H₀."
+            "For the Robertson–Walker metric with any real k, the 16 field equations computed over "
+            "Core.CoordinateGR are equivalent to the two Friedmann equations (closed, flat and open cases at "
+            "once); dt₀/dt_e = 1 + z for rays with a fixed value of ∫dt/a; d_L = (1 + z)² d_A for the closed "
+            "forms, by their definitions; and d²d_L/dz²|_{z=0} = (1 − q₀)/H₀. That the symmetry forces this "
+            "metric, and Etherington's theorem for a general spacetime, are not stated."
         ),
         "latex": r"3\frac{\dot{a}^2 + k}{a^2} - \lambda = \kappa\rho, \qquad d_L = (1 + z)^2 d_A, \qquad \left.\frac{d^2 d_L}{dz^2}\right|_{z=0} = \frac{1 - q_0}{H_0}",
         "formula_fallback": "3(a'² + k)/a² − λ = κρ,   d_L = (1 + z)² d_A,   d²d_L/dz²|_{z=0} = (1 − q₀)/H₀",
     },
     {
-        "title": "1939 TOV Relativistic Stars & 1959 Buchdahl Universal Bound (2M/R < 8/9)",
+        "title": "1939 Tolman–Oppenheimer–Volkoff Equations & the 8/9 Bound",
         "tag": "v1.8 · Relativistic Stars",
         "paper_id": "tov-1939",
         "finding_id": "",
         "statement_id": "Einstein1939.TOV.EqBuchdahlCompactnessBound",
         "summary": (
-            "Derives the exact Tolman–Oppenheimer–Volkoff hydrostatic equilibrium ODE directly from all "
-            "16 components of Core.einsteinTensor, proves Schwarzschild's 1916 constant-density interior "
-            "is an exact TOV solution, and proves Buchdahl's (1959) compactness bound 2M/R < 8/9 for "
-            "supplied positive C² lapse profiles on (0, R] with (m/r³)' ≤ 0 and boundary matching."
+            "The Tolman–Oppenheimer–Volkoff equations derived from the 16 components of Core.einsteinTensor, "
+            "Schwarzschild's 1916 interior solution as a solution of them, and 2M/R < 8/9 for supplied "
+            "profiles under the statement's hypotheses, among them Buchdahl's identity, (m/r³)' ≤ 0, ζ "
+            "continuous on [0, R], matching at the surface and ζ(0) > 0."
         ),
         "latex": r"\frac{dp}{dr} = -\frac{(\rho + p)(m + 4\pi r^3 p)}{r(r - 2m)}, \qquad \zeta(0) > 0 \;\Longrightarrow\; \frac{2M}{R} < \frac{8}{9}",
         "formula_fallback": "dp/dr = −(ρ + p)(m + 4πr³p)/(r(r − 2m)),   ζ(0) > 0 ⇒ 2M/R < 8/9",
     },
     {
-        "title": "1935/1962 Einstein–Rosen Bridge & Fuller–Wheeler Non-Traversability",
-        "tag": "v1.9 · Wormholes",
+        "title": "1935 Einstein–Rosen Bridge & a Light-Cone Lemma",
+        "tag": "v1.9 · Bridge",
         "paper_id": "einstein-rosen-1935",
         "finding_id": "",
         "statement_id": "Einstein1935.EinsteinRosen.EqEinsteinRosenKruskalNonTraversable",
         "summary": (
-            "Constructs the ℤ₂-symmetric two-sheeted Einstein–Rosen bridge gER (smooth throat g_uu = −4α, g_tt = 0), "
-            "verifies all 16 vacuum Einstein equations on u ≠ 0 and strict flare-out A''(0) = 16πα > 0, pulls back "
-            "Kruskal–Szekeres across both sheets, and proves no differentiable causal curve from Region I reaches Region III."
+            "The two-sheeted metric gER (g_uu = −4α and g_tt = 0 at u = 0), its 16 vacuum equations on u ≠ 0, "
+            "A''(0) = 16πα > 0 for the area of the throat, its pullback from the Kruskal form on both sheets, "
+            "and a lemma in the (X, T) plane: a differentiable curve with |X'| ≤ T' that starts in X > |T| "
+            "does not reach X < −|T|. That no causal curve of the metric crosses the bridge is not stated."
         ),
         "latex": r"ds^2_{\mathrm{ER}} = \frac{u^2}{u^2+\alpha}dt^2 - 4(u^2+\alpha)du^2 - (u^2+\alpha)^2 d\Omega^2, \qquad |X'(s)| \le T'(s) \implies \neg(X(s_1) < -|T(s_1)|)",
-        "formula_fallback": "ds²_ER = (u²/(u²+α))dt² − 4(u²+α)du² − (u²+α)²dΩ²,   |X'| ≤ T' ⇒ Region I cannot reach Region III",
+        "formula_fallback": "ds²_ER = (u²/(u²+α))dt² − 4(u²+α)du² − (u²+α)²dΩ²,   |X'| ≤ T' ⇒ not X(s₁) < −|T(s₁)|",
     },
     {
-        "title": "1959–1962 ADM 3+1 Hamiltonian GR & Gauss–Codazzi Constraint",
-        "tag": "v1.9 · Hamiltonian GR",
+        "title": "1959 Lapse and Shift: Determinant, Inverse & −2 G_nn",
+        "tag": "v1.9 · Lapse and shift",
         "paper_id": "adm-1959",
         "finding_id": "",
         "statement_id": "Einstein1959.ADM.EqADMExtrinsicCurvatureAndConstraints",
         "summary": (
-            "Proves the exact 4×4 block Schur/Cholesky decomposition det(gADM) = −N² det γ and block inverse gADMInv, "
-            "establishes exact π^{ij} = √γ(K^{ij} − Kγ^{ij}) Legendre duality and DeWitt supermetric kinetic identity, "
-            "and derives the Gauss–Codazzi Hamiltonian constraint −2 G_μν n^μ n^ν = K² − K_ij K^ij and Painlevé–Gullstrand foliation."
+            "For a metric in lapse and shift form with constant coefficients: det(gADM) = −N² det γ and the "
+            "block inverse gADMInv; π^{ij} = √γ(K^{ij} − Kγ^{ij}) and its inversion; −2 G_μν n^μ n^ν = "
+            "(H₁ + H₂ + H₃)² − (H₁² + H₂² + H₃²) with H_i = a_i′/(N a_i) for a diagonal homogeneous metric "
+            "(no K_ij is computed there); and identities for Painlevé–Gullstrand slices with "
+            "supplied extrinsic curvature. No action, Hamiltonian or evolution equation is stated."
         ),
-        "latex": r"\pi^{ij} = \sqrt{\gamma}(K^{ij} - K\gamma^{ij}), \qquad -2\,G_{\mu\nu}n^\mu n^\nu = K^2 - K_{ij}K^{ij}",
-        "formula_fallback": "π^{ij} = √γ (K^{ij} − K γ^{ij}),   −2 G_μν n^μ n^ν = K² − K_{ij} K^{ij}",
+        "latex": r"\pi^{ij} = \sqrt{\gamma}(K^{ij} - K\gamma^{ij}), \qquad -2\,G_{\mu\nu}n^\mu n^\nu = (H_1+H_2+H_3)^2 - (H_1^2+H_2^2+H_3^2)",
+        "formula_fallback": "π^{ij} = √γ (K^{ij} − K γ^{ij}),   −2 G_μν n^μ n^ν = (H₁+H₂+H₃)² − (H₁²+H₂²+H₃²)",
     },
     {
-        "title": "1918/1963 Weyl Conformal Tensor & Penrose Null Infinity ℐ⁺",
-        "tag": "v1.9 · Conformal Infinity",
+        "title": "1918/1963 Weyl Tensor & the Conformal Map of Minkowski Space",
+        "tag": "v1.9 · Conformal map",
         "paper_id": "weyl-penrose-1963",
         "finding_id": "",
         "statement_id": "Einstein1963.WeylPenrose.EqPenroseConformalCompactification",
         "summary": (
-            "Proves trace-freeness of Weyl's conformal tensor across arbitrary 4D metrics, shows all 256 components of "
-            "C_ρσμν vanish identically for EVERY FLRW cosmology (contrasting with Schwarzschild tidal C² = 12α²/r⁶ ≠ 0), "
-            "and constructs Penrose's conformal embedding onto Einstein's static cylinder where null rays reach ℐ⁺."
+            "The traces of the Weyl tensor vanish for a symmetric invertible metric with symmetric Ricci "
+            "tensor; all components of C_ρσμν vanish for the Robertson–Walker metric, while C² = 12α²/r⁶ for "
+            "Schwarzschild; and for Minkowski space the conformal pullback identity holds on the open "
+            "diamond, with Ω = 0 on T = π − χ (0 < χ < π) and limits along outgoing rays. That the map is a bijection and "
+            "that the boundary is null are not stated."
         ),
-        "latex": r"J^\top g_{\mathrm{Mink}} J = \Omega^{-2} g_{\mathrm{cyl}}, \qquad \Omega(T,\chi) = \cos T + \cos\chi, \qquad (r, u+r) \xrightarrow{r\to\infty} (\tfrac{\pi}{2}+\arctan u,\, \tfrac{\pi}{2}-\arctan u)",
-        "formula_fallback": "Jᵀ g_Mink J = Ω⁻² g_cyl,   Ω = cos T + cos χ,   (r, u+r) → (π/2 + arctan u, π/2 − arctan u)",
+        "latex": r"J^\top g_{\mathrm{Mink}} J = \Omega^{-2} g_{\mathrm{cyl}}, \qquad \Omega(T,\chi) = \cos T + \cos\chi, \qquad (T,\chi)(r,\,u+r) \xrightarrow{r\to\infty} (\tfrac{\pi}{2}+\arctan u,\, \tfrac{\pi}{2}-\arctan u)",
+        "formula_fallback": "Jᵀ g_Mink J = Ω⁻² g_cyl,   Ω = cos T + cos χ,   (T, χ)(r, u+r) → (π/2 + arctan u, π/2 − arctan u)",
     },
     {
-        "title": "Curvature Pullback Covariance & Schwarzschild Transport",
+        "title": "Curvature under a Change of Coordinates & Schwarzschild by Pullback",
         "tag": "v2.0 · Core/Interop",
         "paper_id": "schwarzschild-1916",
         "finding_id": "",
         "statement_id": "Einstein1916.Schwarzschild.EqGeometricVacuumTransport",
         "summary": (
-            "Completes nonlinear Riemann, Ricci, and Einstein curvature pullback covariance plus Levi-Civita "
-            "connections in Core/Interop: derives all 16 vacuum Einstein equations of gSchw strictly by "
-            "pullback from Eddington–Finkelstein gEF without importing Proofs61, and transports vacuum across PhysLib and MTW."
+            "Core/Interop proves how the Christoffel symbols and the Riemann, Ricci and Einstein tensors "
+            "transform under a change of coordinates. The 16 vacuum equations of gSchw then follow by "
+            "pullback from the Eddington–Finkelstein form gEF without importing Proofs61, and carry over to "
+            "the time-first (+,−,−,−) and the (−,+,+,+) sign conventions."
         ),
         "latex": r"G_{\mu\nu}(\varphi^* g_{\mathrm{EF}})(x) = \bigl(J(x)^\top G(g_{\mathrm{EF}})(\varphi(x))\, J(x)\bigr)_{\mu\nu} = 0",
-        "formula_fallback": "G_μν(φ* g_EF)(x) = (J(x)ᵀ G(g_EF)(φ(x)) J(x))_μν = 0,   G(einsteinToPhysLib g) = G(einsteinToMTW g) = 0",
+        "formula_fallback": "G_μν(φ* g_EF)(x) = (J(x)ᵀ G(g_EF)(φ(x)) J(x))_μν = 0,   G = 0 in the (+,−,−,−) and (−,+,+,+) conventions",
     },
     {
-        "title": "1917 Discrete Star Scale Regimes & Critical β = 4/5 Threshold",
-        "tag": "v2.0 · Phase Transition",
+        "title": "1917 Discrete Stars: Averaging Scale and the Threshold β = 4/5",
+        "tag": "v2.0 · Averaging scale",
         "paper_id": "kosmologie-1917",
         "finding_id": "kosmologie-1917:D:S1",
         "statement_id": "Einstein1917.Kosmologie.EqStarsScaleRegimes",
         "summary": (
-            "Sweeps the discrete footnote-1 power-law cube side L_n = R_n^β continuously across ALL β ∈ (2/3, 1) on "
-            "shellStars m n: middle-half density |x_n|² ρ̄(x_n) converges uniformly to 1 for β < 4/5, decays uniformly "
-            "≤ 112 R_n^{4/5−β} → 0 for β > 4/5, and splits between critInnerCenter (1) and critOuterCenter (3/4) at β = 4/5."
+            "For cubes of side L_n = R_n^β with β ∈ (2/3, 1) on shellStars m n: the middle-half density "
+            "|x_n|² ρ̄(x_n) converges uniformly to 1 for β < 4/5, is at most 112 R_n^{4/5−β} → 0 for β > 4/5, "
+            "and at β = 4/5 tends to 1 along critMidCenter and to 3/4 along critOuterCenter."
         ),
         "latex": r"\lim_{n\to\infty} |x_n|^2 \bar{\rho}_{R_n^\beta}(x_n) = \begin{cases}1 & \tfrac{2}{3} < \beta < \tfrac{4}{5},\\ 1 \text{ vs.\ } \tfrac{3}{4} & \beta = \tfrac{4}{5},\\ 0 & \tfrac{4}{5} < \beta < 1.\end{cases}",
         "formula_fallback": "lim |x_n|² ρ̄(R_n^β, x_n) = 1 (β < 4/5), 1 vs. 3/4 (β = 4/5), 0 (β > 4/5)",
     },
     {
-        "title": "Mathlib Ordered ★-Algebra CHSH & Two-Qubit Tsirelson Bridge",
+        "title": "Mathlib's ★-Algebra CHSH & Tsirelson Inequalities",
         "tag": "v2.0 · Mathlib CHSH",
         "paper_id": "epr-1935",
         "finding_id": "",
         "statement_id": "Einstein1935.EPR.EqGeneralStarAlgebraTsirelson",
         "summary": (
-            "Pairs the general noncommutative StarOrderedRing theorem tsirelson_inequality and commutative "
-            "CHSH_inequality_of_comm (EqGeneralStarAlgebraTsirelson) with its real Matrix (Fin 4) (Fin 4) ℝ, "
-            "real unit vector, and planar Pauli specialization recovering the EPR singlet (EqMatrixCHSHTupleAndSingletRecovery)."
+            "Mathlib's tsirelson_inequality for ordered ★-algebras and CHSH_inequality_of_comm for commuting "
+            "observables (EqGeneralStarAlgebraTsirelson), with the instance of real 4×4 matrices, real unit "
+            "vectors and spin directions in one plane that recovers the singlet correlation "
+            "(EqMatrixCHSHTupleAndSingletRecovery)."
         ),
         "latex": r"-(2\sqrt{2}\cdot 1) \le S_{\mathrm{CHSH}} \le 2\sqrt{2}\cdot 1 \quad (\text{StarOrderedRing}), \qquad |\omega(S_{\mathrm{comm}})| \le 2",
         "formula_fallback": "−2√2·1 ≤ S_CHSH ≤ 2√2·1 (StarOrderedRing),   |ω(S_comm)| ≤ 2",
@@ -476,8 +489,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annotated Einstein in Lean 4 — Thirty-Three Historical Works (1905–1975)</title>
-  <meta name="description" content="Interactive monochrome archival explorer of 696 Lean 4 statements, 9 E=mc² theorems, 102 errata, 45 deviations, EinsteinBench (Track 1–3), and a reusable GR Core & Mathlib smooth-manifold bridge across thirty-three foundational works (1905–1975)." />
+  <title>Annotated Einstein in Lean 4: fifteen papers (1905–1918) and selected later results</title>
+  <meta name="description" content="Explorer of 696 Lean 4 statements and 9 E=mc² theorems: the displayed equations of fifteen papers of Einstein (1905–1918), compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975) that were not compared with the prints." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -490,7 +503,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.1</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
@@ -519,34 +532,34 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Foundational Physics Papers (1905–1975),<br />Verified Line by Line</h1>
+        <h1>Fifteen Papers of Einstein (1905–1918), Compared with the Prints,<br />and Selected Later Results</h1>
         <p class="masthead-lead">
-          All four of Albert Einstein's 1905 <em>Annus Mirabilis</em> papers, his 1911–1918 general relativity
-          corpus, Schwarzschild (1916) and Reissner–Nordström (1916–1923) black holes with Eddington–Finkelstein,
-          Kruskal–Szekeres, and Jebsen–Birkhoff theorems, Friedmann (1922), Lemaître (1927), and unified
-          Robertson–Walker FLRW cosmology (1935–1937), EPR–Bell–CHSH–Tsirelson (1935–1980), Tolman–Oppenheimer–Volkoff
-          stars &amp; Buchdahl's bound (1939/1959), Oppenheimer–Snyder collapse (1939), Kerr (1963) and Kerr–Newman
-          (1965) rotating black holes, Raychaudhuri–Penrose focusing (1955–1965), and Bardeen–Carter–Hawking
-          black-hole thermodynamics &amp; Bogoliubov radiation (1971–1975)—verified in Lean 4 with zero <code>sorry</code>.
+          The displayed equations of fifteen papers of Albert Einstein (1905–1918) are stated in Lean 4 and proved,
+          and each statement was compared with the first print; the errata tab lists where a statement departs from
+          it. Eighteen further directories hold selected results, in modern notation, from two more of Einstein's 1905
+          papers and from later papers by Einstein and by other authors (to 1975). Those were not compared with the
+          prints, their statements are often narrower than the theorem their directory is named after, and the
+          repository's README says for each what is stated and what is not. Everything is proved with zero
+          <code>sorry</code>.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>
 
       <div class="section-head">
         <div>
-          <div class="section-kicker">01 · SELECTED DISCOVERIES &amp; MILESTONES</div>
-          <h2>Flagship Findings</h2>
+          <div class="section-kicker">01 · SELECTED ENTRIES</div>
+          <h2>Selected Entries</h2>
         </div>
-        <span class="section-note">Misprints, argument refutations, and exact physical theorems verified in Lean 4</span>
+        <span class="section-note">Misprints and argument slips in the fifteen papers, and selected later results</span>
       </div>
       <div class="highlights-grid" id="highlights-grid"></div>
 
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · COMPLETE CORPUS</div>
-          <h2>Thirty-Three Formalized Works (1905–1975)</h2>
+          <h2>Fifteen Papers Compared with the Prints, Eighteen Further Works</h2>
         </div>
-        <span class="section-note">Select any work to inspect its formal statements or errata ledger</span>
+        <span class="section-note">Select a work to see its statements; “n/c” marks a work not compared with its print</span>
       </div>
       <div class="table-wrap">
         <table class="papers-table" id="papers-table">
@@ -606,7 +619,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="split-frame">
         <div class="list-pane" id="stmt-list"></div>
         <aside class="detail-pane" id="stmt-detail">
-          <div class="empty-detail">Select a statement to inspect its historical quotation, Lean 4 definition, proof provenance, BibTeX citation, and linked errata.</div>
+          <div class="empty-detail">Select a statement to see its docstring, Lean 4 definition, proof location, BibTeX citation, and linked errata.</div>
         </aside>
       </div>
     </section>
@@ -706,9 +719,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,214 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,286 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
-            <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate GR, linearized gauge invariance, Mathlib <code>IsManifold</code> / <code>ChartConnection</code> / geodesic invariance, nonlinear curvature pullback covariance, and PhysLib / MTW / <code>BilinForm</code> interop)</li>
+            <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
           </ul>
           <pre class="code-block"><code>lake exe cache get
@@ -718,18 +731,18 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v2.0.0)</h3>
+          <h3>EinsteinBench (v2.0.1)</h3>
           <p>
             Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
             a stdlib-only multi-provider LLM evaluation harness supporting transitive <code>Defs*</code>/<code>Core.*</code> context
-            (<code>scripts/eval_llm.py --context-mode transitive</code>), and live Gemini evaluations + compiler failure
+            (<code>scripts/eval_llm.py --context-mode transitive</code>), and archived Gemini evaluations (measured on the v1.8.0 files) + compiler failure
             diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.0.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); live <code>gemini-3.1-pro-preview</code> reaches 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% lexical rubric.</li>
-            <li><strong>Track 3 — Blind Primary-Source Referee (<code>einstein_blind_referee_v2.0.0.jsonl</code>):</strong> 88 paper-stratified passages across 13 works (1905–1922): 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.1.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.1.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.7% for the lexical rubric.</li>
+            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.1.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -738,10 +751,10 @@ python3 scripts/eval_llm.py --self-test</code></pre>
 
         <div class="card full-span" id="scope-disclosure-card">
           <div class="card-kicker">FORMAL SCOPE &amp; SUPPLIED PREMISES</div>
-          <h3>Exact Mathematical Scope of Key Formalized Theorems</h3>
+          <h3>What Seven of the Later Statements Say</h3>
           <p style="color:var(--ink-2);font-size:0.88rem;margin-bottom:0.8rem">
-            Every Lean 4 declaration documents its exact chart domain, regularity assumptions, and supplied boundary-value premises inline.
-            In the seven flagship areas below, <code>v2.0.0</code> adds new companion characterizations for four areas (<code>76b</code>, <code>74b</code>, <code>75b</code>, <code>69b</code>) and states exact supplied premises for three prior legs (<code>66</code>, <code>68</code>, <code>78</code>):
+            The statements of the eighteen further works are often narrower than the theorem their directory is
+            named after. The README lists for each work what is stated and what is not; seven examples:
           </p>
           <div class="table-wrap">
             <table class="lb-table">
@@ -749,7 +762,7 @@ python3 scripts/eval_llm.py --self-test</code></pre>
                 <tr>
                   <th>Area</th>
                   <th>Leg(s)</th>
-                  <th>Exact Formal Scope &amp; Supplied Premises</th>
+                  <th>What Is Stated</th>
                   <th>Primary Statement</th>
                 </tr>
               </thead>
@@ -757,7 +770,7 @@ python3 scripts/eval_llm.py --self-test</code></pre>
                 <tr>
                   <td><strong>Einstein–Rosen Bridge</strong></td>
                   <td><code>76</code>, <code>76b</code></td>
-                  <td><code>erKruskalMap</code> is a smooth 4D map / metric pullback (non-injective at <code>u = 0</code>: <code>(0, θ, φ, t) ↦ (0, θ, φ, 0)</code>, <code>det J₄ = 0</code>; 16 vacuum eqs on <code>erChart</code> with <code>α &gt; 0, u ≠ 0, sin θ ≠ 0</code>), while every fixed-<code>t</code> 3D slice map is injective with <code>0 &lt; det J₃</code> across <code>u = 0</code>.</td>
+                  <td><code>erKruskalMap</code> is a 4D map with a metric pullback identity (non-injective at <code>u = 0</code>: <code>(0, θ, φ, t) ↦ (0, θ, φ, 0)</code>, <code>det J₄ = 0</code>; 16 vacuum eqs on <code>erChart</code> with <code>α &gt; 0, u ≠ 0, sin θ ≠ 0</code>), while every fixed-<code>t</code> 3D slice map is injective with <code>0 &lt; det J₃</code> across <code>u = 0</code>.</td>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1935.EinsteinRosen.EqEinsteinRosenThroatDegeneracyAndSliceEmbedding">EqEinsteinRosenThroatDegeneracyAndSliceEmbedding →</button></td>
                 </tr>
                 <tr>
@@ -767,7 +780,7 @@ python3 scripts/eval_llm.py --self-test</code></pre>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1935.FLRW.EqFLRWLorentzianDomain">EqFLRWLorentzianDomain →</button></td>
                 </tr>
                 <tr>
-                  <td><strong>Buchdahl Compactness</strong></td>
+                  <td><strong>The 8/9 Bound</strong></td>
                   <td><code>75</code>, <code>75b</code></td>
                   <td>Assumes <code>ζ</code> continuous on <code>[0, R]</code> and positive <code>C²</code> on <code>(0, R]</code>, differentiable <code>m</code> with <code>(m/r³)' ≤ 0</code>, the isotropic Buchdahl ODE, and both boundary matchings at <code>R</code>; yields <code>2M/R ≤ 8/9 − (4/9) ζ₀(1 + ζ₀)</code> (strictly <code>&lt; 8/9</code> when <code>ζ₀ &gt; 0</code>; equality holds in constant-density interiors).</td>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1939.TOV.EqBuchdahlQuantitativeMargin">EqBuchdahlQuantitativeMargin →</button></td>
@@ -779,19 +792,19 @@ python3 scripts/eval_llm.py --self-test</code></pre>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1916.ReissnerNordstrom.EqBirkhoffTheorem">EqBirkhoffTheorem →</button></td>
                 </tr>
                 <tr>
-                  <td><strong>Oppenheimer–Snyder Collapse</strong></td>
+                  <td><strong>Oppenheimer–Snyder Surface</strong></td>
                   <td><code>68</code></td>
-                  <td>Proves scalar matching identities (mass/radius, boundary speed, angular extrinsic-curvature scalar, exterior 4-velocity normalization) and horizon/redshift bounds in the supplied cycloidal parametrization.</td>
+                  <td>Proves scalar matching identities (mass/radius, boundary speed, angular extrinsic-curvature scalar, exterior 4-velocity normalization), the crossing of <code>r = 2M</code> and the divergence of <code>dt/dτ</code> in the supplied cycloidal parametrization. No glued spacetime or event horizon is stated.</td>
                   <td><div style="display:flex;flex-wrap:wrap;gap:0.35rem"><button class="pill-btn" data-scope-stmt="Einstein1939.OppenheimerSnyder.EqOSJunctionMatching">EqOSJunctionMatching →</button><button class="pill-btn" data-scope-stmt="Einstein1939.OppenheimerSnyder.EqOSHorizonFormation">EqOSHorizonFormation →</button></div></td>
                 </tr>
                 <tr>
-                  <td><strong>Penrose Conformal Infinity</strong></td>
+                  <td><strong>Conformal Map of Minkowski Space</strong></td>
                   <td><code>78</code></td>
-                  <td>Proves conformal metric pullback <code>Jᵀ g_Mink J = Ω⁻² g_cyl</code>, <code>ℐ⁺</code> regularity (<code>Ω = 0, ∂_T Ω ≠ 0</code>), and outgoing radial null-ray (<code>t = u + r</code>) endpoint limits on Minkowski spacetime.</td>
+                  <td>The conformal pullback identity <code>Jᵀ g_Mink J = Ω⁻² g_cyl</code> on the open diamond, <code>Ω = 0</code> with <code>∂_T Ω ≠ 0</code> on <code>T = π − χ</code> for <code>0 &lt; χ &lt; π</code>, and limits along outgoing rays (<code>t = u + r</code>). Bijectivity of the map and nullness of the boundary are not stated.</td>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1963.WeylPenrose.EqPenroseConformalCompactification">EqPenroseConformalCompactification →</button></td>
                 </tr>
                 <tr>
-                  <td><strong>EPR–Bell–Tsirelson</strong></td>
+                  <td><strong>CHSH and Tsirelson Inequalities</strong></td>
                   <td><code>69</code>, <code>69b</code></td>
                   <td>Abstract <code>StarOrderedRing</code> <code>tsirelson_inequality</code> &amp; commutative <code>≤ 2</code> specialization paired with concrete <code>Matrix (Fin 4) (Fin 4) ℝ</code>, real unit vectors <code>ψ : Fin 4 → ℝ</code>, and planar Pauli directions.</td>
                   <td><button class="pill-btn" data-scope-stmt="Einstein1935.EPR.EqGeneralStarAlgebraTsirelson">EqGeneralStarAlgebraTsirelson →</button></td>
@@ -2089,8 +2102,13 @@ APP_JS = r"""(function () {
     return String(str ?? "").replace(/[\\_{}&%#$]/g, (ch) => (ch === "\\" ? "\\textbackslash{}" : "\\" + ch));
   }
 
+  // The fifteen papers whose displayed equations were compared with the first print.
+  const COMPARED = new Set(["elektrodynamik-1905", "traegheit-1905", "schwerkraft-1911", "nov4-1915", "nov11-1915",
+    "nov18-1915", "nov25-1915", "grundlage-1916", "naeherung-1916", "hamilton-1916", "kosmologie-1917",
+    "gravitationswellen-1918", "prinzipielles-1918", "desitter-1918", "energiesatz-1918"]);
+
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "2.0.0";
+    const ver = state.data?.version || "2.0.1";
     const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2231,7 +2249,7 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
-    const tag = `v${state.data?.version || "2.0.0"}`;
+    const tag = `v${state.data?.version || "2.0.1"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
     return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
@@ -2377,8 +2395,8 @@ APP_JS = r"""(function () {
             <strong>${p.statement_count}</strong>
             <div class="bar-track"><div class="bar-fill" style="width:${stmtPct}%"></div></div>
           </td>
-          <td class="num">${p.errata_count ? `<span class="badge badge-err">${p.errata_count}</span>` : `<span style="color:var(--ink-faint)">0</span>`}</td>
-          <td class="num">${p.deviation_count ? `<span class="badge badge-dev">${p.deviation_count}</span>` : `<span style="color:var(--ink-faint)">0</span>`}</td>
+          <td class="num">${p.errata_count ? `<span class="badge badge-err">${p.errata_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : "n/c"}</span>`}</td>
+          <td class="num">${p.deviation_count ? `<span class="badge badge-dev">${p.deviation_count}</span>` : `<span style="color:var(--ink-faint)" title="${COMPARED.has(p.id) ? "" : "not compared with the print"}">${COMPARED.has(p.id) ? "0" : "n/c"}</span>`}</td>
           <td class="num">
             ${p.loc.toLocaleString()}
             <div class="bar-track"><div class="bar-fill" style="width:${locPct}%;opacity:0.45"></div></div>
@@ -2902,7 +2920,7 @@ APP_JS = r"""(function () {
           <g class="g-node" data-pid="${esc(p.id)}" style="cursor:pointer" transform="translate(${pt.x - w / 2}, ${pt.y - h / 2})">
             <rect width="${w}" height="${h}" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.25" />
             <text class="g-title" x="${w / 2}" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${esc(p.short_title)}</text>
-            <text class="g-sub" x="${w / 2}" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ink-muted)">${p.statement_count} stmts · ${p.errata_count} err</text>
+            <text class="g-sub" x="${w / 2}" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ink-muted)">${p.statement_count} stmts · ${COMPARED.has(p.id) || p.errata_count ? p.errata_count + " err" : "n/c"}</text>
           </g>`;
       })
       .join("");
@@ -3427,8 +3445,8 @@ APP_JS = r"""(function () {
     const t3SectionHtml = t3Rows.length
       ? `
       <div class="lb-subhead">
-        <h4>Track 3 — Blind Primary-Source Referee (88 Passages · 44 Controls / 44 Defects across 13 Works)</h4>
-        <span>Paper-matched 1905–1922 passages · neutral declarative claims · opaque hash IDs</span>
+        <h4>Track 3 — Blind Referee (88 Passages · 44 Controls / 44 Defects across 13 Works)</h4>
+        <span>English paraphrases of 1905–1922 passages, written for the benchmark · opaque hash IDs</span>
       </div>
       <div class="table-wrap">
         <table class="lb-table">
@@ -3649,7 +3667,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99333, "Expected paper LOC sum 99333"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99402, "Expected paper LOC sum 99402"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

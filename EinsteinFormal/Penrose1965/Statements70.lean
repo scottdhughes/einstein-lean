@@ -1,38 +1,40 @@
 import EinsteinFormal.Penrose1965.Defs70
 
 /-!
-# Statements for Raychaudhuri (1955) focusing and Penrose (1965) singularity theorem, leg 70
+# Statements for Raychaudhuri (1955) focusing comparison and trapped round spheres (setting of Penrose 1965), leg 70
+(no geodesic incompleteness or singularity theorem is stated)
 
 Strictly proof-isolated statement file (imports only `Defs70`). Each statement is a `Prop`, proved in `Proofs70`:
 
-* `EqRaychaudhuriDecomposition`: exact algebraic Raychaudhuri–Sachs optical-scalar decomposition for every
-  `d × d` transverse velocity/null-gradient matrix `B` (`d ≥ 1`, covering both `d = 3` timelike and `d = 2` null
-  congruences):
+* `EqRaychaudhuriDecomposition`: algebraic Raychaudhuri–Sachs decomposition of every real `d × d` matrix `B`
+  (`d ≥ 1`; the setting of the deformation matrix of a congruence, `d = 3` timelike or `d = 2` null, but no
+  congruence is defined):
   (1) `B = (θ / d) I + σ + ω`;
   (2) `σᵀ = σ`, `tr(σ) = 0`, `ωᵀ = −ω`, `tr(ω) = 0`;
   (3) exact Raychaudhuri quadratic identity `tr(B²) = θ² / d + ‖σ‖² − ‖ω‖²`, with `‖σ‖² ≥ 0` and `‖ω‖² ≥ 0`;
-  (4) irrotational focusing inequality: whenever `B = Bᵀ` (hypersurface-orthogonal, `ω = 0`) and `Rkk ≥ 0`
-      (null/strong energy condition), `−tr(B²) − Rkk ≤ −θ² / d`, with equality iff `σ = 0 ∧ Rkk = 0`.
-* `EqConjugatePointFocusing`: Raychaudhuri (1955) / Penrose (1965) finite-affine-parameter conjugate-point focusing
-  theorem for any transverse dimension `d > 0` and initial convergence `θ₀ < 0`:
+  (4) focusing inequality: whenever `B = Bᵀ` (so `ω = 0`), for any real
+      `Rkk ≥ 0`, `−tr(B²) − Rkk ≤ −θ² / d`, with equality iff `σ = 0 ∧ Rkk = 0`.
+* `EqConjugatePointFocusing`: Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965)
+  focusing; no geodesics or conjugate points are stated) for any `d > 0` and initial value `θ₀ < 0`:
   (1) any `θ : ℝ → ℝ` differentiable on `[0, L]` (`0 ≤ L`) obeying `θ(0) = θ₀` and `θ'(λ) ≤ −θ(λ)² / d` on `[0, L]`
       MUST terminate strictly before the finite affine parameter `λ_* = −d / θ₀` (`L < −d / θ₀`), remains strictly
       negative (`θ(λ) ≤ θ₀ < 0`), and obeys the sharp Riccati bounds `θ(λ)⁻¹ ≥ θ₀⁻¹ + λ / d` and
       `θ(λ) ≤ focusingModel d θ₀ λ`;
   (2) the exact shear-free vacuum model `focusingModel d θ₀` saturates the differential inequality on `[0, −d / θ₀)`
       and blows up to `−∞` as `λ → (−d / θ₀)⁻` (`Tendsto ... (𝓝[<] (−d / θ₀)) atBot`).
-* `EqPenroseTrappedFocusing`: Penrose (1965) closed trapped surfaces in Eddington–Finkelstein black-hole spacetime
-  (`gEF`) and dynamical Oppenheimer–Snyder gravitational collapse (`osSurfaceRadius`):
+* `EqPenroseTrappedFocusing`: signs of the null expansions of the round spheres `r = const` of the
+  Eddington–Finkelstein form (`gEF`), also along the surface radius `osSurfaceRadius` of Oppenheimer–Snyder
+  collapse substituted into them (no closed surface, horizon or collapse spacetime is constructed):
   (1) exact future-directed null frame `(efNullIn, efNullOut α r)` for `gEF α y` on `r > 0`: both null,
-      `gEF(n, l) = 1`, orthogonal to `∂_θ` and `∂_φ`, and exact sphere-area derivatives yield
+      `gEF(n, l) = 1`, orthogonal to `∂_θ` and `∂_φ`, and the rates of change of the sphere area along them give
       `efNullExpansionIn r = −2 / r` and `efNullExpansionOut α r = (1 − α / r) / r`;
-  (2) exact trapped-surface classification for `α > 0`: untrapped for `r > α`, marginally outer trapped
-      (`θ_+ = 0`, apparent horizon) at `r = α`, and strictly a Penrose closed trapped surface (`IsTrappedSphere α r`)
-      iff `0 < r < α`, with explicit finite null focusing bounds `−2 / θ_- = r` and `−2 / θ_+ = 2 r² / (α − r)`
-      obstructing smooth affine continuation of any irrotational NEC-obeying null congruence to `λ = 2 r² / (α − r)`;
-  (3) dynamical trapped-surface formation in Oppenheimer–Snyder collapse (`a₀ > 0`, `χ₀ ∈ (0, π/2)`): the collapsing
-      stellar surface `r = osSurfaceRadius a₀ χ₀ η` is untrapped for `η ∈ (0, η_h)`, marginally trapped at
-      `η = η_h = osHorizonAngle χ₀`, and strictly a closed trapped surface for every `η ∈ (η_h, π)`.
+  (2) for `α > 0`: `θ_- < 0 < θ_+` for `r > α`, `θ_+ = 0` at `r = α`, and both expansions negative
+      (`IsTrappedSphere α r`) iff `0 < r < α`, with explicit bounds `−2 / θ_- = r` and
+      `−2 / θ_+ = 2 r² / (α − r)`, and any real `θ` with `θ(0) = θ_+` and the supplied `θ' ≤ −θ² / 2` on
+      `[0, L]` has `L < 2 r² / (α − r)`;
+  (3) at the radius `r = osSurfaceRadius a₀ χ₀ η` of Oppenheimer–Snyder collapse (`a₀ > 0`, `χ₀ ∈ (0, π/2)`),
+      with `α = 2 osMass a₀ χ₀`: `θ_+ > 0` for `η ∈ (0, η_h)`, `θ_+ = 0` at `η = η_h = osHorizonAngle χ₀`, and
+      `IsTrappedSphere` for every `η ∈ (η_h, π)`.
 -/
 
 namespace Einstein1965.Penrose
@@ -42,9 +44,10 @@ open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gEF efLineElem)
 open Einstein1939.OppenheimerSnyder (osMass osSurfaceRadius osHorizonAngle)
 
-/-- Exact Raychaudhuri (1955) / Sachs (1961) decomposition of any `d × d` (`d ≥ 1`) transverse geodesic-deviation
-tensor into expansion `θ`, symmetric trace-free shear `σ`, and antisymmetric vorticity `ω`, yielding the exact
-quadratic identity `tr(B²) = θ² / d + ‖σ‖² − ‖ω‖²` and the irrotational focusing inequality under `Rkk ≥ 0`. -/
+/-- Unprinted: Exact Raychaudhuri (1955) / Sachs (1961) decomposition of any `d × d` (`d ≥ 1`) real matrix `B`
+(standing for the transverse geodesic-deviation tensor) into expansion `θ`, symmetric trace-free shear `σ`, and
+antisymmetric vorticity `ω`, yielding the exact quadratic identity `tr(B²) = θ² / d + ‖σ‖² − ‖ω‖²` and the
+irrotational focusing inequality for any real `Rkk ≥ 0`. -/
 def EqRaychaudhuriDecomposition : Prop :=
   ∀ (d : ℕ), 0 < d → ∀ (B : Matrix (Fin d) (Fin d) ℝ),
     let θ := expansionScalar B
@@ -60,9 +63,9 @@ def EqRaychaudhuriDecomposition : Prop :=
         -(B * B).trace - Rkk ≤ -(θ ^ 2 / (d : ℝ)) ∧
         (-(B * B).trace - Rkk = -(θ ^ 2 / (d : ℝ)) ↔ σ = 0 ∧ Rkk = 0))
 
-/-- Raychaudhuri (1955) / Penrose (1965) finite-affine-parameter conjugate-point focusing theorem: any initially
-converging (`θ₀ < 0`) geodesic congruence obeying `θ' ≤ −θ² / d` (`d > 0`) cannot extend smoothly to affine
-parameter `λ_* = −d / θ₀`, is bounded above by `focusingModel d θ₀`, and the model blows up to `−∞` at `λ_*`. -/
+/-- Unprinted: Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real
+`θ` with `θ(0) = θ₀ < 0` obeying the supplied `θ' ≤ −θ² / d` (`d > 0`) on `[0, L]` has `L < λ_* = −d / θ₀`,
+is bounded above by `focusingModel d θ₀`, and the model blows up to `−∞` at `λ_*`. -/
 def EqConjugatePointFocusing : Prop :=
   ∀ (d θ₀ : ℝ), 0 < d → θ₀ < 0 →
     (∀ (L : ℝ) (θ θ' : ℝ → ℝ), 0 ≤ L →
@@ -78,8 +81,9 @@ def EqConjugatePointFocusing : Prop :=
         HasDerivAt (focusingModel d θ₀) (-(focusingModel d θ₀ s ^ 2 / d)) s) ∧
       Tendsto (focusingModel d θ₀) (𝓝[<] (-(d / θ₀))) atBot)
 
-/-- Penrose (1965) closed trapped surfaces in Eddington–Finkelstein black-hole geometry (`gEF`) and dynamical
-Oppenheimer–Snyder collapse (`osSurfaceRadius`), with finite null focusing bounds and dynamical horizon trapping. -/
+/-- Unprinted: the null expansions of the round spheres of the Eddington–Finkelstein form (`gEF`) and their signs, also
+at the radius `osSurfaceRadius` of Oppenheimer–Snyder collapse; `L < 2 r² / (α − r)` for every `θ` with `θ 0` equal to
+`efNullExpansionOut α r` and the supplied `θ' ≤ −θ² / 2` (no closed surface, horizon or collapse spacetime is built). -/
 def EqPenroseTrappedFocusing : Prop :=
   (∀ (α : ℝ) (y : Point 4), 0 < y 0 →
     let r := y 0

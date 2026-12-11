@@ -11,8 +11,8 @@ curvature pullback** from `gEF α` (leg 61b, `eqEddingtonFinkelsteinRegular`) vi
   its Ricci tensor; `Mathlib.Analysis.SpecialFunctions.Log.Deriv` supplies `log` derivatives).
 * Derives `ricci (gSchw α) x = 0`, `ricciScalar (gSchw α) x = 0`, and `einsteinTensor (gSchw α) x = 0` across
   `schwExtDomain α x` using `pullbackMetric_ricci`, `pullbackMetric_ricciScalar`, and `pullbackMetric_einsteinTensor`.
-* Transports vacuum identically to PhysLib `(+,-,-,-)` (`einsteinToPhysLib (gEF α)`) and MTW `(-,+,+,+)`
-  (`einsteinToMTW (gSchw α)`).
+* Transports vacuum identically to the time-first `(+,-,-,-)` convention (`einsteinToPhysLib (gEF α)`) and MTW
+  `(-,+,+,+)` (`einsteinToMTW (gSchw α)`).
 -/
 
 set_option autoImplicit false

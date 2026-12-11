@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# Proofs for Oppenheimer–Snyder (1939) gravitational collapse to a black hole, leg 68
+# Proofs for Oppenheimer–Snyder (1939) dust collapse through `r = 2 M`, leg 68
 
 Proves all three statements of `EinsteinFormal.OppenheimerSnyder1939.Statements68`:
 * `eqOSCycloidInterior`
@@ -103,7 +103,7 @@ theorem eqOSCycloidInterior : EqOSCycloidInterior := by
     · unfold osDensity
       field_simp [hκ.ne', hapos.ne']
 
-/-! ## 2. Darmois–Israel smooth junction matching to exterior Schwarzschild -/
+/-! ## 2. Scalar boundary identities relating the interior to exterior Schwarzschild -/
 
 theorem eqOSJunctionMatching : EqOSJunctionMatching := by
   intro a₀ χ₀ ha₀ hχ₀
@@ -156,7 +156,7 @@ theorem eqOSJunctionMatching : EqOSJunctionMatching := by
     rw [hmul] at hfpos ⊢
     field_simp [hfpos.ne']
 
-/-! ## 3. Horizon formation in finite proper time & infinite exterior redshift -/
+/-! ## 3. Crossing of `r = 2 M` in finite proper time & divergence of the exterior `dt/dτ` -/
 
 theorem eqOSHorizonFormation : EqOSHorizonFormation := by
   intro a₀ χ₀ ha₀ hχ₀

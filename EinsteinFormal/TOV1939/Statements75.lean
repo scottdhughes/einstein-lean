@@ -21,17 +21,17 @@ Strictly proof-isolated statement file (imports only `Defs75`). Each statement i
   Schwarzschild's Feb. 1916 constant-density fluid sphere (`Schwarzschild1916.gSchwInt Rc Ra`, `pSchwInt ρ₀ Rc Ra`)
   with `ρ₀ = 3 / (8 π Rc²)` and `m(r) = r³ / (2 Rc²)` is an exact solution of all three TOV equations
   (`TOVMassODE`, `TOVPotentialODE`, `TOVPressureODE`) throughout `0 < r < Ra`, with `gTOV` matching `gSchwInt`
-  identically and joining `gSchw (2 M)` smoothly at `r = Ra` (`M = (4 π / 3) ρ₀ Ra³`).
+  identically and agreeing with `gSchw (2 M)` at `r = Ra`, with `p(Ra) = 0` (`M = (4 π / 3) ρ₀ Ra³`).
 * `EqBuchdahlCompactnessBound`:
-  **Buchdahl's (1959) Universal Compactness Theorem (`2 M / R < 8/9`):**
+  **Buchdahl's (1959) compactness bound (`2 M / R < 8/9`) for supplied `m`, `ζ`:**
   (1) **Buchdahl differential identity:** for any `C²` metric `gTOV A B` with `A = f⁻²`, `B = ζ²` (`f, ζ > 0`),
       and `f(r)² = 1 − 2 m(r)/r`, isotropic pressure (`G_{00}/A = G_{11}/r²`) yields the exact identity
       `deriv (fun r => f r * deriv ζ r / r) r = (ζ r / f r) * deriv (fun r => m r / r ^ 3) r`;
-  (2) **Universal compactness bound:** for ANY static spherically symmetric fluid star on `[0, R]` (`R > 0`,
+  (2) **Compactness bound:** for any functions `m`, `ζ` on `[0, R]` (`R > 0`,
       total mass `M = m(R) > 0`, `2 M < R`) with positive continuous lapse `ζ` on `[0, R]` (`ζ` `C²` on `(0, R]`),
       positive `f = √(1 − 2 m/r)` on `(0, R]`, non-increasing average density `deriv (fun r => m r / r ^ 3) r ≤ 0`
       on `(0, R]`, exterior Schwarzschild surface matching `ζ(R) = √(1 − 2 M / R)` and
-      `f(R) · ζ'(R) / R = M / R³`, and Buchdahl's isotropy identity on `(0, R]`:
+      `f(R) · ζ'(R) / R = M / R³`, and Buchdahl's identity (1) as a hypothesis on `(0, R]`:
       the central lapse obeys `ζ(0) ≤ (3 / 2) √(1 − 2 M / R) − 1 / 2`, and consequently `0 < ζ(0)` forces
       **`2 * M / R < 8 / 9`**!
 -/
@@ -79,10 +79,10 @@ def EqTOVSchwarzschildInteriorMatch : Prop :=
     (∀ x : Point 4, x 0 = Ra →
       gTOV A B x = gSchw (2 * tovMass A Ra) x ∧ p Ra = 0)
 
-/-- Buchdahl's (1959) Universal Compactness Theorem (`2 M / R < 8/9`):
+/-- Buchdahl's (1959) compactness bound (`2 M / R < 8/9`) for supplied `m`, `ζ`:
 (1) exact derivation of Buchdahl's differential identity `d/dr (f ζ' / r) = (ζ / f) d/dr (m / r³)` from
     isotropic pressure `G_{00}/A = G_{11}/r²` in `Core.CoordinateGR`;
-(2) for any regular static fluid sphere with non-increasing average density `d/dr (m / r³) ≤ 0`,
+(2) for any `m`, `ζ` satisfying Buchdahl's identity, non-increasing `m / r³` and the boundary matching at `R`,
     `ζ(0) ≤ (3/2) √(1 − 2 M / R) − 1/2`, and hence `0 < ζ(0)` forces `2 M / R < 8/9`. -/
 def EqBuchdahlCompactnessBound : Prop :=
   (∀ (f ζ : ℝ → ℝ) (x : Point 4),

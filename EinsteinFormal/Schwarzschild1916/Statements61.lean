@@ -16,7 +16,7 @@ Strictly proof-isolated statement file (imports only `Defs61`). Each statement i
   metric pullback `(schwJac x)ᵀ * gSchwUnimod α (schwCoordMap α x) * schwJac x = gSchw α x` with exact
   coordinate Jacobian `∂(schwCoordMap α)^a / ∂x^μ = schwJac x a μ`.
 * `EqSchwarzschildKretschmann`: exact Kretschmann curvature scalar `kretschmann (gSchw α) x = 12 α² / r⁶`
-  on `schwChart α x`, distinguishing the coordinate horizon `r = α` from the curvature singularity `r = 0`.
+  on `schwChart α x` (which excludes `r = 0` and `r = α`; no limit at either is stated).
 -/
 
 namespace Einstein1916.Schwarzschild
@@ -43,7 +43,7 @@ def EqSchwarzschildVacuum : Prop :=
 /-- Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 190–194):
 (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has `R(0) = α` (`α ≥ 0`), `R(r)³ = r³ + α³`, and `R'(r) = r² / R(r)²`;
 (2) `det (gSchwUnimod α u) = −1` (Einstein's unimodular condition `√−g = 1`);
-(3) exact coordinate diffeomorphism pullback from `gSchwUnimod` to `gSchw` with Jacobian `schwJac x`. -/
+(3) pointwise metric pullback from `gSchwUnimod` to `gSchw` under `schwCoordMap` with its true Jacobian `schwJac x`. -/
 def EqSchwarzschildAuxCoord : Prop :=
   (∀ α : ℝ, 0 ≤ α → schwAuxR α 0 = α) ∧
   (∀ α r : ℝ, 0 ≤ r ^ 3 + α ^ 3 → schwAuxR α r ^ 3 = r ^ 3 + α ^ 3) ∧
@@ -56,7 +56,7 @@ def EqSchwarzschildAuxCoord : Prop :=
     (∀ a μ : Fin 4, pderiv (fun z => schwCoordMap α z a) μ x = schwJac x a μ) ∧
     (schwJac x)ᵀ * gSchwUnimod α (schwCoordMap α x) * schwJac x = gSchw α x)
 
-/-- Exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild
+/-- Unprinted: exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild
 metric on `schwChart α x`. -/
 def EqSchwarzschildKretschmann : Prop :=
   ∀ (α : ℝ) (x : Point 4), schwChart α x →

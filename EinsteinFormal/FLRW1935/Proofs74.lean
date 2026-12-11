@@ -780,7 +780,7 @@ theorem eqRWEinsteinEquations : EqRWEinsteinEquations := by
         _ = 0 := by linear_combination 3 * deriv a t * h2'
     exact (mul_eq_zero.mp hκmul).resolve_left hκ
 
-/-! ## 3. Exact curvature pullbacks and benchmark FLRW universes -/
+/-! ## 3. `Jᵀ g J` identities with supplied Jacobians and benchmark FLRW universes -/
 
 theorem eqRWCurvaturePullbacks : EqRWCurvaturePullbacks := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -869,7 +869,7 @@ theorem eqRWCurvaturePullbacks : EqRWCurvaturePullbacks := by
     · unfold RWEq1; rw [hd1]; simp [ht]
     · unfold RWEq2; rw [hd1, hd2]; simp [ht]
 
-/-! ## 4. Etherington reciprocity, null-geodesic redshift, and Hubble–deceleration expansion -/
+/-! ## 4. `d_L = (1 + z)² d_A` for the FLRW closed forms, redshift at fixed `∫ dt / a`, Hubble–deceleration expansion -/
 
 private lemma hasDerivAt_transverseDist (k : ℝ) (χ : ℝ) :
     HasDerivAt (transverseDist k)

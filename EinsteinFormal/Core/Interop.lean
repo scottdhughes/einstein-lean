@@ -14,10 +14,13 @@ coordinate convention with time in index `3`) to external Lean 4 physics and geo
    * `reindexMetric P g`: linear pullback metric `y ↦ Pᵀ · g(P y) · P` under any invertible constant matrix `P`.
    * `einsteinToPhysLib g` and `einsteinToMTW g`: canonical convention converters proved to map
      `minkowskiEinstein` identically to `minkowskiPhysLib` and `minkowskiMostlyPlus`, and to transport
-     `invMetric`, `christoffel1`, `christoffel2`, `riemann`, `ricci`, `ricciScalar`, `einsteinTensor`, and
-     `einsteinWithLambda` covariantly (`einsteinToPhysLib` preserves `Λ` and `ricciScalar` at corresponding points and
-     permutes tensor components under `timePerm03`; under `einsteinToMTW`'s `flipMetric` `g ↦ -g`, `ricci` and
-     `einsteinTensor` (`Λ = 0`) are unchanged while `ricciScalar` negates and `einsteinWithLambda` maps `Λ ↦ -Λ`).
+     `einsteinTensor` covariantly (`einsteinToPhysLib_einsteinTensor`, `einsteinToMTW_einsteinTensor`); transport of
+     `invMetric`, `christoffel1`, `christoffel2`, `riemann`, `ricci`, `ricciScalar`, and `einsteinWithLambda`
+     follows from the generic `invMetric_reindexMetric`/`reindexMetric_*` lemmas and the `*_flip` lemmas of
+     `Core.CoordinateGR`, with no converter-level theorem stated (`einsteinToPhysLib` preserves `Λ` and
+     `ricciScalar` at corresponding points and permutes tensor components under `timePerm03`; under
+     `einsteinToMTW`'s `flipMetric` `g ↦ -g`, `ricci` and `einsteinTensor` (`Λ = 0`) are unchanged while
+     `ricciScalar` negates and `einsteinWithLambda` maps `Λ ↦ -Λ`).
 
 2. **General Nonlinear `C²`/`C³` Coordinate Pullbacks (`coordJac`, `pullbackMetric`):**
    * Proves `pullbackMetric_invMetric`, `pullbackMetric_christoffel1`, Einstein's inhomogeneous Christoffel law

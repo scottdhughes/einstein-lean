@@ -7,20 +7,20 @@ A. Einstein, Annalen der Physik **17** (1905), 549–560.
 
 Strictly proof-isolated statement file (imports only `Defs65`). Each statement is a `Prop`, proved in `Proofs65`:
 
-* `EqStokesEinstein1905`: § 2 dynamic equilibrium between van 't Hoff osmotic drift (with Stokes drag) and
-  Fick diffusion uniquely determines `D = (R T / N) / (6 π k P)`.
+* `EqStokesEinstein1905`: § 3 dynamic equilibrium between van 't Hoff osmotic drift (with Stokes drag) and
+  Fick diffusion determines `D = (R T / N) / (6 π k P)` where `∂ν/∂x ≠ 0`.
 * `EqDiffusionKernel1905`: § 4 Einstein's Gaussian density `brownianDensity n D x t` is an exact classical
   solution of the 1D diffusion PDE `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`, `x ∈ ℝ`.
-* `EqMeanSqDisplacement1905`: § 4 exact Lebesgue integrals proving total particle conservation
+* `EqMeanSqDisplacement1905`: §§ 4–5 exact Lebesgue integrals proving total particle conservation
   `∫ x, f(x, t) = n`, exact second moment `∫ x, x² f(x, t) = 2 D t n`, normalized mean-squared displacement
-  `⟨x²⟩ = 2 D t`, and Einstein's RMS Avogadro formula `√(2 D t) = √t · √((R T / N) / (3 π k P))`.
+  `⟨x²⟩ = 2 D t` for `n ≠ 0`, and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))`.
 -/
 
 namespace Einstein1905.Brownsche
 
 open MeasureTheory
 
-/-- § 2 (pp. 552–556): dynamic equilibrium between osmotic force balance `K ν = ∂p/∂x`, Stokes drift
+/-- § 3 (pp. 554–555): dynamic equilibrium between osmotic force balance `K ν = ∂p/∂x`, Stokes drift
 `v = K / (6 π k P)`, and Fick diffusive flux `D ∂ν/∂x` holds (`ν v = D ∂ν/∂x`, for `∂ν/∂x ≠ 0`) if and
 only if `D = stokesEinsteinD R T N k P = (R T / N) / (6 π k P)`. -/
 def EqStokesEinstein1905 : Prop :=
@@ -37,9 +37,9 @@ def EqDiffusionKernel1905 : Prop :=
     deriv (fun τ => brownianDensity n D x τ) t =
       D * deriv (fun y => deriv (fun z => brownianDensity n D z t) y) x
 
-/-- § 4 (pp. 558–560): exact Gaussian normalization `∫ f(x, t) dx = n`, second moment
-`∫ x² f(x, t) dx = 2 D t n`, mean-squared displacement `⟨x²⟩ = 2 D t`, and Einstein's RMS displacement
-formula `λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))`. -/
+/-- §§ 4–5 (pp. 558–559): exact Gaussian normalization `∫ f(x, t) dx = n`, second moment
+`∫ x² f(x, t) dx = 2 D t n`, mean-squared displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`), and Einstein's RMS
+displacement formula `λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))`. -/
 def EqMeanSqDisplacement1905 : Prop :=
   (∀ (n D t : ℝ), 0 < D → 0 < t →
     (∫ x : ℝ, brownianDensity n D x t) = n ∧

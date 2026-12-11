@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Proofs for Hawking (1975): Particle Creation by Black Holes (Bogoliubov derivation), leg 73
+# Proofs for Hawking (1975): Particle Creation by Black Holes (Bogoliubov occupation algebra), leg 73
 
 Proves all three statements of `EinsteinFormal.Hawking1975.Statements73`:
 * `eqHorizonPeelingAndRedshift`
@@ -180,7 +180,7 @@ theorem eqHorizonPeelingAndRedshift : EqHorizonPeelingAndRedshift := by
         Real.tendsto_exp_neg_atTop_nhds_zero.comp hlin
       simpa using hexp0.const_mul C
 
-/-! ## 2. Complex analytic continuation and Bogoliubov thermal occupation numbers -/
+/-! ## 2. Defined continued mode and Bogoliubov occupation algebra -/
 
 private lemma bogoliubov_exp_gt_one {ω κ : ℝ} (hω : 0 < ω) (hκ : 0 < κ) :
     1 < Real.exp (2 * Real.pi * ω / κ) := by
@@ -274,7 +274,7 @@ theorem eqBogoliubovThermalRatio : EqBogoliubovThermalRatio := by
       nlinarith
     exact ⟨hβ, hle⟩
 
-/-! ## 3. Planck spectrum, Wien/Rayleigh–Jeans limits, and black-hole evaporation -/
+/-! ## 3. Planck spectrum, Wien/Rayleigh–Jeans limits, and solution of a supplied `dM/dt = −γ / M²` -/
 
 private lemma bhSurfaceGravity_pos_nonextremal {M a Q : ℝ} (hM : 0 < M)
     (hsub : a ^ 2 + Q ^ 2 < M ^ 2) : 0 < bhSurfaceGravity M a Q := by

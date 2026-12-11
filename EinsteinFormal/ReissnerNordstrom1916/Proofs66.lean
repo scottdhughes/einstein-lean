@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# Proofs for Birkhoff's theorem (1923) and Reissner–Nordström (1916/1918), leg 66
+# Proofs toward Birkhoff's theorem (1923) and for Reissner–Nordström (1916/1918), leg 66
 
 Proves all three statements of `EinsteinFormal.ReissnerNordstrom1916.Statements66`:
 * `eqBirkhoffTheorem`
@@ -193,7 +193,7 @@ private lemma hasDerivAt_liftRT_t {F : ℝ → ℝ → ℝ} {x : Point 4}
     simp [liftRT, emb, Pi.single_apply]
   rwa [hfn] at hcomp
 
-/-! ## 2. Jebsen (1921) / Birkhoff (1923) uniqueness theorem -/
+/-! ## 2. Vacuum reduction in the Jebsen (1921) / Birkhoff (1923) setting -/
 
 private def sphDom (r₁ r₂ t₁ t₂ : ℝ) (x : Point 4) : Prop :=
   x 0 ∈ Ioo r₁ r₂ ∧ x 3 ∈ Ioo t₁ t₂ ∧ Real.sin (x 1) ≠ 0

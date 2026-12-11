@@ -3,7 +3,7 @@ import EinsteinFormal.ReissnerNordstrom1916.Defs66
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 /-!
-# Definitions for Black-Hole Mechanics (1971–1973) and Hawking Thermodynamics (1974), leg 71
+# Definitions for Kerr–Newman horizon identities (setting of black-hole mechanics, 1971–1973, and Hawking 1974), leg 71
 
 Primary historical sources:
 * D. Christodoulou & R. Ruffini, *Reversible Transformations of a Charged Black Hole*,
@@ -24,8 +24,8 @@ explicit Planck's constant `ℏ`, Boltzmann's constant `k_B`, and Planck length 
 
 * `bhRPlus M a Q`, `bhRMinus M a Q`: outer and inner Kerr–Newman horizon radii `M ± √(M² − a² − Q²)`.
 * `bhArea M a Q`: event-horizon area `A = 4 π (r_+² + a²)`.
-* `bhSurfaceGravity M a Q`: horizon surface gravity `κ = (r_+ − r_-) / (2 (r_+² + a²))` (constant across the
-  horizon — Zeroth Law).
+* `bhSurfaceGravity M a Q`: horizon surface gravity `κ = (r_+ − r_-) / (2 (r_+² + a²))` (a closed form in `M, a, Q`,
+  independent of `θ, φ` by construction).
 * `bhOmegaH M a Q`, `bhPhiH M a Q`: horizon angular velocity `Ω_H = a / (r_+² + a²)` and electrostatic potential
   `Φ_H = Q r_+ / (r_+² + a²)`.
 * `crMass A J Q`, `crMassVec v`: Christodoulou–Ruffini exact black-hole mass formula
@@ -53,7 +53,7 @@ noncomputable def bhRMinus (M a Q : ℝ) : ℝ :=
 noncomputable def bhArea (M a Q : ℝ) : ℝ :=
   4 * Real.pi * (bhRPlus M a Q ^ 2 + a ^ 2)
 
-/-- Event-horizon surface gravity `κ = (r_+ − r_-) / (2 (r_+² + a²))` (independent of `θ, φ` — Zeroth Law). -/
+/-- Event-horizon surface gravity `κ = (r_+ − r_-) / (2 (r_+² + a²))` (independent of `θ, φ` by construction). -/
 noncomputable def bhSurfaceGravity (M a Q : ℝ) : ℝ :=
   (bhRPlus M a Q - bhRMinus M a Q) / (2 * (bhRPlus M a Q ^ 2 + a ^ 2))
 

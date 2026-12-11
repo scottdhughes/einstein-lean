@@ -10,7 +10,8 @@ exposing the sharp quadratic central-lapse margin `2M/R ≤ 8/9 − (4/9) ζ(0) 
   (1) algebraic margin and equality characterization for `0 < R`, `2M < R`, `0 ≤ ζ₀`:
       `ζ₀ ≤ (3/2) √(1 − 2M/R) − 1/2 → 2M/R ≤ buchdahlMaxCompactness ζ₀`, with equality iff
       `ζ₀ = (3/2) √(1 − 2M/R) − 1/2`, and monotonicity below `8/9` for any lower bound `0 < ε ≤ ζ₀`;
-  (2) full star-level quantitative margin under the non-increasing average-density Buchdahl hypotheses of leg 75;
+  (2) the same margin for any `m`, `ζ` satisfying Buchdahl's identity, non-increasing `m / r³` and the boundary
+      matching (the hypotheses of leg 75);
   (3) exact saturation `2M/Ra = buchdahlMaxCompactness (schwIntB Rc Ra 0)` by Schwarzschild's 1916 constant-density
       interior fluid sphere.
 -/
@@ -20,8 +21,8 @@ namespace Einstein1939.TOV
 open Set
 open Einstein1916.Schwarzschild (schwIntB)
 
-/-- Sharp quantitative central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and exact saturation
-by Schwarzschild's constant-density interior solution. -/
+/-- Unprinted: sharp quantitative central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and exact
+saturation by Schwarzschild's constant-density interior solution. -/
 def EqBuchdahlQuantitativeMargin : Prop :=
   (∀ M R ζ₀ : ℝ, 0 < R → 2 * M < R → 0 ≤ ζ₀ →
     (ζ₀ ≤ (3 / 2 : ℝ) * Real.sqrt (1 - 2 * M / R) - 1 / 2 →

@@ -1,8 +1,8 @@
-"""Curated 88-item blinded primary-source benchmark dataset for EinsteinBench Track 3.
+"""Curated 88-item blinded benchmark dataset for EinsteinBench Track 3.
 
 Track 3 (`blind_referee`) eliminates both the base-rate leak of Track 2 and paper/year/stylistic
 confounding:
-  * Exact 50/50 per-paper stratification across the 13 primary-source works (1905-1922) that
+  * Exact 50/50 per-paper stratification across the 13 works (1905-1922) that
     contribute all 44 defects (`grundlage-1916`: 10/10, `elektrodynamik-1905`: 7/7,
     `kosmologie-1917`: 5/5, `nov4-1915`: 4/4, `naeherung-1916`: 4/4, `nov18-1915`: 3/3,
     `hamilton-1916`: 2/2, `gravitationswellen-1918`: 2/2, `desitter-1918`: 2/2,
@@ -31,7 +31,7 @@ def _opaque_id(tag: str) -> str:
 
 _RAW_BLIND_REFEREE_PASSAGES: List[dict] = [
     # =========================================================================
-    # 44 SOUND PRIMARY-SOURCE CONTROLS (`correct_as_printed`, exact 13-paper match)
+    # 44 SOUND CONTROLS (`correct_as_printed`, exact 13-paper match)
     # =========================================================================
     # --- elektrodynamik-1905 (7 controls) ---
     {

@@ -2,13 +2,14 @@ import EinsteinFormal.Friedmann1922.Defs60
 import EinsteinFormal.Schwarzschild1916.Defs61b
 
 /-!
-# Definitions for Oppenheimer–Snyder (1939) gravitational collapse to a black hole, leg 68
+# Definitions for Oppenheimer–Snyder (1939) dust collapse through `r = 2 M`, leg 68
 
 Primary historical source:
 * J. R. Oppenheimer & H. Snyder, *On Continued Gravitational Contraction*,
   Phys. Rev. **56** (1939), 455–459.
 
-Unites the closed `k = +1` dust Friedmann–Lemaître interior (`Einstein1922.Friedmann`) with the exterior
+Relates a closed `k = +1` dust Friedmann–Lemaître interior (`Einstein1922.Friedmann`; the paper's own interior is
+the marginally bound case `f² = 1`, p. 457) with the exterior
 Schwarzschild spacetime and ingoing Eddington–Finkelstein coordinates (`Einstein1916.Schwarzschild`):
 
 * `osScale a₀ η`: parametric closed dust scale factor `a(η) = (a₀ / 2) (1 + cos η)` collapsing from rest at `η = 0`
@@ -17,7 +18,7 @@ Schwarzschild spacetime and ingoing Eddington–Finkelstein coordinates (`Einste
 * `osSurfaceRadius a₀ χ₀ η`: areal radius `R_s(η) = a(η) sin χ₀` of the comoving dust-ball boundary `χ = χ₀`.
 * `osMass a₀ χ₀`: total Schwarzschild gravitational mass `M = (a₀ / 2) sin³ χ₀` (`α = 2 M = a₀ sin³ χ₀`).
 * `osDensity κ a₀ η`: interior homogeneous dust density `ρ(η) = 3 a₀ / (κ a(η)³)`.
-* `osHorizonAngle χ₀`: horizon-crossing conformal angle `η_h = 2 arccos(sin χ₀) = π − 2 χ₀` (`χ₀ ∈ (0, π/2)`),
+* `osHorizonAngle χ₀`: conformal angle `η_h = 2 arccos(sin χ₀) = π − 2 χ₀` (`χ₀ ∈ (0, π/2)`),
   at which the stellar surface crosses its Schwarzschild radius `R_s(η_h) = 2 M`.
 -/
 
@@ -59,7 +60,7 @@ noncomputable def osSurfaceRDot (χ₀ η : ℝ) : ℝ :=
 noncomputable def osMass (a₀ χ₀ : ℝ) : ℝ :=
   (a₀ / 2) * Real.sin χ₀ ^ 3
 
-/-- Conformal angle `η_h = π − 2 χ₀` at which the dust-ball surface crosses its event horizon `R_s(η_h) = 2 M`
+/-- Conformal angle `η_h = π − 2 χ₀` at which the dust-ball surface crosses `r = 2 M` (`R_s(η_h) = 2 M`)
 (since `1 + cos(π − 2 χ₀) = 1 − cos(2 χ₀) = 2 sin² χ₀`). -/
 noncomputable def osHorizonAngle (χ₀ : ℝ) : ℝ :=
   Real.pi - 2 * χ₀
@@ -70,7 +71,7 @@ noncomputable def osExtTDot (a₀ χ₀ η : ℝ) : ℝ :=
 
 /-- Ingoing Eddington–Finkelstein null-time rate `dv/dτ = 1 / (cos χ₀ − dR_s/dτ)` along the collapsing
 stellar surface. Since `cos² χ₀ − (dR_s/dτ)² = 1 − 2 M / R_s`, this equals `(cos χ₀ + dR_s/dτ) / (1 − 2 M / R_s)`
-outside the horizon and extends smoothly and strictly positively across `R_s = 2 M` (where `dR_s/dτ = −cos χ₀`
+for `R_s > 2 M` and stays finite and strictly positive across `R_s = 2 M` (where `dR_s/dτ = −cos χ₀`
 and `dv/dτ = 1 / (2 cos χ₀)`). -/
 noncomputable def osEFVDot (χ₀ η : ℝ) : ℝ :=
   1 / (Real.cos χ₀ - osSurfaceRDot χ₀ η)

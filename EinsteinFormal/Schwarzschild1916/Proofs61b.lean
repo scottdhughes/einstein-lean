@@ -393,7 +393,7 @@ theorem eqEddingtonFinkelsteinRegular : EqEddingtonFinkelsteinRegular := by
       rw [hric μ ν, hscal]
       ring
 
-/-! ## 3. Horizon one-way membrane, causal trapping, and finite proper-time infall -/
+/-! ## 3. Radial null directions, causal-cone tilt at `r ≤ α`, and the supplied infall curve -/
 
 private lemma efLineElem_expand (α : ℝ) (y : Point 4) (u : Fin 4 → ℝ) :
     efLineElem α y u =
@@ -532,7 +532,7 @@ theorem eqHorizonTrappedSurface : EqHorizonTrappedSurface := by
         field_simp [hden]
         ring
 
-/-! ## 4. Kruskal (1960) & Szekeres (1960) maximal analytic extension -/
+/-! ## 4. Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II -/
 
 private lemma hasDerivAt_kruskalImplicit (α r : ℝ) (hα : 0 < α) :
     HasDerivAt (kruskalImplicit α) ((r / α ^ 2) * Real.exp (r / α)) r := by

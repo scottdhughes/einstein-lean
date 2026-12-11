@@ -675,7 +675,7 @@ theorem eqFriedmannFieldEquations : EqFriedmannFieldEquations := by
       have hR2ne : R (x 3) ^ 2 ≠ 0 := pow_ne_zero 2 hR0
       rw [heq5]; field_simp [hR2ne]
 
-/-! ## 5. Exact covariant conservation and contracted Bianchi mass integral -/
+/-! ## 5. Exact covariant conservation and the mass integral -/
 
 theorem eqFriedmannConservation : EqFriedmannConservation := by
   intro R ρ x hRd hρd hR0 hch
@@ -839,7 +839,7 @@ theorem eqFriedmannDeSitter : EqFriedmannDeSitter := by
     rw [Real.sinh_ne_zero]
     exact mul_ne_zero hω_pos.ne' ht
 
-/-! ## 7. Explicit Lean refutation of Einstein (1922) Z. Phys. 11, 326 -/
+/-! ## 7. Lean refutation (existence of a non-static solution) of Einstein (1922) Z. Phys. 11, 326 -/
 
 /-- Autonomous first-order Friedmann vector field `(R, v) ↦ (v, (λ R² − v² − 1)/(2 R))`. -/
 private noncomputable def friedmannVF (lam : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -988,7 +988,7 @@ theorem eqEinstein1922Error : EqEinstein1922Error := by
         ring
       · exact hcons_all.1 ν hν
 
-/-! ## 8. Exact closed-form parametric cycloid solution (`λ = 0`) -/
+/-! ## 8. Parametric cycloid identities (`λ = 0`) -/
 
 theorem eqFriedmannCycloid : EqFriedmannCycloid := by
   intro a η ha hη

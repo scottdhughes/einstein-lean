@@ -5,7 +5,7 @@ import EinsteinFormal.EinsteinRosen1935.Defs76
 
 Complements leg 76 by isolating the exact rank-3 degeneracy of the 4D Kruskal pullback map `erKruskalMap` at the
 bridge throat `u = 0` (`g_{tt} = 0`, `det J₄ = 0`, vanishing `t`-column, non-injectivity along `t`) from the
-genuine smooth 3D embedding on every fixed-time slice `t = t₀`:
+injective 3D map with positive Jacobian determinant on every fixed-time slice `t = t₀`:
 
 * `erFixedTimeSlice t₀`: fixed coordinate-time hypersurface `{x : Point 4 | x 3 = t₀}`.
 * `erSpatialMap α t₀ y`: induced 3D spatial map `(u, θ, φ) ↦ (S(u) cosh(t₀ / (2α)), θ, φ)` on `(X, θ, φ)`.

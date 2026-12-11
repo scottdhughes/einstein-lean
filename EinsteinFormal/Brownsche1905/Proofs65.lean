@@ -18,7 +18,7 @@ namespace Einstein1905.Brownsche
 
 open Filter Topology MeasureTheory
 
-/-! ## 1. § 2: Stokes–Einstein diffusion coefficient -/
+/-! ## 1. § 3: Stokes–Einstein diffusion coefficient -/
 
 theorem eqStokesEinstein1905 : EqStokesEinstein1905 := by
   intro R T N k P D K x ν hR hT hN hk hP hν hν' hosm

@@ -37,9 +37,9 @@ PAPERS = {
     "Einstein1915.Nov18": "Erklärung der Perihelbewegung des Merkur (18 November 1915)",
     "Einstein1915.Nov25": "Die Feldgleichungen der Gravitation (25 November 1915)",
     "Einstein1916.Schwarzschild":
-        "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Sitzungsberichte 1916; horizons 1924/1960)",
+        "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates",
     "Einstein1916.ReissnerNordstrom":
-        "Reissner–Nordström charged black hole & Jebsen–Birkhoff uniqueness theorem (Ann. Phys. 50, 1916; 1918–1923)",
+        "Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie (Reissner, Ann. Phys. 50, 1916), with a vacuum reduction toward Birkhoff's theorem",
     "Einstein1916.Grundlage": "Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)",
     "Einstein1916.Naeherung": "Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)",
     "Einstein1916.Hamilton": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)",
@@ -55,29 +55,29 @@ PAPERS = {
     "Einstein1927.Lemaitre":
         "Un Univers homogène de masse constante et de rayon croissant (Ann. Soc. Sci. Bruxelles 47A, 1927)",
     "Einstein1935.EPR":
-        "EPR Paradox, Bell–CHSH Local Hidden-Variable Bounds & Tsirelson Bound (Phys. Rev. 47, 1935; 1964–1980)",
+        "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (Phys. Rev. 47, 1935), with Bohm 1951, Bell 1964, CHSH 1969, Tsirelson 1980",
     "Einstein1935.FLRW":
-        "Unified Robertson–Walker Cosmology & Etherington Distance-Duality (Robertson 1935–1936; Walker 1937; Etherington 1933)",
+        "Kinematics and World-Structure (Robertson 1935–1936; Walker 1937), with luminosity and angular-diameter distances",
     "Einstein1935.EinsteinRosen":
-        "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935; Fuller & Wheeler 1962)",
+        "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935), with a light-cone lemma in Kruskal coordinates",
     "Einstein1939.TOV":
-        "Tolman–Oppenheimer–Volkoff Relativistic Stars & Buchdahl Compactness Bound (Phys. Rev. 55, 1939; Buchdahl 1959)",
+        "Static Solutions of Einstein's Field Equations for Spheres of Fluid & On Massive Neutron Cores (Phys. Rev. 55, 1939), with Buchdahl's 1959 bound under supplied hypotheses",
     "Einstein1939.OppenheimerSnyder":
         "On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)",
     "Einstein1959.ADM":
-        "Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (Arnowitt, Deser & Misner 1959–1962)",
+        "Dynamical Structure and Definition of Energy in General Relativity (Arnowitt, Deser & Misner 1959): lapse and shift algebra only",
     "Einstein1963.WeylPenrose":
-        "Weyl Conformal Curvature & Penrose Conformal Compactification of Null Infinity (Weyl 1918; Penrose 1963/1965)",
+        "Asymptotic Properties of Fields and Space-Times (Penrose 1963), with Weyl's 1918 conformal curvature",
     "Einstein1963.Kerr":
-        "Gravitational Field of a Spinning Mass & Penrose Energy Extraction (Kerr, Phys. Rev. Lett. 11, 1963; 1967–1971)",
+        "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (Kerr, Phys. Rev. Lett. 11, 1963), in Boyer–Lindquist 1967 coordinates",
     "Einstein1965.Penrose":
-        "Raychaudhuri Focusing & Penrose Closed Trapped Surfaces (Raychaudhuri 1955; Penrose, Phys. Rev. Lett. 14, 1965)",
+        "Gravitational Collapse and Space-Time Singularities (Penrose, Phys. Rev. Lett. 14, 1965): a focusing comparison and trapped round spheres",
     "Einstein1965.KerrNewman":
         "Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)",
     "Einstein1974.Hawking":
-        "Four Laws of Black Hole Mechanics & Hawking Thermodynamics (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; BCH 1973)",
+        "Identities among the Kerr–Newman horizon formulas (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; Bardeen–Carter–Hawking 1973)",
     "Einstein1975.HawkingRadiation":
-        "Particle Creation by Black Holes — Bogoliubov Derivation, Thermal Spectrum & Evaporation (Hawking, Commun. Math. Phys. 43, 1975)",
+        "Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations",
 }
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",

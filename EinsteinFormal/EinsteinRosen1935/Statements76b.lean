@@ -4,15 +4,15 @@ import EinsteinFormal.EinsteinRosen1935.Defs76b
 # Statements for Einstein–Rosen (1935) Throat Degeneracy & Fixed-Time Spatial Embedding, leg 76b
 
 Strictly proof-isolated statement file (imports only `Defs76b`). Clarifies the exact geometric status of
-`erKruskalMap`: it is a smooth 4D map satisfying the pullback identity onto `gKruskal`, NOT a 4D diffeomorphic
-embedding at the bifurcation throat `u = 0`, while restricting to a global smooth embedding on every fixed-`t` slice:
+`erKruskalMap`: it is a 4D map satisfying the pullback identity onto `gKruskal`, NOT a 4D diffeomorphic
+embedding at the bifurcation throat `u = 0`, while being injective with positive Jacobian on every fixed-`t` slice:
 
 * `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding`: for every `α > 0`:
   (1) closed-form 4D Jacobian determinant `(u (u² + α) / (2 α³)) exp((u² + α) / α)`;
   (2) `det(erKruskalJac α x) = 0 ↔ u = 0`, and at `u = 0` the `t`-column vanishes (`∂X/∂t = ∂T/∂t = 0`);
   (3) 4D throat non-injectivity: distinct points `(0, θ, φ, t₁) ≠ (0, θ, φ, t₂)` map to the same bifurcation point,
       so `¬ Function.Injective (erKruskalMap α)`;
-  (4) fixed-time spatial slice embedding: for EVERY `t₀ : ℝ`, `erKruskalMap α` is injective on `{x | x 3 = t₀}`,
+  (4) fixed-time spatial slices: for EVERY `t₀ : ℝ`, `erKruskalMap α` is injective on `{x | x 3 = t₀}`,
       and `erSpatialMap α t₀` is globally injective with true Jacobian `erSpatialJac α t₀` and strictly positive
       determinant everywhere (including `u = 0`).
 -/
@@ -22,9 +22,10 @@ namespace Einstein1935.EinsteinRosen
 open Matrix Set
 open EinsteinFormal.Core
 
-/-- Exact Jacobian determinant, throat non-injectivity, and fixed-time 3D spatial slice embedding for `erKruskalMap`:
-clarifies that the 4D bridge map collapses the time direction at `u = 0` (`det J₄ = 0`, non-injective) while embedding
-every fixed-`t₀` spatial slice smoothly and injectively across the throat. -/
+/-- Unprinted: exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for
+`erKruskalMap`: clarifies that the 4D bridge map collapses the time direction at `u = 0` (`det J₄ = 0`,
+non-injective) while mapping every fixed-`t₀` spatial slice injectively, with positive Jacobian determinant,
+across the throat. -/
 def EqEinsteinRosenThroatDegeneracyAndSliceEmbedding : Prop :=
   ∀ α : ℝ, 0 < α →
     (∀ x : Point 4,

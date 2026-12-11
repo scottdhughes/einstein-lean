@@ -16,7 +16,7 @@ coordinates `x = (χ, θ, φ, t)` with `x 3 = t`):
   with isotropic pressure `p(t)` in the closed FLRW metric `gFLRW R`.
 * `LemaitreEq2 κ lam R ρ t`: Lemaître's eq. (2), `3 ((R')² + 1) / R² − λ = κ ρ`.
 * `LemaitreEq3 κ lam R p t`: Lemaître's eq. (3), `2 R'' / R + ((R')² + 1) / R² − λ = −κ p`.
-* `LemaitreEq4 R ρ p t`: Lemaître's eq. (4) (adiabatic conservation law), `d(ρ R³)/dt + p d(R³)/dt = 0`.
+* `LemaitreEq4 R ρ p t`: Lemaître's conservation law, eqs. (4)–(5), in the form of (5): `d(ρ R³)/dt + p d(R³)/dt = 0`.
 * `comovingDist R t₁ t₂`: comoving radial distance `χ = ∫_{t₁}^{t₂} dt / R(t)` along a radial null geodesic.
 * `eddLemaitrePotential R_E r`: exact factored Friedmann–Lemaître potential
   `(r − R_E)² (r + 2 R_E) / (3 R_E² r)` for Einstein's critical mass `κ M_E = 2 R_E` and `λ = 1 / R_E²`.
@@ -45,7 +45,7 @@ noncomputable def LemaitreEq2 (κ lam : ℝ) (R ρ : ℝ → ℝ) (t : ℝ) : Pr
 noncomputable def LemaitreEq3 (κ lam : ℝ) (R p : ℝ → ℝ) (t : ℝ) : Prop :=
   2 * deriv (deriv R) t / R t + ((deriv R t) ^ 2 + 1) / R t ^ 2 - lam = -κ * p t
 
-/-- Lemaître (1927) eq. (4): adiabatic conservation `d(ρ R³)/dt + p d(R³)/dt = 0`. -/
+/-- Lemaître (1927) eqs. (4)–(5), p. 52, in the form of (5): adiabatic conservation `d(ρ R³)/dt + p d(R³)/dt = 0`. -/
 noncomputable def LemaitreEq4 (R ρ p : ℝ → ℝ) (t : ℝ) : Prop :=
   deriv (fun s => ρ s * R s ^ 3) t + p t * deriv (fun s => R s ^ 3) t = 0
 
@@ -61,7 +61,8 @@ noncomputable def comovingDist (R : ℝ → ℝ) (t₁ t₂ : ℝ) : ℝ :=
   ∫ t in t₁..t₂, (R t)⁻¹
 
 /-- Factored Friedmann–Lemaître effective potential `(R')² = (r − R_E)² (r + 2 R_E) / (3 R_E² r)`
-for Lemaître's (1927, eq. (11), p. 52) dust cosmology with `λ = 1 / R_E²` and `κ ρ R³ = 2 R_E`. -/
+for Lemaître's (1927, eq. (11), p. 53, with `β = 0`) dust cosmology with `λ = 1 / R_E²` and `κ ρ R³ = 2 R_E`
+(the print's (15)–(16), p. 54, where this radius is written `R₀`). -/
 noncomputable def eddLemaitrePotential (R_E r : ℝ) : ℝ :=
   (r - R_E) ^ 2 * (r + 2 * R_E) / (3 * R_E ^ 2 * r)
 

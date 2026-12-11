@@ -839,7 +839,7 @@ theorem eqTOVSchwarzschildInteriorMatch : EqTOVSchwarzschildInteriorMatch := by
         rw [hB, hSa2]; field_simp [hRc.ne', hRa.ne']
     · unfold pSchwInt; simp
 
-/-! ## 4. Proof of Buchdahl's (1959) Universal Compactness Theorem (`2 M / R < 8/9`) -/
+/-! ## 4. Proof of Buchdahl's (1959) compactness bound (`2 M / R < 8/9`) for supplied `m`, `ζ` -/
 
 theorem eqBuchdahlCompactnessBound : EqBuchdahlCompactnessBound := by
   refine ⟨?_, ?_⟩

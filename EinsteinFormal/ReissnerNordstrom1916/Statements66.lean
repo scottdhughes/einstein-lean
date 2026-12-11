@@ -1,31 +1,33 @@
 import EinsteinFormal.ReissnerNordstrom1916.Defs66
 
 /-!
-# Statements for Birkhoff's theorem (1923) and Reissner–Nordström (1916/1918), leg 66
+# Statements toward Birkhoff's theorem (1923) and for Reissner–Nordström (1916/1918), leg 66
 
 Strictly proof-isolated statement file (imports only `Defs66`). Each statement is a `Prop`, proved in `Proofs66`:
 
-* `EqBirkhoffTheorem`: Jebsen (1921) / Birkhoff (1923) uniqueness theorem for spherically symmetric vacuum
-  spacetimes: for any `C²` time-dependent spherically symmetric metric `gSphDyn A B` (`A > 0, B > 0`) on a
+* `EqBirkhoffTheorem`: vacuum reduction in the setting of the Jebsen (1921) / Birkhoff (1923) theorem: for a
+  `C²` time-dependent metric of the diagonal areal-radius form `gSphDyn A B` (`A > 0, B > 0`) on a
   connected product domain `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`) satisfying the vacuum Einstein field equations
-  `einsteinTensor (gSphDyn A B) x μ ν = 0`, there exist a unique constant `α : ℝ` and a positive function
+  `einsteinTensor (gSphDyn A B) x μ ν = 0`, there exist a constant `α : ℝ` and a positive function
   `f : ℝ → ℝ` such that on `(r₁, r₂) × (t₁, t₂)`:
   `B r t = 1 − α / r` (strictly time-independent!) and `A r t = f t * (1 − α / r)`.
-  Moreover, reparameterizing coordinate time by `dt̃/dt = √(f t)` pulls `gSchw α` back identically to `gSphDyn A B`.
+  Moreover, `gSphDyn A B = Jᵀ (gSchw α) J` pointwise with `J = diag(1, 1, 1, √(f t))` (the Jacobian of a time
+  reparameterization `dt̃/dt = √(f t)`, which is not constructed).
 * `EqReissnerNordstrom`: Reissner (1916) & Nordström (1918) exact coupled Einstein–Maxwell solution:
   (1) `gRN α Q` is symmetric, has determinant `−r⁴ sin² θ ≠ 0` and inverse `gRNInv α Q` on `rnChart α Q`;
-  (2) the radial electrostatic field `emFieldRN Q` satisfies the source-free covariant Maxwell equations
-      `∑_μ ∂_μ (r² sin θ · F^{μν}) = 0` and has trace-free stress-energy tensor `g^{μν} T^{EM}_{μν} = 0`;
+  (2) the radial electrostatic field `emFieldRN Q` satisfies the divergence half of the source-free Maxwell
+      equations, `∑_μ ∂_μ (r² sin θ · F^{μν}) = 0` (with `√−g = r² sin θ` written by hand; `dF = 0` is not
+      stated), and has trace-free stress-energy tensor `g^{μν} T^{EM}_{μν} = 0`;
   (3) `gRN α Q` satisfies all 16 coupled Einstein–Maxwell field equations
       `einsteinTensor (gRN α Q) x μ ν = -(8 * Real.pi) * emStressTensor (gRN α Q) (emFieldRN Q) x μ ν`
       with vanishing Ricci scalar `ricciScalar (gRN α Q) x = 0`;
   (4) exact Kretschmann curvature scalar `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`.
-* `EqReissnerNordstromHorizons`: complete horizon classification of `rnFactor (2 * M) Q r = 1 − 2M/r + Q²/r²`
-  for `M > 0`:
-  (1) sub-extremal `|Q| < M`: two distinct positive horizons `r_± = M ± √(M² − Q²)` (`0 < r_- < M < r_+ < 2M`)
+* `EqReissnerNordstromHorizons`: case analysis of the zeros and sign of `rnFactor (2 * M) Q r = 1 − 2M/r + Q²/r²`
+  for `M > 0`, `Q ≠ 0`:
+  (1) sub-extremal `0 < |Q| < M`: two distinct positive roots `r_± = M ± √(M² − Q²)` (`0 < r_- < M < r_+ < 2M`)
       with `f(r) > 0` outside `r_+` and inside `r_-`, and `f(r) < 0` on `(r_-, r_+)`;
-  (2) extremal `|Q| = M`: unique degenerate double horizon `r = M` with `f(r) = (1 − M/r)² ≥ 0` and `f'(M) = 0`;
-  (3) super-extremal `|Q| > M`: strictly `f(r) > 0` for every `r > 0` (naked singularity, no horizons).
+  (2) extremal `|Q| = M`: a double root `r = M` with `f(r) = (1 − M/r)² ≥ 0` and `f'(M) = 0`;
+  (3) super-extremal `|Q| > M`: strictly `f(r) > 0` for every `r > 0` (no zeros of `f`).
 -/
 
 namespace Einstein1916.ReissnerNordstrom
@@ -34,9 +36,9 @@ open Matrix Finset Set
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw kretschmann)
 
-/-- Jebsen (1921) / Birkhoff (1923) theorem: any `C²` dynamical spherically symmetric vacuum solution
-`gSphDyn A B` (`A > 0`, `B > 0`) on `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`, `t₁ < t₂`) is locally static and
-isometric to the Schwarzschild metric `gSchw α` up to a pure time reparameterization `dt̃/dt = √(f t)`. -/
+/-- Toward the Jebsen (1921) / Birkhoff (1923) theorem: a `C²` dynamical vacuum solution of the diagonal
+areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`, `t₁ < t₂`) is locally
+static and pointwise congruent to the Schwarzschild metric `gSchw α` by `diag(1, 1, 1, √(f t))`. -/
 def EqBirkhoffTheorem : Prop :=
   ∀ (A B : ℝ → ℝ → ℝ) (r₁ r₂ t₁ t₂ : ℝ),
     0 < r₁ → r₁ < r₂ → t₁ < t₂ →
@@ -53,9 +55,9 @@ def EqBirkhoffTheorem : Prop :=
         let J : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![1, 1, 1, Real.sqrt (f (x 3))]
         Jᵀ * gSchw α x * J = gSphDyn A B x)
 
-/-- Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell black-hole solution
-with vanishing Ricci scalar, covariant Maxwell conservation, trace-free stress-energy tensor, and exact
-Kretschmann invariant `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`. -/
+/-- Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell solution (for all `α`, `Q`)
+with vanishing Ricci scalar, the divergence equation `∂_μ (r² sin θ F^{μν}) = 0`, trace-free stress-energy tensor,
+and exact Kretschmann invariant `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`. -/
 def EqReissnerNordstrom : Prop :=
   ∀ (α Q : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gRN α Q x μ ν = gRN α Q x ν μ) ∧
@@ -71,10 +73,10 @@ def EqReissnerNordstrom : Prop :=
         einsteinTensor (gRN α Q) x μ ν = -(8 * Real.pi) * emStressTensor (gRN α Q) (emFieldRN Q) x μ ν) ∧
       kretschmann (gRN α Q) x = 12 * α ^ 2 / x 0 ^ 6 - 48 * α * Q ^ 2 / x 0 ^ 7 + 56 * Q ^ 4 / x 0 ^ 8)
 
-/-- Horizon structure of the Reissner–Nordström metric `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`):
-sub-extremal charged (`0 < |Q| < M`, two distinct positive horizons `0 < r_- < M < r_+ < 2M`),
-extremal (`|Q| = M`, degenerate double horizon `r = M` with zero surface gravity `f'(M) = 0`),
-and super-extremal (`|Q| > M`, naked singularity with `f > 0` everywhere). -/
+/-- Unprinted: zeros and sign of the Reissner–Nordström function `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`):
+sub-extremal charged (`0 < |Q| < M`, two distinct positive roots `0 < r_- < M < r_+ < 2M`),
+extremal (`|Q| = M`, a double root `r = M` with `f'(M) = 0`),
+and super-extremal (`|Q| > M`, `f > 0` for every `r > 0`). -/
 def EqReissnerNordstromHorizons : Prop :=
   ∀ M Q : ℝ, 0 < M →
     (0 < |Q| → |Q| < M →

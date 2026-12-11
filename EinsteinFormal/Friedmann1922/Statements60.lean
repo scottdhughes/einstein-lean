@@ -15,7 +15,7 @@ namespace Einstein1922.Friedmann
 open EinsteinFormal.Core
 open Einstein1917.Kosmologie (Rel14)
 
-/-- Closed FLRW metric `gFLRW R` (Friedmann 1922, eq. `(D)`) is symmetric, has determinant
+/-- Closed FLRW metric `gFLRW R` (Friedmann 1922, eq. `(D₃)`, p. 381) is symmetric, has determinant
 `−R(t)⁶ sin⁴ χ sin² θ ≠ 0` on the chart domain with `R(t) ≠ 0`, and has explicit inverse `gFLRWInv R`. -/
 def EqFriedmannMetric : Prop :=
   ∀ (R : ℝ → ℝ) (x : Point 4),
@@ -43,9 +43,9 @@ def EqFriedmannConservation : Prop :=
     HasDerivAt (fun s => ρ s * R s ^ 3)
       (R (x 3) ^ 3 * covDivMixed (gFLRW R) (Tmixed ρ) x 3) (x 3)
 
-/-- Contracted Bianchi / mass integral of Friedmann (1922): if `R` is `C²` with `R > 0`, `ρ` is `C¹`, and
+/-- Mass integral of Friedmann (1922), from the ODEs `(4)` and `(5)`: if `R` is `C²` with `R > 0`, `ρ` is `C¹`, and
 Friedmann's `(4)` and `(5)` hold on `(a, b)` with `κ ≠ 0`, then `ρ(t) R(t)³` is constant on `(a, b)`
-(Friedmann's mass constant `A = κ ρ R³`). -/
+(Friedmann's `(8)`, p. 382, is `ρ = 3A/(κR³)`, so the constant is `κ ρ R³ = 3A`). -/
 def EqFriedmannBianchiMass : Prop :=
   ∀ (κ lam a b : ℝ) (R ρ : ℝ → ℝ),
     κ ≠ 0 →
@@ -60,18 +60,19 @@ def EqFriedmannStaticLimit : Prop :=
     (FriedmannEq4 lam (fun _ => R₀) 0 ∧ FriedmannEq5 κ lam (fun _ => R₀) (fun _ => ρ₀) 0 ↔
       Rel14 κ ρ₀ lam R₀)
 
-/-- Explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`:
+/-- Unprinted: explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's equations for `λ > 0`:
 `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field equations everywhere on the chart and has `R'(t) ≠ 0`
-for every `t ≠ 0` (global closed slicing of de Sitter spacetime). -/
+for every `t ≠ 0` (the scale factor of the closed slicing of de Sitter spacetime; that identification is not
+stated). -/
 def EqFriedmannDeSitter : Prop :=
   ∀ (κ lam : ℝ), 0 < lam →
     (∀ x : Point 4, flrwChart x → flrwFieldEq κ lam (deSitterScale lam) (fun _ => 0) x) ∧
     (∀ t : ℝ, 0 < deSitterScale lam t) ∧
     (∀ t : ℝ, t ≠ 0 → deriv (deSitterScale lam) t ≠ 0)
 
-/-- Explicit Lean refutation witness of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann*
+/-- Unprinted: Lean refutation of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann*
 (Z. Phys. 11, 326), confirming Einstein (1923), *Notiz* (Z. Phys. 16, 228): for every `κ > 0` and every `λ : ℝ`,
-there exists a genuine `C²` expanding positive-density closed universe `(R, ρ)` on `(−ε, ε)` satisfying all
+there exists (existence only) a `C²` non-static positive-density closed universe `(R, ρ)` on `(−ε, ε)` satisfying all
 16 cosmological Einstein field equations AND exact covariant conservation `∇_μ T^μ_ν = 0`, yet having
 `R'(0) ≠ 0` and `ρ'(0) ≠ 0` (directly disproving Einstein's 1922 deduction that `∇_μ T^μ_ν = 0` forces
 `∂ρ/∂x₄ = 0` and `R' = 0`). -/
@@ -84,8 +85,10 @@ def EqEinstein1922Error : Prop :=
       (∀ x : Point 4, x 3 ∈ Set.Ioo (-ε) ε → flrwChart x →
         flrwFieldEq κ lam R ρ x ∧ ∀ ν : Fin 4, covDivMixed (gFLRW R) (Tmixed ρ) x ν = 0)
 
-/-- Exact closed-form parametric cycloid solution of Friedmann's `λ = 0` matter-dominated closed universe
-(Friedmann 1922, § 3, periodic world): `R(η) = a (1 − cos η)`, `t(η) = a (η − sin η)` for `a > 0`, `η ∈ (0, 2π)`
+/-- Parametric cycloid identities in `η` (not stated via `FriedmannEq4`, `FriedmannEq5`) for Friedmann's `λ = 0`
+matter-dominated closed universe
+(the periodic world of Friedmann 1922, no. 6, p. 385, where the cycloid is not printed):
+`R(η) = a (1 − cos η)`, `t(η) = a (η − sin η)` for `a > 0`, `η ∈ (0, 2π)`
 satisfies `dt/dη = R(η) > 0`, `(R'/t')² + 1 = 2 a / R`, and `2 R ((R'/t')'/t') + (R'/t')² + 1 = 0`. -/
 def EqFriedmannCycloid : Prop :=
   ∀ (a η : ℝ), 0 < a → η ∈ Set.Ioo 0 (2 * Real.pi) →

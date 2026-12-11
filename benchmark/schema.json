@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scottdhughes.github.io/einstein-lean/schema.json",
   "title": "EinsteinBench Data Exchange Schemas",
-  "description": "JSON Schema (Draft 2020-12) for EinsteinBench Track 1 proving JSONL records, Track 2 formal referee JSONL records, Track 3 blinded primary-source referee JSONL records, manifest.json, heuristic baseline reports, and live LLM evaluation reports.",
+  "description": "JSON Schema (Draft 2020-12) for EinsteinBench Track 1 proving JSONL records, Track 2 formal referee JSONL records, Track 3 blind referee JSONL records, manifest.json, heuristic baseline reports, and live LLM evaluation reports.",
   "type": "object",
   "oneOf": [
     { "$ref": "#/$defs/proving_target" },

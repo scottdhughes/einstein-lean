@@ -26,7 +26,7 @@ namespace Einstein1905.Lichtquanten
 
 open MeasureTheory
 
-/-- § 1 (p. 135): Rayleigh–Jeans classical equipartition spectral energy density
+/-- § 1 (p. 136): Rayleigh–Jeans classical equipartition spectral energy density
 `ρ(ν, T) = (R / N) (8 π ν² / c³) T`. -/
 noncomputable def rayleighJeansDensity (R N c T ν : ℝ) : ℝ :=
   (R / N) * (8 * Real.pi * ν ^ 2 / c ^ 3) * T
@@ -35,12 +35,12 @@ noncomputable def rayleighJeansDensity (R N c T ν : ℝ) : ℝ :=
 noncomputable def wienDensity (α β T ν : ℝ) : ℝ :=
   α * ν ^ 3 * Real.exp (-(β * ν / T))
 
-/-- § 4 (p. 140): monochromatic Wien radiation entropy density
+/-- § 4 (p. 139): monochromatic Wien radiation entropy density
 `φ(ρ, ν) = −(ρ / (β ν)) (ln(ρ / (α ν³)) − 1)`. -/
 noncomputable def wienEntropyDensity (α β ν ρ : ℝ) : ℝ :=
   -(ρ / (β * ν)) * (Real.log (ρ / (α * ν ^ 3)) - 1)
 
-/-- § 4 (p. 140): total entropy `S = v · φ(E / v, ν)` of monochromatic energy `E` occupying volume `v`. -/
+/-- § 4 (p. 139): total entropy `S = v · φ(E / v, ν)` of monochromatic energy `E` occupying volume `v`. -/
 noncomputable def wienTotalEntropy (α β ν E v : ℝ) : ℝ :=
   v * wienEntropyDensity α β ν (E / v)
 

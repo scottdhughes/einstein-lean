@@ -18,7 +18,7 @@ general noncommutative ordered ★-algebra theorem `tsirelson_inequality` (`Math
   (2) For ALL angles `a, a', b, b' : ℝ`, the two-qubit operators
       `(pauliDir a ⊗ I, pauliDir a' ⊗ I, I ⊗ pauliDir b, I ⊗ pauliDir b')` satisfy `IsCHSHTuple` in
       `Matrix (Fin 4) (Fin 4) ℝ`, multiplying cleanly to `kron2 (pauliDir a) (pauliDir b)`.
-  (3) Universal two-qubit state-independent Tsirelson bound (`≤ 2 √2` for ALL `ψ` with `∑ i, ψ i ^ 2 = 1`) and
+  (3) bound `≤ 2 √2` for all real unit `ψ ∈ ℝ⁴` (`∑ i, ψ i ^ 2 = 1`) and x–z-plane directions `pauliDir`, and
       explicit recovery of `|chshVal singletCorr a a' b b'| ≤ 2 * √2`.
 -/
 
@@ -44,7 +44,8 @@ def EqGeneralStarAlgebraTsirelson : Prop :=
     ∀ ω : R →ₗ[ℝ] ℝ, IsQuantumState ω → |ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2)
 
 /-- Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of
-`vecExpectLinear ψ`, state-independent Tsirelson bound over ALL unit 2-qubit states, and recovery of the singlet bound. -/
+`vecExpectLinear ψ`, the `2 √2` bound for all real unit `ψ ∈ ℝ⁴` and x–z-plane directions, and recovery of the
+singlet bound. -/
 def EqMatrixCHSHTupleAndSingletRecovery : Prop :=
   (∀ ψ : Fin 4 → ℝ, (∑ i : Fin 4, ψ i ^ 2 = 1) →
     IsQuantumState (vecExpectLinear ψ)) ∧

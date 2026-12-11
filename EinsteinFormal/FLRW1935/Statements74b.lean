@@ -19,7 +19,8 @@ namespace Einstein1935.FLRW
 open Matrix
 open EinsteinFormal.Core
 
-/-- Exact Lorentzian-signature characterization and exterior split-signature witness beyond the `1 − k r² = 0` algebraic chart boundary for `gRW k a`. -/
+/-- Unprinted: exact Lorentzian-signature characterization and exterior split-signature witness beyond the
+`1 − k r² = 0` algebraic chart boundary for `gRW k a`. -/
 def EqFLRWLorentzianDomain : Prop :=
   (∀ k : ℝ, ∀ a : ℝ → ℝ, ∀ x : Point 4, rwLorentzianChart k a x → rwChart k x) ∧
   (∀ k : ℝ, ∀ a : ℝ → ℝ, ∀ x : Point 4,

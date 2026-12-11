@@ -22,10 +22,12 @@ with `+1` (Einstein's `B^ρ_{μστ} = −R^{MTW, ρ}_{μστ}` sign convention,
   curvature tensors and full Weyl scalar invariant `C_{abcd} C^{abcd}`.
 * `gMinkSpherical`, `gEinsteinCylinder`: spherical 4D Minkowski metric (`gRW 0 1`) and Einstein's 1917
   static closed cylinder `ℝ × S³` (`gFLRW 1` in `(χ, θ, φ, T)`).
-* `penroseDiamond y`, `penroseOmega T χ`, `penroseToMink y`, `penroseJac y`: Penrose (1963) conformal
-  compactification of 4D Minkowski space onto the diamond `0 < χ, |T| + χ < π` inside Einstein's static
-  cylinder (`Jᵀ gMink J = Ω⁻² gEinstein`, `Ω = cos T + cos χ`), with smooth null boundaries `ℐ±` (`T ± χ = ±π`).
-* `minkToPenroseChi r t`, `minkToPenroseT r t`: inverse conformal map tracking outgoing radial null rays
+* `penroseDiamond y`, `penroseOmega T χ`, `penroseToMink y`, `penroseJac y`: conformal map (setting of Penrose
+  1963) from the open diamond `0 < χ, |T| + χ < π` inside Einstein's static cylinder to 4D Minkowski space (conformal
+  pullback identity `Jᵀ gMink J = Ω⁻² gEinstein` on the open diamond, `Ω = cos T + cos χ`); boundary pieces
+  `ℐ±` (`T ± χ = ±π`), of which only `ℐ⁺` facts (`Ω = 0`, `∂_T Ω ≠ 0`) are stated, not nullness.
+* `minkToPenroseChi r t`, `minkToPenroseT r t`: Minkowski-to-cylinder coordinate formulas (no inverse property
+  is stated) tracking outgoing radial null rays
   `t = u + r → ∞` to `ℐ⁺` at `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`.
 -/
 
@@ -66,7 +68,8 @@ noncomputable def gMinkSpherical : MetricField 4 :=
 noncomputable def gEinsteinCylinder : MetricField 4 :=
   gFLRW (fun _ => 1)
 
-/-- Penrose (1963) open conformal diamond `0 < χ` and `|T| + χ < π` inside Einstein's static cylinder `(χ, θ, φ, T)`. -/
+/-- Open conformal diamond `0 < χ` and `|T| + χ < π` inside Einstein's static cylinder `(χ, θ, φ, T)` (setting of
+Penrose 1963; the letter's Minkowski case, p. 67, gives no explicit map). -/
 def penroseDiamond (y : Point 4) : Prop :=
   0 < y 0 ∧ |y 3| + y 0 < Real.pi
 
@@ -74,7 +77,7 @@ def penroseDiamond (y : Point 4) : Prop :=
 noncomputable def penroseOmega (T χ : ℝ) : ℝ :=
   2 * Real.cos ((T + χ) / 2) * Real.cos ((T - χ) / 2)
 
-/-- Penrose conformal diffeomorphism from the compactified diamond `(χ, θ, φ, T)` into spherical Minkowski
+/-- Penrose conformal map (bijectivity not stated) from the open diamond `(χ, θ, φ, T)` into spherical Minkowski
 `(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`. -/
 noncomputable def penroseToMink (y : Point 4) : Point 4 :=
   let uPlus := (y 3 + y 0) / 2
@@ -90,11 +93,11 @@ noncomputable def penroseJac (y : Point 4) : Matrix (Fin 4) (Fin 4) ℝ :=
      0, 0, 1, 0;
      (sPlus - sMinus) / 4, 0, 0, (sPlus + sMinus) / 4]
 
-/-- Inverse Penrose compactified spatial angle `χ(r, t) = arctan(t + r) − arctan(t − r)`. -/
+/-- Penrose compactified spatial angle as a function of `(r, t)`: `χ(r, t) = arctan(t + r) − arctan(t − r)`. -/
 noncomputable def minkToPenroseChi (r t : ℝ) : ℝ :=
   Real.arctan (t + r) - Real.arctan (t - r)
 
-/-- Inverse Penrose compactified time coordinate `T(r, t) = arctan(t + r) + arctan(t − r)`. -/
+/-- Penrose compactified time coordinate as a function of `(r, t)`: `T(r, t) = arctan(t + r) + arctan(t − r)`. -/
 noncomputable def minkToPenroseT (r t : ℝ) : ℝ :=
   Real.arctan (t + r) + Real.arctan (t - r)
 

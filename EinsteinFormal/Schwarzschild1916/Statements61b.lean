@@ -5,25 +5,29 @@ import EinsteinFormal.Schwarzschild1916.Defs61b
 
 Strictly proof-isolated statement file (imports only `Defs61b`). Each statement is a `Prop`, proved in `Proofs61b`:
 
-* `EqEddingtonFinkelsteinRegular`: proves that the Schwarzschild horizon `r = α` is a pure coordinate singularity:
+* `EqEddingtonFinkelsteinRegular`: regularity across `r = α` in Eddington (1924) coordinates (toward Finkelstein's
+  1958 reading of `r = α` as a coordinate singularity):
   (1) `efCoordMapExt` pulls `gEF α` back identically to `gSchw α` on the exterior `r > α` (and `efJac` matches
       the true Jacobian `pderiv (efCoordMapExt α · a) μ x`);
   (2) `gEF α` is symmetric, has non-vanishing determinant `−r⁴ sin² θ` and explicit inverse `gEFInv α` across
       all `r > 0`, `sin θ ≠ 0` (specifically including `r = α`);
   (3) `gEF α` satisfies all 16 vacuum Einstein field equations `R_{μν} = 0`, `R = 0`, `G_{μν} = 0` directly at
-      every point of `efChart` — including smoothly ON the event horizon `r = α`.
-* `EqHorizonTrappedSurface`: proves the one-way membrane and causal-trapping geometry of the event horizon `r = α`:
+      every point of `efChart` — including the points with `r = α`.
+* `EqHorizonTrappedSurface`: tangent-vector statements and a supplied infall curve, toward the one-way-membrane
+  reading of `r = α`:
   (1) exact radial null-ray conditions (`v = const` ingoing rays and `2 ṙ = (1 − α/r) v̇` outgoing rays, which
       freeze at `ṙ = 0` on the horizon `r = α`);
-  (2) no-escape theorem: every future-directed causal vector (`efLineElem ≥ 0`, `v̇ > 0`) satisfies `ṙ ≤ 0` on the
+  (2) causal-cone tilt: every future-directed causal vector (`efLineElem ≥ 0`, `v̇ > 0`) satisfies `ṙ ≤ 0` on the
       horizon `r = α` (and `ṙ < 0` if strictly timelike) and strictly `ṙ < 0` throughout the interior `0 < r < α`;
-  (3) exact finite proper-time free fall across the horizon: `infallRadius α τ₀` satisfies `r(τ₀ − 2α/3) = α`,
-      `r(τ) → 0` as `τ → τ₀⁻`, `dr/dτ = −√(α/r)`, and unit timelike line element `efLineElem = 1` for every `τ < τ₀`.
-* `EqKruskalSzekeres`: proves the Kruskal (1960) / Szekeres (1960) maximal analytic extension:
+  (3) the curve of radial free fall from rest at infinity with a supplied tangent (the geodesic equation is not
+      stated): `infallRadius α τ₀` satisfies `r(τ₀ − 2α/3) = α`, `r(τ) → 0` as `τ → τ₀⁻`, `dr/dτ = −√(α/r)`, and
+      the supplied tangent has unit timelike line element `efLineElem = 1` for every `τ < τ₀`.
+* `EqKruskalSzekeres`: Kruskal (1960) / Szekeres (1960) coordinates on Regions I and II, toward the maximal analytic
+  extension (maximality, analyticity, and the curvature of `gKruskal` are not stated):
   (1) for every `α > 0`, `kruskalImplicit α` is strictly increasing on `(0, ∞)` with range `(-1, ∞)`, so every
       `(X, T)` in the maximal domain `T² − X² < 1` determines a unique `r > 0` solving `(r/α − 1) e^{r/α} = X² − T²`;
-  (2) `gKruskal α r θ` is regular everywhere on `r > 0, sin θ ≠ 0` (`kruskalFactor α r > 0`,
-      `det = −F(r)² r⁴ sin² θ ≠ 0`), including at the bifurcation 2-sphere `X = T = 0` (`r = α`, `F(α) = 4 α² e⁻¹`);
+  (2) the matrix `gKruskal α r θ` is nondegenerate on `r > 0, sin θ ≠ 0` (`kruskalFactor α r > 0`,
+      `det = −F(r)² r⁴ sin² θ ≠ 0`), including at `r = α`, the value at `X = T = 0` (`F(α) = 4 α² e⁻¹`);
   (3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) both satisfy
       `X² − T² = kruskalImplicit α r`, have true Jacobians `kruskalJacI` / `kruskalJacII`, and pull `gKruskal`
       back identically to `gSchw α`.
@@ -34,10 +38,10 @@ namespace Einstein1916.Schwarzschild
 open Matrix Filter Topology
 open EinsteinFormal.Core
 
-/-- Eddington (1924) / Finkelstein (1958): the event horizon `r = α` is a pure coordinate singularity.
-`gEF α` matches `gSchw α` via pullback on `r > α`, remains smooth and invertible with `det = −r⁴ sin² θ ≠ 0`
-at every `r > 0` (including `r = α`), and satisfies all 16 vacuum Einstein field equations `R_{μν} = 0`, `R = 0`,
-`G_{μν} = 0` directly across the horizon `r = α`. -/
+/-- Unprinted: Eddington (1924) coordinates; the horizon interpretation is Finkelstein's (1958), toward `r = α` as
+a coordinate singularity. `gEF α` matches `gSchw α` via pullback on `r > α` and has `det = −r⁴ sin² θ`; on
+`efChart` (`r > 0` and `sin θ ≠ 0`, including `r = α`) it is invertible and satisfies all 16 vacuum Einstein field
+equations `R_{μν} = 0`, `R = 0`, `G_{μν} = 0`. -/
 def EqEddingtonFinkelsteinRegular : Prop :=
   (∀ α : ℝ, ∀ x : Point 4, 0 < α → α < x 0 →
     (∀ a μ : Fin 4, pderiv (fun z => efCoordMapExt α z a) μ x = efJac α x a μ) ∧
@@ -52,12 +56,13 @@ def EqEddingtonFinkelsteinRegular : Prop :=
       ricciScalar (gEF α) y = 0 ∧
       (∀ μ ν : Fin 4, einsteinTensor (gEF α) y μ ν = 0)))
 
-/-- Event horizon as a one-way membrane and trapped region inside `r < α`:
+/-- Unprinted: tangent-vector statements and a supplied infall curve, toward the one-way-membrane reading of
+`r = α` (no trapped surface is stated):
 (1) exact radial null-ray split (`v̇ = 0` or `2 ṙ = (1 − α/r) v̇`), freezing outgoing light at `r = α`;
-(2) causal trapping: for any future-directed (`u 3 > 0`) causal vector (`efLineElem α y u ≥ 0`), `u 0 ≤ 0` at
+(2) causal-cone tilt: for any future-directed (`u 3 > 0`) causal vector (`efLineElem α y u ≥ 0`), `u 0 ≤ 0` at
     `r = α` (strictly `< 0` if timelike `efLineElem > 0`), and strictly `u 0 < 0` for all `0 < r < α`;
-(3) finite proper-time free-fall trajectory crossing `r = α` at `τ₀ − 2α/3` and reaching `r = 0` at `τ₀` with
-    unit proper-time velocity `efLineElem = 1` smoothly across `r = α`. -/
+(3) the curve of radial free fall from rest at infinity, crossing `r = α` at `τ₀ − 2α/3` and tending to `r = 0` as
+    `τ → τ₀⁻`, with a supplied tangent of unit norm `efLineElem = 1` (the geodesic equation is not stated). -/
 def EqHorizonTrappedSurface : Prop :=
   (∀ α : ℝ, ∀ y : Point 4, ∀ u : Fin 4 → ℝ,
     u 1 = 0 → u 2 = 0 →
@@ -76,11 +81,12 @@ def EqHorizonTrappedSurface : Prop :=
       ∀ θ φ v : ℝ,
         efLineElem α ![r, θ, φ, v] ![-Real.sqrt (α / r), 0, 0, (1 + Real.sqrt (α / r))⁻¹] = 1))
 
-/-- Kruskal (1960) & Szekeres (1960) maximal analytic extension of the Schwarzschild spacetime:
+/-- Unprinted: Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime,
+toward its maximal analytic extension (maximality is not stated):
 (1) `kruskalImplicit α` gives a strictly increasing bijection `(0, ∞) → (-1, ∞)`, uniquely assigning `r > 0`
     to every `(X, T)` with `T² − X² < 1`;
-(2) `gKruskal α r θ` is regular for all `r > 0`, `sin θ ≠ 0` (including at `X = T = 0`, `r = α`,
-    `kruskalFactor α α = 4 α² e⁻¹`);
+(2) the matrix `gKruskal α r θ` is nondegenerate for all `r > 0`, `sin θ ≠ 0` (including `r = α`, the value at
+    `X = T = 0`, `kruskalFactor α α = 4 α² e⁻¹`);
 (3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) satisfy
     `X² − T² = kruskalImplicit α r`, have true Jacobians `kruskalJacI` / `kruskalJacII`, and pull
     `gKruskal` back identically to `gSchw α`. -/

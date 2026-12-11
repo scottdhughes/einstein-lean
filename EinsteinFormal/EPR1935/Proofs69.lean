@@ -188,7 +188,7 @@ theorem eqBellCHSHBound : EqBellCHSHBound := by
       exact pointwise_bell3 (A a ω) (A b ω) (A c ω) (hAb a ω) (hAb b ω) (hAb c ω)
     exact hnorm.trans hmono
 
-/-! ## 3. Bell's no-go theorem and Tsirelson's universal upper bound `2 √2` -/
+/-! ## 3. Bell's no-go theorem and the `2 √2` bound on the singlet's CHSH value -/
 
 theorem eqBellViolationAndTsirelson : EqBellViolationAndTsirelson := by
   have hchsh_val : |chshVal singletCorr 0 (Real.pi / 2) (Real.pi / 4) (3 * Real.pi / 4)| = 2 * Real.sqrt 2 := by

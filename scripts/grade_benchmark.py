@@ -11,10 +11,10 @@ and developer workflows rather than an OS sandbox for untrusted hostile code.)
 
 Track 2 (Formal Referee) scores predicted verdicts (`false_as_printed`, `ill_formed`,
 `needs_premise_or_convention`, `notation_or_wording`) and categories (`erratum`,
-`deviation`) against `benchmark/einstein_referee_v2.0.0.jsonl`.
+`deviation`) against `benchmark/einstein_referee_v2.0.1.jsonl`.
 
-Track 3 (Blind Primary-Source Referee) scores 5-class verdicts (`correct_as_printed` plus
-the 4 defect/nuance classes) against `benchmark/einstein_blind_referee_v2.0.0.jsonl`,
+Track 3 (Blind Referee) scores 5-class verdicts (`correct_as_printed` plus
+the 4 defect/nuance classes) against `benchmark/einstein_blind_referee_v2.0.1.jsonl`,
 reporting macro-F1, binary defect F1, and control false-positive rate (`control_fpr`).
 
 Usage:
@@ -290,7 +290,7 @@ def score_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
 
 
 def score_blind_referee(gold_rows: List[dict], pred_rows: List[dict]) -> dict:
-    """Score Track 3 blinded primary-source referee predictions with control FPR diagnostics."""
+    """Score Track 3 blind referee predictions with control FPR diagnostics."""
     gold_by_id = {r["id"]: r for r in gold_rows}
     pred_by_id = _index_predictions_strict(pred_rows)
 

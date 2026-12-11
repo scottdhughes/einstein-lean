@@ -4,7 +4,8 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
-# Definitions for Raychaudhuri (1955) focusing and Penrose (1965) singularity theorem, leg 70
+# Definitions for Raychaudhuri (1955) focusing comparison and trapped round spheres (setting of Penrose 1965), leg 70
+(no geodesic incompleteness or singularity theorem is stated)
 
 Primary historical sources:
 * A. Raychaudhuri, *Relativistic Cosmology. I*, Phys. Rev. **98** (1955), 1123–1126.
@@ -15,11 +16,10 @@ Primary historical sources:
 * S. W. Hawking & G. F. R. Ellis, *The Large Scale Structure of Space-Time*,
   Cambridge University Press (1973), Ch. 4 & Ch. 8.
 
-Unites the algebraic Raychaudhuri–Sachs optical-scalar decomposition on any `d`-dimensional transverse screen space
-(`d = 3` for timelike geodesic congruences, `d = 2` for null geodesic congruences), the exact Riccati focusing
-model and finite-affine-parameter conjugate-point blow-up, and explicit Penrose closed trapped surfaces in both
-Eddington–Finkelstein black-hole geometry (`Einstein1916.Schwarzschild`) and collapsing Oppenheimer–Snyder dust
-spacetime (`Einstein1939.OppenheimerSnyder`):
+Definitions for the algebraic Raychaudhuri–Sachs decomposition of a real `d × d` matrix, the Riccati focusing
+model and its blow-up at a finite parameter, and the null expansions of the round spheres of the
+Eddington–Finkelstein form (`Einstein1916.Schwarzschild`), also used at the surface radius of Oppenheimer–Snyder
+collapse (`Einstein1939.OppenheimerSnyder`):
 
 * `expansionScalar B`: expansion scalar `θ = tr(B)`.
 * `vorticityTensor B`: antisymmetric twist/vorticity tensor `ω = ½ (B − Bᵀ)`.
@@ -32,7 +32,7 @@ spacetime (`Einstein1939.OppenheimerSnyder`):
 * `sphereArea r`: round 2-sphere area `4 π r²`.
 * `efNullExpansionIn r`, `efNullExpansionOut α r`: exact ingoing (`θ_- = −2 / r`) and outgoing
   (`θ_+ = (1 − α / r) / r`) null expansions of `S²(r, v)`.
-* `IsTrappedSphere α r`: Penrose closed trapped surface predicate (`0 < r ∧ θ_- < 0 ∧ θ_+ < 0`).
+* `IsTrappedSphere α r`: both null expansions of the round sphere of radius `r` negative (`0 < r ∧ θ_- < 0 ∧ θ_+ < 0`).
 -/
 
 namespace Einstein1965.Penrose
@@ -89,7 +89,7 @@ noncomputable def efNullExpansionIn (r : ℝ) : ℝ :=
 noncomputable def efNullExpansionOut (α r : ℝ) : ℝ :=
   (1 - α / r) / r
 
-/-- Penrose (1965) closed trapped 2-sphere condition: both future-directed radial null expansions are strictly negative. -/
+/-- Trapped round sphere in the sense of Penrose (1965): both supplied radial null expansions are strictly negative. -/
 def IsTrappedSphere (α r : ℝ) : Prop :=
   0 < r ∧ efNullExpansionIn r < 0 ∧ efNullExpansionOut α r < 0
 

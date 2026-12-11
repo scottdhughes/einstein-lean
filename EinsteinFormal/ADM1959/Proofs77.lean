@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# Proofs for Arnowitt, Deser, & Misner (1959–1962): 3+1 Hamiltonian Decomposition, leg 77
+# Proofs for Arnowitt, Deser, & Misner (1959–1962): 3+1 lapse–shift decomposition, leg 77
 
 Proves all three statements of `EinsteinFormal.ADM1959.Statements77`:
 * `eqADMLapseShiftDecomposition`
@@ -229,7 +229,7 @@ theorem eqADMLapseShiftDecomposition : EqADMLapseShiftDecomposition := by
          simp only [hγ_entry 1 0, hγ_entry 2 0, hγ_entry 2 1];
          ring)
 
-/-! ## 3. Canonical momentum Legendre duality and Gauss–Codazzi Hamiltonian constraint -/
+/-! ## 3. Canonical momentum Legendre duality and the Bianchi I normal projection `−2 G_{μν} n^μ n^ν` -/
 
 private lemma symm_mul_left_right (γ γInv : SpatialMetric)
     (hmul : γ * γInv = 1) (hγ : γᵀ = γ) (hγInv : γInvᵀ = γInv) :

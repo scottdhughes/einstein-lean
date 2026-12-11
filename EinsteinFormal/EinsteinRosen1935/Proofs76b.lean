@@ -47,7 +47,7 @@ private lemma pderiv_coord3 (f : ℝ → ℝ) (i c : Fin 3) (x : Point 3) (hf : 
   · have hne : i ≠ c := fun heq => h heq.symm
     simp [h, hne]
 
-/-- Smooth bridge radial map `S(u) = (u / √α) exp((u² + α)/(2α))` is strictly increasing on all of `ℝ`
+/-- Bridge radial map `S(u) = (u / √α) exp((u² + α)/(2α))` is strictly increasing on all of `ℝ`
 (including through the throat `u = 0`), hence globally injective. -/
 private lemma bridgeS_strictMono {α : ℝ} (hα : 0 < α) :
     StrictMono (fun u : ℝ => (u / Real.sqrt α) * Real.exp ((u ^ 2 + α) / (2 * α))) := by

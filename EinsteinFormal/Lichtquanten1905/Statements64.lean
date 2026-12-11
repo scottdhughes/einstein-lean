@@ -10,11 +10,12 @@ Strictly proof-isolated statement file (imports only `Defs64`). Each statement i
 * `EqRayleighJeansDiverge`: § 1 exact integrated energy `∫₀^M ρ_RJ(ν) dν = (8 π R T / (3 N c³)) M³` and ultraviolet
   divergence `→ +∞` as `M → +∞`.
 * `EqWienEntropyVolume`: §§ 4–6 thermodynamic consistency `∂φ/∂ρ = 1/T` along Wien's law, exact volume law
-  `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and equivalence with Boltzmann's ideal-gas entropy of `n`
-  independent quanta iff `n = E / ((R / N) β ν)` (quantum energy `ε = (R / N) β ν`).
+  `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and equality with the supplied Boltzmann form
+  `(R / N) n ln(v / v₀)` (the § 5 counting argument is not formalized) iff `n = E / ((R / N) β ν)`
+  (quantum energy `ε = (R / N) β ν`).
 * `EqStokesRule1905`: § 7 Stokes's rule of photoluminescence: single-quantum energy conservation
   `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` and `λ₂ ≥ λ₁`.
-* `EqPhotoelectric1905`: § 8 photoelectric stopping-potential law `Π ε = (R / N) β ν − P`, threshold frequency
+* `EqPhotoelectric1905`: § 8 `Π ε = (R / N) β ν − P` (true by the definition of `Π`), threshold frequency
   `ν₀ = P / ((R / N) β)` (`Π > 0 ↔ ν > ν₀`), and universal linear frequency slope `dΠ/dν = (R / N) β / ε`.
 -/
 
@@ -31,9 +32,9 @@ def EqRayleighJeansDiverge : Prop :=
     Tendsto (fun M : ℝ => ∫ ν in (0 : ℝ)..M, rayleighJeansDensity R N c T ν) atTop atTop
 
 /-- §§ 4–6 (pp. 139–144): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν`,
-obeys the volume-dependence law `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and agrees with Boltzmann's
-ideal-gas entropy change `boltzmannGasEntropyDiff R N n v v₀` (for `v ≠ v₀`) if and only if
-`n = E / ((R / N) β ν)` (independent light quanta of energy `(R / N) β ν`). -/
+obeys the volume-dependence law `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)`, and agrees with the supplied
+Boltzmann form `boltzmannGasEntropyDiff R N n v v₀` (for `v ≠ v₀`) if and only if
+`n = E / ((R / N) β ν)` (Einstein's reading: independent light quanta of energy `(R / N) β ν`). -/
 def EqWienEntropyVolume : Prop :=
   (∀ α β T ν : ℝ, 0 < α → 0 < β → 0 < T → 0 < ν →
     deriv (wienEntropyDensity α β ν) (wienDensity α β T ν) = 1 / T) ∧
@@ -54,7 +55,7 @@ def EqStokesRule1905 : Prop :=
     (R / N) * β * ν₁ = (R / N) * β * ν₂ + Q →
     ν₂ ≤ ν₁ ∧ (0 < c → 0 < ν₁ → 0 < ν₂ → c / ν₁ ≤ c / ν₂)
 
-/-- § 8 (pp. 145–147): Einstein's photoelectric stopping-potential law `Π ε = (R / N) β ν − P`,
+/-- § 8 (pp. 145–147): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`),
 exact threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)`, and universal work-function-independent
 derivative `dΠ/dν = (R / N) β / ε`. -/
 def EqPhotoelectric1905 : Prop :=

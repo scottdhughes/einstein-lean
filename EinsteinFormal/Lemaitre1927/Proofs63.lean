@@ -131,7 +131,7 @@ theorem eqLemaitreFieldEqs : EqLemaitreFieldEqs := by
     · rw [heq3]; ring
     · rw [heq2]; ring
 
-/-! ## 3. Lemaître (1927) eq. (4): adiabatic energy conservation -/
+/-! ## 3. Lemaître (1927) eqs. (4)–(5): adiabatic energy conservation -/
 
 theorem eqLemaitreEnergyCons : EqLemaitreEnergyCons := by
   intro κ lam R ρ p t hκ hR2 hRt hρ heq2 heq3
@@ -199,7 +199,7 @@ theorem eqLemaitreEnergyCons : EqLemaitreEnergyCons := by
       _ = 0 := hcons
       _ = 0 * R t ^ 3 := by ring
 
-/-! ## 4. Lemaître (1927) eqs. (19)–(22): exact cosmological redshift -/
+/-! ## 4. Lemaître (1927) eqs. (20)–(22): exact cosmological redshift -/
 
 theorem eqLemaitreRedshift : EqLemaitreRedshift := by
   intro R τ t_e χ hRcont hRpos hτ hconst
@@ -235,7 +235,7 @@ theorem eqLemaitreRedshift : EqLemaitreRedshift := by
     _ = R (τ t_e) * (R t_e)⁻¹ := by rw [hinv_eq]
     _ = R (τ t_e) / R t_e := by rw [div_eq_mul_inv]
 
-/-! ## 5. Lemaître (1927) eq. (11): instability of Einstein's static universe -/
+/-! ## 5. Lemaître (1927) eq. (11) and perturbation modes of Einstein's static universe (not in the 1927 paper) -/
 
 theorem eqEinsteinStaticUnstable : EqEinsteinStaticUnstable := by
   refine ⟨?_, ?_, ?_⟩
@@ -339,7 +339,7 @@ theorem eqEinsteinStaticUnstable : EqEinsteinStaticUnstable := by
     rw [(ha2.fun_sub hb2).deriv]
     ring
 
-/-! ## 6. Lemaître (1927) eq. (24): Hubble–Lemaître velocity-distance law -/
+/-! ## 6. Lemaître (1927) eq. (23): Hubble–Lemaître velocity-distance law -/
 
 theorem eqHubbleLemaitreLaw : EqHubbleLemaitreLaw := by
   intro R t₀ hRcont hRpos hRdiff

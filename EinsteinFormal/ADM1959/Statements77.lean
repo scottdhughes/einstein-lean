@@ -1,23 +1,25 @@
 import EinsteinFormal.ADM1959.Defs77
 
 /-!
-# Statements for Arnowitt, Deser, & Misner (1959–1962): 3+1 Hamiltonian Decomposition, leg 77
+# Statements for Arnowitt, Deser, & Misner (1959–1962): 3+1 lapse–shift decomposition, leg 77
 
 Strictly proof-isolated statement file (imports only `Defs77`). Each statement is a `Prop`, proved in `Proofs77`:
 
 * `EqADMLapseShiftDecomposition`: proves exact symmetry, upper-unitriangular block Schur/Cholesky congruence
   `Lᵀ · admBlockDiag N γ · L = gADM N β γ`, exact 4×4 determinant `det(gADM N β γ) = −N² det γ`,
-  exact 4×4 block inverse `gADM N β γ * gADMInv N β γ⁻¹ = 1`, future-directed unit timelike normal
+  exact 4×4 block inverse `gADM N β γ * gADMInv N β γ⁻¹ = 1`, unit timelike normal (for `N ≠ 0`)
   `g_{μν} n^μ n^ν = 1`, and orthogonality `g_{μi} n^μ = 0` to all spatial tangent vectors on `Σ_t`.
 * `EqADMExtrinsicCurvatureAndConstraints`: proves the exact Legendre duality between extrinsic curvature `K_{ij}`
   and ADM canonical momentum `π^{ij} = √γ (K^{ij} − K γ^{ij})` (`tr π = −2 √γ K`, inverse formula `recoverExtrinsicCurv`,
-  and supermetric kinetic identity `admKineticMomentum = admKineticCurv`), plus the Gauss–Codazzi vacuum
-  Hamiltonian constraint `−2 G_{μν} n^μ n^ν = K² − K_{ij} K^{ij}` evaluated directly for spatially
+  and supermetric kinetic identity `admKineticMomentum = admKineticCurv`), plus the identity
+  `−2 G_{μν} n^μ n^ν = (H₁ + H₂ + H₃)² − (H₁² + H₂² + H₃²)`, `H_i = a_i' / (N a_i)` (setting of the Hamiltonian
+  constraint; no vacuum assumption) evaluated directly for spatially
   homogeneous `3+1` Bianchi I / Kasner foliations `gHomog31 N a₁ a₂ a₃`.
 * `EqADMSchwarzschildAndFLRWFoliations`: specializes the `3+1` ADM dictionary to (1) static exterior
   Schwarzschild `gSchw α`, (2) Painlevé–Gullstrand horizon-regular flat-slice Schwarzschild `gPG α`
-  (`det = −r⁴ sin² θ ≠ 0` at `r = α`, satisfying `K_{ij} K^{ij} − K² = 0` identically for `R^{(3)} = 0`),
-  and (3) arbitrary-curvature FLRW `gRW k a`, recovering the first Friedmann equation from `R^{(3)} + K² − K_{ij} K^{ij}`.
+  (`det = −r⁴ sin² θ` for `r > 0`, also at `r = α`; where `sin θ ≠ 0`, the supplied `curvPG` has `K_{ij} K^{ij} = K²`),
+  and (3) arbitrary-curvature FLRW `gRW k a`, with `6 k / a² − (K_{ij} K^{ij} − K²) = −2 G_{33}` for the supplied
+  `curvRW` (the `6 k / a²` term is written in, not computed as `R^{(3)}`).
 -/
 
 namespace Einstein1959.ADM
@@ -28,7 +30,7 @@ open Einstein1916.Schwarzschild (gSchw)
 open Einstein1935.FLRW (gRW rwChart)
 
 /-- Exact 4×4 ADM `3+1` metric reconstruction, block congruence determinant `det(gADM) = −N² det(γ)`,
-explicit 4×4 block inverse `gADMInv`, and future-directed unit timelike normal `n^μ` orthogonal to `Σ_t`. -/
+explicit 4×4 block inverse `gADMInv`, and unit timelike normal `n^μ` (for `N ≠ 0`) orthogonal to `Σ_t`. -/
 def EqADMLapseShiftDecomposition : Prop :=
   (∀ (N : ℝ) (β : ShiftVec) (γ : SpatialMetric), γᵀ = γ →
     (gADM N β γ)ᵀ = gADM N β γ ∧
@@ -41,12 +43,12 @@ def EqADMLapseShiftDecomposition : Prop :=
     (∑ μ : Fin 4, ∑ ν : Fin 4, gADM N β γ μ ν * admNormal N β μ * admNormal N β ν) = 1 ∧
     ∀ i : Fin 3, (∑ μ : Fin 4, gADM N β γ μ i.castSucc * admNormal N β μ) = 0)
 
-/-- Canonical ADM momentum Legendre duality and Gauss–Codazzi Hamiltonian constraint:
+/-- Canonical ADM momentum Legendre duality and the Bianchi I normal projection `−2 G_{μν} n^μ n^ν`:
 (1) `tr π = −2 √γ K`, `recoverExtrinsicCurv` inverts `admMomentum`, and `admKineticMomentum` equals `admKineticCurv`
     (`(1/det γ)(π_{ij}π^{ij} − ½ (tr π)²) = K_{ij}K^{ij} − K²`);
 (2) for any `C²` Bianchi I / Kasner `3+1` foliation `gHomog31 N a₁ a₂ a₃` (`N(t) ≠ 0`, `a_i(t) ≠ 0`),
-    the normal Einstein projection `−2 G_{μν} n^μ n^ν` equals the extrinsic kinetic scalar
-    `K² − K_{ij} K^{ij} = (H₁ + H₂ + H₃)² − (H₁² + H₂² + H₃²)` where `H_i = a_i' / (N a_i)`. -/
+    the normal Einstein projection `−2 G_{μν} n^μ n^ν` equals
+    `(H₁ + H₂ + H₃)² − (H₁² + H₂² + H₃²)` where `H_i = a_i' / (N a_i)` is written in (no `K_{ij}` is computed). -/
 def EqADMExtrinsicCurvatureAndConstraints : Prop :=
   (∀ (sqrtDet : ℝ) (γ γInv K : SpatialMetric),
     sqrtDet ≠ 0 → γᵀ = γ → γInvᵀ = γInv → Kᵀ = K → γ * γInv = 1 →
@@ -67,10 +69,10 @@ def EqADMExtrinsicCurvatureAndConstraints : Prop :=
 /-- Exact `3+1` ADM specializations to static Schwarzschild, Painlevé–Gullstrand, and FLRW cosmologies:
 (1) static exterior `gSchw α` equals `gADM √(1 − α/r) 0 γ_Schw` on `r > α`;
 (2) horizon-regular Painlevé–Gullstrand `gPG α` equals `gADM 1 (βPG α x) (γFlatSph x)` for all `r > 0`, has
-    non-vanishing determinant `−r⁴ sin² θ` across `r = α`, and satisfies the flat-slice vacuum ADM Hamiltonian
-    constraint `K_{ij} K^{ij} − K² = 0` (`R^{(3)} = 0`) everywhere on `r > 0, sin θ ≠ 0`;
+    determinant `−r⁴ sin² θ` there (including `r = α`), and the supplied `curvPG` satisfies
+    `K_{ij} K^{ij} − K² = 0` everywhere on `r > 0, sin θ ≠ 0`;
 (3) arbitrary-curvature FLRW `gRW k a` equals `gADM 1 0 (γRW k a x)`, with `−admKineticCurv = 6 (a'/a)²` and
-    `6 k / a² − admKineticCurv = −2 G_{33}` (the first Friedmann equation from the ADM Hamiltonian constraint). -/
+    `6 k / a² − admKineticCurv = −2 G_{33}` (`curvRW` and the `6 k / a²` term are supplied, not derived). -/
 def EqADMSchwarzschildAndFLRWFoliations : Prop :=
   (∀ (α : ℝ) (x : Point 4), 0 < α → α < x 0 →
     gSchw α x = gADM (Real.sqrt (1 - α / x 0)) 0

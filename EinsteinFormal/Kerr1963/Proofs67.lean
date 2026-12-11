@@ -1155,7 +1155,7 @@ theorem eqKerrVacuum : EqKerrVacuum := by
   unfold einsteinTensor
   rw [hric μ ν, hscal]; ring
 
-/-! ## 4. Horizons, ergosphere, frame dragging, ZAMO & Penrose process -/
+/-! ## 4. Horizons, ergosphere, frame dragging, ZAMO & negative-Killing-energy vectors -/
 
 theorem eqKerrHorizonsAndErgosphere : EqKerrHorizonsAndErgosphere := by
   intro M a hM
@@ -1382,7 +1382,7 @@ theorem eqKerrFrameDraggingAndPenrose : EqKerrFrameDraggingAndPenrose := by
       have h1 : gKerr M a x 2 2 * Ω ^ 2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hg22_neg.le (sq_nonneg Ω)
       have h2 : 2 * gKerr M a x 2 3 * Ω ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) hle
       linarith
-    · -- Explicit Penrose negative-energy timelike orbit: choose Ω between Ω_min and -g_{33}/g_{23}!
+    · -- A timelike vector of negative Killing energy: choose Ω between Ω_min and -g_{33}/g_{23}!
       -- Specifically, Ω_0 = -g_{33}/g_{23} > 0 has E(Ω_0) = 0 and norm g_{22} Ω_0² + 2 g_{23} Ω_0 + g_{33} = -g_{33} (g_{23}² - g_{22} g_{33}) / g_{23}² > 0!
       -- Wait: check norm at Ω_0 = -g_{33}/g_{23}:
       -- g_{22} (-g_{33}/g_{23})² + 2 g_{23} (-g_{33}/g_{23}) + g_{33} = (g_{22} g_{33}² - g_{33} g_{23}²) / g_{23}² = (-g_{33}) * (g_{23}² - g_{22} g_{33}) / g_{23}² = (-g_{33}) * Δ * sin²θ / g_{23}² > 0!!

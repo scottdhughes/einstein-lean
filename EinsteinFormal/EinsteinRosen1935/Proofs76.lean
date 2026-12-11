@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
-# Proofs for Einstein & Rosen (1935): Bridge Metric & Kruskal Non-Traversability, leg 76
+# Proofs for Einstein & Rosen (1935): Bridge Metric & Kruskal Light-Cone Lemma, leg 76
 
 Proves all three statements of `EinsteinFormal.EinsteinRosen1935.Statements76`:
 * `eqEinsteinRosenBridgeMetric`
@@ -441,7 +441,7 @@ theorem eqEinsteinRosenVacuumAndThroat : EqEinsteinRosenVacuumAndThroat := by
       rw [hderiv_fn]; exact hd2_at.deriv
     exact ⟨hd0, hd2, by rw [hd2]; positivity⟩
 
-/-! ## 4. Global Kruskal–Szekeres embedding and Fuller–Wheeler causal non-traversability -/
+/-! ## 4. Global Kruskal–Szekeres map and the light-cone lemma (setting of Fuller–Wheeler non-traversability) -/
 
 private lemma abs_sinh_lt_cosh (t : ℝ) : |Real.sinh t| < Real.cosh t := by
   have hc : 0 < Real.cosh t := Real.cosh_pos t

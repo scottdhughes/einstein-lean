@@ -16,15 +16,18 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
       adiabatic fluid conservation `d(ρ a³)/dt + p d(a³)/dt = 0`.
 * `EqRWCurvaturePullbacks`:
   Exact coordinate bridges connecting `gRW k a` to all three classical spatial geometries and benchmark models:
-  (1) `k = +1`: `rwClosedMap` (`r = sin χ`) pulls `gRW 1 a` back identically to `Friedmann1922.gFLRW a`;
+  (1) `k = +1`: `Jᵀ g J` identity with the supplied Jacobian `J = rwClosedJac` of `rwClosedMap` (`r = sin χ`),
+      taking `gRW 1 a` to `Friedmann1922.gFLRW a`;
   (2) `k = 0`: `gRW 0 a = gRWFlat a`, and the flat Einstein–de Sitter dust solution `a(t) = a₀ (t / t₀)^{2/3}`
       satisfies `RWEq1` and `RWEq2` with `k = 0, λ = 0, p = 0, κ ρ(t) = 4 / (3 t²)`;
-  (3) `k = −1`: `rwOpenMap` (`r = sinh χ`) pulls `gRW (−1) a` back identically to `gRWOpen a`, and the open
+  (3) `k = −1`: `Jᵀ g J` identity with the supplied Jacobian `J = rwOpenJac` of `rwOpenMap` (`r = sinh χ`),
+      taking `gRW (−1) a` to `gRWOpen a`, and the open
       empty Milne universe `a(t) = t` satisfies `RWEq1` and `RWEq2` with `k = −1, λ = 0, ρ = p = 0`.
 * `EqRWRedshiftAndEtherington`:
   Cosmological observables for arbitrary spatial curvature `k : ℝ`:
-  (1) exact Etherington (1933) distance-duality / reciprocity theorem `d_L = (1 + z)² d_A` for all `k : ℝ`;
-  (2) exact null-geodesic redshift law: along a family of radial light rays `t₀(tₑ)` maintaining constant
+  (1) the FLRW closed forms `luminosityDist`, `angularDiamDist` satisfy `d_L = (1 + z)² d_A` for all `k : ℝ`
+      (the relation of Etherington 1933; here it follows from the definitions);
+  (2) redshift for rays with fixed `∫ dt / a`: along a family of radial light rays `t₀(tₑ)` maintaining constant
       comoving separation `comovingDist a tₑ (t₀ tₑ) = χ₀`, `deriv t₀ tₑ = a(t₀ tₑ) / a(tₑ) = 1 + z`;
   (3) exact first- and second-order Hubble–deceleration expansion of luminosity distance at `tₑ = t₀`
       for `H₀ = a'(t₀) / a(t₀) > 0` and `q₀ = −a''(t₀) a(t₀) / a'(t₀)²`:
@@ -59,8 +62,9 @@ def EqRWEinsteinEquations : Prop :=
     RWEq2 κ lam k a p t →
     deriv (fun s => ρ s * a s ^ 3) t + p t * deriv (fun s => a s ^ 3) t = 0)
 
-/-- Exact pullbacks of `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter
-dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic (`k = −1`, Milne universe `a(t) = t`) cosmologies. -/
+/-- Coordinate identities (`Jᵀ g J` with supplied Jacobians for `k = ±1`) from `gRW k a` to closed (`k = +1`,
+`Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic
+(`k = −1`, Milne universe `a(t) = t`) cosmologies. -/
 def EqRWCurvaturePullbacks : Prop :=
   (∀ (a : ℝ → ℝ) (x : Point 4), Real.cos (x 0) ≠ 0 →
     (rwClosedJac x).transpose * gRW 1 a (rwClosedMap x) * rwClosedJac x = gFLRW a x) ∧
@@ -74,8 +78,8 @@ def EqRWCurvaturePullbacks : Prop :=
   (∀ (κ t : ℝ), t ≠ 0 →
     RWEq1 κ 0 (-1) id (fun _ => 0) t ∧ RWEq2 κ 0 (-1) id (fun _ => 0) t)
 
-/-- Exact Etherington (1933) distance-duality law `d_L = (1 + z)² d_A`, null-geodesic cosmological redshift
-`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`, and curvature-independent Hubble + deceleration expansion of `d_L`. -/
+/-- `d_L = (1 + z)² d_A` for the FLRW closed forms (Etherington's 1933 relation), redshift for rays with fixed
+`∫ dt / a` (`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`), and curvature-independent Hubble + deceleration expansion of `d_L`. -/
 def EqRWRedshiftAndEtherington : Prop :=
   (∀ (k : ℝ) (a : ℝ → ℝ) (tₑ t₀ : ℝ), a tₑ ≠ 0 → a t₀ ≠ 0 →
     luminosityDist k a tₑ t₀ = (1 + cosmoRedshift a tₑ t₀) ^ 2 * angularDiamDist k a tₑ t₀) ∧

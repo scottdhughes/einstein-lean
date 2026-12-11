@@ -11,28 +11,28 @@ Primary historical source:
   Flüssigkeiten suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560 (received 11 May 1905;
   CPAE 2, Doc. 16).
 
-Defines the exact physical quantities from §§ 2 and 4 in Einstein's notation (`R` universal gas constant, `T` absolute
-temperature, `N` Avogadro's number, `k` liquid viscosity, `P` suspended spherical particle radius, `D` diffusion
-coefficient, `n` total particle count):
+Defines the exact physical quantities from §§ 1, 3, 4 and 5 in Einstein's notation (`R` universal gas constant,
+`T` absolute temperature, `N` Avogadro's number, `k` liquid viscosity, `P` suspended spherical particle radius,
+`D` diffusion coefficient, `n` total particle count):
 
-* `osmoticPressure R T N ν`: § 2 van 't Hoff osmotic pressure `p = (R T / N) ν`.
-* `stokesVelocity K k P`: § 2 Stokes terminal velocity `v = K / (6 π k P)` under driving force `K`.
-* `stokesEinsteinD R T N k P`: § 2 Stokes–Einstein diffusion coefficient `D = (R T / N) / (6 π k P)`.
+* `osmoticPressure R T N ν`: § 1 van 't Hoff osmotic pressure `p = (R T / N) ν`.
+* `stokesVelocity K k P`: § 3 Stokes terminal velocity `v = K / (6 π k P)` under driving force `K`.
+* `stokesEinsteinD R T N k P`: § 3 Stokes–Einstein diffusion coefficient `D = (R T / N) / (6 π k P)`.
 * `brownianDensity n D x t`: § 4 Gaussian heat-kernel distribution `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))`.
 -/
 
 namespace Einstein1905.Brownsche
 
-/-- § 2 (p. 552): van 't Hoff osmotic pressure `p = (R T / N) ν` for suspended particle number density `ν`. -/
+/-- § 1 (p. 551): van 't Hoff osmotic pressure `p = (R T / N) ν` for suspended particle number density `ν`. -/
 noncomputable def osmoticPressure (R T N ν : ℝ) : ℝ :=
   (R * T / N) * ν
 
-/-- § 2 (p. 555): Stokes drag terminal velocity `v = K / (6 π k P)` for a sphere of radius `P` in a fluid
+/-- § 3 (p. 555): Stokes drag terminal velocity `v = K / (6 π k P)` for a sphere of radius `P` in a fluid
 of viscosity `k` subject to force `K`. -/
 noncomputable def stokesVelocity (K k P : ℝ) : ℝ :=
   K / (6 * Real.pi * k * P)
 
-/-- § 2 (p. 556): Einstein's Stokes–Einstein diffusion coefficient `D = (R T / N) / (6 π k P)`. -/
+/-- § 3 (p. 555): Einstein's Stokes–Einstein diffusion coefficient `D = (R T / N) / (6 π k P)`. -/
 noncomputable def stokesEinsteinD (R T N k P : ℝ) : ℝ :=
   (R * T / N) / (6 * Real.pi * k * P)
 

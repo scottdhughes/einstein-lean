@@ -1,11 +1,11 @@
 import EinsteinFormal.OppenheimerSnyder1939.Defs68
 
 /-!
-# Statements for Oppenheimer–Snyder (1939) gravitational collapse to a black hole, leg 68
+# Statements for Oppenheimer–Snyder (1939) dust collapse through `r = 2 M`, leg 68
 
 Strictly proof-isolated statement file (imports only `Defs68`). Each statement is a `Prop`, proved in `Proofs68`:
 
-* `EqOSCycloidInterior`: exact parametric closed (`k = +1`, `λ = 0`) dust FLRW collapse
+* `EqOSCycloidInterior` (unprinted; the paper puts `f² = 1`, p. 457): parametric closed (`k = +1`, `λ = 0`) dust
   `a(η) = (a₀/2)(1 + cos η)`, `τ(η) = (a₀/2)(η + sin η)` (`a₀ > 0`, `κ > 0`):
   (1) `a(0) = a₀`, `τ(0) = 0`, `a(π) = 0`, finite total collapse proper time `τ(π) = (π/2) a₀`;
   (2) `StrictMonoOn (osProperTime a₀) (Icc 0 π)` and `StrictAntiOn (osScale a₀) (Icc 0 π)`;
@@ -16,27 +16,28 @@ Strictly proof-isolated statement file (imports only `Defs68`). Each statement i
       `3 * (osScaleDot η ^ 2 + 1) / osScale a₀ η ^ 2 = κ * osDensity κ a₀ η`,
       `2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0`,
       and constant dust mass conservation `osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ`.
-* `EqOSJunctionMatching`: exact Darmois–Israel smooth junction matching of the collapsing interior dust ball
+* `EqOSJunctionMatching`: scalar boundary identities relating the collapsing interior dust ball
   at comoving boundary `χ = χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime `gSchw (2 M)` with
   `M = (a₀ / 2) sin³ χ₀`:
   (1) initial stellar radius `R₀ = a₀ sin χ₀` strictly exceeds its Schwarzschild radius `2 M = a₀ sin³ χ₀`;
   (2) exact exterior radial free-fall energy conservation along the stellar surface for all `η ∈ (0, π)`:
       `(dR_s/dτ)² = 2 M / R_s − 2 M / R₀`, with conserved energy `E_s = √(1 − 2 M / R₀) = cos χ₀`;
-  (3) exact Darmois–Israel angular extrinsic curvature continuity across the boundary:
-      `R_s * √(1 − 2 M / R_s + (dR_s/dτ)²) = osScale a₀ η * sin χ₀ * cos χ₀` (zero surface stress-energy shell);
+  (3) the closed-form angular extrinsic-curvature expressions of the two sides agree (one Darmois–Israel
+      component; neither side is computed from the metrics here):
+      `R_s * √(1 − 2 M / R_s + (dR_s/dτ)²) = osScale a₀ η * sin χ₀ * cos χ₀`;
   (4) exact Schwarzschild timelike normalization along the surface for `R_s > 2 M`:
       `(1 − 2 M / R_s) * (dt/dτ)² − (1 − 2 M / R_s)⁻¹ * (dR_s/dτ)² = 1`.
-* `EqOSHorizonFormation`: event-horizon formation in finite proper time and infinite exterior redshift:
-  (1) at the conformal angle `η_h = π − 2 χ₀ ∈ (0, π)`: `osSurfaceRadius a₀ χ₀ η_h = 2 * osMass a₀ χ₀` (exact horizon
-      crossing!), with strictly positive proper time before crossing (`0 < τ(η_h)`) and strictly positive finite
-      proper time remaining from horizon crossing to total collapse (`τ(η_h) < τ(π) = (π/2) a₀`);
-  (2) for `0 < η < η_h`: `R_s(η) > 2 M`, and for `η_h < η < π`: `0 < R_s(η) < 2 M` (trapped inside the horizon);
-  (3) exact ingoing Eddington–Finkelstein smooth horizon crossing: for ALL `η ∈ (0, π)` (including `η = η_h`),
+* `EqOSHorizonFormation`: crossing of `r = 2 M` in finite proper time and divergence of the exterior `dt/dτ`:
+  (1) at the conformal angle `η_h = π − 2 χ₀ ∈ (0, π)`: `osSurfaceRadius a₀ χ₀ η_h = 2 * osMass a₀ χ₀` (exact
+      crossing of `r = 2 M`), with strictly positive proper time before crossing (`0 < τ(η_h)`) and strictly positive
+      finite proper time remaining from the crossing to total collapse (`τ(η_h) < τ(π) = (π/2) a₀`);
+  (2) for `0 < η < η_h`: `R_s(η) > 2 M`, and for `η_h < η < π`: `0 < R_s(η) < 2 M` (inside `r = 2 M`);
+  (3) ingoing Eddington–Finkelstein values across `r = 2 M`: for ALL `η ∈ (0, π)` (including `η = η_h`),
       `cos χ₀ − dR_s/dτ > 0`, `osEFVDot χ₀ η = 1 / (cos χ₀ − dR_s/dτ) > 0`, at `η = η_h`
       `osEFVDot χ₀ η_h = 1 / (2 cos χ₀)`, and the surface 4-velocity `u = ![dR_s/dτ, 0, 0, dv/dτ]` satisfies
       exact unit timelike normalization in the Eddington–Finkelstein metric `gEF (2 M)` across `R_s = 2 M`;
   (4) exterior Schwarzschild coordinate-time rate `osExtTDot a₀ χ₀ η → +∞` as `η → η_h⁻` (`Tendsto ... (𝓝[<] η_h) atTop`),
-      whereas `osProperTime` and `osEFVDot` remain smooth and finite at `η_h`.
+      whereas `osProperTime` and `osEFVDot` remain finite at `η_h`.
 -/
 
 namespace Einstein1939.OppenheimerSnyder
@@ -45,7 +46,8 @@ open Set Filter Topology
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw gEF)
 
-/-- Exact parametric closed (`k = +1`, `λ = 0`) dust FLRW interior collapse in Oppenheimer & Snyder (1939). -/
+/-- Unprinted: parametric closed (`k = +1`, `λ = 0`) dust FLRW interior (cycloid). Oppenheimer & Snyder (1939)
+put `f² = 1` (p. 457), the marginally bound case; the closed interior is not their solution. -/
 def EqOSCycloidInterior : Prop :=
   ∀ a₀ κ : ℝ, 0 < a₀ → 0 < κ →
     osScale a₀ 0 = a₀ ∧ osProperTime a₀ 0 = 0 ∧
@@ -62,8 +64,9 @@ def EqOSCycloidInterior : Prop :=
       2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0 ∧
       osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ
 
-/-- Exact Darmois–Israel smooth junction matching of the collapsing Oppenheimer–Snyder dust interior at
-comoving radius `χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime of mass `M = (a₀ / 2) sin³ χ₀`. -/
+/-- Scalar boundary identities (mass, surface speed, angular extrinsic-curvature scalar, exterior normalization)
+relating the collapsing Oppenheimer–Snyder dust interior at comoving radius `χ₀ ∈ (0, π/2)` to the exterior
+Schwarzschild spacetime of mass `M = (a₀ / 2) sin³ χ₀`. -/
 def EqOSJunctionMatching : Prop :=
   ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
     let M := osMass a₀ χ₀
@@ -78,8 +81,9 @@ def EqOSJunctionMatching : Prop :=
       (2 * M < R →
         (1 - 2 * M / R) * osExtTDot a₀ χ₀ η ^ 2 - (1 - 2 * M / R)⁻¹ * Rdot ^ 2 = 1)
 
-/-- Horizon formation in finite comoving proper time, smooth Eddington–Finkelstein horizon crossing across
-`R_s = 2 M`, and divergence of the exterior Schwarzschild coordinate-time rate `dt/dτ → +∞` as `η → η_h⁻`. -/
+/-- Crossing of `r = 2 M` in finite comoving proper time, Eddington–Finkelstein unit normalization of the surface
+velocity across `R_s = 2 M`, and divergence of the exterior Schwarzschild coordinate-time rate `dt/dτ → +∞` as
+`η → η_h⁻`. -/
 def EqOSHorizonFormation : Prop :=
   ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
     let M := osMass a₀ χ₀

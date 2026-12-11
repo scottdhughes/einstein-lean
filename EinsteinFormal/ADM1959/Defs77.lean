@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# Definitions for Arnowitt, Deser, & Misner (1959–1962): 3+1 Hamiltonian Formulation of GR, leg 77
+# Definitions for Arnowitt, Deser, & Misner (1959–1962): 3+1 lapse–shift decomposition, leg 77
 
 Primary historical sources:
 * R. Arnowitt, S. Deser, and C. W. Misner, *Dynamical Structure and Definition of Energy in General Relativity*,
@@ -17,12 +17,12 @@ Primary historical sources:
 Conventions match `EinsteinFormal.Core.CoordinateGR` (`c = 1`, signature `(−, −, −, +)`, spatial indices
 `i, j : Fin 3`, time coordinate index `3 : Fin 4`):
 
-* `SpatialMetric`, `ShiftVec`: Riemannian 3-metric `γ_{ij}` (entering spacetime as `g_{ij} = −γ_{ij}`) and
+* `SpatialMetric`, `ShiftVec`: spatial 3-metric `γ_{ij}` (entering spacetime as `g_{ij} = −γ_{ij}`) and
   contravariant shift vector `β^i` (`lowerShift γ β i = ∑ k, γ_{ik} β^k`).
 * `gADM N β γ`, `gADMInv N β γInv`: complete 4×4 spacetime metric reconstruction from lapse `N`, shift `β^i`,
   and spatial 3-metric `γ_{ij}`, and its explicit 4×4 block inverse (`g^{33} = N⁻²`, `g^{i3} = −β^i N⁻²`,
   `g^{ij} = −γ^{ij} + β^i β^j N⁻²`).
-* `admNormal N β`: future-directed unit timelike hypersurface normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)`.
+* `admNormal N β`: unit timelike hypersurface normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` (future-directed for `N > 0`).
 * `admCongruence β`, `admBlockDiag N γ`: upper-unitriangular block congruence decomposing `gADM N β γ` into
   `Lᵀ · blockDiag(−γ, N²) · L`, immediately yielding `det(gADM) = −N² det(γ)`.
 * `meanCurv`, `admMomentum`, `recoverExtrinsicCurv`, `admKineticMomentum`, `admKineticCurv`: ADM canonical
@@ -39,7 +39,7 @@ open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw)
 open Einstein1935.FLRW (gRW rwChart)
 
-/-- Positive-definite Riemannian 3-metric `γ_{ij}` on a constant-`t` spatial hypersurface `Σ_t`. -/
+/-- Spatial 3-metric `γ_{ij}` on a constant-`t` spatial hypersurface `Σ_t` (positive definiteness is not imposed). -/
 abbrev SpatialMetric := Matrix (Fin 3) (Fin 3) ℝ
 
 /-- Contravariant spatial shift vector `β^i` (`i = 0, 1, 2`). -/
@@ -75,7 +75,8 @@ noncomputable def gADMInv (N : ℝ) (β : ShiftVec) (γInv : SpatialMetric) : Ma
       if hν : ν.val < 3 then -(β ⟨ν.val, hν⟩ / N ^ 2)
       else 1 / N ^ 2
 
-/-- Future-directed unit timelike normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` to the constant-`t` slice `Σ_t`. -/
+/-- Unit timelike normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` to the constant-`t` slice `Σ_t` (future-directed for
+`N > 0`). -/
 noncomputable def admNormal (N : ℝ) (β : ShiftVec) : Point 4 :=
   ![-(β 0) / N, -(β 1) / N, -(β 2) / N, 1 / N]
 

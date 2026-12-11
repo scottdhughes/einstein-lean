@@ -1,34 +1,28 @@
-# EinsteinBench (v2.0.0)
+# EinsteinBench (v2.0.1)
 
-A three-track, machine-checkable Lean 4 benchmark exported directly from the thirty-three formalized historical
-physics works (1905–1975) in [`scottdhughes/einstein-lean`](https://github.com/scottdhughes/einstein-lean).
+A three-track Lean 4 benchmark exported from the library in
+[`scottdhughes/einstein-lean`](https://github.com/scottdhughes/einstein-lean). In most theorem-proving benchmarks
+every problem statement is true. Here Track 1 asks for proofs, Track 2 asks whether a printed claim holds, and Track 3 asks whether the claim of a
+short English paraphrase holds (some paraphrases carry a planted defect).
 
-Unlike standard competition-math benchmarks where every problem statement is guaranteed true, **EinsteinBench**
-captures theorem synthesis, formal-referee classification, and blinded primary-source auditing:
-
-1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.0.0.jsonl`, 705 targets):**
-   Prove the displayed equations and prose claims across quantum physics, Brownian motion, special relativity,
-   coordinate Riemannian geometry, general relativity, Schwarzschild/Eddington–Finkelstein/Kruskal–Szekeres horizons,
-   Einstein–Rosen wormhole bridges & spatial slice embeddings, ADM `3+1` Hamiltonian decomposition & Gauss–Codazzi
-   constraints, Weyl conformal curvature & Penrose conformal infinity `ℐ⁺`, Birkhoff's uniqueness theorem,
-   Reissner–Nordström charged black holes, Kerr & Kerr–Newman rotating black holes, Oppenheimer–Snyder gravitational
-   collapse, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl's quantitative compactness margin,
-   Raychaudhuri–Penrose focusing & closed trapped surfaces, Bardeen–Carter–Hawking black-hole mechanics,
-   Hawking (1975) Bogoliubov radiation/evaporation, EPR–Bell–CHSH–Tsirelson foundations (including general ordered
-   `★`-algebras via `Mathlib.Algebra.Star.CHSH`), linearized gravity, variational principles, and static,
-   Friedmann–Lemaître, & unified Robertson–Walker–Etherington FLRW cosmology in Lean 4 + Mathlib (`v4.35.0`).
-2. **Track 2 — Formal Referee (`einstein_referee_v2.0.0.jsonl`, 147 findings):**
+1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.0.1.jsonl`, 705 targets):**
+   Prove the 696 statements and nine theorems of the library in Lean 4 + Mathlib (`v4.35.0`): the displayed equations
+   and prose claims of fifteen papers of Einstein (1905–1918), and the 76 statements of selected results in the
+   eighteen further directories (1905–1975). The statements of those directories are often narrower than the theorem
+   the directory is named after; the repository's [README](../README.md) lists what each of them states. The
+   `docstring` field of a record describes the statement and is not a quotation of a print outside the fifteen papers.
+2. **Track 2 — Formal Referee (`einstein_referee_v2.0.1.jsonl`, 147 findings):**
    Given a printed historical claim or equation from the first printings, classify whether it is
    false as printed (`false_as_printed`), syntactically ill-formed (`ill_formed`), missing a premise or convention
    (`needs_premise_or_convention`), or a notation/wording slip (`notation_or_wording`), and distinguish printed
    errata (`erratum`) from argument deviations (`deviation`).
-3. **Track 3 — Blind Primary-Source Referee (`einstein_blind_referee_v2.0.0.jsonl`, 88 passages):**
-   Removes the 100%-defect base-rate leak and paper/year confounding by pairing **44 faithful primary-source controls**
-   (`correct_as_printed`) with **44 genuine defect/nuance passages** (**11** each across `false_as_printed`,
-   `ill_formed`, `needs_premise_or_convention`, and `notation_or_wording`) with **exact 50/50 per-paper parity across
-   the same 13 primary-source works (1905–1922)**. All passages are neutral English scholarly reconstructions anchored to
-   first-printing page/equation citations and verified Lean declarations, written in uniform declarative style with
-   opaque deterministic hash IDs (`blind-<8hex>`) and checked automatically by `scripts/export_benchmark.py --check`.
+3. **Track 3 — Blind Referee (`einstein_blind_referee_v2.0.1.jsonl`, 88 passages):**
+   Track 2 has a defect in every item. Track 3 pairs **44 control passages** (`correct_as_printed`) with **44 passages
+   that have a defect or need a premise** (**11** each across `false_as_printed`, `ill_formed`,
+   `needs_premise_or_convention`, and `notation_or_wording`), with the same number of each from each of 13 works
+   (1905–1922). All passages are English paraphrases written for the benchmark from the first-printing passages
+   and the Lean declarations. They are not quotations of the prints; the field name `source_excerpt` is kept for
+   compatibility. Items have opaque hash IDs (`blind-<8hex>`) and are checked by `scripts/export_benchmark.py --check`.
 
 ---
 
@@ -57,7 +51,7 @@ All JSONL records, `manifest.json`, baseline reports, and LLM evaluation reports
 in [`schema.json`](schema.json) (enforced automatically across all 940+ track records + manifest/baseline JSONs by
 `python3 scripts/export_benchmark.py --check`).
 
-### Track 1: Physics Proving (`einstein_proving_v2.0.0.jsonl`)
+### Track 1: Physics Proving (`einstein_proving_v2.0.1.jsonl`)
 
 | Bucket (amortized proof LOC) | Count | Description |
 |---|---:|---|
@@ -69,7 +63,7 @@ in [`schema.json`](schema.json) (enforced automatically across all 940+ track re
 
 *(Amortized proof LOC divides each `Proofs*.lean` file's total line count across the statements proved in that file—taking the maximum with the wrapper theorem's own line count—so helper-lemma-heavy proofs are not misclassified as short.)*
 
-### Track 2: Formal Referee (`einstein_referee_v2.0.0.jsonl`)
+### Track 2: Formal Referee (`einstein_referee_v2.0.1.jsonl`)
 
 | Gold Verdict | Count | Included Kinds |
 |---|---:|---|
@@ -79,7 +73,7 @@ in [`schema.json`](schema.json) (enforced automatically across all 940+ track re
 | `notation_or_wording` | 46 | `notation` (30), `wording` (12), `notation, no change of value` (4) |
 | **Total** | **147** | **102 errata + 45 deviations (40 with explicit Lean refutation witnesses; 140 stated in Lean)** |
 
-### Track 3: Blind Primary-Source Referee (`einstein_blind_referee_v2.0.0.jsonl`)
+### Track 3: Blind Referee (`einstein_blind_referee_v2.0.1.jsonl`)
 
 | Gold Verdict | Count | Category & Source Balance |
 |---|---:|---|
@@ -148,7 +142,7 @@ transitive `Defs*`/`Core.*` context loading (`--context-mode transitive`), non-l
 sampling, optional Lean compiler-feedback repair rounds (`--repair-rounds`), and resumable JSONL checkpointing:
 
 ```sh
-# Track 3 (Blind Primary-Source Referee, 88 items: 44 controls + 44 defects)
+# Track 3 (Blind Referee, 88 items: 44 controls + 44 defects)
 python3 scripts/eval_llm.py --track blind_referee --provider openai --model gpt-4.1 --out results/blind_gpt41.jsonl
 
 # Track 2 (Formal Referee, all 147 items)

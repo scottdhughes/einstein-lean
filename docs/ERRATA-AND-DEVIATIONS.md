@@ -1,6 +1,12 @@
 # Errata and deviations
 
-This record lists where the Lean statements depart from the thirty-three historical works as first printed, and why. An **erratum** is
+This record lists where the Lean statements depart from the papers as first printed, and why. It covers the fifteen
+papers of Einstein (1905–1918) whose displayed equations are stated in Lean and were compared with the first print,
+and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen further directories of the repository hold
+selected results in modern notation. Apart from that claim, they were not compared with their prints and have no entries here; the
+[README](../README.md) says for each of them what is stated and what is not.
+
+An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
 an argument slip (S): a claim in the prose that Lean refutes in a case the passage covers (a premise that repairs it may
 be stated as well). A **deviation** is an entry where the print is not shown wrong but its literal text is not what
@@ -17,7 +23,7 @@ one. Quotations are Einstein's German. The record counts entries, not occurrence
 passage has two separate defects they are entries a and b, a misprint repeated in the next line counts once, and a
 slip that is only a consequence of another is listed with it. Slips in a German word and points of equation numbering
 (25 entries) are left out, since no Lean statement depends on them. That leaves 93 misprint and 54
-argument-slip entries; 8 of them are marked "not stated in Lean" (prose, an inline formula, a term of a display or an
+argument-slip entries; 7 of them are marked "not stated in Lean" (prose, an inline formula, a term of a display or an
 inference that is not formalized); for these the Effect column names any related declaration.
 
 No erratum touches the soundness of the formalization: every declaration of the library depends only on the
@@ -42,8 +48,6 @@ unprinted go beyond the print.
 
 | Source | Errata | Deviations |
 |---|---|---|
-| Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905) § | 0 | 0 |
-| Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung (1905) § | 0 | 0 |
 | Zur Elektrodynamik bewegter Körper (1905) | 9 | 9 |
 | Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig? (1905) | 0 | 0 |
 | Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes (1911) † | 0 | 0 |
@@ -51,8 +55,6 @@ unprinted go beyond the print.
 | Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915) | 1 | 2 |
 | Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie (18 November 1915) | 11 | 2 |
 | Die Feldgleichungen der Gravitation (25 November 1915) | 0 | 0 |
-| Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916; horizons 1924/1960) §‖ | 0 | 0 |
-| Reissner–Nordström Charged Black Hole & Jebsen–Birkhoff Uniqueness Theorem (1916–1923) ‖ | 0 | 0 |
 | Die Grundlage der allgemeinen Relativitätstheorie (1916) | 29 | 11 |
 | Näherungsweise Integration der Feldgleichungen der Gravitation (1916) | 17 | 2 |
 | Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916) † | 5 | 0 |
@@ -61,25 +63,16 @@ unprinted go beyond the print.
 | Prinzipielles zur allgemeinen Relativitätstheorie (1918) † | 1 | 1 |
 | Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen (1918) † | 3 | 0 |
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
-| Über die Krümmung des Raumes & Bemerkung / Notiz (1922–1923) ‡ | 1 | 0 |
-| Un Univers homogène de masse constante et de rayon croissant (1927) § | 0 | 0 |
-| Kinematics and World-Structure & Etherington Reciprocity (1933–1937) ∗ | 0 | 0 |
-| EPR Paradox, Bell–CHSH Inequalities & Tsirelson Bound (1935–1980) ¶ | 0 | 0 |
-| The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935) ◊ | 0 | 0 |
-| Static Solutions, Massive Neutron Cores & Buchdahl Bound (1939/1959) ∗ | 0 | 0 |
-| On Continued Gravitational Contraction (Oppenheimer & Snyder, 1939) ¶ | 0 | 0 |
-| Dynamical Structure and 3+1 Hamiltonian Formulation of General Relativity (ADM, 1959–1962) ◊ | 0 | 0 |
-| Weyl Conformal Curvature & Penrose Conformal Compactification (1918/1963–1965) ◊ | 0 | 0 |
-| Gravitational Field of a Spinning Mass & Penrose Process (Kerr 1963–1971) ¶ | 0 | 0 |
-| Raychaudhuri Focusing & Penrose Singularity Theorem (1955/1965) # | 0 | 0 |
-| Metric of a Rotating, Charged Mass (Kerr–Newman, 1965) # | 0 | 0 |
-| Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974) # | 0 | 0 |
-| Particle Creation by Black Holes (Hawking 1975) ∗ | 0 | 0 |
+| **The fifteen papers** | **101** | **45** |
+| Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
+| The other further works | not compared | not compared |
 | **Total** | **102** | **45** |
 
-The five papers marked † were added in release v1.1; the Friedmann (1922) / Einstein (1922–1923) cosmological exchange marked ‡ was added in release v1.3.0; the four works marked § (Schwarzschild 1916, Lemaître 1927, and Einstein's two remaining 1905 *Annus Mirabilis* papers) were added in release v1.4.0; the horizon extension and Reissner–Nordström / Jebsen–Birkhoff work marked ‖ were added in release v1.5.0; the three works marked ¶ (EPR–Bell–CHSH–Tsirelson 1935–1980, Oppenheimer–Snyder 1939, and Kerr 1963–1971) were added in release v1.6.0; the three works marked # (Raychaudhuri–Penrose 1955/1965, Kerr–Newman 1965, and Black-Hole Mechanics & Hawking Thermodynamics 1971–1974) were added in release v1.7.0; the three works marked ∗ (Robertson–Walker–Etherington unified FLRW cosmology 1933–1937, Tolman–Oppenheimer–Volkoff relativistic stars & Buchdahl compactness bound 1939/1959, and Hawking 1975 Bogoliubov radiation & evaporation) were added in release v1.8.0; and the three works marked ◊ (Einstein–Rosen bridge & Kruskal non-traversability 1935/1962, ADM 3+1 Hamiltonian decomposition & Painlevé–Gullstrand foliation 1959–1962, and Weyl conformal curvature & Penrose conformal infinity 1918/1963–1965) were added in release v1.9.0; release v2.0.0 adds 8 scope-sharpening & bridge statements across 6 new sub-legs without changing the errata ledger. The original ten papers account for 89 errata and 39
-deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the record's last section), the five
-v1.1 papers for 12 and 6, the 1922–1923 exchange for 1 erratum and 0 deviations, and the v1.4.0–v2.0.0 works for 0 and 0.
+The papers marked † were added in release v1.1. The ten papers of release v1.0 account for 89 errata and 39
+deviations (release v1.0 listed 40 deviations; one entry is withdrawn, see the section on the changes since v1.0), and
+the five papers marked † for 12 and 6. The one entry outside the fifteen papers is in the section on Friedmann's paper.
+"Not compared" means that the work was not compared with its print; it is not a finding that the print is free of
+misprints.
 
 ## Zur Elektrodynamik bewegter Körper (1905)
 
@@ -432,7 +425,7 @@ A. Friedmann, *Zeitschrift für Physik* **10** (1922), 377–386; A. Einstein, *
 
 | # | Location | Kind | Finding | Lean | Effect |
 |---|---|---|---|---|---|
-| S1 | Z. Phys. 11 (1922), p. 326 | false as stated | Einstein argues that the vanishing divergence `Div T = 0` applied to Friedmann's comoving dust tensor forces `∂ρ/∂x₄ = 0` and hence a static universe `R'(t) = 0`, declaring Friedmann's non-stationary solutions suspect (*„Die in der zitierten Arbeit enthaltenen Resultate bezüglich einer nichtstationären Welt schienen mir verdächtig“*); retracted by Einstein in Z. Phys. 16 (1923), p. 228 | [`EqEinstein1922Error`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannConservation`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannFieldEquations`](../EinsteinFormal/Friedmann1922/Statements60.lean) | `EqFriedmannConservation` proves `∇_μ T^μ_3 = ρ' + 3(R'/R)ρ = (ρR³)'/R³` (comoving mass conservation, not `ρ' = 0`); `EqEinstein1922Error` exhibited an expanding positive-density closed universe `(R, ρ)` for every `κ > 0` and `λ ∈ ℝ` with `R'(0) ≠ 0` and `ρ'(0) ≠ 0` solving all 16 field equations and `∇_μ T^μ_ν = 0`, so Einstein's 1922 claim is shown false |
+| S1 | Z. Phys. 11 (1922), p. 326 | false as stated | Einstein argues that the vanishing divergence `Div T = 0` applied to Friedmann's comoving dust tensor forces `∂ρ/∂x₄ = 0` and hence a static universe `R'(t) = 0`, declaring Friedmann's non-stationary solutions suspect (*„Die in der zitierten Arbeit enthaltenen Resultate bezüglich einer nichtstationären Welt schienen mir verdächtig“*); retracted by Einstein in Z. Phys. 16 (1923), p. 228 | [`EqEinstein1922Error`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannConservation`](../EinsteinFormal/Friedmann1922/Statements60.lean), [`EqFriedmannFieldEquations`](../EinsteinFormal/Friedmann1922/Statements60.lean) | `EqFriedmannConservation` proves `∇_μ T^μ_3 = ρ' + 3(R'/R)ρ = (ρR³)'/R³` (comoving mass conservation, not `ρ' = 0`); `EqEinstein1922Error` proves that a non-static positive-density closed universe `(R, ρ)` exists for every `κ > 0` and `λ ∈ ℝ` with `R'(0) ≠ 0` and `ρ'(0) ≠ 0` solving all 16 field equations and `∇_μ T^μ_ν = 0`, so Einstein's 1922 claim is shown false |
 
 ## How the Lean proofs differ from the papers
 
@@ -449,10 +442,12 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean: the displayed equations of the twenty-four works, and the prose claims named in the docstrings, 661
-statements in all (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
-[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Not stated: the physics the equations are
-meant to describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above.
+Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 620
+statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
+[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 620, 602 come from the comparison
+with the prints and 18 were added later and go beyond the print. Not stated: the physics the equations are meant to
+describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
+Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record.
 
 ## Changes since release v1.0
 
@@ -503,275 +498,19 @@ Release v1.2.1 changes no Lean file, and adds or withdraws no entry. It corrects
 
 ## Changes since release v1.2.1
 
-Release v1.3.0 adds 18 strictly proof-isolated `Prop` statements (bringing the corpus from 602 to 620 `Prop`
-statements + 9 `Traegheit1905` theorems = 629 targets), four reusable GR core modules (`EinsteinFormal/Core/`),
-and one new historical erratum (bringing the catalogue to 102 errata and 45 deviations):
+Release v1.3.0 added one entry, S1 in the section on Friedmann's paper, which brought the record to 102 errata and 45
+deviations. Releases v1.4.0 to v2.0.0 added Lean statements and changed no entry; what they added is listed by
+directory and leg in [`CHANGELOG.md`](../CHANGELOG.md). The notes on those releases that stood here described the
+added statements, not this record, and named several of them after theorems that the statements do not state; they
+are removed.
 
-- **Discrete point-star system for 1917 S1 (`Kosmologie1917` leg `59c`, 1 statement):** adds `EqStars143`
-  (`Defs59c.lean`, `Statements59c.lean`, `Proofs59c.lean`), an explicit countable configuration of equal-mass point
-  stars in cubic-lattice shells refuting the `ρr² → 0` decay claim at the discrete footnote-1 level on cubes of side
-  `2^(11n)` while satisfying `ρ̄r² → 0` on wider cubes of side `2^(14n)`.
+Release v2.0.1 changes no Lean statement or proof. In this record:
 
-- **Phase 3 mathematical gap closures (9 statements):**
-  - `Nov1915` leg `20b` (`PlanarMotion`, `HalfOrbitUnique`, `GlobalOrbitExists`): proves central-force planarity,
-    uniqueness of the perihelion–aphelion orbit arc, and global `2L`-periodic continuation across all revolutions.
-  - `Grundlage1916` leg `29b` (`EqGeodesicInDirection`, `Eq25RouteUnconditional`, `EqNoRelationsDiffeo`): proves
-    globally `C²` local geodesic existence in every timelike direction, an unconditional geodesic route to `(25)`,
-    and a genuine local diffeomorphism (`OpenPartialHomeomorph` with `C^∞` inverse) upgrading `EqNoRelations`.
-  - `Grundlage1916` leg `38b` (`EqSphericalWave`, `EqBallPotIntegral`, `EqRetardedBallPot`): derives `ballPot` from
-    the genuine 3D Lebesgue integral (Newton's Shell Theorem) and proves the exact 3D Kirchhoff retarded-potential
-    integral solves the wave equation `(Δ − ∂²/∂t²) u = g(t)` inside the ball and `0` outside.
-- **Phase 4 reusable GR core & Mathlib manifold bridge (`EinsteinFormal/Core/`):** `CoordinateGR`, `LinearizedGR`,
-  `ManifoldBridge` (bridging Einstein's `(11)` chart-overlap transformation law and `ds²/dλ²` to Mathlib's
-  `IsManifold`, `TangentSpace`, and `mfderiv`), and `PaperBridge`.
-- **Phase 5 Friedmann (1922) & Einstein (1922–1923) exchange (`Friedmann1922`, leg 60, 8 statements):** derives
-  Friedmann's `(4)` and `(5)` from all 16 cosmological field equations for closed FLRW spacetime, proves exact
-  covariant conservation `∇_μ T^μ_3 = (ρR³)'/R³`, recovers Einstein's 1917 static universe, de Sitter's closed
-  slicing, and Friedmann's `λ = 0` cycloid, and exhibits a formal counterexample (`EqEinstein1922Error`, erratum S1)
-  refuting Einstein's published 1922 *Bemerkung* claim and confirming his 1923 *Notiz* retraction.
-
-## Changes since release v1.3.0
-
-Release v1.4.0 adds 25 strictly proof-isolated `Prop` statements across seven new legs (bringing the corpus from
-620 to 645 `Prop` statements + 9 `Traegheit1905` theorems = 654 targets across 20 historical works, 1905–1927),
-closes three major remaining mathematical depth gaps, and completes all four of Einstein's 1905 *Annus Mirabilis*
-papers while keeping the errata ledger unchanged at 102 errata and 45 deviations:
-
-- **Riemann flatness sufficiency (`Grundlage1916` leg `28b`, 2 statements):** proves `EqFlatParallelFrame` and
-  `EqFlatSufficient` (*Die Grundlage* § 12, p. 799 fn. 1): vanishing Riemann tensor `B43 = 0` on a star-shaped
-  open neighborhood implies local existence of a `C²` parallel frame and a local diffeomorphism pulling back the
-  metric to a constant tensor (via Frobenius integrability / Picard–Lindelöf iteration).
-- **Spherical vs. elliptic 3-space topology (`Kosmologie1917` leg `59d`, 2 statements):** proves
-  `EqEllipticQuotient149` and `EqEllipticVolume152` (*Kosmologie* § 5): constructs the free antipodal `ℤ/2ℤ`
-  quotient `S³ → ℝP³`, proves it is a 2-to-1 local isometry, and proves the exact elliptic spatial volume
-  `π² R³ = ½ (2 π² R³)`.
-- **Integral variational Euler–Lagrange derivations (`Hamilton1916` leg `51c`, 2 statements):** proves
-  `EqEulerLagrangeIntegral` and `EqHamiltonIntegralGstar` (*Hamiltonsches Prinzip* 1916): derives Euler–Lagrange
-  and Einstein's `(2)` / `(6)` field equations from genuine 4D Lebesgue integration over compactly supported
-  variations `δ ∫ G* dτ = 0` via the fundamental lemma of the calculus of variations.
-- **Schwarzschild (1916) exterior and interior solutions (`Schwarzschild1916` legs `61`–`62`, 7 statements):**
-  formalizes both Schwarzschild (1916) papers over `Core.CoordinateGR`: 16-component exterior vacuum solution,
-  unimodular auxiliary coordinate transform, exact Kretschmann scalar `K = 12 α²/r⁶`, incompressible-fluid
-  interior solution, `C¹` boundary junction matching at `r = R_a`, and the Schwarzschild/Buchdahl compactness bound
-  `R_a > (9/8) α` with central pressure blow-up `p(0) → +∞` as `R_a²/R_c² → (8/9)⁻`.
-- **Lemaître (1927) expanding universe & redshift (`Lemaitre1927` leg `63`, 5 statements):** formalizes Lemaître's
-  pressure-coupled closed FLRW field equations, adiabatic energy conservation `d(ρR³)/dt + p d(R³)/dt = 0`, exact
-  null-geodesic cosmological redshift `1 + z = R(t₀)/R(t_e)`, nonlinear and linearized instability of Einstein's
-  static universe, and the small-distance Hubble–Lemaître law `z / d → R'(t₀)/R(t₀)`.
-- **1905 *Annus Mirabilis* completion (`Lichtquanten1905` leg `64` and `Brownsche1905` leg `65`, 7 statements):**
-  formalizes the photoelectric / light-quantum paper (Rayleigh–Jeans UV divergence, Wien radiation entropy &
-  ideal-gas volume equivalence, Stokes fluorescence rule, photoelectric stopping potential & universal slope) and
-  the Brownian motion paper (Stokes–Einstein relation `D = (RT/N)/(6πkP)`, 1D Gaussian diffusion PDE, and exact
-  Lebesgue Gaussian normalization `∫ f = n` and mean-squared displacement `⟨x²⟩ = 2Dt`).
-
-## Changes since release v1.4.0
-
-Release v1.5.0 adds 6 strictly proof-isolated `Prop` statements across two deep black-hole legs (bringing the corpus
-from 645 to 651 `Prop` statements + 9 `Traegheit1905` theorems = 660 targets across 21 historical works, 1905–1927),
-adds a stdlib-only multi-provider LLM/agent evaluation harness (`scripts/eval_llm.py`), and polishes the monochrome
-explorer UI while keeping the errata ledger unchanged at 102 errata and 45 deviations:
-
-- **Eddington–Finkelstein (1924) & Kruskal–Szekeres (1960) black-hole horizons (`Schwarzschild1916` leg `61b`, 3
-  statements):** proves `EqEddingtonFinkelsteinRegular` (smooth determinant `−r⁴ sin² θ ≠ 0`, exact inverse,
-  coordinate pullback from `gSchw` on `r > α`, and all 16 vacuum Einstein equations directly across `r = α`),
-  `EqHorizonTrappedSurface` (outgoing null rays `dr/dv = ½(1 − α/r)` freeze at `r = α` and point inward for
-  `0 < r < α`, every causal vector inside `r < α` has `dr/dv < 0`, and radial free fall from rest crosses `r = α`
-  to `r = 0` in finite proper time `Δτ = (2/3) α`), and `EqKruskalSzekeres` (unique smooth radius on `X² − T² > −1`,
-  strictly positive conformal factor `F(α) = 4 α² e⁻¹`, and exact Jacobian pullbacks on Regions I and II).
-- **Jebsen–Birkhoff (1921/1923) uniqueness & Reissner–Nordström (1916/1918) charged black holes
-  (`ReissnerNordstrom1916` leg `66`, 3 statements):** proves `EqBirkhoffTheorem` (any `C²` dynamical spherically
-  symmetric vacuum metric `gSphDyn A B` on `(r₁, r₂) × (t₁, t₂)` is locally static and isometric to `gSchw α` up to
-  pure time reparameterization `dt̃/dt = √(f t)`, proved via Schwarz mixed-partial symmetry), `EqReissnerNordstrom`
-  (all 16 coupled Einstein–Maxwell equations `G_{μν} = −8π T^{EM}_{μν}`, source-free covariant Maxwell divergence,
-  trace-free `T^{EM}`, vanishing Ricci scalar, and exact Kretschmann invariant
-  `K = 12 α²/r⁶ − 48 α Q²/r⁷ + 56 Q⁴/r⁸`), and `EqReissnerNordstromHorizons` (sub-extremal `0 < |Q| < M` two-horizon
-  structure `0 < r_- < M < r_+ < 2M`, extremal `|Q| = M` degenerate double horizon with `f'(M) = 0`, and
-  super-extremal `|Q| > M` naked singularity with `f > 0` everywhere).
-
-## Changes since release v1.5.0
-
-Release v1.6.0 adds 10 strictly proof-isolated `Prop` statements across three landmark physics works (bringing the
-corpus from 651 to 661 `Prop` statements + 9 `Traegheit1905` theorems = 670 targets across 24 historical works,
-1905–1963), archives live frontier Gemini evaluations on `EinsteinBench` (`benchmark/llm_eval_v1.5.0.json` and
-`benchmark/BASELINES.md`), and polishes the monochrome explorer UI while keeping the errata ledger unchanged at 102
-errata and 45 deviations:
-
-- **Kerr (1963) rotating black hole, Boyer–Lindquist (1967) & Penrose (1969) (`Kerr1963` leg `67`, 4 statements):**
-  proves `EqKerrMetricAndLimits` (symmetry, exact determinant `−Σ² sin² θ ≠ 0`, exact inverse, `a = 0` Schwarzschild
-  reduction, and `M = 0` oblate-spheroidal Minkowski pullback), `EqKerrVacuum` (all 16 vacuum Einstein equations
-  `R_{μν} = 0`, `R = 0`, `G_{μν} = 0` of the full rotating Kerr metric in Boyer–Lindquist coordinates),
-  `EqKerrHorizonsAndErgosphere` (sub-extremal horizons `r_±`, outer ergosurface `r_E(θ) = M + √(M² − a² cos² θ)` with
-  `g_{tt} < 0` on `(r_+, r_E(θ))`, extremal `|a| = M`, and super-extremal `|a| > M`), and `EqKerrFrameDraggingAndPenrose`
-  (ZAMO frame dragging `ω = 2Mra/A`, null Killing horizon generator `ξ_H = ∂_t + Ω_H ∂_φ`, forced corotation `Ω > 0`
-  inside the ergosphere, explicit strictly timelike future-directed negative-energy Penrose orbit `E < 0, L < 0`,
-  rotational energy extraction, area-law spin-down `δJ ≤ δM / Ω_H < 0`, and Christodoulou–Ruffini irreducible mass
-  `M²/2 < M_irr² < M²`).
-- **Oppenheimer & Snyder (1939) gravitational collapse (`OppenheimerSnyder1939` leg `68`, 3 statements):** proves
-  `EqOSCycloidInterior` (parametric closed `k = +1, λ = 0` dust FLRW collapse to `a(π) = 0` in finite proper time
-  `τ(π) = (π/2) a₀`), `EqOSJunctionMatching` (Darmois–Israel smooth boundary matching at `χ₀ ∈ (0, π/2)` to exterior
-  Schwarzschild mass `M = (a₀/2) sin³ χ₀` with zero surface shell and free-fall energy `E_s = cos χ₀`), and
-  `EqOSHorizonFormation` (exact horizon crossing at `η_h = π − 2χ₀`, smooth ingoing Eddington–Finkelstein unit-timelike
-  crossing across `R_s = 2M`, and exterior Schwarzschild redshift divergence `dt/dτ → +∞` as `η → η_h⁻`).
-- **EPR (1935), Bell (1964), CHSH (1969) & Tsirelson (1980) (`EPR1935` leg `69`, 3 statements):** proves
-  `EqEPRSingletCorrelations` (spin-½ singlet `|ψ⁻⟩`, Pauli involutions, `E_QM(a, b) = −cos(a − b)`, rotational
-  invariance, EPR anti-correlation, zero marginals), `EqBellCHSHBound` (pointwise and measure-theoretic CHSH `|S| ≤ 2`
-  and original Bell 3-angle inequality over any probability space `(Ω, μ)`), and `EqBellViolationAndTsirelson` (quantum
-  CHSH violation `2√2 > 2`, Bell 3-angle violation at `(0, π/3, 2π/3)`, impossibility of any LHV probability-space
-  model reproducing `singletCorr`, and Tsirelson's universal upper bound `|S| ≤ 2√2`).
-
-## Changes since release v1.6.0
-
-Release v1.7.0 adds 9 strictly proof-isolated `Prop` statements across three landmark black-hole physics works
-(bringing the corpus from 661 to 670 `Prop` statements + 9 `Traegheit1905` theorems = 679 targets across 27 historical
-works, 1905–1974), upgrades the web explorer with an interactive `EinsteinBench` leaderboard and 6-column 27-work
-dependency graph, and expands live frontier LLM evaluations while keeping the errata ledger unchanged at 102 errata and
-45 deviations:
-
-- **Raychaudhuri (1955) focusing & Penrose (1965) closed trapped surfaces (`Penrose1965` leg `70`, 3 statements):**
-  proves `EqRaychaudhuriDecomposition` (exact optical-scalar decomposition `B = (θ/d) I + σ + ω` on any `d ≥ 1`
-  transverse screen, `tr(B²) = θ²/d + ‖σ‖² − ‖ω‖²`, and irrotational focusing inequality `−tr(B²) − Rkk ≤ −θ²/d`),
-  `EqConjugatePointFocusing` (sharp Riccati comparison bound `θ(s) ≤ focusingModel d θ₀ s`, impossibility of smooth
-  continuation to finite affine parameter `L_* = −d/θ₀`, and exact blow-up `focusingModel d θ₀ → −∞` as `s → (−d/θ₀)⁻`),
-  and `EqPenroseTrappedFocusing` (exact future-directed null frame `(efNullIn, efNullOut)` in Eddington–Finkelstein
-  `gEF`, exact null expansions `θ_- = −2/r`, `θ_+ = (1 − α/r)/r`, closed trapped surface characterization
-  `IsTrappedSphere α r ↔ 0 < r < α` with finite null focusing bound `2 r² / (α − r)`, and dynamical trapped-surface
-  formation across `η_h = π − 2χ₀` in Oppenheimer–Snyder dust collapse).
-- **Kerr–Newman (1965) charged rotating black hole (`KerrNewman1965` leg `72`, 3 statements):** proves
-  `EqKerrNewmanMetricAndLimits` (symmetry, determinant `−Σ² sin² θ ≠ 0`, exact inverse `gKNInv`, exact Kerr `Q = 0`
-  and Reissner–Nordström `a = 0` limits, and sub-extremal/extremal/super-extremal horizon classification),
-  `EqKerrNewmanMaxwell` (antisymmetry, exact exterior derivative `F_{μν} = ∂_μ A_ν − ∂_ν A_μ`, all 64 homogeneous
-  Bianchi identities, Voss–Weyl divergence `∑_μ ∂_μ (Σ sin θ · F^{μν}) = 0`, and full Christoffel covariant divergence
-  `∇_μ F^{μν} = 0`), and `EqKerrNewmanEinsteinMaxwell` (trace-free `T^{EM}`, vanishing Ricci scalar `R = 0`, and all
-  16 coupled rotating Boyer–Lindquist Einstein–Maxwell field equations `G_{μν} = R_{μν} = −8π T^{EM}_{μν}`).
-- **Four Laws of Black Hole Mechanics & Hawking Thermodynamics (1971–1974, `Hawking1974` leg `71`, 3 statements):**
-  proves `EqSmarrAndChristodoulouRuffini` (exact Christodoulou–Ruffini mass identity `crMass A (M a) Q = M`, exact
-  Smarr formula `κ A / (4π) + 2 Ω_H J + Φ_H Q = M`, universal Schwarzschild area ceiling `A ≤ 16 π M²`, and Kerr/RN
-  limits), `EqFirstLawBlackHoleMechanics` (exact multivariate Fréchet derivative `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, J, Q]` giving `dM = (κ/8π) dA + Ω_H dJ + Φ_H dQ = T_H dS_BH + Ω_H dJ + Φ_H dQ` and sub-extremal area
-  non-decrease under physical absorption), and `EqHawkingAreaTempAndLaws` (Hawking 1971 binary-merger area bound
-  `M_f ≥ √(M₁² + M₂²)` and efficiency ceiling `≤ 1 − 1/√2 < 29.3%`, Bekenstein–Hawking entropy, Hawking 1974
-  temperature `T_H = ℏκ / (2π k_B)` with exact Schwarzschild formula `ℏ / (8π k_B M)` and negative heat capacity
-  `dT_H/dM = −ℏ / (8π k_B M²) < 0`, and Third-Law extremal vanishing `κ = 0, T_H = 0` at `a² + Q² = M²`).
-
-## Changes since release v1.7.0
-
-Release v1.8.0 adds 9 strictly proof-isolated `Prop` statements across three foundational works completing the
-1905–1975 physics arc (bringing the corpus from 670 to 679 `Prop` statements + 9 `Traegheit1905` theorems = 688
-targets across 30 historical works), expands the reusable `EinsteinFormal/Core/` library to 5 modules (`Core/Interop`
-and `C²` parallel transport / geodesics in `Core/ManifoldBridge`), archives expanded live Gemini frontier evaluations
-across all 19 post-1927 showcase targets (`benchmark/llm_eval_v1.7.0.json`), and upgrades the Audit leaderboard with a
-side-by-side Flash vs. Pro kernel-verified pass matrix while keeping the errata ledger unchanged at 102 errata and 45
-deviations:
-
-- **Robertson (1935–1936), Walker (1937) & Etherington (1933) Unified FLRW Cosmology (`FLRW1935` leg `74`, 3 statements):**
-  proves `EqRWEinsteinEquations` (exact 16-component Einstein equations for arbitrary spatial curvature `k ∈ ℝ` over
-  `Core.CoordinateGR`, universal acceleration equation, and covariant fluid energy conservation `d(ρa³)/dt + p d(a³)/dt = 0`),
-  `EqRWCurvaturePullbacks` (exact metric pullbacks to closed `Friedmann1922` `k = +1`, flat Einstein–de Sitter
-  `a(t) = a₀(t/t₀)^(2/3)`, and open Milne `k = −1, a(t) = t` universes), and `EqRWRedshiftAndEtherington` (exact
-  Etherington distance-duality reciprocity `d_L = (1 + z)² d_A`, radial null-geodesic cosmological redshift
-  `dt₀/dt_e = 1 + z`, and second-order Hubble–deceleration luminosity-distance expansion `d²d_L/dz²|_{z=0} = (1 − q₀)/H₀`
-  independent of `k` through `O(z²)`).
-- **Tolman (1939), Oppenheimer–Volkoff (1939) & Buchdahl (1959) Relativistic Stars (`TOV1939` leg `75`, 3 statements):**
-  proves `EqTOVFieldEquationsAndODE` (exact 16-component static spherically symmetric perfect-fluid Einstein equations
-  deriving the TOV mass integral `dm/dr = 4π r² ρ`, potential equation, and hydrostatic-equilibrium ODE
-  `dp/dr = −(ρ + p)(m + 4π r³ p)/(r(r − 2m))`), `EqTOVSchwarzschildInteriorMatch` (exact recovery of Schwarzschild's 1916
-  constant-density relativistic star with `1 − 2m/r = cos² χ` and the central-pressure pole at `2M/R = 8/9`), and
-  `EqBuchdahlCompactnessBound` (Buchdahl's 1959 universal theorem: for any smooth non-increasing density profile
-  `ρ'(r) ≤ 0` with nonnegative central pressure and positive regular lapse `y(0) > 0`, `2M/R < 8/9`, proved via exact
-  monotonicity of `y'(r)/(r √(1 − 2m/r))`).
-- **Hawking (1975) Particle Creation by Black Holes (`Hawking1975` leg `73`, 3 statements):** proves
-  `EqHorizonPeelingAndRedshift` (exact exponential null-ray peeling `U(u) = −exp(−κ u)` with `U'(u) = −κ U(u)` and
-  diverging gravitational redshift), `EqBogoliubovThermalRatio` (exact lower-half-plane complex analytic continuation
-  `(-U)^(-iω/κ)` giving the thermal Bogoliubov amplitude ratio `|α_ω|² = exp(2πω/κ) |β_ω|²`, Bose–Einstein
-  `|β_ω|² = 1/(exp(2πω/κ) − 1)`, Fermi–Dirac `1/(exp(2πω/κ) + 1)`, and greybody-modulated emission spectra), and
-  `EqHawkingPlanckSpectrumAndEvaporation` (exact equivalence with the Planck blackbody distribution at
-  `T_H = ℏκ/(2π k_B)`, Wien and Rayleigh–Jeans asymptotics, exact Schwarzschild Stefan–Boltzmann power
-  `P(M) = γ ℏ⁴/(256 π³ k_B⁴ M²)`, and closed-form cubic evaporation `M(t) = M₀(1 − t/t_evap)^(1/3)` with finite lifetime
-  `t_evap = M₀³/(3 C)` and runaway heating `T_H(M(t)) → +∞`).
-- **Ecosystem Interoperability (`Core/ManifoldBridge` expansion + `Core/Interop`, 5 Core modules total):** adds `C²`
-  inhomogeneous Christoffel connections (`ChartConnection`), covariant derivatives along curves (`covDerivAlong`,
-  `covAccel`), and chart-independence of parallel transport and geodesics on arbitrary `C²` Mathlib manifolds
-  (`parallelTransport_chart_indep`, `geodesic_chart_indep`), plus `Core/Interop.lean` bridging Einstein's `(-,-,-,+)`
-  time-last convention with PhysLib `(+,-,-,-)` and MTW `(-,+,+,+)` conventions via `timePerm03` / `reindexMetric`
-  (preserving `invMetric` and `christoffel1`) and Mathlib's `LinearMap.BilinForm` (`IsSymm` + `Nondegenerate`).
-
-## Changes since release v1.8.0
-
-Release v1.9.0 adds 9 strictly proof-isolated `Prop` statements across three foundational works deepening the
-wormhole, Hamiltonian, and conformal-infinity pillars of general relativity (bringing the corpus from 679 to 688
-`Prop` statements + 9 `Traegheit1905` theorems = 697 targets across 33 historical work groups, 276 Lean library files (275 under `EinsteinFormal/` + `EinsteinFormal.lean`), and 99,184 LOC),
-archives live `v1.8.0` Gemini evaluations (`benchmark/llm_eval_v1.8.0.json`: 0/9 on `FLRW1935` + `TOV1939` +
-`Hawking1975`, 0/28 passes on the post-1927 showcase targets), introduces a 46-run Lean 4 compiler
-failure-mode taxonomy in `scripts/eval_llm.py`, validates benchmark artifacts against Draft 2020-12 `benchmark/schema.json`,
-and upgrades the Explorer UI with per-statement benchmark provenance badges and a 33-node transitive dependency graph while
-keeping the errata ledger unchanged at 102 errata and 45 deviations:
-
-- **Einstein & Rosen (1935) Bridge Metric & Fuller–Wheeler (1962) Non-Traversability (`EinsteinRosen1935` leg `76`, 3 statements):**
-  proves `EqEinsteinRosenBridgeMetric` (`ℤ₂` sheet reflection invariance `u ↦ −u`, smooth throat values `g_uu = −4α`
-  and `g_tt = 0` at `u = 0`, exact determinant `−4(u² + α)⁴ u² sin² θ`, inverse `gERInv α`, and isometric pullback
-  from Schwarzschild `gSchw α` on both exterior sheets `u > 0` and `u < 0`), `EqEinsteinRosenVacuumAndThroat` (all 16
-  vacuum Einstein equations `ricci = 0`, `ricciScalar = 0`, `einsteinTensor = 0` for `gER α` on `erChart` where `u ≠ 0`, minimal 2-sphere throat
-  area `A(u) = 4π(u² + α)² ≥ 4πα²`, and strict flare-out `A'(0) = 0, A''(0) = 16πα > 0`), and
-  `EqEinsteinRosenKruskalNonTraversable` (global `C^∞` coordinate map / metric pullback from `gKruskal` covering Region I `u > 0`, bifurcation
-  sphere `u = 0`, and Region III `u < 0`, plus the Fuller–Wheeler theorem that no differentiable causal curve
-  `|X'(s)| ≤ T'(s)` starting in Region I can reach Region III).
-- **Arnowitt, Deser, & Misner (1959–1962) 3+1 Hamiltonian GR (`ADM1959` leg `77`, 3 statements):** proves
-  `EqADMLapseShiftDecomposition` (exact symmetry, upper-unitriangular block Schur/Cholesky congruence
-  `Lᵀ · admBlockDiag N γ · L = gADM N β γ`, exact 4×4 determinant `−N² det γ`, explicit block inverse `gADMInv`, and
-  unit timelike hypersurface normal `n^μ` orthogonal to `Σ_t`), `EqADMExtrinsicCurvatureAndConstraints` (Legendre
-  duality between extrinsic curvature `K_{ij}` and canonical momentum `π^{ij} = √γ (K^{ij} − K γ^{ij})`, DeWitt
-  supermetric kinetic equivalence, and the Gauss–Codazzi vacuum Hamiltonian constraint `−2 G_{μν} n^μ n^ν = K² − K_{ij} K^{ij}`
-  evaluated for arbitrary `C²` Bianchi I / Kasner foliations), and `EqADMSchwarzschildAndFLRWFoliations` (recovery of
-  static exterior Schwarzschild, horizon-regular Painlevé–Gullstrand flat-slice `gPG α` with `det = −r⁴ sin² θ ≠ 0` at
-  `r = α`, and arbitrary-curvature FLRW `gRW k a`).
-- **Weyl (1918) Conformal Curvature & Penrose (1963/1965) Conformal Infinity (`WeylPenrose1963` leg `78`, 3 statements):**
-  proves `EqWeylTensorSymmetriesAndTraceFree` (algebraic skew-symmetry, exact vanishing traces `g^{ρν} C_{ρσμν} = 0` and
-  `g^{ρμ} C_{ρσμν} = 0` for every symmetric non-degenerate 4D metric with symmetric Ricci tensor, and Ricci-flat
-  `weylLow = riemannLow, weylSq = kretschmann`), `EqWeylFLRWFlatAndSchwarzschildTidal` (vanishing of all 256 Weyl
-  components and `weylSq = 0` across EVERY FLRW cosmology `gRW k a`, contrasting with exterior Schwarzschild's Petrov
-  Type D tidal field `C_{0303} = α/r³` and `C_{abcd} C^{abcd} = 12α²/r⁶ ≠ 0`), and `EqPenroseConformalCompactification`
-  (conformal embedding of 4D Minkowski space onto Einstein's static cylinder with `Ω = cos T + cos χ`, Jacobian pullback
-  `Jᵀ gMink J = Ω⁻² gEinstein`, non-degenerate future null infinity `ℐ⁺` where `Ω = 0, ∂_T Ω = −sin χ ≠ 0`, and outgoing
-  radial null-ray limit `(r, u + r) → (π/2 + arctan u, π/2 − arctan u)` as `r → +∞`).
-
-## Changes since release v1.9.0
-
-Release v2.0.0 adds 8 strictly proof-isolated `Prop` statements across 6 new sub-legs (bringing the corpus from 688 to
-696 `Prop` statements + 9 `Traegheit1905` theorems = 705 targets across 33 historical work groups, 294 Lean library files
-[293 under `EinsteinFormal/` + root `EinsteinFormal.lean`], 103,214 LOC [295 first-party `.lean` files / 103,237 LOC
-including `scripts/Axioms.lean`], and 11,762 audited constants), deepens `EinsteinFormal/Core/Interop.lean` (`2,058` LOC,
-`59` public declarations) to full nonlinear curvature pullback covariance, adds `EinsteinBench` Track 3 Blind Referee
-(`88` paper-stratified primary-source passages across 13 works [1905–1922]: `44` controls + `44` balanced defects),
-upgrades `scripts/eval_llm.py` to transitive `Defs*`/`Core.*` context resolution, updates Track 2 `S5` (`140` stated in
-Lean out of 102 errata + 45 deviations), and documents formal scope explicitly across seven flagship theorems:
-
-- **Nonlinear Curvature Pullback & Schwarzschild Pure-Pullback Vacuum (`Core/Interop`, `Schwarzschild1916` leg `61c`):**
-  completes `pullbackMetric_christoffel2`, `pullbackMetric_covDerivTensor2`, `pullbackMetric_riemann`,
-  `pullbackMetric_ricci`, `pullbackMetric_ricciScalar`, `pullbackMetric_einsteinTensor`,
-  `einsteinToPhysLib_einsteinTensor`, `einsteinToMTW_einsteinTensor`, and `ChartCovTensor2.toLeviCivitaConnection` in
-  `Core/Interop.lean`; `EqGeometricVacuumTransport` proves exterior Schwarzschild `gSchw α` vacuum on `schwExtDomain`
-  purely by curvature pullback from `gEF α` (`Proofs61b`) without importing `Proofs61`, plus PhysLib/MTW transport.
-- **`Kosmologie1917` Continuous Averaging-Scale Phase Transition (`Kosmologie1917` leg `59e`, 2 statements):**
-  `EqStarsScaleRegimes` characterizes the power-law family `L_n = R_n^β` across `2/3 < β < 1` on `shellStars m n`
-  (uniform limit `1` for `2/3 < β < 4/5` vs. uniform quantitative decay `≤ 112 R_n^{4/5 − β}` to `0` for `4/5 < β < 1`),
-  and `EqStarsCriticalScaleBoundary` proves center-dependent splitting (`1` vs. `3/4` along named center sequences) at `β = 4/5`.
-- **Mathlib Ordered `★`-Algebra CHSH Bridge (`EPR1935` leg `69b`, 2 statements):**
-  `EqGeneralStarAlgebraTsirelson` instantiates Mathlib's abstract `tsirelson_inequality` and `CHSH_inequality_of_comm`
-  over arbitrary `StarOrderedRing` observables, while `EqMatrixCHSHTupleAndSingletRecovery` specializes to `Matrix (Fin 4) (Fin 4) ℝ`,
-  real unit four-vectors `ψ : Fin 4 → ℝ`, planar Pauli directions `pauliDir`, and the spin-½ singlet correlation.
-- **Explicit Domain & Margin Sharpenings (`76b`, `74b`, `75b`):**
-  `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` proves `det J₄ = 0` and `(0, θ, φ, t) ↦ (0, θ, φ, 0)` throat collapse at `u = 0`
-  alongside coordinate-injective fixed-`t` 3D slice maps (`0 < det J₃`); `EqFLRWLorentzianDomain` proves that for
-  `a(t) ≠ 0, r ≠ 0, sin θ ≠ 0`, diagonal Lorentzian signature `(−,−,−,+)` holds iff `0 < 1 − k r²` (`|r| < 1/√k` for `k > 0`)
-  with a split-signature `(+,−,−,+)` algebraic extension witness at `k = 1, r = 2, a = 1`; and
-  `EqBuchdahlQuantitativeMargin` proves the sharp quadratic central-lapse margin `2M/R ≤ 8/9 − (4/9) ζ₀ (1 + ζ₀)` and
-  exact saturation by Schwarzschild's constant-density interior sphere.
-
-### Formal Scope & Supplied Premises Summary
-
-1. **Einstein–Rosen Bridge (`76` / `76b`):** global smooth 4D map / metric pullback (`erKruskalMap`, vacuum on `u ≠ 0`), proving non-injectivity at `u = 0` (`(0, θ, φ, t) ↦ (0, θ, φ, 0)`, `det J₄ = 0`) alongside coordinate-injective fixed-`t` 3D slice maps with `0 < det J₃`.
-2. **FLRW Radial Domain (`74` / `74b`):** for `a(t) ≠ 0`, `r ≠ 0`, `sin θ ≠ 0`, diagonal Lorentzian signature `(−,−,−,+)` holds iff `0 < 1 − k r²` (`|r| < 1/√k` for `k > 0`), with algebraic split-signature extension witness at `k = 1, r = 2, a = 1`.
-3. **Buchdahl Compactness (`75` / `75b`):** `ζ` continuous on `[0, R]`, positive and `C²` on `(0, R]`, `m` differentiable on `(0, R]` with `(m(r)/r³)' ≤ 0`, the isotropic Buchdahl ODE, and both surface matching conditions at `R`, yielding quadratic central-lapse margin `2M/R ≤ 8/9 − (4/9) ζ₀ (1 + ζ₀)` (strict `< 8/9` when `ζ₀ > 0`).
-4. **Birkhoff Vacuum Reduction (`66`):** within a supplied diagonal areal-radius ansatz (`A, B > 0`, `C²` on a `(t, r)` rectangle), vacuum derives `f(t) > 0` and constant `α` with `B = 1 − α/r`, `A = f(t) B`, and pointwise matrix congruence by `diag(1, 1, 1, √f)`.
-5. **Oppenheimer–Snyder Collapse (`68`):** scalar junction identities (mass/radius, boundary radial speed, angular extrinsic-curvature scalar, exterior 4-velocity normalization) and horizon/redshift bounds in the supplied cycloidal parametrization.
-6. **Penrose Conformal Infinity (`78`):** conformal metric pullback `Jᵀ g_Mink J = Ω⁻² g_cyl`, `ℐ⁺` regularity (`Ω = 0, ∂_T Ω ≠ 0`), and outgoing radial null-ray (`t = u + r`) endpoint limits on Minkowski space.
-7. **EPR–Bell–Tsirelson (`69` / `69b`):** general `StarOrderedRing` Tsirelson/classical theorem (`EqGeneralStarAlgebraTsirelson`) paired with concrete `Matrix (Fin 4) (Fin 4) ℝ`, real `Fin 4 → ℝ` unit vectors, and planar Pauli directions (`EqMatrixCHSHTupleAndSingletRecovery`).
+- The opening, the table of counts and the section "Scope" now say that the record covers the fifteen papers and one
+  claim of Einstein's 1922 remark, and that the eighteen further directories were not compared with their prints.
+  The table showed "0 | 0" for those works; it now shows "not compared".
+- S1 in the section on Friedmann's paper, Effect column: "exhibited an expanding … universe" now reads "proves that a
+  non-static … universe exists". The statement gives existence with `R'(0) ≠ 0`; it does not fix the sign of `R'`.
+  The quotation and the 1923 note were re-read on the prints (Z. Phys. 11, p. 326, and 16, p. 228).
+- The opening said that 8 entries are marked "not stated in Lean"; the tables have 7 (since v2.0.0, the entry S5 on
+  p. 149 of the 1917 paper links the statements of leg `59d`).
