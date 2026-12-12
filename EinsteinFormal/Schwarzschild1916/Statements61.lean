@@ -18,11 +18,12 @@ Strictly proof-isolated statement file (imports only `Defs61`). Each statement i
   metric pullback `(schwJac x)ᵀ * gSchwUnimod α (schwCoordMap α x) * schwJac x = gSchw α x` with exact
   coordinate Jacobian `∂(schwCoordMap α)^a / ∂x^μ = schwJac x a μ` (the derivative `R′` and the Jacobian are
   unprinted steps).
-
-The domains are larger than the print's: `schwChart` and the hypotheses of `EqSchwarzschildAuxCoord` admit every
-real `α` and `0 < R < α` (and `schwChart` also `R < 0`), where the print's range is `r > 0`, i.e. `R > α`.
 * `EqSchwarzschildKretschmann`: exact Kretschmann curvature scalar `kretschmann (gSchw α) x = 12 α² / r⁶`
   on `schwChart α x` (which excludes `r = 0` and `r = α`; no limit at either is stated).
+
+The domains are larger than the print's: `schwChart` admits every real `α`, `0 < R < α` and `R < 0`, and the
+coordinate change of `EqSchwarzschildAuxCoord` (its last clause) every real `α` and `0 < R < α`, where the print's
+range is `α > 0`, `r > 0`, i.e. `R > α`. The first clause of `EqSchwarzschildAuxCoord` assumes `0 ≤ α`.
 -/
 
 namespace Einstein1916.Schwarzschild

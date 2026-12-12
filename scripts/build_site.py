@@ -721,7 +721,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,399 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,401 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -3672,7 +3672,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99515, "Expected paper LOC sum 99515"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99517, "Expected paper LOC sum 99517"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

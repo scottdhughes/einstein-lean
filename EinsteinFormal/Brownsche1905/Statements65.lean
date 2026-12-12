@@ -18,7 +18,7 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
   print does not display), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0` (p. 559), and Einstein's RMS
   displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
 
-The names van 't Hoff, Stokes, Fick and Stokes–Einstein are later: the print names none of them (for the drag of a
+The print does not use the names van 't Hoff, Stokes, Fick or Stokes–Einstein (for the drag of a
 sphere its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
 -/
 

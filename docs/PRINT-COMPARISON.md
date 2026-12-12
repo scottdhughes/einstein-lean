@@ -227,7 +227,7 @@ In the exterior statements the radial coordinate `x 0` is the print's R of (14),
 - p. 194 (§ 5): the uniqueness, «Die Eindeutigkeit der Lösung hat sich durch die vorstehende Rechnung von selbst ergeben».
 - pp. 194–195: the expansion f₁ = (1/r⁴)[1 + α/r − (4/3)ρ/r³] and the argument that an approximation leaves α and ρ undetermined, the discontinuity lying at r = ∛(α³ − ρ).
 - p. 195: (15)–(17), the integrals of the motion, and (18), the orbit equation (dx/dφ)² = (1 − h)/c² + (hα/c²)x − x² + αx³, identical with Einstein's (11) for c²/h = B, (1 − h)/h = 2A.
-- pp. 195–196: R = r(1 + α³/r³)^(1/3), which differs from r by about 10⁻¹² for Mercury.
+- pp. 195–196: R = r(1 + α³/r³)^(1/3), whose bracket differs from 1 by quantities of the order 10⁻¹² for Mercury.
 - p. 196: Kepler's third law in strict form for circular orbits, n = cx²(1 − αx), α = 2c²x(1 − αx)², n² = (α/2)x³ = α/(2R³) = α/(2(r³ + α³)).
 - p. 196: the limiting frequency n₀ = 1/(α√2), about 10⁴ per second for a solar mass.
 
@@ -243,8 +243,8 @@ In the exterior statements the radial coordinate `x 0` is the print's R of (14),
 |---|---|---|---|---|
 | at r = Ra, with α = Ra³/Rc²: gSchwInt = gSchw | p. 426; p. 432 | unnumbered; (39), (40) | SAME | p. 426: «die Funktionen f nebst ihren ersten Derivierten müssen dort stetig in die außerhalb der Kugel geltenden Werte (9) übergehen»; (40), p. 432, gives α from the radii. The clause is the continuity of the f; the continuity of their derivatives is the subject of the next two clauses, which state one derivative. |
 | pSchwInt(Ra) = 0 | p. 426; p. 429 | unnumbered; (30) | SAME | «An der Kugeloberfläche muß p = 0 sein» (p. 426); p. 429 states that the condition is met. |
-| ∂_r g₃₃ of gSchwInt at r = Ra equals α/Ra² | p. 426; p. 429 | unnumbered | WEAKER | The print requires all the f and their first derivatives to be continuous at the surface (p. 426) and imposes it on p. 429, «Damit auch die Derivierten stetig bleiben». The clause gives the g₃₃ derivative only, in the areal chart. |
-| ∂_r g₃₃ of gSchw at r = Ra equals α/Ra² | p. 426; p. 431 | unnumbered; (36) | WEAKER | As the previous clause; the exterior form is (36), p. 431. |
+| ∂_r g₃₃ of gSchwInt at r = Ra equals α/Ra² | p. 426; p. 429 | unnumbered | NOT IN PRINT | nearest: p. 426, the f and their first derivatives must pass continuously into the exterior values (9), imposed on p. 429, «Damit auch die Derivierten stetig bleiben»; the value α/Ra² is not printed. With the next clause the two g₃₃ derivatives agree at the surface, in the areal chart: one part of the printed requirement. |
+| ∂_r g₃₃ of gSchw at r = Ra equals α/Ra² | p. 426; p. 431 | unnumbered; (36) | NOT IN PRINT | nearest: p. 426, as the previous clause, and the exterior line element (36), p. 431; the value α/Ra² is not printed. |
 
 ### `EqBuchdahlBound` (`Statements62.lean`)
 
@@ -252,7 +252,7 @@ In the exterior statements the radial coordinate `x 0` is the print's R of (14),
 |---|---|---|---|---|
 | (⟹) 0 < B(0) implies (9/8)α < Ra (α = Ra³/Rc²) | pp. 433–434 | (44); unnumbered | SAME | p. 433: «Im Kugelmittelpunkt (χ = 0) werden Lichtgeschwindigkeit und Druck unendlich» at the critical value of cos χₐ; p. 434 gives the limit nine eighths of α for a sphere of incompressible fluid. B(0) is half the denominator of (44) at χ = 0. |
 | (⟸) (9/8)α < Ra implies 0 < B(0) | pp. 433–434 | (44); unnumbered | SAME | As the previous clause: below the limit of p. 434 the light speed (44) stays finite at the centre, where it equals 2/(3 cos χₐ − 1). |
-| for ρ₀ > 0, 0 < Ra < Rc, (9/8)α < Ra: p ≥ 0 on [0, Ra] | pp. 429–433 | unnumbered | NOT IN PRINT | nearest: p. 433, «Die Druckgröße ρ₀ + p wächst nach (10) und (30) proportional der Lichtgeschwindigkeit», with p = 0 at the surface (p. 429); p. 430 says the central pressure stays finite and positive. Non-negativity on [0, Ra] is not stated. |
+| for ρ₀ > 0, 0 < Ra < Rc, (9/8)α < Ra: p ≥ 0 on [0, Ra] | pp. 429–433 | unnumbered | NOT IN PRINT | nearest: p. 433, «Die Druckgröße ρ₀ + p wächst nach (10) und (30) proportional der Lichtgeschwindigkeit», with p = 0 at the surface (p. 429); p. 430 fixes λ by «die Forderung, daß der Druck im Zentrum der Kugel endlich und positiv bleiben soll». Non-negativity on [0, Ra] is not stated. |
 | p is strictly decreasing on [0, Ra] | p. 433 | (44) | SAME | ρ₀ + p grows inward in proportion to the light speed (44), which grows from 1/cos χₐ at the surface to 2/(3 cos χₐ − 1) at the centre. |
 | ρ₀(1 − √(1 − u))/(3√(1 − u) − 1) → +∞ as u → (8/9)⁻ | p. 433 | unnumbered; (30) | WEAKER | p. 433: «Im Kugelmittelpunkt (χ = 0) werden Lichtgeschwindigkeit und Druck unendlich» at the limit. The statement gives the divergence of the expression in u and does not state that it is the central pressure of (30). |
 
@@ -310,20 +310,20 @@ The statements put c = 1: their R is the print's R/c and their κρ the print's 
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| κ ≠ 0; on (a, b), R C² and ≠ 0, ρ differentiable, (4) and (5) ⟹ ρR³ constant | pp. 381–382 | (6), (8) | GENERALIZATION | The print integrates (4) under R′ ≠ 0, «Da R′ nicht = 0 ist» (p. 381), to (6), and determines ϱ from (5) in (8), p. 382. The statement does not need R′ ≠ 0. |
+| κ ≠ 0; on (a, b), R C² and ≠ 0, ρ differentiable, (4) and (5) ⟹ ρR³ constant | pp. 381–382 | (6), (8), (9) | NOT IN PRINT | nearest: p. 381, (6), the first integral of (4) with the constant A, obtained under R′ ≠ 0 («Da R′ nicht = 0 ist»); p. 382, (8), the density determined from (5), and (9), A = ϰM̄/(6π²), the constant in terms of the total mass. That ρR³ is constant follows by a computation and is not stated; the statement does not assume R′ ≠ 0. |
 
 ### `EqFriedmannStaticLimit` (`Statements60.lean`)
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | (⟹) (4) and (5) at constant R₀, ρ₀ imply λ = κρ₀/2 = 1/R₀² | p. 380 | unnumbered | SAME | «so wird das bekannte Resultat Einsteins erhalten»: λ = c²/R², ϱ = 2/(ϰR²). |
-| (⟸) λ = κρ₀/2 = 1/R₀² implies (4) and (5) at constant R₀ | p. 380 | unnumbered | SAME | «Ist M gleich einer Konstanten, so ist die stationäre Welt die Zylinderwelt» (p. 380). |
+| (⟸) λ = κρ₀/2 = 1/R₀² implies (4) and (5) at constant R₀ | p. 380 | unnumbered | NOT IN PRINT | nearest: p. 380, «so wird das bekannte Resultat Einsteins erhalten», λ = c²/R², ϱ = 2/(ϰR²), obtained from the stationary world; that these values satisfy the equations is not stated. |
 
 ### `EqFriedmannDeSitter` (`Statements60.lean`)
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| for λ > 0: R = √(3/λ)·cosh(√(λ/3)·t), ρ = 0 solves the 16 field equations | Lemaître p. 53; p. 381 | (12); (D₂) | NOT IN PRINT | nearest: Lemaître (1927), the de Sitter solution (12), p. 53; Friedmann's de Sitter world (D₂), p. 381, is static. |
+| for λ > 0: R = √(3/λ)·cosh(√(λ/3)·t), ρ = 0 solves the 16 field equations | Lemaître p. 53; p. 379 | (12); (D₂) | NOT IN PRINT | nearest: Lemaître (1927), the de Sitter solution (12), p. 53; Friedmann's de Sitter world (D₂), p. 379, is static. |
 | R(t) > 0 | Lemaître p. 53 | (12) | NOT IN PRINT | nearest: Lemaître (1927), (12), p. 53. |
 | R′(t) ≠ 0 for t ≠ 0 | Lemaître p. 58 | unnumbered | NOT IN PRINT | nearest: Lemaître (1927), p. 58, «un minimum comme dans la solution (12) de de Sitter». |
 
@@ -331,7 +331,7 @@ The statements put c = 1: their R is the print's R/c and their κρ the print's 
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| for κ > 0 and every λ: some ε > 0 and R, ρ (R C², ρ differentiable, R > 0, ρ > 0 on (−ε, ε)) | p. 382 | unnumbered | SAME | «Beschränken wir unsere Betrachtung auf positive Krümmungsradien» (p. 382); Friedmann's solutions have positive density. |
+| for κ > 0 and every λ: some ε > 0 and R, ρ (R C², ρ differentiable, R > 0, ρ > 0 on (−ε, ε)) | p. 382 | unnumbered | STRONGER | The print restricts to positive radii, «Beschränken wir unsere Betrachtung auf positive Krümmungsradien» (p. 382). That the density is positive follows from (8) and «Ist M̄ positiv, so wird A auch positiv» (p. 382) by a computation, and the regularity is not printed: the clause states more than the page. |
 | R′(0) ≠ 0 | p. 380; p. 381 | unnumbered | SAME | Friedmann's non-stationary world, «R′(x₄) nicht = 0 … dies soll die nichtstationäre Welt heißen» (p. 380); «Da R′ nicht = 0 ist» (p. 381). |
 | ρ′(0) ≠ 0 | p. 382 | (8) | NOT IN PRINT | nearest: p. 382, (8), the density from (5), and the remark of Z. Phys. 11, p. 326 (see [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md)); ρ′ ≠ 0 is not stated. |
 | the 16 field equations hold for x₄ ∈ (−ε, ε) | Z. Phys. 16, p. 228; pp. 381–385 | unnumbered | SAME | The *Notiz*: the field equations admit «neben den statischen dynamische (d. h. mit der Zeitkoordinate veränderliche) zentrisch-symmetrische Lösungen» (p. 228); Friedmann's solutions, pp. 381–385. |
@@ -355,7 +355,7 @@ The statements put c = 1: their R is the print's R/c and their κρ the print's 
 - p. 380: M̄ = 4π²R/ϰ, the total mass of Einstein's world (λ and ϱ are in `EqFriedmannStaticLimit`).
 - p. 381: de Sitter's relations λ = 3c²/R², ϱ = 0, M̄ = 0, the footnote's dx̄₄ = √(A₀x₄ + B₀) dx₄, and «die stationäre Welt ist entweder die Einsteinsche Zylinderwelt oder die de Sittersche Kugelwelt».
 - p. 381: M = 1 by the choice of x₄ (the statements take (D₃) as given).
-- p. 381: (6), the first integral of (4) with a constant A, and (7), t as the inverse of an elliptic integral.
+- p. 381: (6), the first integral of (4) with a constant A, and (7), t as an elliptic integral in R, so that R is obtained «durch Umkehrung eines elliptischen Integrals».
 - p. 382: the density (8) with its constant A, and (9) A = ϰM̄/(6π²); «Ist M̄ positiv, so wird A auch positiv».
 - p. 382: the family (10), yx³ − x + A = 0 with y = λ/3c², its maximum at x = 3A/2, y = 4/(27A²), and the figure.
 - p. 383: the roots x₀ = Θ(λ, A) and x₀′ = ϑ(λ, A) by the sign of λ, with their intervals and monotonicity, and no positive root for λ > 4c²/(9A²); the sign of the root fixed by t → −t.
@@ -404,7 +404,7 @@ The statements put c = 1. Their R_E is the print's R₀ ((15), p. 54); the print
 | for dust with λ = 1/R_E² and κρR³ = 2R_E: R″ = (R − R_E)(R² + RR_E + R_E²)/(3R_E²R²) | pp. 53–54 | (14), (15) | NOT IN PRINT | nearest: p. 53, (14), and p. 54, (15); no R″ is printed for this case. |
 | R″ > 0 for R > R_E | p. 58 | conclusion 2 | NOT IN PRINT | nearest: p. 58, conclusion 2, which concerns R′ (growth from R₀), not R″. |
 | R″ < 0 for 0 < R < R_E | pp. 53–54 | (14), (15) | NOT IN PRINT | nearest: p. 53, (14), and p. 54, (15); nothing is printed for R < R₀ in this case. |
-| δ = A·exp(t/R_E) + B·exp(−t/R_E) solves δ″ = δ/R_E² | p. 54; p. 57 | (16); (30) | NOT IN PRINT | nearest: p. 54, (16), and p. 57, (30), the time in closed form near R₀; no perturbation is printed. |
+| δ = A·exp(t/R_E) + B·exp(−t/R_E) solves δ″ = δ/R_E² | p. 54; p. 57 | (16); (30) | NOT IN PRINT | nearest: p. 54, (16), and p. 57, (30), the closed form of (16); no perturbation is printed. |
 
 ### `EqHubbleLemaitreLaw` (`Statements63.lean`)
 
@@ -432,7 +432,7 @@ The statements put c = 1. Their R_E is the print's R₀ ((15), p. 54); the print
 
 ## OppenheimerSnyder1939
 
-The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The statements use a closed (k = +1) dust interior; the print chooses f² = 1 (p. 457), so its interior is a different solution, and it matches interior and exterior by continuity (p. 458).
+The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The statements use a closed (k = +1) dust interior; the print chooses f² = 1 (p. 457), so its interior is a different solution, and it matches interior and exterior by continuity (p. 458). The print's L and M of (32) and (36) are functions, not the statements' mass M.
 
 ### `EqOSCycloidInterior` (`Statements68.lean`)
 
@@ -480,7 +480,7 @@ The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The stat
 | dv/dτ = 1/(cos χ₀ − Ṙ) > 0 | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
 | the surface velocity has unit norm in gEF(2M), across R_s = 2M | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
 | dv/dτ at η_h equals 1/(2 cos χ₀) | p. 456; p. 458 | (1); (33), (34) | NOT IN PRINT | nearest: p. 456, (1), and p. 458, (33), (34); the print has no null coordinate. |
-| dt/dτ → +∞ as η → η_h⁻ | p. 456; p. 459 | unnumbered | DIFFERS | The print: the boundary needs “an infinite time for this asymptotic isolation to be established” in the exterior time t (p. 456; p. 459). The statement gives a divergent rate dt/dτ at η_h, for the closed interior. Neither implies the other: a divergent rate can have a finite integral, and t can be unbounded without the rate tending to infinity. |
+| dt/dτ → +∞ as η → η_h⁻ | p. 456; p. 459 | unnumbered | DIFFERS | The print: the boundary needs “an infinite time for this asymptotic isolation to be established” in the exterior time t (p. 456), while τ tends to a finite limit (p. 459). The statement gives a divergent rate dt/dτ at η_h, for the closed interior. Neither implies the other: a divergent rate can have a finite integral, and t can be unbounded without the rate tending to infinity. |
 
 **Printed results no statement covers:**
 
@@ -515,8 +515,8 @@ Clauses by verdict and directory.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lichtquanten1905 | 4 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 | 12 |
 | Brownsche1905 | 3 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 7 |
-| Schwarzschild1916 | 11 | 7 | 0 | 4 | 3 | 0 | 0 | 1 | 47 | 0 | 62 |
-| Friedmann1922 | 8 | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 14 | 1 | 25 |
+| Schwarzschild1916 | 11 | 7 | 0 | 4 | 1 | 0 | 0 | 1 | 49 | 0 | 62 |
+| Friedmann1922 | 8 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 | 25 |
 | Lemaitre1927 | 5 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 | 14 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
-| **Total** | **34** | **31** | **1** | **5** | **6** | **1** | **2** | **3** | **103** | **1** | **153** |
+| **Total** | **34** | **29** | **1** | **4** | **4** | **2** | **2** | **3** | **107** | **1** | **153** |

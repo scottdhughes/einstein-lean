@@ -44,7 +44,7 @@ theorem eqRayleighJeansDiverge : EqRayleighJeansDiverge := by
   have hK : 0 < 8 * Real.pi * R * T / (3 * N * c ^ 3) := by positivity
   exact (tendsto_pow_atTop (by norm_num : (3 : ℕ) ≠ 0)).const_mul_atTop hK
 
-/-! ## 2. §§ 4–6: Wien radiation entropy, volume law, and light-quantum equivalence -/
+/-! ## 2. §§ 3–6: Wien radiation entropy, volume law, and light-quantum equivalence -/
 
 theorem eqWienEntropyVolume : EqWienEntropyVolume := by
   have hvol : ∀ α β ν E v v₀ : ℝ, 0 < α → 0 < β → 0 < ν → 0 < E → 0 < v → 0 < v₀ →

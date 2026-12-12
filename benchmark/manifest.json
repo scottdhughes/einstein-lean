@@ -21,7 +21,7 @@
         "short": 91,
         "very_long": 51
       },
-      "sha256": "2a6e928a0fdb3dafb970b79cff0a68b9ba5a9ca6dd9a7187596a768888db14ca"
+      "sha256": "4151b833afbcd71487d66b67b099dd10c378c73f5c95f81c6c7a15bb278f15ec"
     },
     "referee": {
       "file": "einstein_referee_v2.0.2.jsonl",
@@ -62,7 +62,7 @@
         "needs_premise_or_convention": 11,
         "notation_or_wording": 11
       },
-      "sha256": "e06d6583e3a1ba7dba482b4b9697e9d67eed0416dd0c1c73b872d20f5d268d14"
+      "sha256": "8115cd051b6bfb45675c373a119694efb6cfaef762dd8e93b1a9ce863dc6dc16"
     }
   }
 }

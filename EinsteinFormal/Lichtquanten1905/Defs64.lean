@@ -46,8 +46,8 @@ noncomputable def wienEntropyDensity (α β ν ρ : ℝ) : ℝ :=
   -(ρ / (β * ν)) * (Real.log (ρ / (α * ν ^ 3)) - 1)
 
 /-- § 4 (p. 139): total entropy `S = v · φ(E / v, ν)` of monochromatic energy `E` occupying volume `v`. The
-print writes `S = v φ(ϱ, ν) dν` for the energy `E = ϱ v dν` in the interval `dν`, with `dν` also inside the
-logarithm; this is its value at `dν = 1`, which leaves `S(E, v) − S(E, v₀)` unchanged. -/
+print writes `S = v φ(ϱ, ν) dν` for radiation of energy `E` between `ν` and `ν + dν` in the volume `v`, with `dν`
+also inside the logarithm; this is its value at `dν = 1`, which leaves `S(E, v) − S(E, v₀)` unchanged. -/
 noncomputable def wienTotalEntropy (α β ν E v : ℝ) : ℝ :=
   v * wienEntropyDensity α β ν (E / v)
 

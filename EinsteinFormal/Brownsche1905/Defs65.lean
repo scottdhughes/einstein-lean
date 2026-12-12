@@ -21,7 +21,7 @@ Defines the exact physical quantities from §§ 1, 3, 4 and 5 in Einstein's nota
   Stokes–Einstein relation).
 * `brownianDensity n D x t`: § 4 Gaussian heat-kernel distribution `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))`.
 
-The names van 't Hoff, Stokes and Stokes–Einstein are later: the print names none of them (for the drag of a sphere
+The print does not use the names van 't Hoff, Stokes or Stokes–Einstein (for the drag of a sphere
 its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
 -/
 

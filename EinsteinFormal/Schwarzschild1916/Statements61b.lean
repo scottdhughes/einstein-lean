@@ -24,8 +24,9 @@ Strictly proof-isolated statement file (imports only `Defs61b`). Each statement 
       the supplied tangent has unit timelike line element `efLineElem = 1` for every `τ < τ₀`.
 * `EqKruskalSzekeres`: Kruskal (1960) / Szekeres (1960) coordinates on Regions I and II, toward the maximal analytic
   extension (maximality, analyticity, and the curvature of `gKruskal` are not stated):
-  (1) for every `α > 0`, `kruskalImplicit α` is strictly increasing on `(0, ∞)` with range `(-1, ∞)`, so every
-      `(X, T)` in the maximal domain `T² − X² < 1` determines a unique `r > 0` solving `(r/α − 1) e^{r/α} = X² − T²`;
+  (1) for every `α > 0`, `kruskalImplicit α` is strictly increasing on `(0, ∞)` and vanishes at `r = α`, and every
+      `(X, T)` with `T² − X² < 1` determines a unique `r > 0` solving `(r/α − 1) e^{r/α} = X² − T²` (that it takes no
+      value `≤ −1` is not stated);
   (2) the matrix `gKruskal α r θ` is nondegenerate on `r > 0, sin θ ≠ 0` (`kruskalFactor α r > 0`,
       `det = −F(r)² r⁴ sin² θ ≠ 0`), including at `r = α`, the value at `X = T = 0` (`F(α) = 4 α² e⁻¹`);
   (3) `kruskalMapI` (Region I, `r > α`) and `kruskalMapII` (Region II, `0 < r < α`) both satisfy

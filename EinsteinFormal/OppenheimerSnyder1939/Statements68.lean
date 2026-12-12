@@ -7,7 +7,7 @@ Strictly proof-isolated statement file (imports only `Defs68`). Each statement i
 
 None of the three statements is printed in J. R. Oppenheimer & H. Snyder, Phys. Rev. **56** (1939), 455–459. Their
 interior is the marginally bound case `f² = 1` (p. 457), not the closed (`k = +1`) dust ball used here. They match
-interior and exterior by continuity, `L = M` at `R = R_b` for all `τ` (p. 458), with no extrinsic curvature. They
+interior and exterior by continuity (p. 458), with no extrinsic curvature. They
 state the approach to `r₀` (`= 2 M`) as a limit: the boundary approaches `r₀` as the exterior time `t → ∞` (p. 456),
 while for a comoving observer `τ` tends to a finite limit `τ₀` (p. 459). The print states no crossing of `r₀` at a
 finite `τ` and has no null coordinate. The statements below treat the closed-interior analogue.
@@ -23,7 +23,7 @@ finite `τ` and has no null coordinate. The statements below treat the closed-in
       `3 * (osScaleDot η ^ 2 + 1) / osScale a₀ η ^ 2 = κ * osDensity κ a₀ η`,
       `2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0`,
       and constant dust mass conservation `osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ`.
-* `EqOSJunctionMatching` (unprinted; the print's matching is `L = M` at `R = R_b`, p. 458, and its surface falls
+* `EqOSJunctionMatching` (unprinted; the print matches by continuity, p. 458, and its surface falls
   from rest at infinity, where this one has `E = cos χ₀`): scalar boundary identities relating the collapsing
   closed interior dust ball
   at comoving boundary `χ = χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime (its components written out in
@@ -80,8 +80,8 @@ def EqOSCycloidInterior : Prop :=
 /-- Unprinted: scalar boundary identities (mass, surface speed, angular extrinsic-curvature scalar, exterior
 normalization) relating the collapsing closed (`k = +1`) dust interior at comoving radius `χ₀ ∈ (0, π/2)` to the
 exterior Schwarzschild spacetime of mass `M = (a₀ / 2) sin³ χ₀`. Oppenheimer & Snyder's interior is `f² = 1`
-(p. 457), their surface falls from rest at infinity (here `E = cos χ₀`), and they match by continuity, `L = M` at
-`R = R_b` for all `τ` (p. 458). -/
+(p. 457), their surface falls from rest at infinity (here `E = cos χ₀`), and they match by continuity
+(p. 458). -/
 def EqOSJunctionMatching : Prop :=
   ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
     let M := osMass a₀ χ₀

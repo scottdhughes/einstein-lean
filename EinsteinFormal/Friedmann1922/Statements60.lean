@@ -69,7 +69,7 @@ def EqFriedmannStaticLimit : Prop :=
 /-- Unprinted in Friedmann (1922): explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's
 equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field equations everywhere on the chart and has
 `R'(t) ≠ 0` for every `t ≠ 0` (the scale factor of the closed slicing of de Sitter spacetime; that identification
-is not stated here). Friedmann's de Sitter world `(D₂)`, p. 381, is static. The same function, with `t − t₀` for
+is not stated here). Friedmann's de Sitter world `(D₂)`, p. 379, is static. The same function, with `t − t₀` for
 `t`, is printed in Lemaître (1927), (12), p. 53, as "la solution de de Sitter" (his case `α = β = 0`). -/
 def EqFriedmannDeSitter : Prop :=
   ∀ (κ lam : ℝ), 0 < lam →

@@ -40,8 +40,8 @@ def EqRayleighJeansDiverge : Prop :=
     Tendsto (fun M : ℝ => ∫ ν in (0 : ℝ)..M, rayleighJeansDensity R N c T ν) atTop atTop
 
 /-- §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the
-relation is printed in § 3, p. 138; § 4, p. 139, obtains `φ` from it by integration with `φ = 0` at `ρ = 0`, a
-normalization this statement does not state), obeys the volume-dependence law
+relation is printed in § 3, p. 138; p. 139, at the end of § 3, obtains `φ` from it by integration with `φ = 0`
+at `ρ = 0`, a normalization this statement does not state), obeys the volume-dependence law
 `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)` (p. 139, restated p. 142), and agrees with the supplied Boltzmann form
 `boltzmannGasEntropyDiff R N n v v₀` if and only if `n = E / ((R / N) β ν)` (Einstein's reading, p. 143:
 independent light quanta of energy `R β ν / N`). The hypothesis `v ≠ v₀` is not in the print; at `v = v₀` both

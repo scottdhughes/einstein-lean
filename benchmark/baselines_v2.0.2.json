@@ -579,18 +579,18 @@
         "controls_flagged": 26,
         "control_fpr": 0.5909,
         "control_specificity": 0.4091,
-        "defect_precision": 0.5806,
-        "defect_recall": 0.8182,
-        "defect_f1": 0.6792,
+        "defect_precision": 0.5873,
+        "defect_recall": 0.8409,
+        "defect_f1": 0.6916,
         "verdict_accuracy": 0.3295,
         "category_accuracy": 0.5227,
         "exact_both_accuracy": 0.3182,
-        "macro_f1": 0.2567,
+        "macro_f1": 0.2574,
         "per_verdict": {
           "correct_as_printed": {
-            "precision": 0.6923,
+            "precision": 0.72,
             "recall": 0.4091,
-            "f1": 0.5143
+            "f1": 0.5217
           },
           "false_as_printed": {
             "precision": 0.0417,
@@ -603,9 +603,9 @@
             "f1": 0.5
           },
           "needs_premise_or_convention": {
-            "precision": 0.0833,
+            "precision": 0.0769,
             "recall": 0.0909,
-            "f1": 0.087
+            "f1": 0.0833
           },
           "notation_or_wording": {
             "precision": 0.2,

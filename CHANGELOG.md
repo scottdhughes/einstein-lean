@@ -29,9 +29,9 @@ statements themselves with the printed papers, clause by clause, for six of them
 The result is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): for each clause, the printed page and display, and
 whether the statement says the same as the print, a special case of it, more or less than it, or something the print
 does not contain. A clause counts as printed only where the page states it in words or in a display; a clause that
-follows from printed material by a computation counts as not in the print. Of the 153 clauses, 31 state what the
-print states and 103 are not in the print (later material, such as the Eddington–Finkelstein and Kruskal–Szekeres
-statements, and steps the print does not display); 18 state a special case, a generalization, less or more than the
+follows from printed material by a computation counts as not in the print. Of the 153 clauses, 29 state what the
+print states and 107 are not in the print (later material, such as the Eddington–Finkelstein and Kruskal–Szekeres
+statements, and steps the print does not display); 16 state a special case, a generalization, less or more than the
 print, a different claim, or add a hypothesis; one corrects the step of Einstein's 1922 remark that he withdrew. No
 Lean statement and no proof
 changed: in the 15 Lean files that differ from `v2.0.1`, the differences are inside comments and docstrings only.
@@ -55,7 +55,8 @@ corrected:
   the vacuum statement, the derivative `R′` and the Jacobian of the coordinate change are now marked unprinted: the
   paper gives (14) as a line element, and its field equations are (4) only. The unimodular form is (5), p. 190, and
   (6)–(14), pp. 191–194 (was pp. 190–194). The paper does not write `α = 2GM/c²`, and "event horizon" is a later term.
-  The domains of the statements admit `0 < r < α`, outside the print's range `r > α`. The Kruskal docstring called the
+  The chart of the metric, vacuum and Kretschmann statements and the coordinate change of `EqSchwarzschildAuxCoord`
+  admit `0 < r < α`, outside the print's range `r > α`. The Kruskal docstring called the
   function a bijection onto `(−1, ∞)`; the statement does not say that it takes no value `≤ −1`. In the interior
   paper the field equations are printed in trace-reversed form, (5), p. 425; at the surface the print requires all
   metric functions and their first derivatives to be continuous in its chart (7), p. 426, while the statement matches
@@ -75,7 +76,7 @@ corrected:
   velocity–distance law to first order, for a nearby source; the statement is an exact limit, for `R` continuous and
   positive everywhere and differentiable at `t₀` (the docstring said `C¹` with `R(t₀) > 0`).
 - `OppenheimerSnyder1939`: none of the three statements is printed in the paper; `v2.0.1` marked only the closed
-  interior. The paper matches interior and exterior by continuity, `L = M` at `R = R_b` (p. 458), with no extrinsic
+  interior. The paper matches interior and exterior by continuity (p. 458), with no extrinsic
   curvature. It states the approach to `r₀ = 2M` as a limit, the exterior time `t → ∞` (p. 456) and a finite comoving
   `τ₀` (p. 459), and no crossing. The divergence of `dt/dτ` stated here and its `t → ∞` are different claims;
   neither implies the other.
@@ -91,16 +92,18 @@ corrected:
 
 **Benchmark**
 
-- The three data files are exported again as `v2.0.2`. Proving track: 26 docstrings and the line numbers of 31
+- The three data files are exported again as `v2.0.2`. Proving track: 26 docstrings and the line numbers of 34
   statements differ from `v2.0.1`; every `lean_statement` and title is identical. Referee track: one `finding` cell
   (Friedmann S1, above). Blind track: one passage, the Friedmann one, now quotes "welche zusammen mit (8) die zeitliche
   Konstanz des Weltradius R erfordert"; its gold verdict is unchanged.
 - The Track 2 and Track 3 baselines were run again. Two changed because of those two texts: `lexical_rubric` on
   Track 2 (verdict accuracy 49.7% → 49.0%) and `loocv_multinomial_nb` (Track 2 category accuracy 83.7% → 84.4%;
-  Track 3 defect F₁ 0.692 → 0.679). The Track 1 baselines are carried over from `v2.0.0`.
-- The archived model evaluations were measured on the `v1.8.0` files. Of the 36 Track 1 prompts of that run, 29
-  differ from the `v2.0.2` prompts (docstrings) and 7 are identical; of the 147 Track 2 prompts, 145 are identical
-  (Friedmann S1 and the 1917 entry D:S1 differ). The run had no Track 3. It was not repeated.
+  Track 3 macro F₁ 0.258 → 0.257, defect F₁ unchanged at 0.692). The Track 1 baselines are carried over from `v2.0.0`.
+- The archived model evaluations were measured on the `v1.8.0` files and were not repeated; the run had no Track 3.
+  Since `v2.0.0` `scripts/eval_llm.py` adds the definitions of transitively imported modules to a Track 1 prompt, so
+  with the current script 35 of the 36 Track 1 prompts of that run differ from the archived ones. With the `v1.8.0`
+  script on the `v2.0.2` files, 29 differ (the paper title in all 29, the docstring in 23) and 7 are identical. Of the
+  147 Track 2 prompts, whose builder is unchanged, 145 are identical (Friedmann S1 and the 1917 entry D:S1 differ).
 
 ## `v2.0.1`
 

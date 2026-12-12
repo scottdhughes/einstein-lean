@@ -648,7 +648,7 @@ _RAW_BLIND_REFEREE_PASSAGES: List[dict] = [
         "tag": "def-false-fried-s1",
         "paper_id": "friedmann-1922",
         "location": "1922, Z. Phys. 11, p. 326",
-        "source_excerpt": "Applying covariant divergence div T = 0 to Friedmann's comoving dust tensor T_{44} = rho(t) in the time-dependent closed Robertson-Walker metric g_{11} = -R(t)^2, g_{22} = -R(t)^2 sin^2(x_1), g_{33} = -R(t)^2 sin^2(x_1) sin^2(x_2), g_{44} = 1, the 1922 Note concludes that div T = 0 leads to d rho / dx_4 = 0, 'welche zusammen mit (8) die zeitliche Konstanz des Weltradius R erfordert' (which together with Friedmann's (8) requires R'(t) = 0).",
+        "source_excerpt": "Applying covariant divergence div T = 0 to Friedmann's comoving dust tensor T_{44} = rho(t) in the time-dependent closed Robertson-Walker metric g_{11} = -R(t)^2, g_{22} = -R(t)^2 sin^2(x_1), g_{33} = -R(t)^2 sin^2(x_1) sin^2(x_2), g_{44} = 1, the 1922 remark (Bemerkung) concludes that div T = 0 leads to d rho / dx_4 = 0, 'welche zusammen mit (8) die zeitliche Konstanz des Weltradius R erfordert' (which together with Friedmann's (8) requires R'(t) = 0).",
         "mathematical_claim": "As written here, covariant conservation nabla_mu T^mu_nu = 0 of pressureless comoving dust in the closed Robertson-Walker metric implies d rho / dt = 0 and, together with Friedmann's (8), forbids non-stationary solutions with R'(t) != 0 and rho'(t) != 0.",
         "gold_verdict": "false_as_printed",
         "gold_category": "erratum",

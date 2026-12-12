@@ -13,7 +13,7 @@ Namespace `Einstein1905.Lichtquanten`, 4 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 64 | `EqRayleighJeansDiverge` | `eqRayleighJeansDiverge` (Proofs64.lean) | Statements64.lean | § 1 (p. 136): classical equipartition spectral energy density integrates on `[0, M]` to `(8 π R T / (3 N c³)) M³`, which diverges to `+∞` as `M → +∞` for all … |
-| 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the relation is printed in § 3, p. 138; § 4, p. 139, obtains `φ` from … |
+| 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the relation is printed in § 3, p. 138; p. 139, at the end of § 3, … |
 | 64 | `EqStokesRule1905` | `eqStokesRule1905` (Proofs64.lean) | Statements64.lean | § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁` produces an emitted quantum of frequency `ν₂` with non-negative energy … |
 | 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (p. 146): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. … |
 

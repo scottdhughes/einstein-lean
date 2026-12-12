@@ -107,11 +107,11 @@ computation counts as not in the print. The comparison also found citations and 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `Lichtquanten1905` | 4 | 12 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 |
 | `Brownsche1905` | 3 | 7 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
-| `Schwarzschild1916` | 11 | 62 | 7 | 0 | 4 | 3 | 0 | 0 | 1 | 47 | 0 |
-| `Friedmann1922` | 8 | 25 | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 14 | 1 |
+| `Schwarzschild1916` | 11 | 62 | 7 | 0 | 4 | 1 | 0 | 0 | 1 | 49 | 0 |
+| `Friedmann1922` | 8 | 25 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 |
 | `Lemaitre1927` | 5 | 14 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 |
 | `OppenheimerSnyder1939` | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 |
-| **Total** | **34** | **153** | **31** | **1** | **5** | **6** | **1** | **2** | **3** | **103** | **1** |
+| **Total** | **34** | **153** | **29** | **1** | **4** | **4** | **2** | **2** | **3** | **107** | **1** |
 
 "Print wrong" is the step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923. Most clauses not
 in the print are later material, such as the Eddington–Finkelstein and Kruskal–Szekeres statements filed under
