@@ -213,7 +213,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.0.2`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.0.3`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 705 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

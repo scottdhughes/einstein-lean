@@ -14,8 +14,9 @@ Primary historical sources:
 
 Conventions match `EinsteinFormal.Core.CoordinateGR`: note that `Core.ricci g x σ μ = ∑ ν, riemann g x ν σ μ ν`
 contracts the first (`ρ`) and fourth (`ν`) indices of `riemannLow g x ρ σ μ ν = ∑ λ, g_{ρλ} R^λ_{σμν}`
-with `+1` (Einstein's `B^ρ_{μστ} = −R^{MTW, ρ}_{μστ}` sign convention, so `ricci = −R^{MTW}` and
-`ricciScalar = −R^{MTW}`). Consequently, the trace-free 4D Weyl conformal curvature tensor is:
+with `+1` (`riemann` is Einstein's `B^ρ_{μστ}` of *Die Grundlage* (43), which equals MTW's `R^ρ_{μστ}`, MTW
+(11.12); contracting its first and fourth indices gives `ricci = −R^{MTW}` and `ricciScalar = −R^{MTW}`).
+Consequently, the trace-free 4D Weyl conformal curvature tensor is:
 `C_{ρσμν} = R_{ρσμν} + ½ (g_{ρμ} R_{σν} − g_{ρν} R_{σμ} − g_{σμ} R_{ρν} + g_{σν} R_{ρμ}) − (R/6)(g_{ρμ} g_{σν} − g_{ρν} g_{σμ})`.
 
 * `riemannLow g x ρ σ μ ν`, `weylLow g x ρ σ μ ν`, `weylSq g x`: covariant 4D Riemann and Weyl conformal

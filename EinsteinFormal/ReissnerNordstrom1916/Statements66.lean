@@ -57,7 +57,8 @@ def EqBirkhoffTheorem : Prop :=
 
 /-- Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell solution (for all `α`, `Q`)
 with vanishing Ricci scalar, the divergence equation `∂_μ (r² sin θ F^{μν}) = 0`, trace-free stress-energy tensor,
-and exact Kretschmann invariant `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`. -/
+and exact Kretschmann invariant `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`. Unprinted: the symmetry, determinant
+and inverse of `gRN`, `R = 0` and the Kretschmann invariant. -/
 def EqReissnerNordstrom : Prop :=
   ∀ (α Q : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gRN α Q x μ ν = gRN α Q x ν μ) ∧
@@ -73,10 +74,14 @@ def EqReissnerNordstrom : Prop :=
         einsteinTensor (gRN α Q) x μ ν = -(8 * Real.pi) * emStressTensor (gRN α Q) (emFieldRN Q) x μ ν) ∧
       kretschmann (gRN α Q) x = 12 * α ^ 2 / x 0 ^ 6 - 48 * α * Q ^ 2 / x 0 ^ 7 + 56 * Q ^ 4 / x 0 ^ 8)
 
-/-- Unprinted: zeros and sign of the Reissner–Nordström function `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`):
+/-- Zeros and sign of the Reissner–Nordström function `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`):
 sub-extremal charged (`0 < |Q| < M`, two distinct positive roots `0 < r_- < M < r_+ < 2M`),
 extremal (`|Q| = M`, a double root `r = M` with `f'(M) = 0`),
-and super-extremal (`|Q| > M`, `f > 0` for every `r > 0`). -/
+and super-extremal (`|Q| > M`, `f > 0` for every `r > 0`).
+Nordström (1918), p. 1242, with (12) `w² = c²(1 − α/r + ε²/r²)` (`α = 2M`, `ε² = Q²`): for `α²/4 > ε²` the two
+zeros `r = α/2 ± √(α²/4 − ε²)`, and for `ε² > α²/4` that `w²` is everywhere positive; the page also discusses where
+`w²` is negative. Unprinted: the bounds on the roots, that they are the only zeros, the sign as an equivalence and
+the extremal case. -/
 def EqReissnerNordstromHorizons : Prop :=
   ∀ M Q : ℝ, 0 < M →
     (0 < |Q| → |Q| < M →

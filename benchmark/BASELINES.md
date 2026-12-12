@@ -1,14 +1,16 @@
-# EinsteinBench v2.0.2 — Reproducible Reference Baselines & Live LLM Evaluations
+# EinsteinBench v2.0.3 — Reproducible Reference Baselines & Live LLM Evaluations
 
-Archived in [`baselines_v2.0.2.json`](baselines_v2.0.2.json) (schema-validated via [`schema.json`](schema.json)).
+Archived in [`baselines_v2.0.3.json`](baselines_v2.0.3.json) (schema-validated via [`schema.json`](schema.json)).
 The Track 1 numbers were measured at `v2.0.0` with
-`python3 -u scripts/run_baselines.py --per-bucket 16 --timeout 35 --workers 2` and are carried over: `v2.0.1` and
-`v2.0.2` change docstrings and titles only, and every Lean statement of the proving track is unchanged. The Track 2 and
+`python3 -u scripts/run_baselines.py --per-bucket 16 --timeout 35 --workers 2` and are carried over: `v2.0.1`, `v2.0.2`
+and `v2.0.3` change docstrings, comments and titles only, and every Lean statement of the proving track is unchanged. The Track 2 and
 Track 3 baselines were run again on the `v2.0.2` files with
 `python3 -u scripts/run_baselines.py --skip-proving --reuse-proving <the v2.0.1 baseline file> --out benchmark/baselines_v2.0.2.json`.
 Two of them changed, because the text of one finding (Friedmann S1) and of one blind passage changed in `v2.0.2`:
 `lexical_rubric` on Track 2 (verdict accuracy 49.7% → 49.0%) and `loocv_multinomial_nb` on Tracks 2 and 3 (Track 2
-category accuracy 83.7% → 84.4%; Track 3 macro $F_1$ 0.258 → 0.257, defect $F_1$ unchanged at 0.692).
+category accuracy 83.7% → 84.4%; Track 3 macro $F_1$ 0.258 → 0.257, defect $F_1$ unchanged at 0.692). The same
+command on the `v2.0.3` files (`--reuse-proving <the v2.0.2 baseline file> --out benchmark/baselines_v2.0.3.json`)
+gives the same figures: the Track 2 and Track 3 records of `v2.0.3` are those of `v2.0.2`.
 
 All deterministic baselines are Python standard-library only and graded directly through
 [`scripts/grade_benchmark.py`](../scripts/grade_benchmark.py). Zero-fit heuristic baselines (`majority_class`,
@@ -72,9 +74,9 @@ high `defect_f1` and low `control_fpr`.
 These numbers were measured on the `v1.8.0` files and were not run again for later releases. The prompts have changed
 since. From `v2.0.0` on, `scripts/eval_llm.py` adds the definitions of transitively imported modules to a Track 1
 prompt, so with the current script 35 of the 36 Track 1 prompts of the archived run differ from the archived ones.
-With the `v1.8.0` script on the `v2.0.2` files, 29 differ (the paper title in all 29, the docstring in 23) and 7 are
+With the `v1.8.0` script on the `v2.0.2` and `v2.0.3` files, 29 differ (the paper title in all 29, the docstring in 23) and 7 are
 identical. Of the 147 Track 2 prompts, whose builder is unchanged, 145 are identical (see
-[CHANGELOG](../CHANGELOG.md), `v2.0.1` and `v2.0.2`).
+[CHANGELOG](../CHANGELOG.md), `v2.0.1`, `v2.0.2` and `v2.0.3`).
 
 Archived in [`llm_eval_v1.8.0.json`](llm_eval_v1.8.0.json) (evaluated live on 2026-12-09–2026-12-10 via the Google
 Gemini API with `scripts/eval_llm.py`; `OPENAI_API_KEY` in the test environment returned HTTP 401 and
@@ -89,7 +91,7 @@ Lean 4 kernel + `Lean.collectAxioms`, zero `sorry`, zero `Proofs*` imports, zero
 | `gemini-3.8-flash` | Gemini | 77.6% | 0.766 | **94.6%** | **76.9%** | **0.821** | 0.651 | **0.844** | 0.747 | 4.85 s |
 | `gemini-3.1-pro-preview` | Gemini | **78.2%** | **0.771** | 92.5% | 76.2% | 0.812 | **0.667** | 0.833 | **0.773** | 9.63 s |
 
-Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.0.2` files) to 78.2% (`gemini-3.1-pro-preview`,
+Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.0.3` files) to 78.2% (`gemini-3.1-pro-preview`,
 macro-$F_1 = 0.771$), with binary erratum-versus-deviation discrimination reaching 94.6% (`gemini-3.8-flash`). Even at
 the Pro tier, 21.8% of historical findings remain misclassified—concentrated in distinguishing `ill_formed` index/syntax
 defects ($F_1 = 0.667$) from `false_as_printed` mathematical errors ($F_1 = 0.812$).

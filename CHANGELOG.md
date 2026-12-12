@@ -20,6 +20,29 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.0` | 696 | `Kosmologie1917` leg `59e`; `Schwarzschild1916` leg `61c`; `EPR1935` leg `69b`; `FLRW1935` leg `74b`; `TOV1939` leg `75b`; `EinsteinRosen1935` leg `76b`; curvature pullback in `Core/Interop`; benchmark Track 3. |
 | `v2.0.1` | 696 | Corrections to wording, titles and citations. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.1`. See below. |
 | `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
+| `v2.0.3` | 696 | Two docstrings of `ReissnerNordstrom1916` and one comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
+
+## `v2.0.3`
+
+Three corrections. The statements of the other twelve further directories are still not compared with their prints;
+these errors were found while that comparison was under way.
+
+- `EqReissnerNordstromHorizons` (`ReissnerNordstrom1916/Statements66.lean`): the docstring marked the whole statement
+  "Unprinted". Nordström (1918), p. 1242, gives the two zeros of `w²` of his (12) for `α²/4 > ε²` and states that
+  `w²` is everywhere positive for `ε² > α²/4`. The docstring now cites the page and names what is not printed: the
+  bounds on the roots, that they are the only zeros, the sign as an equivalence and the extremal case.
+- `EqReissnerNordstrom` (same file): the docstring credited every clause to Reissner (1916) and Nordström (1918). The
+  symmetry, determinant and inverse of the metric, `R = 0` and the Kretschmann invariant are in neither paper; they
+  are now marked "Unprinted".
+- `WeylPenrose1963/Defs78.lean`, module header: it said that Einstein's `B^ρ_{μστ}` is `−R^{MTW,ρ}_{μστ}`.
+  `Core.riemann`, Einstein's `B` of *Die Grundlage* (43), equals MTW's `R^ρ_{μστ}` of their (11.12) term by term;
+  the minus sign in `ricci = −R^{MTW}` comes from contracting the first and fourth indices. The conclusions about
+  `ricci` and `ricciScalar` were right and are unchanged.
+
+No Lean statement and no proof changed: in the 2 Lean files that differ from `v2.0.2`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.3`. Of the Track 1 records, the two
+`ReissnerNordstrom1916` statements above differ (their docstrings); the Track 2 and Track 3 records are those of
+`v2.0.2`, and so are the baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.2`
 
