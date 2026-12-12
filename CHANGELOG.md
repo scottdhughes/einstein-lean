@@ -20,29 +20,36 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.0` | 696 | `Kosmologie1917` leg `59e`; `Schwarzschild1916` leg `61c`; `EPR1935` leg `69b`; `FLRW1935` leg `74b`; `TOV1939` leg `75b`; `EinsteinRosen1935` leg `76b`; curvature pullback in `Core/Interop`; benchmark Track 3. |
 | `v2.0.1` | 696 | Corrections to wording, titles and citations. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.1`. See below. |
 | `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
-| `v2.0.3` | 696 | Two docstrings of `ReissnerNordstrom1916` and one comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
+| `v2.0.3` | 696 | Docstrings of `ReissnerNordstrom1916` and `Hawking1975` and a comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
 
 ## `v2.0.3`
 
-Three corrections. The statements of the other twelve further directories are still not compared with their prints;
-these errors were found while that comparison was under way.
+Corrections to comments and docstrings in three Lean files.
 
 - `EqReissnerNordstromHorizons` (`ReissnerNordstrom1916/Statements66.lean`): the docstring marked the whole statement
   "Unprinted". Nordström (1918), p. 1242, gives the two zeros of `w²` of his (12) for `α²/4 > ε²` and states that
   `w²` is everywhere positive for `ε² > α²/4`. The docstring now cites the page and names what is not printed: the
   bounds on the roots, that they are the only zeros, the sign as an equivalence and the extremal case.
-- `EqReissnerNordstrom` (same file): the docstring credited every clause to Reissner (1916) and Nordström (1918). The
-  symmetry, determinant and inverse of the metric, `R = 0` and the Kretschmann invariant are in neither paper; they
-  are now marked "Unprinted".
+- `EqReissnerNordstrom` (same file): the docstring attributed `R = 0` and the Kretschmann invariant to Reissner (1916)
+  and Nordström (1918), and the module header listed the symmetry, determinant and inverse of the metric under the
+  same attribution. Neither paper states `R = 0` or the Kretschmann invariant, nor the symmetry, determinant and
+  inverse of `gRN` in its areal-radius chart `(r, θ, φ, t)` (Nordström gives `√−g` in his own chart, and the spatial
+  components of the inverse at a point of one axis); they are now marked "Unprinted".
 - `WeylPenrose1963/Defs78.lean`, module header: it said that Einstein's `B^ρ_{μστ}` is `−R^{MTW,ρ}_{μστ}`.
   `Core.riemann`, Einstein's `B` of *Die Grundlage* (43), equals MTW's `R^ρ_{μστ}` of their (11.12) term by term;
-  the minus sign in `ricci = −R^{MTW}` comes from contracting the first and fourth indices. The conclusions about
-  `ricci` and `ricciScalar` were right and are unchanged.
+  the minus sign in `ricci = −R^{MTW}` comes from contracting the first and fourth indices. The conclusions
+  `ricci = −R^{MTW}` and `ricciScalar = −R^{MTW}` were right for the same `g_{μν}`; the header now says so.
+- `Hawking1975/Defs73.lean`, two citations: `peelingRetarded` cited "eq. (2.15)", which is the Bogoliubov integral
+  for `p_ω`; the paper does not display the map, which (2.17) and (2.18), p. 209, imply for `v₀ − v` small and
+  positive. `hawkingModeAnalyticCont` cited "§2, pp. 207–208" for the rule `log(−v) ↦ log v − iπ`, which is on no
+  page of the paper; the continuation it makes before (2.21), p. 209, is of a Fourier coefficient in the frequency
+  `ω′`. Both docstrings now say so.
 
-No Lean statement and no proof changed: in the 2 Lean files that differ from `v2.0.2`, the differences are inside
+No Lean statement and no proof changed: in the 3 Lean files that differ from `v2.0.2`, the differences are inside
 comments and docstrings only. The benchmark files are exported again as `v2.0.3`. Of the Track 1 records, the two
-`ReissnerNordstrom1916` statements above differ (their docstrings); the Track 2 and Track 3 records are those of
-`v2.0.2`, and so are the baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
+`ReissnerNordstrom1916` statements above differ in their docstrings, and these two and `EqBirkhoffTheorem` in their
+line numbers; the Track 2 and Track 3 records are those of `v2.0.2`, and so are the baselines
+([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.2`
 

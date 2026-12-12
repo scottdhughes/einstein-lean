@@ -13,7 +13,8 @@ Strictly proof-isolated statement file (imports only `Defs66`). Each statement i
   `B r t = 1 − α / r` (strictly time-independent!) and `A r t = f t * (1 − α / r)`.
   Moreover, `gSphDyn A B = Jᵀ (gSchw α) J` pointwise with `J = diag(1, 1, 1, √(f t))` (the Jacobian of a time
   reparameterization `dt̃/dt = √(f t)`, which is not constructed).
-* `EqReissnerNordstrom`: Reissner (1916) & Nordström (1918) exact coupled Einstein–Maxwell solution:
+* `EqReissnerNordstrom`: Reissner (1916) & Nordström (1918) exact coupled Einstein–Maxwell solution (unprinted: item
+  (1) in the areal-radius chart `(r, θ, φ, t)`, `R = 0` in item (3), and item (4)):
   (1) `gRN α Q` is symmetric, has determinant `−r⁴ sin² θ ≠ 0` and inverse `gRNInv α Q` on `rnChart α Q`;
   (2) the radial electrostatic field `emFieldRN Q` satisfies the divergence half of the source-free Maxwell
       equations, `∑_μ ∂_μ (r² sin θ · F^{μν}) = 0` (with `√−g = r² sin θ` written by hand; `dF = 0` is not
@@ -55,10 +56,12 @@ def EqBirkhoffTheorem : Prop :=
         let J : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![1, 1, 1, Real.sqrt (f (x 3))]
         Jᵀ * gSchw α x * J = gSphDyn A B x)
 
-/-- Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell solution (for all `α`, `Q`)
-with vanishing Ricci scalar, the divergence equation `∂_μ (r² sin θ F^{μν}) = 0`, trace-free stress-energy tensor,
-and exact Kretschmann invariant `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`. Unprinted: the symmetry, determinant
-and inverse of `gRN`, `R = 0` and the Kretschmann invariant. -/
+/-- Reissner (1916) & Nordström (1918): the charged mass point as an exact solution of the coupled Einstein–Maxwell
+equations (here all 16 components, for all `α`, `Q`), with the divergence equation `∂_μ (r² sin θ F^{μν}) = 0` and a
+trace-free stress-energy tensor. Unprinted: the vanishing Ricci scalar, the Kretschmann invariant
+`K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`, and the symmetry, the determinant `−r⁴ sin² θ` and the inverse of
+`gRN` in its areal-radius chart `(r, θ, φ, t)` (Nordström gives `√−g` in his own chart, p. 1239 and (14), p. 1242,
+and the spatial components of the inverse at a point of his `X₁` axis, (17), p. 1243). -/
 def EqReissnerNordstrom : Prop :=
   ∀ (α Q : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gRN α Q x μ ν = gRN α Q x ν μ) ∧
@@ -79,9 +82,8 @@ sub-extremal charged (`0 < |Q| < M`, two distinct positive roots `0 < r_- < M < 
 extremal (`|Q| = M`, a double root `r = M` with `f'(M) = 0`),
 and super-extremal (`|Q| > M`, `f > 0` for every `r > 0`).
 Nordström (1918), p. 1242, with (12) `w² = c²(1 − α/r + ε²/r²)` (`α = 2M`, `ε² = Q²`): for `α²/4 > ε²` the two
-zeros `r = α/2 ± √(α²/4 − ε²)`, and for `ε² > α²/4` that `w²` is everywhere positive; the page also discusses where
-`w²` is negative. Unprinted: the bounds on the roots, that they are the only zeros, the sign as an equivalence and
-the extremal case. -/
+zeros `r = α/2 ± √(α²/4 − ε²)` outside the body, and for `ε² > α²/4` that `w²` is everywhere positive. Unprinted:
+the bounds on the roots, that they are the only zeros, the sign as an equivalence and the extremal case. -/
 def EqReissnerNordstromHorizons : Prop :=
   ∀ M Q : ℝ, 0 < M →
     (0 < |Q| → |Q| < M →

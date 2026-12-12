@@ -49,7 +49,10 @@ noncomputable def kruskalNullV (α r t : ℝ) : ℝ :=
   Real.sqrt (r / α - 1) * Real.exp (r / (2 * α)) * Real.exp (t / (2 * α))
 
 /-- Exponential horizon peeling map `u(v) = v₀ − (1/κ) log ((v₀ − v) / C)` mapping past null infinity
-coordinate `v < v₀` to future null infinity retarded time `u ∈ ℝ` (Hawking 1975, eq. (2.15)). -/
+coordinate `v < v₀` to future null infinity retarded time `u ∈ ℝ`. Hawking (1975) does not display this map: (2.17)
+and (2.18), p. 209, give the phase `−(ω/κ) log((v₀ − v)/(CD))` for `v₀ − v` small and positive, which with the
+`e^{iωu}` of (2.12), p. 207, is this map when its `C` equals Hawking's `C D e^{−κ v₀}` (his `C` from (2.16),
+p. 208, his `D` from `nᵃ = D Kᵃ`, p. 209); here it is stated for every `v < v₀`. -/
 noncomputable def peelingRetarded (κ v₀ C v : ℝ) : ℝ :=
   v₀ - (1 / κ) * Real.log ((v₀ - v) / C)
 
@@ -62,7 +65,9 @@ noncomputable def hawkingModeUpper (ω κ v : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((ω / κ : ℝ) : ℂ) * (Real.log v : ℂ))
 
 /-- Defined continued mode for `(-v)^{i ω / κ}` across the branch point `v = 0`: the lower-half-plane rule
-`log(−v) ↦ log v − i π` is written into the definition (Hawking 1975, §2, pp. 207–208). -/
+`log(−v) ↦ log v − i π` is written into the definition. The rule is not in Hawking (1975): the continuation he
+makes before (2.21) (§ 2, p. 209) is of the Fourier coefficient `α^{(2)}` in the frequency `ω′`, anticlockwise round
+`ω′ = 0`. -/
 noncomputable def hawkingModeAnalyticCont (ω κ v : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((ω / κ : ℝ) : ℂ) * ((Real.log v : ℂ) - Complex.I * (Real.pi : ℂ)))
 

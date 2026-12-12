@@ -271,7 +271,7 @@ Namespace `Einstein1916.ReissnerNordstrom`, 3 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 66 | `EqBirkhoffTheorem` | `eqBirkhoffTheorem` (Proofs66.lean) | Statements66.lean | Toward the Jebsen (1921) / Birkhoff (1923) theorem: a `C²` dynamical vacuum solution of the diagonal areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on … |
-| 66 | `EqReissnerNordstrom` | `eqReissnerNordstrom` (Proofs66.lean) | Statements66.lean | Reissner (1916) & Nordström (1918): exact coupled 16-component Einstein–Maxwell solution (for all `α`, `Q`) with vanishing Ricci scalar, the divergence equation … |
+| 66 | `EqReissnerNordstrom` | `eqReissnerNordstrom` (Proofs66.lean) | Statements66.lean | Reissner (1916) & Nordström (1918): the charged mass point as an exact solution of the coupled Einstein–Maxwell equations (here all 16 components, for all `α`, `Q`), … |
 | 66 | `EqReissnerNordstromHorizons` | `eqReissnerNordstromHorizons` (Proofs66.lean) | Statements66.lean | Zeros and sign of the Reissner–Nordström function `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`): sub-extremal charged (`0 &lt; \|Q\| &lt; M`, two distinct positive roots … |
 
 ## Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)
