@@ -14,8 +14,9 @@ Strictly proof-isolated statement file (imports only `Defs66`). Each statement i
   Moreover, `gSphDyn A B = Jᵀ (gSchw α) J` pointwise with `J = diag(1, 1, 1, √(f t))` (the Jacobian of a time
   reparameterization `dt̃/dt = √(f t)`, which is not constructed).
   Printed in Jebsen (1921): the metric form ((1), p. 3), the vacuum equations ((II), p. 6), that `B` does not depend
-  on `t` (p. 7) and `A = f(t) B` ((3), p. 8). Unprinted: the domain, the signs and the `C²` hypothesis, `f > 0`, the
-  value `1 − α / r` in this chart, and the pointwise congruence.
+  on `t` (p. 7), `A = f(t) B` ((3), p. 8), and the new time coordinate `dl′ = √α(l) dl` that makes the field static
+  (p. 8), whose pointwise form is the congruence. Unprinted: the domain, the signs and the `C²` hypothesis, `f > 0`,
+  and the value `1 − α / r` in this chart, which names the target `gSchw α` of the congruence.
 * `EqReissnerNordstrom`: Reissner (1916) & Nordström (1918) exact coupled Einstein–Maxwell solution (unprinted: item
   (1) in the areal-radius chart `(r, θ, φ, t)`, `R = 0` in item (3), and item (4)):
   (1) `gRN α Q` is symmetric, has determinant `−r⁴ sin² θ ≠ 0` and inverse `gRNInv α Q` on `rnChart α Q`;
@@ -47,12 +48,13 @@ that the metric is pointwise congruent to the Schwarzschild metric `gSchw α` by
 Printed in J. T. Jebsen, Ark. Mat. Astron. Fys. **15** (1921), no. 18: the metric is his (1), p. 3, whose line
 element is the negative of this one (his `M` is `1 / B`), and the vacuum equations are his hypothesis (II), p. 6; he
 shows that `M` "kann nur eine Funktion von r sein" (p. 7) and that `W = α(l).β(r)` ((3), p. 8), which here is
-`A = f(t) B`. Unprinted: the domain, the signs `A, B > 0` and the `C²` hypothesis; `f > 0`; the value `1 − α / r`
-of `B` and of the factor of `A` in this time-dependent chart (Birkhoff 1923, (155), p. 251, gives the Schwarzschild
-form for the static field); and the congruence. Jebsen introduces a new time coordinate with `dl′ = √α(l) dl`
-(p. 8), and Birkhoff says that the general solution comes from the Schwarzschild solution "by a proper choice of
-coördinates" (p. 255); here only the Jacobian of such a change is given, and no change of coordinates is
-constructed. -/
+`A = f(t) B`. Unprinted: the domain, the signs `A, B > 0` and the `C²` hypothesis; `f > 0`; and the value
+`1 − α / r` of `B` and of the factor of `A` in this time-dependent chart (Birkhoff 1923, (155), p. 251, gives the
+Schwarzschild form for the static field), which names the target of the congruence. Jebsen introduces a new time
+coordinate with `dl′ = √α(l) dl`, whereby `W dl² = β(r) dl′²` (p. 8): the congruence's pointwise relation, with `β`
+unspecified. Birkhoff says that the general solution comes from the Schwarzschild solution "by a proper choice of
+coördinates" (p. 255, once uniqueness is shown; concluded on p. 256). Here only the Jacobian of such a change is
+given, and no change of coordinates is constructed. -/
 def EqBirkhoffTheorem : Prop :=
   ∀ (A B : ℝ → ℝ → ℝ) (r₁ r₂ t₁ t₂ : ℝ),
     0 < r₁ → r₁ < r₂ → t₁ < t₂ →

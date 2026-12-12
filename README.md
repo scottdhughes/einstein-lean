@@ -79,7 +79,7 @@ written into the definition or the statement and is not derived.
 | Penrose, *Gravitational Collapse and Space-Time Singularities*, Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri 1955 | `Penrose1965` | 3 | The decomposition of `tr(B²)` for a real matrix; a comparison lemma for a real function with `θ′ ≤ −θ²/d`; the signs of the two supplied null expansions of round spheres in the Eddington–Finkelstein form. Penrose's singularity theorem is not stated: there is no incompleteness, energy condition or congruence in these statements. |
 | Newman, Couch, Chinnapared, Exton, Prakash and Torrence, *Metric of a Rotating, Charged Mass*, J. Math. Phys. 6 (1965), 918–919 | `KerrNewman1965` | 3 | The Kerr–Newman metric in Boyer–Lindquist coordinates with its limits; the field as the exterior derivative of the potential, with both Maxwell equations; the Einstein–Maxwell equations, with curvature and stress tensor computed from the metric and the field. |
 | Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 3 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
-| Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. Of the 36 clauses the paper states four: `κ = 1/4M` (p. 209) and the step to its (2.29) (pp. 210–211). |
+| Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. Of the 36 clauses the paper states four: `κ = 1/4M` (p. 209), the step to its (2.29) in general and for the fraction 1 (pp. 210–211), and its fermion form (p. 211). |
 
 The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstein1963.Kerr`);
 [`STATEMENTS.md`](STATEMENTS.md) lists them. The release in which each directory was added is in
@@ -110,12 +110,12 @@ computation counts as not in the print. The comparison also found citations and 
 | `Lichtquanten1905` | 4 | 12 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 |
 | `Brownsche1905` | 3 | 7 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
 | `Schwarzschild1916` | 11 | 62 | 7 | 0 | 4 | 1 | 0 | 0 | 1 | 49 | 0 |
-| `ReissnerNordstrom1916` | 3 | 35 | 4 | 7 | 1 | 0 | 0 | 1 | 3 | 19 | 0 |
+| `ReissnerNordstrom1916` | 3 | 33 | 2 | 7 | 1 | 0 | 3 | 0 | 3 | 17 | 0 |
 | `Friedmann1922` | 8 | 25 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 |
 | `Lemaitre1927` | 5 | 14 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 |
 | `OppenheimerSnyder1939` | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 |
 | `Hawking1975` | 3 | 36 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
-| **Total** | **40** | **224** | **35** | **10** | **5** | **4** | **2** | **3** | **6** | **158** | **1** |
+| **Total** | **40** | **222** | **33** | **10** | **5** | **4** | **5** | **2** | **6** | **156** | **1** |
 
 "Print wrong" is the step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923. Most clauses not
 in the print are later material, such as the Eddington–Finkelstein and Kruskal–Szekeres statements filed under

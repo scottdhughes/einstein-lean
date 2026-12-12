@@ -27,11 +27,11 @@ docstring and in the scope section of the [README](README.md).
 
 The comparison of `v2.0.2`, clause by clause, is extended to two more directories in
 [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): `ReissnerNordstrom1916` (Reissner 1916 and Nordström 1918;
-for `EqBirkhoffTheorem`, Jebsen 1921 and chapter XV of Birkhoff 1923) and `Hawking1975`, six statements and 71
-clauses. With them it covers eight of the eighteen further directories, 40 statements and 224 clauses. Of the 71 new
-clauses, 6 state what the print states, 9 a special case of it and one a generalization; one states something
-different (the congruence of `EqBirkhoffTheorem`), 3 are hypotheses the print does not state, and 51 are not in the
-print. The rule of `v2.0.2` applies: a clause counts as printed only where the page states it in words or in a
+for `EqBirkhoffTheorem`, Jebsen 1921 and chapter XV of Birkhoff 1923) and `Hawking1975`, six statements and 69
+clauses. With them it covers eight of the eighteen further directories, 40 statements and 222 clauses. Of the 69 new
+clauses, 4 state what the print states, 9 a special case of it and one a generalization; 3 state more than it (the
+two conclusions and the congruence of `EqBirkhoffTheorem`, whose form Jebsen prints without the value), 3 are
+hypotheses the print does not state, and 49 are not in the print. The rule of `v2.0.2` applies: a clause counts as printed only where the page states it in words or in a
 display.
 
 Docstrings corrected to match:
@@ -39,23 +39,25 @@ Docstrings corrected to match:
 - `EqBirkhoffTheorem` (`ReissnerNordstrom1916/Statements66.lean`): the module header called `f` a positive function;
   the statement makes it positive on `(t₁, t₂)` only. The docstring now cites what Jebsen (1921) prints, the metric
   form ((1), p. 3), the vacuum equations ((II), p. 6), that `B` does not depend on `t` (p. 7) and `A = f(t) B`
-  ((3), p. 8), and names what is unprinted: the domain, the signs, the `C²` hypothesis, `f > 0`, the value
-  `1 − α / r` in this chart, and the congruence. Jebsen's new time coordinate (p. 8) and Birkhoff's "by a proper
-  choice of coördinates" (p. 255) are named beside it; the statement gives only the Jacobian of such a change.
+  ((3), p. 8), and his new time coordinate (p. 8), whose pointwise form is the congruence, and names what is
+  unprinted: the domain, the signs, the `C²` hypothesis, `f > 0` and the value `1 − α / r` in this chart, which
+  names the target of the congruence. Birkhoff's "by a proper choice of coördinates" (p. 255, once uniqueness is
+  shown; concluded on p. 256) is named beside it; the statement gives only the Jacobian of such a change.
 - `EqReissnerNordstrom` (same file): the docstring now names the printed sources of the clauses that are printed:
   Nordström's field equations (8), p. 1240, and his solution (11), (12), pp. 1241–1242; Reissner's field in the chart
   `g₁ = −1` (pp. 111–114), in the areal form only for `λ = 0` (p. 120); the divergence equation (Reissner (1), p. 108;
   Nordström, p. 1239); and the zero trace (Nordström's footnote, pp. 1240–1241).
 - `ReissnerNordstrom1916/Defs66.lean`: Jebsen's title reads "Einsteinschen", as printed (was "Einstein'schen").
 - `Hawking1975/Statements73.lean`: the module header and the three docstrings now say which clauses the paper states
-  (four of 36: `κ = 1/(4M)` on p. 209, and the step from (2.27), (2.28), p. 210, to (2.29), p. 211, in general and
-  for the fraction 1, for bosons and fermions) and that the rest is not in it: the paper has no Kruskal coordinates,
-  relates `v` and `u` only through the phase (2.17), (2.18), p. 209, for `v₀ − v` small and positive, continues a
-  coefficient in the frequency `ω′`, and derives the ratio of `|α|` and `|β|` that the statements take as a
-  hypothesis. "Gravitational frequency redshift" is now "frequency factor": the paper's word, p. 208, for the wave
-  traced back to the collapsing body, is "blue-shift". For a rotating or charged black hole the paper's thermal factor
-  is in `ω − mΩ` ((3.4), p. 214) and `ω − eΦ` (p. 215), so the first clause of
-  `EqHawkingPlanckSpectrumAndEvaporation` is that factor only for `m = 0` and `eΦ = 0`.
+  (four of 36: `κ = 1/(4M)` on p. 209; the step from (2.27), (2.28), p. 210, to (2.29), p. 211, in general and for
+  the fraction 1; and its fermion form on p. 211 for the fraction 1) and that the rest is not in it: the paper has no
+  Kruskal coordinates, relates `v` and `u` only through phases valid for `v₀ − v` small and positive ((2.17), (2.18),
+  p. 209, and their analogues on pp. 212 and 215), continues a coefficient in the frequency `ω′`, and derives the
+  relation of `|α|` and `|β|` at each `ω′`, where the statements take the ratio of the integrals as a hypothesis.
+  "Gravitational frequency redshift" is now "frequency factor": the paper's word, p. 208, for the wave traced back to
+  the collapsing body, is "blue-shift". For a rotating or charged black hole the paper's thermal factor is in
+  `ω − mΩ` ((3.4), p. 214) and `ω − eΦ` (p. 215), so the first two clauses of
+  `EqHawkingPlanckSpectrumAndEvaporation` are that factor only for `mΩ = 0` and `eΦ = 0`.
 
 No Lean statement and no proof changed: in the 3 Lean files that differ from `v2.0.3`, the differences are inside
 comments and docstrings only. The benchmark files are exported again as `v2.0.4`. Of the Track 1 records, the two

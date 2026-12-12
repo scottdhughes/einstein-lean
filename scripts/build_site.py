@@ -358,8 +358,8 @@ FLAGSHIP_HIGHLIGHTS = [
             "normalization and a supplied ratio ‖α‖²/‖β‖² = e^{2π ω/κ}, the Bose–Einstein occupation number "
             "and its Fermi–Dirac and greybody variants; the Wien and Rayleigh–Jeans limits; P(M) ∝ M⁻²; and "
             "the lifetime M₀³/(3γ) for a supplied law dM/dt = −γ/M². No quantum field is defined, and the "
-            "ratio is not derived. Of the 36 clauses the paper states four: κ = 1/4M (p. 209) and the step to "
-            "its (2.29) (pp. 210–211)."
+            "ratio is not derived. Of the 36 clauses the paper states four: κ = 1/4M (p. 209), the step to "
+            "its (2.29) in general and for the fraction 1 (pp. 210–211), and its fermion form (p. 211)."
         ),
         "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1,\; |\alpha_\omega|^2 = e^{\hbar\omega/(k_B T_H)}|\beta_\omega|^2 \;\Longrightarrow\; |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
         "formula_fallback": "|α|² − |β|² = 1 and |α|² = exp(ℏω/(k_B T_H)) |β|² ⇒ |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
@@ -724,7 +724,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,468 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,472 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -3675,7 +3675,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99584, "Expected paper LOC sum 99584"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99588, "Expected paper LOC sum 99588"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}
