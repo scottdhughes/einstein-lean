@@ -56,8 +56,9 @@ corrected:
   paper gives (14) as a line element, and its field equations are (4) only. The unimodular form is (5), p. 190, and
   (6)–(14), pp. 191–194 (was pp. 190–194). The paper does not write `α = 2GM/c²`, and "event horizon" is a later term.
   The chart of the metric, vacuum and Kretschmann statements and the coordinate change of `EqSchwarzschildAuxCoord`
-  admit `0 < r < α`, outside the print's range `r > α`. The Kruskal docstring called the
-  function a bijection onto `(−1, ∞)`; the statement does not say that it takes no value `≤ −1`. In the interior
+  admit `0 < R < α`, outside the print's range `R > α` (`R` the radius of the print's (14), `x 0` in the statements).
+  The Kruskal docstring called the function a bijection onto `(−1, ∞)`; the statement does not say that it takes no
+  value `≤ −1`. In the interior
   paper the field equations are printed in trace-reversed form, (5), p. 425; at the surface the print requires all
   metric functions and their first derivatives to be continuous in its chart (7), p. 426, while the statement matches
   one derivative, and in the areal chart of the statement the radial derivative of `g_rr` has opposite signs on the
