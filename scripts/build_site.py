@@ -244,7 +244,9 @@ FLAGSHIP_HIGHLIGHTS = [
             "Inside a supplied diagonal ansatz in the areal radius, a C² vacuum solution has B = 1 − α/r and "
             "A = f(t) B (Birkhoff's theorem for a general spherically symmetric metric is not stated). The "
             "Reissner–Nordström metric satisfies the 16 Einstein–Maxwell equations, with Kretschmann scalar K "
-            "= 12α²/r⁶ − 48αQ²/r⁷ + 56Q⁴/r⁸, and the zeros of f are worked out for M > 0, Q ≠ 0."
+            "= 12α²/r⁶ − 48αQ²/r⁷ + 56Q⁴/r⁸, and the zeros of f are worked out for M > 0, Q ≠ 0. Nordström (1918) "
+            "prints the solution and its two zeros (p. 1242); the curvature invariant and the bounds on the zeros are "
+            "not in the prints."
         ),
         "latex": r"f(r) = 1 - \frac{2M}{r} + \frac{Q^2}{r^2}, \qquad r_\pm = M \pm \sqrt{M^2 - Q^2}",
         "formula_fallback": "f(r) = 1 − 2M/r + Q²/r²,   r_± = M ± √(M² − Q²)",
@@ -356,7 +358,8 @@ FLAGSHIP_HIGHLIGHTS = [
             "normalization and a supplied ratio ‖α‖²/‖β‖² = e^{2π ω/κ}, the Bose–Einstein occupation number "
             "and its Fermi–Dirac and greybody variants; the Wien and Rayleigh–Jeans limits; P(M) ∝ M⁻²; and "
             "the lifetime M₀³/(3γ) for a supplied law dM/dt = −γ/M². No quantum field is defined, and the "
-            "ratio is not derived."
+            "ratio is not derived. Of the 36 clauses the paper states four: κ = 1/4M (p. 209) and the step to "
+            "its (2.29) (pp. 210–211)."
         ),
         "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1,\; |\alpha_\omega|^2 = e^{\hbar\omega/(k_B T_H)}|\beta_\omega|^2 \;\Longrightarrow\; |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
         "formula_fallback": "|α|² − |β|² = 1 and |α|² = exp(ℏω/(k_B T_H)) |β|² ⇒ |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
@@ -504,7 +507,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.3</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.4</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
@@ -538,8 +541,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
           The displayed equations of fifteen papers of Albert Einstein (1905–1918) are stated in Lean 4 and proved,
           and each statement was compared with the first print; the errata tab lists where a statement departs from
           it. Eighteen further directories hold selected results, in modern notation, from two more of Einstein's 1905
-          papers and from later papers by Einstein and by other authors (to 1975). The statements of six of them were
-          compared with the prints in v2.0.2 (<code>docs/PRINT-COMPARISON.md</code>); the other twelve were not. Their
+          papers and from later papers by Einstein and by other authors (to 1975). The statements of eight of them were
+          compared with the prints in v2.0.2 and v2.0.4 (<code>docs/PRINT-COMPARISON.md</code>); the other ten were not. Their
           statements are often narrower than the theorem their directory is named after, and the
           repository's README says for each what is stated and what is not. Everything is proved with zero
           <code>sorry</code>.
@@ -721,7 +724,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.35.0</code> + Mathlib <code>v4.35.0</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,415 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 294 Lean library files (293 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 103,468 LOC)</li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -733,7 +736,7 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v2.0.3)</h3>
+          <h3>EinsteinBench (v2.0.4)</h3>
           <p>
             Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
@@ -742,9 +745,9 @@ python3 scripts/lean_audit.py --lean</code></pre>
             diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.3.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.3.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.0.3</code> file.</li>
-            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.3.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.4.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.4.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.0.4</code> file.</li>
+            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.4.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -2108,12 +2111,12 @@ APP_JS = r"""(function () {
   const COMPARED = new Set(["elektrodynamik-1905", "traegheit-1905", "schwerkraft-1911", "nov4-1915", "nov11-1915",
     "nov18-1915", "nov25-1915", "grundlage-1916", "naeherung-1916", "hamilton-1916", "kosmologie-1917",
     "gravitationswellen-1918", "prinzipielles-1918", "desitter-1918", "energiesatz-1918"]);
-  // Six further works whose statements were compared with the prints in v2.0.2 (docs/PRINT-COMPARISON.md).
-  const STMT_COMPARED = new Set(["lichtquanten-1905", "brownsche-1905", "schwarzschild-1916", "friedmann-1922",
-    "lemaitre-1927", "oppenheimer-snyder-1939"]);
+  // Eight further works whose statements were compared with the prints in v2.0.2 and v2.0.4 (docs/PRINT-COMPARISON.md).
+  const STMT_COMPARED = new Set(["lichtquanten-1905", "brownsche-1905", "schwarzschild-1916", "reissner-nordstrom-1916",
+    "friedmann-1922", "lemaitre-1927", "oppenheimer-snyder-1939", "hawking-1975"]);
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "2.0.3";
+    const ver = state.data?.version || "2.0.4";
     const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2254,7 +2257,7 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
-    const tag = `v${state.data?.version || "2.0.3"}`;
+    const tag = `v${state.data?.version || "2.0.4"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
     return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
@@ -3672,7 +3675,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99531, "Expected paper LOC sum 99531"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99584, "Expected paper LOC sum 99584"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

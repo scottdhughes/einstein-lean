@@ -21,6 +21,47 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.1` | 696 | Corrections to wording, titles and citations. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.1`. See below. |
 | `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
 | `v2.0.3` | 696 | Docstrings of `ReissnerNordstrom1916` and `Hawking1975` and a comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
+| `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
+
+## `v2.0.4`
+
+The comparison of `v2.0.2`, clause by clause, is extended to two more directories in
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): `ReissnerNordstrom1916` (Reissner 1916 and Nordström 1918;
+for `EqBirkhoffTheorem`, Jebsen 1921 and chapter XV of Birkhoff 1923) and `Hawking1975`, six statements and 71
+clauses. With them it covers eight of the eighteen further directories, 40 statements and 224 clauses. Of the 71 new
+clauses, 6 state what the print states, 9 a special case of it and one a generalization; one states something
+different (the congruence of `EqBirkhoffTheorem`), 3 are hypotheses the print does not state, and 51 are not in the
+print. The rule of `v2.0.2` applies: a clause counts as printed only where the page states it in words or in a
+display.
+
+Docstrings corrected to match:
+
+- `EqBirkhoffTheorem` (`ReissnerNordstrom1916/Statements66.lean`): the module header called `f` a positive function;
+  the statement makes it positive on `(t₁, t₂)` only. The docstring now cites what Jebsen (1921) prints, the metric
+  form ((1), p. 3), the vacuum equations ((II), p. 6), that `B` does not depend on `t` (p. 7) and `A = f(t) B`
+  ((3), p. 8), and names what is unprinted: the domain, the signs, the `C²` hypothesis, `f > 0`, the value
+  `1 − α / r` in this chart, and the congruence. Jebsen's new time coordinate (p. 8) and Birkhoff's "by a proper
+  choice of coördinates" (p. 255) are named beside it; the statement gives only the Jacobian of such a change.
+- `EqReissnerNordstrom` (same file): the docstring now names the printed sources of the clauses that are printed:
+  Nordström's field equations (8), p. 1240, and his solution (11), (12), pp. 1241–1242; Reissner's field in the chart
+  `g₁ = −1` (pp. 111–114), in the areal form only for `λ = 0` (p. 120); the divergence equation (Reissner (1), p. 108;
+  Nordström, p. 1239); and the zero trace (Nordström's footnote, pp. 1240–1241).
+- `ReissnerNordstrom1916/Defs66.lean`: Jebsen's title reads "Einsteinschen", as printed (was "Einstein'schen").
+- `Hawking1975/Statements73.lean`: the module header and the three docstrings now say which clauses the paper states
+  (four of 36: `κ = 1/(4M)` on p. 209, and the step from (2.27), (2.28), p. 210, to (2.29), p. 211, in general and
+  for the fraction 1, for bosons and fermions) and that the rest is not in it: the paper has no Kruskal coordinates,
+  relates `v` and `u` only through the phase (2.17), (2.18), p. 209, for `v₀ − v` small and positive, continues a
+  coefficient in the frequency `ω′`, and derives the ratio of `|α|` and `|β|` that the statements take as a
+  hypothesis. "Gravitational frequency redshift" is now "frequency factor": the paper's word, p. 208, for the wave
+  traced back to the collapsing body, is "blue-shift". For a rotating or charged black hole the paper's thermal factor
+  is in `ω − mΩ` ((3.4), p. 214) and `ω − eΦ` (p. 215), so the first clause of
+  `EqHawkingPlanckSpectrumAndEvaporation` is that factor only for `m = 0` and `eΦ = 0`.
+
+No Lean statement and no proof changed: in the 3 Lean files that differ from `v2.0.3`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.4`. Of the Track 1 records, the two
+`ReissnerNordstrom1916` statements above and the three `Hawking1975` statements differ in their docstrings, and these
+five and `EqReissnerNordstromHorizons` in their line numbers; the Track 2 and Track 3 records are those of `v2.0.2`,
+and so are the baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.3`
 

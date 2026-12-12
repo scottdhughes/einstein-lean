@@ -8,11 +8,14 @@ Strictly proof-isolated statement file (imports only `Defs66`). Each statement i
 * `EqBirkhoffTheorem`: vacuum reduction in the setting of the Jebsen (1921) / Birkhoff (1923) theorem: for a
   `C²` time-dependent metric of the diagonal areal-radius form `gSphDyn A B` (`A > 0, B > 0`) on a
   connected product domain `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`) satisfying the vacuum Einstein field equations
-  `einsteinTensor (gSphDyn A B) x μ ν = 0`, there exist a constant `α : ℝ` and a positive function
-  `f : ℝ → ℝ` such that on `(r₁, r₂) × (t₁, t₂)`:
-  `B r t = 1 − α / r` (strictly time-independent!) and `A r t = f t * (1 − α / r)`.
+  `einsteinTensor (gSphDyn A B) x μ ν = 0`, there exist a constant `α : ℝ` and a function `f : ℝ → ℝ`, positive
+  on `(t₁, t₂)`, such that on `(r₁, r₂) × (t₁, t₂)`:
+  `B r t = 1 − α / r` (independent of `t`) and `A r t = f t * (1 − α / r)`.
   Moreover, `gSphDyn A B = Jᵀ (gSchw α) J` pointwise with `J = diag(1, 1, 1, √(f t))` (the Jacobian of a time
   reparameterization `dt̃/dt = √(f t)`, which is not constructed).
+  Printed in Jebsen (1921): the metric form ((1), p. 3), the vacuum equations ((II), p. 6), that `B` does not depend
+  on `t` (p. 7) and `A = f(t) B` ((3), p. 8). Unprinted: the domain, the signs and the `C²` hypothesis, `f > 0`, the
+  value `1 − α / r` in this chart, and the pointwise congruence.
 * `EqReissnerNordstrom`: Reissner (1916) & Nordström (1918) exact coupled Einstein–Maxwell solution (unprinted: item
   (1) in the areal-radius chart `(r, θ, φ, t)`, `R = 0` in item (3), and item (4)):
   (1) `gRN α Q` is symmetric, has determinant `−r⁴ sin² θ ≠ 0` and inverse `gRNInv α Q` on `rnChart α Q`;
@@ -37,9 +40,19 @@ open Matrix Finset Set
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw kretschmann)
 
-/-- Toward the Jebsen (1921) / Birkhoff (1923) theorem: a `C²` dynamical vacuum solution of the diagonal
-areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`, `t₁ < t₂`) is locally
-static and pointwise congruent to the Schwarzschild metric `gSchw α` by `diag(1, 1, 1, √(f t))`. -/
+/-- Toward the Jebsen (1921) / Birkhoff (1923) theorem: for a `C²` dynamical vacuum solution of the diagonal
+areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on `(r₁, r₂) × (t₁, t₂)` (`0 < r₁ < r₂`, `t₁ < t₂`) there are a
+constant `α` and a function `f`, positive on `(t₁, t₂)`, with `B = 1 − α / r` and `A = f(t) (1 − α / r)` there, so
+that the metric is pointwise congruent to the Schwarzschild metric `gSchw α` by `diag(1, 1, 1, √(f t))`.
+Printed in J. T. Jebsen, Ark. Mat. Astron. Fys. **15** (1921), no. 18: the metric is his (1), p. 3, whose line
+element is the negative of this one (his `M` is `1 / B`), and the vacuum equations are his hypothesis (II), p. 6; he
+shows that `M` "kann nur eine Funktion von r sein" (p. 7) and that `W = α(l).β(r)` ((3), p. 8), which here is
+`A = f(t) B`. Unprinted: the domain, the signs `A, B > 0` and the `C²` hypothesis; `f > 0`; the value `1 − α / r`
+of `B` and of the factor of `A` in this time-dependent chart (Birkhoff 1923, (155), p. 251, gives the Schwarzschild
+form for the static field); and the congruence. Jebsen introduces a new time coordinate with `dl′ = √α(l) dl`
+(p. 8), and Birkhoff says that the general solution comes from the Schwarzschild solution "by a proper choice of
+coördinates" (p. 255); here only the Jacobian of such a change is given, and no change of coordinates is
+constructed. -/
 def EqBirkhoffTheorem : Prop :=
   ∀ (A B : ℝ → ℝ → ℝ) (r₁ r₂ t₁ t₂ : ℝ),
     0 < r₁ → r₁ < r₂ → t₁ < t₂ →
@@ -58,7 +71,11 @@ def EqBirkhoffTheorem : Prop :=
 
 /-- Reissner (1916) & Nordström (1918): the charged mass point as an exact solution of the coupled Einstein–Maxwell
 equations (here all 16 components, for all `α`, `Q`), with the divergence equation `∂_μ (r² sin θ F^{μν}) = 0` and a
-trace-free stress-energy tensor. Unprinted: the vanishing Ricci scalar, the Kretschmann invariant
+trace-free stress-energy tensor. Nordström's field equations are his (8), p. 1240, solved outside the charged body
+by (11) and (12), pp. 1241–1242, with `f` his `1/u²` and `w²/c²` (`ε² = Q²`, `c = 1`); Reissner gives the same field
+in the chart `g₁ = −1` (pp. 111–114), and in this areal form only for `λ = 0` (p. 120). The divergence equation is
+Reissner's (1), p. 108, with `𝔍⁴ = 0`, p. 109, and Nordström's equation for `φ`, p. 1239; the zero trace is
+Nordström's footnote, pp. 1240–1241. Unprinted: the vanishing Ricci scalar, the Kretschmann invariant
 `K = 12 α² / r⁶ − 48 α Q² / r⁷ + 56 Q⁴ / r⁸`, and the symmetry, the determinant `−r⁴ sin² θ` and the inverse of
 `gRN` in its areal-radius chart `(r, θ, φ, t)` (Nordström gives `√−g` in his own chart, p. 1239 and (14), p. 1242,
 and the spatial components of the inverse at a point of his `X₁` axis, (17), p. 1243). -/

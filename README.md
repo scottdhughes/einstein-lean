@@ -19,9 +19,9 @@ input with the integral it stands for.
 statements of selected results from two more of Einstein's 1905 papers and from later papers by Einstein and by other
 authors. The statements are written in modern notation and in the conventions of this library. They are not the
 displayed equations of those papers, and several state results that are later than the paper their directory is
-named after. For six of these works (34 statements) each statement was compared clause by clause with the printed
+named after. For eight of these works (40 statements) each statement was compared clause by clause with the printed
 paper, and the docstrings say, with page and display, what of it is printed and what is not;
-[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The statements of the other twelve were not
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The statements of the other ten were not
 compared with the prints, and their docstrings do not quote them. Each directory name and each `Einstein<year>` namespace is a
 label for where a statement is filed, not a claim about who wrote the result. The second table below says for each of
 these works what is stated and what is not.
@@ -65,7 +65,7 @@ written into the definition or the statement and is not derived.
 | Einstein, *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt*, Annalen der Physik 17 (1905), 132–148 | `Lichtquanten1905` | 4 | The divergence of the Rayleigh–Jeans energy, the volume dependence of the entropy in Wien's regime, Stokes's rule and the photoelectric relation, each from supplied formulas. The counting argument of § 5 is not formalized. |
 | Einstein, *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560 | `Brownsche1905` | 3 | The diffusion coefficient, the Gaussian solution of the diffusion equation, and its normalization and second moment as Lebesgue integrals. |
 | Schwarzschild, *Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie* and *Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit*, Sitzungsberichte 1916, 189–196 and 424–434 | `Schwarzschild1916` | 11 | The exterior metric, with its vacuum equations and Kretschmann scalar computed from the metric; the interior solution of uniform density with Schwarzschild's 9/8 limit. Later material: the ingoing Eddington–Finkelstein form (vacuum equations across `r = α`, and pointwise light-cone inequalities at and inside `r = α`), and the Kruskal–Szekeres map on regions I and II with its pullback identity. Not stated: the maximal extension, regions III and IV, the geodesic equation for the infall curve, trapped surfaces. At the surface of the sphere the metric values agree; only one component is matched in its derivative. |
-| Reissner, *Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie*, Annalen der Physik 50 (1916), 106–120; Nordström 1918; Jebsen 1921; Birkhoff 1923 | `ReissnerNordstrom1916` | 3 | The Reissner–Nordström metric with the Einstein–Maxwell equations computed from it, for all values of the two constants; the roots of `f` for `M > 0`, `Q ≠ 0`; and a vacuum reduction inside a supplied diagonal ansatz in the areal radius. Birkhoff's theorem for a general spherically symmetric metric is not stated. |
+| Reissner, *Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie*, Annalen der Physik 50 (1916), 106–120; Nordström 1918; Jebsen 1921; Birkhoff 1923 | `ReissnerNordstrom1916` | 3 | The Reissner–Nordström metric with the Einstein–Maxwell equations computed from it, for all values of the two constants; the roots of `f` for `M > 0`, `Q ≠ 0`; and a vacuum reduction inside a supplied diagonal ansatz in the areal radius. Birkhoff's theorem for a general spherically symmetric metric is not stated. Nordström (1918) prints the solution and its two zeros (p. 1242); the curvature invariant and the bounds on the zeros are in neither print. |
 | Friedmann, *Über die Krümmung des Raumes*, Z. Phys. 10 (1922), 377–386; Einstein's remark and note on it, Z. Phys. 11 (1922), 326 and 16 (1923), 228 | `Friedmann1922` | 8 | Friedmann's metric and field equations, the conservation law, the static and de Sitter cases, a cycloid solution, and a solution with `R′(0) ≠ 0` against the claim of Einstein's 1922 remark. |
 | Lemaître, *Un Univers homogène de masse constante et de rayon croissant*, Ann. Soc. Sci. Bruxelles 47A (1927), 49–59 | `Lemaitre1927` | 5 | The field equations, energy conservation, the redshift for rays with a fixed value of `∫ dt/R`, the velocity–distance law as the limit of `z/d` for nearby sources, and, for dust with the `λ` and mass of the static solution, the sign of `R″` on either side of its radius. The instability of the static solution is not stated as a statement about solutions. |
 | Robertson, *Kinematics and World-Structure* (1935–1936); Walker 1937; Etherington 1933 | `FLRW1935` | 4 | For the supplied Robertson–Walker metric with any real `k`: the field equations, computed from the metric, are equivalent to the two Friedmann equations; pullback identities with supplied Jacobians; the redshift for rays with a fixed value of `∫ dt/a`; the range of `r` in which the metric is Lorentzian. The relation `d_L = (1+z)² d_A` holds for the closed forms by their definitions. Not stated: that the symmetry forces this metric, and Etherington's theorem for a general spacetime. |
@@ -79,7 +79,7 @@ written into the definition or the statement and is not derived.
 | Penrose, *Gravitational Collapse and Space-Time Singularities*, Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri 1955 | `Penrose1965` | 3 | The decomposition of `tr(B²)` for a real matrix; a comparison lemma for a real function with `θ′ ≤ −θ²/d`; the signs of the two supplied null expansions of round spheres in the Eddington–Finkelstein form. Penrose's singularity theorem is not stated: there is no incompleteness, energy condition or congruence in these statements. |
 | Newman, Couch, Chinnapared, Exton, Prakash and Torrence, *Metric of a Rotating, Charged Mass*, J. Math. Phys. 6 (1965), 918–919 | `KerrNewman1965` | 3 | The Kerr–Newman metric in Boyer–Lindquist coordinates with its limits; the field as the exterior derivative of the potential, with both Maxwell equations; the Einstein–Maxwell equations, with curvature and stress tensor computed from the metric and the field. |
 | Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 3 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
-| Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. |
+| Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. Of the 36 clauses the paper states four: `κ = 1/4M` (p. 209) and the step to its (2.29) (pp. 210–211). |
 
 The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstein1963.Kerr`);
 [`STATEMENTS.md`](STATEMENTS.md) lists them. The release in which each directory was added is in
@@ -92,11 +92,13 @@ the docstrings cite were checked against page images of the following prints, an
 Lemaître 1927; Einstein, Podolsky and Rosen 1935, Bell 1964, and Clauser, Horne, Shimony and Holt 1969; Einstein and
 Rosen 1935; Oppenheimer and Snyder 1939; Weyl 1918; Penrose 1963 and 1965. Robertson 1935–1936 (parts I and II) and
 Tolman 1939 were read in part. The citations of the other sources named in these directories were not checked. That
-includes every source of `Kerr1963`, `KerrNewman1965`, `Hawking1974` and `Hawking1975`. This was a check of
+includes every source of `Kerr1963`, `KerrNewman1965` and `Hawking1974`; Hawking 1975 was read for `v2.0.3`, whose two
+corrected citations are in [`CHANGELOG.md`](CHANGELOG.md). This was a check of
 citations only. For `v2.0.2` the statements themselves were compared with the prints for six directories:
 `Lichtquanten1905`, `Brownsche1905`, `Schwarzschild1916`, `Friedmann1922`, `Lemaitre1927` and
-`OppenheimerSnyder1939` (the table below and [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)). The statements of
-the other twelve directories are still not compared with the prints.
+`OppenheimerSnyder1939` (the table below and [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); for `v2.0.4`, those
+of `ReissnerNordstrom1916` (with Jebsen 1921 and chapter XV of Birkhoff 1923) and `Hawking1975`. The statements of the
+other ten directories are still not compared with the prints.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
@@ -108,10 +110,12 @@ computation counts as not in the print. The comparison also found citations and 
 | `Lichtquanten1905` | 4 | 12 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 |
 | `Brownsche1905` | 3 | 7 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 |
 | `Schwarzschild1916` | 11 | 62 | 7 | 0 | 4 | 1 | 0 | 0 | 1 | 49 | 0 |
+| `ReissnerNordstrom1916` | 3 | 35 | 4 | 7 | 1 | 0 | 0 | 1 | 3 | 19 | 0 |
 | `Friedmann1922` | 8 | 25 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 |
 | `Lemaitre1927` | 5 | 14 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 |
 | `OppenheimerSnyder1939` | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 |
-| **Total** | **34** | **153** | **29** | **1** | **4** | **4** | **2** | **2** | **3** | **107** | **1** |
+| `Hawking1975` | 3 | 36 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
+| **Total** | **40** | **224** | **35** | **10** | **5** | **4** | **2** | **3** | **6** | **158** | **1** |
 
 "Print wrong" is the step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923. Most clauses not
 in the print are later material, such as the Eddington–Finkelstein and Kruskal–Szekeres statements filed under
@@ -152,8 +156,8 @@ has Lean check each of the 696 theorems against its statement (`example : X := x
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
 These checks show that each statement is proved. They do not show that a statement says what its docstring or this
-README says; for the fifteen papers that was the comparison with the prints, for six of the eighteen further works it
-is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md), and for the other twelve the table above.
+README says; for the fifteen papers that was the comparison with the prints, for eight of the eighteen further works it
+is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md), and for the other ten the table above.
 
 ## Errata and deviations
 
@@ -184,15 +188,15 @@ Slips in German words and equation numbering are not counted.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
-| Six further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
-| The other twelve further works | not compared | not compared |
+| Eight further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
+| The other ten further works | not compared | not compared |
 | **Total** | **102** | **45** |
 
 The ten papers of release `v1.0` account for 89 errata and 39 deviations (release `v1.0` listed 40 deviations; one
 entry is withdrawn, see the record's last section), and the five papers marked † for 12 and 6. The one entry outside
-the fifteen papers is the claim of Einstein's 1922 remark on Friedmann's paper. For six of the eighteen further works
+the fifteen papers is the claim of Einstein's 1922 remark on Friedmann's paper. For eight of the eighteen further works
 the statements were compared with the prints; that comparison records where each statement departs from the print and
-lists no misprints ("not listed"). The other twelve were not compared. Neither "not listed" nor "not compared" is a
+lists no misprints ("not listed"). The other ten were not compared. Neither "not listed" nor "not compared" is a
 finding that those prints are free of misprints.
 
 Three of the entries:
@@ -213,7 +217,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.0.3`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.0.4`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 705 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

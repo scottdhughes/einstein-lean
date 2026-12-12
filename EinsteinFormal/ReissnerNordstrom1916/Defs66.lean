@@ -8,7 +8,7 @@ Primary historical sources:
   Annalen der Physik **50** (1916), 106–120.
 * G. Nordström, *On the Energy of the Gravitation Field in Einstein's Theory*,
   Proc. Kon. Ned. Akad. Wet. **20** (1918), 1238–1245.
-* J. T. Jebsen, *Über die allgemeinen kugelsymmetrischen Lösungen der Einstein'schen Gravitationsgleichungen im
+* J. T. Jebsen, *Über die allgemeinen kugelsymmetrischen Lösungen der Einsteinschen Gravitationsgleichungen im
   Vakuum*,
   Ark. Mat. Astron. Fys. **15** (1921), no. 18.
 * G. D. Birkhoff, *Relativity and Modern Physics*, Harvard University Press (1923), Ch. XV.

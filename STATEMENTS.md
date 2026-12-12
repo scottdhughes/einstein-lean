@@ -270,7 +270,7 @@ Namespace `Einstein1916.ReissnerNordstrom`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 66 | `EqBirkhoffTheorem` | `eqBirkhoffTheorem` (Proofs66.lean) | Statements66.lean | Toward the Jebsen (1921) / Birkhoff (1923) theorem: a `C²` dynamical vacuum solution of the diagonal areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on … |
+| 66 | `EqBirkhoffTheorem` | `eqBirkhoffTheorem` (Proofs66.lean) | Statements66.lean | Toward the Jebsen (1921) / Birkhoff (1923) theorem: for a `C²` dynamical vacuum solution of the diagonal areal-radius form `gSphDyn A B` (`A > 0`, `B > 0`) on … |
 | 66 | `EqReissnerNordstrom` | `eqReissnerNordstrom` (Proofs66.lean) | Statements66.lean | Reissner (1916) & Nordström (1918): the charged mass point as an exact solution of the coupled Einstein–Maxwell equations (here all 16 components, for all `α`, `Q`), … |
 | 66 | `EqReissnerNordstromHorizons` | `eqReissnerNordstromHorizons` (Proofs66.lean) | Statements66.lean | Zeros and sign of the Reissner–Nordström function `f(r) = 1 − 2M/r + Q²/r²` (`M > 0`): sub-extremal charged (`0 &lt; \|Q\| &lt; M`, two distinct positive roots … |
 
@@ -922,7 +922,7 @@ Namespace `Einstein1975.HawkingRadiation`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 73 | `EqHorizonPeelingAndRedshift` | `eqHorizonPeelingAndRedshift` (Proofs73.lean) | Statements73.lean | Horizon surface gravity, Kruskal–Szekeres null-coordinate peeling (`U = −e^{−κ u}`), exact derivative `du/dv = 1/(κ (v₀ − v))`, exponential gravitational frequency … |
+| 73 | `EqHorizonPeelingAndRedshift` | `eqHorizonPeelingAndRedshift` (Proofs73.lean) | Statements73.lean | Horizon surface gravity, Kruskal–Szekeres null-coordinate peeling (`U = −e^{−κ u}`), exact derivative `du/dv = 1/(κ (v₀ − v))`, exponential frequency factor, and … |
 | 73 | `EqBogoliubovThermalRatio` | `eqBogoliubovThermalRatio` (Proofs73.lean) | Statements73.lean | The defined continued mode (lower-half-plane rule built into `hawkingModeAnalyticCont`) with squared modulus `e^{2π ω / κ}`, and, from a supplied normalization and a … |
 | 73 | `EqHawkingPlanckSpectrumAndEvaporation` | `eqHawkingPlanckSpectrumAndEvaporation` (Proofs73.lean) | Statements73.lean | Exact equivalence between Bogoliubov occupation and the Planck spectrum at `T_H = ℏ κ / (2 π k_B)`, Wien and Rayleigh–Jeans asymptotics, inverse-square Stefan–Boltzmann … |
 

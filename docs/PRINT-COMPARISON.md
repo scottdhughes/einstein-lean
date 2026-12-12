@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 34 statements in the six directories below was compared with the printed pages of the paper it cites. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when the page states it in words or in a display. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal.
+Each clause of the 40 statements in the eight directories below was compared with the printed pages of the paper it cites. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when the page states it in words or in a display. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -20,11 +20,16 @@ Verdicts:
 - A. Einstein, *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560.
 - K. Schwarzschild, *Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie*, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften 1916, 189–196 (the exterior paper).
 - K. Schwarzschild, *Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit nach der Einsteinschen Theorie*, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften 1916, 424–434 (the interior paper).
+- H. Reissner, *Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie*, Annalen der Physik 50 (1916), 106–120.
+- G. Nordström, *On the Energy of the Gravitation Field in Einstein's Theory*, Proc. Kon. Ned. Akad. Wet. 20 (1918), 1238–1245.
+- J. T. Jebsen, *Über die allgemeinen kugelsymmetrischen Lösungen der Einsteinschen Gravitationsgleichungen im Vakuum*, Arkiv för Matematik, Astronomi och Fysik 15 (1921), N:o 18.
+- G. D. Birkhoff, *Relativity and Modern Physics*, Harvard University Press (1923), chapter XV, pp. 241–256.
 - A. Friedmann, *Über die Krümmung des Raumes*, Zeitschrift für Physik 10 (1922), 377–386.
 - A. Einstein, *Bemerkung zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 11 (1922), 326.
 - A. Einstein, *Notiz zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 16 (1923), 228.
 - G. Lemaître, *Un Univers homogène de masse constante et de rayon croissant rendant compte de la vitesse radiale des nébuleuses extra-galactiques*, Annales de la Société Scientifique de Bruxelles 47A (1927), 49–59.
 - J. R. Oppenheimer and H. Snyder, *On Continued Gravitational Contraction*, Physical Review 56 (1939), 455–459.
+- S. W. Hawking, *Particle Creation by Black Holes*, Communications in Mathematical Physics 43 (1975), 199–220.
 
 ## Lichtquanten1905
 
@@ -277,6 +282,104 @@ In the exterior statements the radial coordinate `x 0` is the print's R of (14),
 - p. 434: the bound Pₐ = α for a given gravitational mass, for an observer outside.
 - p. 434: the numbers, α about 3 km for the Sun and 1,5·10⁻²⁸ cm for 1 g.
 
+## ReissnerNordstrom1916
+
+The statements' α is Nordström's α and twice Reissner's (Reissner, p. 120: «2α = α₁»). Q², the coefficient of 1/r² in f, is Nordström's ε² of (10), p. 1241, and Reissner's λ² of p. 111. The function f(r) = 1 − α/r + Q²/r² is Nordström's 1/u² of (11) and w²/c² of (12), in his chart p = 1 ((9), p. 1241). Reissner writes the same field in the chart g₁ = −1 (pp. 111–114) and prints it in the areal form only for λ = 0 (p. 120). A change of chart, and Nordström's three reduced equations (8) against the 16 components, are treated as notation for "this metric solves the field equations", as for `Schwarzschild1916`.
+
+`EqBirkhoffTheorem` is compared with Jebsen (1921) and with chapter XV of Birkhoff (1923), each row against the nearer of the two. Jebsen's line element (1), p. 3, is the negative of the statement's: his M is 1/B, his W is ∓A and his α(l) = M·W is ∓f(t), the sign depending on whether his time l is real or imaginary, which the paper does not say. Birkhoff's (155), p. 251, is `gSchw α` with α = 2m. The prints state some of the statement's hypotheses and not others, so each hypothesis is a row. The conclusions B = 1 − α/r and A = f(t)(1 − α/r) are each split into two rows: the form Jebsen prints, and the value.
+
+### `EqBirkhoffTheorem` (`Statements66.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| hypothesis: the domain is the open rectangle (r₁, r₂) × (t₁, t₂), 0 < r₁ < r₂, t₁ < t₂ | Jebsen p. 2; Birkhoff p. 253 | unnumbered | HYPOTHESIS NOT IN PRINT | Jebsen names no domain beyond «in dem umgebenden, von Materie freien Raum» (p. 2). Birkhoff's argument is about one event: «Suppose that there is given *any* solution of the field equations R_ij = 0 for the differential form (153) at a particular event» (p. 253). |
+| hypothesis: A > 0 and B > 0 on the rectangle | Jebsen pp. 1–9; Birkhoff p. 245 | (1); (153) | HYPOTHESIS NOT IN PRINT | Jebsen states no sign of M, W or α(l). Birkhoff's sign condition is on his form (153): «so that λ is positive and μ is negative in the case of interest» (p. 245). |
+| hypothesis: A and B are C² on the rectangle | Jebsen pp. 5–6 | unnumbered | HYPOTHESIS NOT IN PRINT | Neither print states a regularity condition; Jebsen's R₁₁ and R₄₄ (pp. 5–6) use second derivatives of M and W. |
+| hypothesis: the metric is gSphDyn A B = diag(−1/B, −r², −r² sin²θ, A) | Jebsen p. 3 | (1) | SAME | ds² = M(r,l)dr² + r²(dϑ² + sin²ϑ dφ²) + W(r,l)dl², with M = 1/B and W = ∓A. Jebsen reaches (1) from the general spherically symmetric form (p. 3); the statement assumes it. |
+| hypothesis: einsteinTensor (gSphDyn A B) = 0 on the rectangle (sin θ ≠ 0) | Jebsen p. 6 | (II) | SAME | R_ik − ½g_ik R = 0, the second of Jebsen's hypotheses (I)–(IV). Birkhoff writes R_ij = 0 (pp. 250, 253). |
+| there is f with f > 0 on (t₁, t₂) | Jebsen pp. 7–8 | unnumbered | NOT IN PRINT | nearest: Jebsen p. 7, M.W = α(l), and p. 8, dl′ = √α(l) dl; no sign of α(l) is stated. |
+| B does not depend on t | Jebsen p. 7 | unnumbered | SAME | «d. h. M kann nur eine Funktion von r sein» (p. 7, from M_l/(M.r) = 0); p. 8: «M ist nur Funktion von r welche wir 1/β(r) nennen können». |
+| B = 1 − α/r, α a constant | Birkhoff p. 251 | (155) | NOT IN PRINT | nearest: Birkhoff p. 251, (155), ds² = (1 − 2m/r)dt² − dr²/(1 − 2m/r) − r²(dθ² + sin²θ dφ²), for the static field; Jebsen leaves β(r) unspecified (p. 8). |
+| A = f(t)·B | Jebsen p. 8 | (3) | SAME | W = α(l).β(r) with M = 1/β(r), derived for (I) and carried over to (II)–(IV) on pp. 8–9. |
+| A = f(t)(1 − α/r) | Birkhoff p. 251 | (155) | NOT IN PRINT | nearest: (155), p. 251, the factor 1 − 2m/r of dt² for the static field; Jebsen (3), p. 8, with β(r) unspecified. |
+| Jᵀ (gSchw α) J = gSphDyn A B at every point, J = diag(1, 1, 1, √(f t)) | Jebsen p. 8; Birkhoff p. 255 | unnumbered | DIFFERS | Jebsen: «Nun ist es immer möglich, eine neue Zeitkoordinate einzuführen in der Weise, dass dl′ = √α(l) dl wird» (p. 8), with β(r) unspecified in the new form. Birkhoff: the most general solution «can be obtained from the Schwarzschild solution by a proper choice of coördinates» (p. 255), a change of t ± r (p. 253). The statement gives only the pointwise Jacobian of such a change, constructs none, and names the target `gSchw α`. Neither claim implies the other. |
+
+### `EqReissnerNordstrom` (`Statements66.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| gRN is symmetric: g_μν = g_νμ | Reissner p. 107 | unnumbered | NOT IN PRINT | nearest: Reissner p. 107, g_νν = g_ν, g_μν = 0 für μ ≠ ν. |
+| on rnChart (r > 0, f(r) ≠ 0, sin θ ≠ 0): det gRN = −r⁴ sin²θ | Nordström pp. 1239, 1242 | (13), (14) | NOT IN PRINT | nearest: Nordström p. 1239, √−g = uwp², and p. 1242, (13) uw = c and (14) √−g = c, in his own coordinates; no determinant in the polar chart is printed. |
+| on rnChart: det gRN ≠ 0 | Nordström p. 1242 | (14) | NOT IN PRINT | nearest: Nordström (14), p. 1242. |
+| on rnChart: the inverse of gRN is gRNInv | Nordström p. 1243 | (17) | NOT IN PRINT | nearest: Nordström (17), p. 1243, the spatial components g^11, g^22, g^33 at a point of his X₁ axis; no inverse in the polar chart is printed. |
+| on rnChart, for every ν: Σ_μ ∂_μ(r² sin θ F^μν) = 0 | Reissner pp. 108–109; Nordström p. 1239 | Reissner (1); unnumbered | SPECIAL CASE | Reissner (1), p. 108, with «Für diesen Fall muß also 𝔍⁴ = 0 sein» (p. 109), and Nordström's equation for φ, p. 1239, with «Outside the body e(r) is constant»: the charge-free equation for every static spherically symmetric field; the statement has it for gRN. The other three components are covered by Reissner's «nur eine, nicht verschwindende Komponente» (p. 108). |
+| on rnChart: the trace Σ g^μν T_μν of the field's stress-energy tensor is 0 | Nordström pp. 1240–1241, 1244 | footnote | SPECIAL CASE | «For the diagonal sum of the components we find identically zero» (footnote, pp. 1240–1241), identically in u, w, p; again on p. 1244. The statement has it for gRN. |
+| on rnChart: the Ricci scalar of gRN is 0 | Reissner p. 110 | (8) | NOT IN PRINT | nearest: Reissner p. 110, (8), the field equations «für orthogonale Koordinaten und verschwindendem Laueschen Skalar»; Nordström's footnote, pp. 1240–1241. |
+| on rnChart, every real α and Q: all 16 components of einsteinTensor gRN = −8π T | Nordström pp. 1240–1242 | (8), (11), (12) | GENERALIZATION | Nordström's equations (8), p. 1240, solved by (11) and (12): «So we have calculated the gravitation field» (p. 1242), for the field outside the charged body (p. 1241; «(11) and (12) are valid outside the body», p. 1244). The statement holds at every point of the chart, for every real α and Q, also where f < 0. |
+| on rnChart: the Kretschmann scalar is 12α²/r⁶ − 48αQ²/r⁷ + 56Q⁴/r⁸ | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: (12), p. 1242; neither paper has a curvature invariant. |
+
+### `EqReissnerNordstromHorizons` (`Statements66.lean`)
+
+All clauses are for M > 0. With α = 2M and ε² = Q², f is Nordström's w²/c² of (12), and r₋, r₊ = M ∓ √(M² − Q²) are his α/2 ∓ √(α²/4 − ε²).
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for 0 < \|Q\| < M: 0 < r₋ | Nordström p. 1242 | unnumbered | NOT IN PRINT | nearest: p. 1242, the two roots r = α/2 ± √(α²/4 − ε²). |
+| for 0 < \|Q\| < M: r₋ < M | Nordström p. 1242 | unnumbered | NOT IN PRINT | nearest: p. 1242, the two roots. |
+| for 0 < \|Q\| < M: M < r₊ | Nordström p. 1242 | unnumbered | NOT IN PRINT | nearest: p. 1242, the two roots. |
+| for 0 < \|Q\| < M: r₊ < 2M | Nordström p. 1242 | unnumbered | NOT IN PRINT | nearest: p. 1242, the two roots. |
+| for 0 < \|Q\| < M: f(r₋) = 0 | Nordström p. 1242 | (12) | SPECIAL CASE | «The expression (12) shows that outside the body w² = 0 for r = α/2 ± √(α²/4 − ε²)», for every α with α²/4 > ε²; the statement has α = 2M > 0 and Q ≠ 0. |
+| for 0 < \|Q\| < M: f(r₊) = 0 | Nordström p. 1242 | (12) | SPECIAL CASE | as the row above. |
+| for 0 < \|Q\| < M and r > 0: f(r) = 0 ⟹ r = r₋ or r = r₊ | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: p. 1242, the two roots; the print does not say that they are the only zeros. |
+| for 0 < \|Q\| < M: r = r₋ or r = r₊ ⟹ f(r) = 0 | Nordström p. 1242 | (12) | SPECIAL CASE | as for f(r₋) = 0. |
+| for 0 < \|Q\| < M and r > 0: f(r) < 0 ⟹ r₋ < r < r₊ | Nordström p. 1242 | unnumbered | NOT IN PRINT | nearest: p. 1242, after the two roots: «For smaller values of r w² is negative.» The clause adds that f is negative only between the two roots. |
+| for 0 < \|Q\| < M: r₋ < r < r₊ ⟹ f(r) < 0 | Nordström p. 1242 | unnumbered | SPECIAL CASE | p. 1242, after the two roots: «For smaller values of r w² is negative.» The clause is the case of r between the two roots, for α = 2M > 0 and Q ≠ 0. |
+| for \|Q\| = M and r > 0: f(r) = (1 − M/r)² | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: p. 1242; the print treats α²/4 > ε² and ε² > α²/4 only. |
+| for \|Q\| = M and r > 0: f(r) = 0 ⟹ r = M | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: p. 1242, as above. |
+| for \|Q\| = M: r = M ⟹ f(r) = 0 | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: p. 1242, as above. |
+| for \|Q\| = M: f′(M) = 0 | Nordström p. 1242 | (12) | NOT IN PRINT | nearest: p. 1242, as above. |
+| for M < \|Q\| and r > 0: f(r) > 0 | Nordström p. 1242 | (12) | SPECIAL CASE | «If on the contrary ε² > α²/4, then w² and u² are everywhere finite and positive», for every α; the statement has α = 2M > 0 and states w² > 0 only. |
+
+**Printed results of Reissner's paper (pp. 106–120) no statement covers:**
+
+- p. 107: the problem, the static field of a charged mass point, and the orthogonal line element with g₁, …, g₄.
+- p. 108: 𝔉¹⁴ in terms of 𝔈, the current (1) and the force density 𝔎_σ.
+- p. 109: the theorem that equilibrium allows no charge density where g₄ and g₁ do not vanish; the field (2) of the charge e; the mixed energy tensor T₁¹, …, T₄⁴ of the field.
+- p. 110: the field equations (8) for orthogonal coordinates and vanishing Laue scalar.
+- p. 111: (I)–(IV) in the chart g₁ = −1, with λ² = κe²/32π²c².
+- p. 112: the general solution of two of the equations satisfies the third identically.
+- p. 113: (9), the first integral (10) and the solution (11).
+- p. 114: the parametric form (10a), (11a), (9a), and the Newtonian force (12).
+- pp. 115–117: the constants for the electron and their numerical values; (14); the case α = 0, (11b), (9b).
+- pp. 118–119: the degenerate case g₄ = 0 and its solution.
+- p. 120: for λ = 0 the solution is Schwarzschild's, «wenn man 2α = α₁ setzt».
+
+**Printed results of Nordström's paper (pp. 1238–1245) no statement covers:**
+
+- p. 1238: (1) 𝔐 = 𝔐^(e) + 𝔐^(m), and (2).
+- p. 1239: (3), (4), (4a), the variation in φ and (5), with e(r) the charge inside r.
+- p. 1240: the variation formulas (6), (7), and the components of the stress-energy tensor in the footnote.
+- p. 1241: (9) p = 1, the radial equation and its integral, (10) ε² = κe²/8π.
+- p. 1242: (13) uw = c, (14) √−g = c, (15) the mass m in terms of α; for ε² > α²/4, mass and charge may be taken to be concentrated in a point.
+- pp. 1243–1244: § 2, the energy of the gravitation field: (16)–(21), and the theorem that for p = 1 the field has energy density zero outside the body, also when it is charged.
+- p. 1245: for p ≠ 1 the energy components do not vanish; Droste's isotropic form (22).
+
+**Printed results of Jebsen's paper (pp. 1–9) no statement covers:**
+
+- pp. 2–3: the general spherically symmetric line element and its reduction to (1) by a change of r (the statement assumes (1)).
+- pp. 4–6: the geodesic equations, the Christoffel symbols and the components R_ik of (1).
+- pp. 6–9: the hypotheses (I) R_ik = 0, (III) and (IV), and the result under each (the statement has (II) only).
+- p. 7: (2) and (MW)_r = 0, as displays.
+- p. 9: the theorem in its own generality, for all four hypotheses.
+
+**Printed results of Birkhoff's chapter XV (pp. 241–256) no statement covers:**
+
+- pp. 241–245: the definition of a solar field, the general form of p. 244 and the form (153).
+- pp. 246–249: the components of R_ij for (153) and the table (154).
+- pp. 249–251: the static solution and the choice of units that gives (155) (the statements use (155) only as `gSchw`).
+- pp. 251–253 (§ 6): the apparent central force in the Schwarzschild field.
+- pp. 253–256 (§ 7): the change of t ± r, the uniqueness argument, and the conclusion that the Schwarzschild solution is essentially the most general solution with spherical symmetry, the hypotheses that the field is static and reversible being superfluous.
+
 ## Friedmann1922
 
 The statements put c = 1: their R is the print's R/c and their κρ the print's ϰc²ϱ. Pages without a journal name are Z. Phys. 10. Einstein's 1922 remark and its withdrawal are described in [ERRATA-AND-DEVIATIONS.md](ERRATA-AND-DEVIATIONS.md).
@@ -507,6 +610,73 @@ The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The stat
 - p. 459: e^λ tends to a finite limit for R < R_b and grows like e^(t/r₀) at R = R_b; e^ν tends to 0 like e^(−2t/r₀) for R < R_b and like e^(−t/r₀) at R = R_b; λ stays finite for r < r₀, and ν → −∞ for r ≤ r₀.
 - p. 459: τ tends to a finite limit as t → ∞, increasing with R; after the time τ₀ no light signal escapes; the expectation that collapsing stars behave so in general.
 
+## Hawking1975
+
+The print uses G = c = ℏ = k = 1 (p. 201), except in the abstract and in its order-of-magnitude figures; the statements keep ℏ, k_B and σ and write α = 2M. The statements' κ is the closed form `bhSurfaceGravity` of `Hawking1974`; the print's κ is defined on p. 208 by K^a_{;b}K^b = −κK^a on the horizon, K^a the time translation Killing vector. In the rows on Bogoliubov coefficients, ‖α‖² and ‖β‖² stand for the print's ∫₀^∞ \|α^(2)_jnω′\|² dω′ and ∫₀^∞ \|β^(2)_jnω′\|² dω′ of (2.27), p. 210, and Γ for Γ_jn; the ratio of the two, which the print derives ((2.19)–(2.21), p. 209; (2.28), p. 210), is a hypothesis of the statements.
+
+### `EqHorizonPeelingAndRedshift` (`Statements73.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for M > 0: bhSurfaceGravity M 0 0 = 1/(4M) | p. 209 | unnumbered | SAME | «(For a Schwarzchild black hole κ = 1/4M)», the first line of p. 209, with κ as defined on p. 208. |
+| for 0 < α < r: T − X = kruskalNullU α r t | p. 205 | Fig. 1 | NOT IN PRINT | nearest: (2.1), p. 204, and Fig. 1, p. 205, «The Penrose diagram for the analytically extended Schwarzschild solution»; the paper has no Kruskal coordinates. |
+| T + X = kruskalNullV α r t | p. 205 | Fig. 1 | NOT IN PRINT | nearest: as the row above. |
+| U·V = −(r/α − 1)e^(r/α) | p. 205 | Fig. 1 | NOT IN PRINT | nearest: as the row above. |
+| U = −exp(−(t − r_*)/(2α)), r_* = r + α log(r/α − 1) | p. 207 | (2.14) | NOT IN PRINT | nearest: (2.14), p. 207, u = t − r − 2M log\|r/2M − 1\|, with which the clause reads U = −e^(−κu), κ = 1/4M; (2.16), p. 208, λ = −Ce^(−κu), is the affine parameter on the past horizon. |
+| V = exp((t + r_*)/(2α)) | p. 207 | (2.13) | NOT IN PRINT | nearest: (2.13), p. 207, v = t + r + 2M log\|r/2M − 1\|. |
+| for κ > 0, C > 0 and v < v₀: v(u(v)) = v, with u(v) = v₀ − κ⁻¹ log((v₀ − v)/C) and v(u) = v₀ − Ce^(−κ(u − v₀)) | p. 209 | (2.17), (2.18) | NOT IN PRINT | nearest: the phase (2.17), p. 209, −(ω/κ)(log(v₀ − v) − log D − log C), «for v₀ − v small and positive»; with the e^(iωu) of (2.12) it gives u = −κ⁻¹ log((v₀ − v)/(CD)), the statement's map with its C equal to CDe^(−κv₀). The statement's map is exact for every v < v₀. |
+| for every u: v(u) < v₀ | pp. 208–209 | unnumbered | NOT IN PRINT | nearest: p. 208, v₀ «is the latest time that a null geodesic could … escape to ℐ⁺ before being trapped by the event horizon»; p. 209, p^(2)_ω «will be zero for v > v₀». |
+| for every u: u(v(u)) = u | p. 209 | (2.17), (2.18) | NOT IN PRINT | nearest: (2.17), (2.18); the print does not state the map as a bijection. |
+| for v < v₀: du/dv = 1/(κ(v₀ − v)) | p. 209 | (2.17) | NOT IN PRINT | nearest: (2.17), whose derivative in v, divided by ω, the clause is. |
+| ω·u′(v(u)) = (ω/(κC))e^(κ(u − v₀)) | p. 208 | unnumbered | NOT IN PRINT | nearest: p. 208, «To an observer on the collapsing body the wave would seem to have a very large blue-shift.» |
+| v₀ − v(u) → 0 as u → +∞ | p. 208 | Fig. 4 | NOT IN PRINT | nearest: p. 208, «Because the retarded time coordinate u goes to infinity on the event horizon, the surfaces of constant phase … will pile up», and the caption of Fig. 4. |
+
+### `EqBogoliubovThermalRatio` (`Statements73.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for κ ≠ 0, v > 0: hawkingModeAnalyticCont ω κ v = e^(πω/κ)·hawkingModeUpper ω κ v | p. 209 | (2.19)–(2.21) | NOT IN PRINT | nearest: p. 209, «one has to analytically continue α^(2)_ωω′ anticlockwise round this singularity», and (2.21), \|α^(2)_ωω′\| = exp(πω/κ)\|β^(2)_ωω′\|. The print continues a coefficient in the frequency ω′, analytic in the upper half ω′ plane; the statement's continued mode is a function of v with the rule log(−v) ↦ log v − iπ built into its definition. |
+| ‖hawkingModeUpper ω κ v‖ = 1 | p. 209 | (2.18) | NOT IN PRINT | nearest: (2.18), p. 209, whose exponential factor is a pure phase. |
+| ‖hawkingModeAnalyticCont ω κ v‖ = e^(πω/κ) | p. 209 | (2.21) | NOT IN PRINT | nearest: (2.21), the same factor between two Bogoliubov coefficients. |
+| ‖hawkingModeAnalyticCont ω κ v‖² = e^(2πω/κ) | p. 210 | (2.28) | NOT IN PRINT | nearest: (2.28), p. 210, squared in the passage to (2.29). |
+| for ω, κ > 0: ‖α‖² − ‖β‖² = 1 and ‖β‖² = e^(−2πω/κ)‖α‖² ⟹ ‖β‖² = (e^(2πω/κ) − 1)⁻¹ | pp. 210–211 | (2.27)–(2.29) | SPECIAL CASE | (2.27), Γ_jn = ∫₀^∞(\|α^(2)_jnω′\|² − \|β^(2)_jnω′\|²)dω′, and (2.28), p. 210, give (2.29), Γ_jn(exp(2πωκ⁻¹) − 1)⁻¹, «the total number of particles created in the mode p_jn» (p. 211); the clause is the case Γ_jn = 1. |
+| same hypotheses ⟹ ‖α‖² = e^(2πω/κ)(e^(2πω/κ) − 1)⁻¹ | pp. 210–211 | (2.28), (2.29) | NOT IN PRINT | nearest: (2.28), (2.29). |
+| 0 < (e^(2πω/κ) − 1)⁻¹ | p. 211 | (2.29) | NOT IN PRINT | nearest: (2.29). |
+| for ω, κ > 0: ‖α‖² + ‖β‖² = 1 and the same ratio ⟹ ‖β‖² = (e^(2πω/κ) + 1)⁻¹ | p. 211 | unnumbered | SPECIAL CASE | p. 211: for fermions «the term \|β\|² in (2.27) now has the opposite sign», and the number of particles emitted in an outgoing wave packet mode «is (exp(2πωκ⁻¹) + 1)⁻¹ times the fraction of that wave packet that would have been absorbed by the black hole»; the clause is the case of fraction 1. |
+| 0 < (e^(2πω/κ) + 1)⁻¹ | p. 211 | unnumbered | NOT IN PRINT | nearest: p. 211, as the row above. |
+| (e^(2πω/κ) + 1)⁻¹ < 1/2 | pp. 211, 214 | unnumbered | NOT IN PRINT | nearest: p. 211; p. 214, the Exclusion Principle «does not allow more than one particle in each outgoing wave packet mode». |
+| for ω, κ > 0 and 0 ≤ Γ ≤ 1: ‖α‖² − ‖β‖² = Γ and the same ratio ⟹ ‖β‖² = Γ·(e^(2πω/κ) − 1)⁻¹ | pp. 210–211 | (2.27)–(2.29) | SAME | (2.27) and (2.28), p. 210, give (2.29), p. 211, with Γ = Γ_jn, which p. 210 calls a fraction: «a fraction Γ_jn will enter the collapsing body». The print derives the ratio; the statement supposes it. |
+| same hypotheses ⟹ ‖β‖² ≤ (e^(2πω/κ) − 1)⁻¹ | pp. 210–211 | (2.29) | NOT IN PRINT | nearest: (2.29), with Γ_jn a fraction (p. 210). |
+
+### `EqHawkingPlanckSpectrumAndEvaporation` (`Statements73.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for M > 0, a² + Q² < M², ℏ, k_B, ω > 0: 2πω/κ = ℏω/(k_B T_H), with κ = bhSurfaceGravity M a Q and T_H = ℏκ/(2πk_B) | p. 199 | abstract | NOT IN PRINT | nearest: the abstract, p. 199, the temperature ℏκ/2πk, «where κ is the surface gravity of the black hole»; p. 201, κ/2π in geometric units. The closed form of κ for a or Q ≠ 0 is not in the paper. |
+| bosonOccupation ω κ = planckOccupation (ℏω) k_B T_H, same hypotheses | pp. 211, 214 | (3.4) | NOT IN PRINT | nearest: p. 211, the relation between emission and absorption «is therefore exactly that for a body with a temperature, in geometric units, of κ/2π». For a rotating or charged black hole the print's factor is in ω − mΩ ((3.4), p. 214) and ω − eΦ (p. 215), so the clause is that factor only for m = 0 and eΦ = 0. |
+| for ℏ, k_B, T > 0: exp(ℏω/(k_B T))·N(ℏω) → 1 as ω → +∞ | p. 211 | unnumbered | NOT IN PRINT | nearest: p. 211, «there will not be much emission of particles of rest mass m unless the temperature κ/2π is greater than m». |
+| (ℏω/(k_B T))·N(ℏω) → 1 as ω → 0⁺ | p. 211 | (2.29) | NOT IN PRINT | nearest: (2.29). |
+| for σ, ℏ, k_B, M > 0: σAT_H⁴ = (σℏ⁴/(256π³k_B⁴))/M², with A = 16πM² and T_H = ℏ/(8πk_B M) | pp. 202, 218 | (4.10) | NOT IN PRINT | nearest: (4.10), p. 218, the energy flux as an integral over ω of Γ_ω ω{exp(2πωκ⁻¹) − 1}⁻¹, which carries the absorption fraction Γ_ω; p. 202, a lifetime of the order of 10⁻²⁸M³ s. |
+| for M₀, γ, ℏ, k_B > 0: 0 < t_evap = M₀³/(3γ) | p. 202 | unnumbered | NOT IN PRINT | nearest: p. 202, «the black hole would radiate away all its mass in the order of 10⁻²⁸M³ s»; γ is a free constant. |
+| M(0) = M₀, with M(t) = (M₀³ − 3γt)^(1/3) | p. 202 | unnumbered | NOT IN PRINT | nearest: p. 202; the paper states no mass-loss equation. |
+| for t ∈ [0, t_evap): 0 < M(t) | p. 202 | unnumbered | NOT IN PRINT | nearest: p. 202; the paper states no mass-loss equation. |
+| for t ∈ [0, t_evap): dM/dt = −γ/M(t)² | p. 219 | unnumbered | NOT IN PRINT | nearest: p. 219, «describe the black hole by a sequence of stationary solutions and … calculate the rate of particle emission in each solution»; the paper states no mass-loss equation. |
+| M is strictly decreasing on [0, t_evap) | pp. 199, 202 | unnumbered | NOT IN PRINT | nearest: the abstract, «a slow decrease in the mass of the black hole»; p. 202, «They would therefore presumably decrease in mass.» |
+| M(t) → 0 as t → t_evap⁻ | pp. 199, 219 | unnumbered | NOT IN PRINT | nearest: the abstract, «its eventual disappearance»; p. 219, «when the mass of the black hole is reduced to 10⁻⁵ g, the quasi-stationary approximation will break down». |
+| T_H(M(t), 0, 0) → +∞ as t → t_evap⁻ | pp. 202, 219 | unnumbered | NOT IN PRINT | nearest: p. 202, «As they got smaller, they would get hotter»; the limit goes beyond the 10⁻⁵ g of p. 219. |
+
+**Printed results no statement covers:**
+
+- Abstract and p. 203: the emission as from a hot body at the temperature ℏκ/2πk; primordial black holes; the generalized second law, S + ¼A never decreases, with ¼A as the entropy.
+- pp. 199–203: the mode decomposition (1.1), (1.2); the order-of-magnitude figures for temperatures, lifetimes and energies; the first law dM = (κ/8π)dA + ΩdJ as quoted on p. 203.
+- pp. 204–207: the metric (2.1), the wave equation (2.2), the decompositions and Bogoliubov relations (2.3)–(2.8), and (2.10), the number of created particles as Σ_j\|β_ij\|².
+- pp. 207–209: (2.11)–(2.14), the modes and the advanced and retarded coordinates; the expansion (2.15); (2.16); the asymptotic forms (2.17)–(2.21), with the ratio derived by the continuation in ω′.
+- p. 210: \|β_ωω′\| ∼ (ω′)^(−½), so that the total number diverges, read as a steady rate for an infinite time; the wave packets and the number of particles, (2.22)–(2.26).
+- p. 211: Γ_jn is the fraction that would be absorbed, so that the black hole emits as a body at the temperature κ/2π; photons and gravitons; massive fields, with the factor (exp(2πωκ⁻¹) ∓ 1)⁻¹.
+- pp. 212–213: (2.30)–(2.35), the same emission without spherical symmetry.
+- pp. 213–215: (3.1)–(3.3), the first law with ΦdQ and superradiance; no superradiance for half-integer spin; (3.4) and its low-temperature limit; (3.5)–(3.8), the charged field with ω replaced by ω − eΦ.
+- pp. 215–219: (4.1)–(4.10): an observer falling through the horizon; the energy flux equal to the thermal emission; a negative energy flux into the horizon and the decrease of the area; the quasi-stationary evolution down to 10⁻⁵ g; Fig. 5 and p. 219, the black hole disappears and leaves empty space.
+
 ## Counts
 
 Clauses by verdict and directory.
@@ -516,7 +686,9 @@ Clauses by verdict and directory.
 | Lichtquanten1905 | 4 | 5 | 0 | 0 | 1 | 1 | 0 | 1 | 4 | 0 | 12 |
 | Brownsche1905 | 3 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 7 |
 | Schwarzschild1916 | 11 | 7 | 0 | 4 | 1 | 0 | 0 | 1 | 49 | 0 | 62 |
+| ReissnerNordstrom1916 | 3 | 4 | 7 | 1 | 0 | 0 | 1 | 3 | 19 | 0 | 35 |
 | Friedmann1922 | 8 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 | 25 |
 | Lemaitre1927 | 5 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 | 14 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
-| **Total** | **34** | **29** | **1** | **4** | **4** | **2** | **2** | **3** | **107** | **1** | **153** |
+| Hawking1975 | 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 32 | 0 | 36 |
+| **Total** | **40** | **35** | **10** | **5** | **4** | **2** | **3** | **6** | **158** | **1** | **224** |
