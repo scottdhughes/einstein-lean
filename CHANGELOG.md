@@ -33,8 +33,8 @@ follows from printed material by a computation counts as not in the print. Of th
 print states and 107 are not in the print (later material, such as the Eddington–Finkelstein and Kruskal–Szekeres
 statements, and steps the print does not display); 16 state a special case, a generalization, less or more than the
 print, a different claim, or add a hypothesis; one corrects the step of Einstein's 1922 remark that he withdrew. No
-Lean statement and no proof
-changed: in the 15 Lean files that differ from `v2.0.1`, the differences are inside comments and docstrings only.
+Lean statement and no proof changed: in the 16 Lean files that differ from `v2.0.1`, the differences are inside
+comments and docstrings only.
 
 **What the citation check of `v2.0.1` missed**
 
