@@ -21,7 +21,7 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.1` | 696 | Corrections to wording, titles and citations. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.1`. See below. |
 | `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
 | `v2.0.3` | 696 | Docstrings of `ReissnerNordstrom1916` and `Hawking1975` and a comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
-| `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
+| `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match, and one date in `Hawking1974`. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
 
 ## `v2.0.4`
 
@@ -59,11 +59,16 @@ Docstrings corrected to match:
   `ω − mΩ` ((3.4), p. 214) and `ω − eΦ` (p. 215), so the first two clauses of
   `EqHawkingPlanckSpectrumAndEvaporation` are that factor only for `mΩ = 0` and `eΦ = 0`.
 
-No Lean statement and no proof changed: in the 3 Lean files that differ from `v2.0.3`, the differences are inside
+One date corrected: the docstrings of `bhEntropy` (`Hawking1974/Defs71.lean`) and `EqHawkingAreaTempAndLaws`
+(`Hawking1974/Statements71.lean`) dated the entropy `k_B A / (4 ℓ_P²)` 1973. Bekenstein (1973) writes
+`S_bh = η ħ⁻¹ α` with `α = A / 4π` and proposes `η = ½ ln 2` ((4), p. 2334; (14), p. 2337; (16), p. 2338); the factor
+1/4 is printed in Hawking (1975), pp. 199 and 203. The date is dropped.
+
+No Lean statement and no proof changed: in the 5 Lean files that differ from `v2.0.3`, the differences are inside
 comments and docstrings only. The benchmark files are exported again as `v2.0.4`. Of the Track 1 records, the two
-`ReissnerNordstrom1916` statements above and the three `Hawking1975` statements differ in their docstrings, and these
-five and `EqReissnerNordstromHorizons` in their line numbers; the Track 2 and Track 3 records are those of `v2.0.2`,
-and so are the baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
+`ReissnerNordstrom1916` statements above, the three `Hawking1975` statements and `EqHawkingAreaTempAndLaws` differ in
+their docstrings, and the first five and `EqReissnerNordstromHorizons` in their line numbers; the Track 2 and Track 3
+records are those of `v2.0.2`, and so are the baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.3`
 

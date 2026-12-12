@@ -80,7 +80,7 @@ noncomputable def firstLawLinearMap (M a Q : ℝ) : (Fin 3 → ℝ) →L[ℝ] �
   (bhOmegaH M a Q) • ContinuousLinearMap.proj 1 +
   (bhPhiH M a Q) • ContinuousLinearMap.proj 2
 
-/-- Bekenstein–Hawking (1973) black-hole entropy `S_BH = k_B A / (4 ℓ_P²)`. -/
+/-- Bekenstein–Hawking black-hole entropy `S_BH = k_B A / (4 ℓ_P²)`. -/
 noncomputable def bhEntropy (kB lP M a Q : ℝ) : ℝ :=
   kB * bhArea M a Q / (4 * lP ^ 2)
 

@@ -914,7 +914,7 @@ Namespace `Einstein1974.Hawking`, 3 statements.
 |---|---|---|---|---|
 | 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Unprinted: Exact Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström ( … |
 | 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Unprinted: Differential of the Christodoulou–Ruffini mass formula, in the first-law form of Bardeen–Carter–Hawking (1973): multivariate Fréchet differential … |
-| 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking (1973) entropy, Hawking … |
+| 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking entropy, Hawking (1974) … |
 
 ## Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations
 

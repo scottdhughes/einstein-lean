@@ -90,7 +90,7 @@ def EqFirstLawBlackHoleMechanics : Prop :=
 
 /-- Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂`
 (`≤ 1 − 1/√2 < 29.3%`),
-Bekenstein–Hawking (1973) entropy, Hawking (1974) radiation temperature with negative Schwarzschild heat capacity
+Bekenstein–Hawking entropy, Hawking (1974) radiation temperature with negative Schwarzschild heat capacity
 (`dT_H/dM < 0`), and extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). -/
 def EqHawkingAreaTempAndLaws : Prop :=
   (∀ M₁ M₂ Mf af Qf : ℝ, 0 < M₁ → 0 < M₂ → 0 < Mf → af ^ 2 + Qf ^ 2 ≤ Mf ^ 2 →
