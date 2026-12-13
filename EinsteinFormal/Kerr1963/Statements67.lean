@@ -94,7 +94,8 @@ def EqKerrHorizonsAndErgosphere : Prop :=
 
 /-- Unprinted: Frame dragging, zero-angular-momentum observers (ZAMOs), nullity of `ξ_H = ∂_t + Ω_H ∂_φ` at `r₊`,
 forced corotation, negative-Killing-energy timelike vectors in the ergoregion (the setting of Penrose (1969)),
-energy bookkeeping as real arithmetic, and the Christodoulou–Ruffini irreducible-mass bound (`M > 0`, `0 < a < M`). -/
+energy bookkeeping as real arithmetic, and the irreducible-mass bound `M²/2 < M_irr² < M²` (`M > 0`, `0 < a < M`;
+Christodoulou (1970), p. 1596, conclusion (3), gives only its endpoints, `L = 0` and `L = m²`). -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
     let rPlus := M + Real.sqrt (M ^ 2 - a ^ 2)

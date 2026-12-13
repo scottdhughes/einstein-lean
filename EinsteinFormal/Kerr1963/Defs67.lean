@@ -10,6 +10,8 @@ Primary historical sources:
   J. Math. Phys. **8** (1967), 265–281.
 * R. Penrose, *Gravitational Collapse: The Role of General Relativity*,
   Riv. Nuovo Cimento **1** (1969), 252–276.
+* D. Christodoulou, *Reversible and Irreversible Transformations in Black-Hole Physics*,
+  Phys. Rev. Lett. **25** (1970), 1596–1597.
 * D. Christodoulou & R. Ruffini, *Reversible Transformations of a Charged Black Hole*,
   Phys. Rev. D **4** (1971), 3552–3555.
 
@@ -23,7 +25,8 @@ Boyer–Lindquist coordinates `x = (r, θ, φ, t)` with `x 0 = r`, `x 1 = θ`, `
 * `oblateMap a x`, `oblateJac a x`: flat oblate-spheroidal coordinate map and Jacobian (`M = 0` limit).
 * `kerrOmega M a r θ`, `kerrOmegaH M a`, `kerrErgosurface M a θ`, `kerrIrreducibleMassSq M a`:
   frame-dragging angular velocity, horizon angular velocity `Ω_H`, static-limit ergosurface `r_E(θ)`,
-  and Christodoulou–Ruffini irreducible mass squared `M_irr² = M r_+ / 2`.
+  and Christodoulou's (1970) irreducible mass squared `M_irr² = M r_+ / 2` (the charged case is
+  Christodoulou–Ruffini's, 1971).
 -/
 
 namespace Einstein1963.Kerr
@@ -119,7 +122,9 @@ noncomputable def kerrOmegaH (M a : ℝ) : ℝ :=
 noncomputable def kerrErgosurface (M a θ : ℝ) : ℝ :=
   M + Real.sqrt (M ^ 2 - a ^ 2 * Real.cos θ ^ 2)
 
-/-- Christodoulou–Ruffini irreducible mass squared `M_irr² = ½ (M² + M √(M² − a²)) = M r_+ / 2`. -/
+/-- Irreducible mass squared `M_irr² = ½ (M² + M √(M² − a²)) = M r_+ / 2`: Christodoulou (1970), p. 1596, (1),
+`m² = m_ir² + L²/4m_ir²`, solved for `m_ir²` with `L = a m` on the branch `m_ir² ≥ m²/2` (the closed form is not
+printed as such). The charged case is Christodoulou–Ruffini (1971). -/
 noncomputable def kerrIrreducibleMassSq (M a : ℝ) : ℝ :=
   (M ^ 2 + M * Real.sqrt (M ^ 2 - a ^ 2)) / 2
 

@@ -820,7 +820,7 @@ Namespace `Einstein1935.FLRW`, 4 statements.
 |---|---|---|---|---|
 | 74 | `EqRWEinsteinEquations` | `eqRWEinsteinEquations` (Proofs74.lean) | Statements74.lean | Full 16-component unified FLRW Einstein field equations over `Core.CoordinateGR` for arbitrary spatial curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration … |
 | 74 | `EqRWCurvaturePullbacks` | `eqRWCurvaturePullbacks` (Proofs74.lean) | Statements74.lean | Coordinate identities (`Jᵀ g J` with supplied Jacobians for `k = ±1`) from `gRW k a` to closed (`k = +1`, `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust … |
-| 74 | `EqRWRedshiftAndEtherington` | `eqRWRedshiftAndEtherington` (Proofs74.lean) | Statements74.lean | `d_L = (1 + z)² d_A` for the FLRW closed forms (Etherington's 1933 relation), redshift for rays with fixed `∫ dt / a` (`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`), and … |
+| 74 | `EqRWRedshiftAndEtherington` | `eqRWRedshiftAndEtherington` (Proofs74.lean) | Statements74.lean | `d_L = (1 + z)² d_A` for the FLRW closed forms (the distance duality that follows from Etherington's reciprocity relation (23), p. 770, which has the first power, with … |
 | 74 | `EqFLRWLorentzianDomain` | `eqFLRWLorentzianDomain` (Proofs74b.lean) | Statements74b.lean | Unprinted: exact Lorentzian-signature characterization and exterior split-signature witness beyond the `1 − k r² = 0` algebraic chart boundary for `gRW k a`. |
 
 ## The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935), with a light-cone lemma in Kruskal coordinates

@@ -392,7 +392,7 @@ PAPERS_META = [
         "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (in Boyer–Lindquist 1967 coordinates)",
         "year": 1963,
         "date_sort": "1963-09-01",
-        "citation": "Phys. Rev. Lett. 11 (1963), 237–238; Boyer–Lindquist 1967; Penrose 1969; Christodoulou–Ruffini 1971",
+        "citation": "Phys. Rev. Lett. 11 (1963), 237–238; Boyer–Lindquist 1967; Penrose 1969; Christodoulou 1970; Christodoulou–Ruffini 1971",
         "dir": "Kerr1963",
         "release": "v1.6",
         "errata_heading": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (1963)",
