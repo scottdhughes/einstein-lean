@@ -26,9 +26,10 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
 * `EqRWRedshiftAndEtherington`:
   Cosmological observables for arbitrary spatial curvature `k : ℝ`:
   (1) the FLRW closed forms `luminosityDist`, `angularDiamDist` satisfy `d_L = (1 + z)² d_A` for all `k : ℝ`
-      (here it follows from the definitions). This is the distance duality that follows from Etherington's
-      reciprocity relation (23), p. 770, `Δ = (1 + δλ/λ) Δ′`, which has the first power, when the luminosity
-      distance is taken as the flux distance; Etherington gives the square only as Tolman's (p. 771);
+      (here it follows from the definitions). Etherington's (23), p. 770, `Δ = (1 + δλ/λ) Δ′`, with `Δ` the
+      distance from brightness and `Δ′` the distance from apparent size (p. 762), has the first power; the square
+      follows from it with `d_L = (1 + δλ/λ) Δ`, which the paper does not state. Etherington gives the square only
+      as Tolman's, from a different interpretation of absolute brightness (p. 771);
   (2) redshift for rays with fixed `∫ dt / a`: along a family of radial light rays `t₀(tₑ)` maintaining constant
       comoving separation `comovingDist a tₑ (t₀ tₑ) = χ₀`, `deriv t₀ tₑ = a(t₀ tₑ) / a(tₑ) = 1 + z`
       (Robertson 1935, p. 292, (1.8): `s(t₂) = dt₂/dt′₂ = ξ(t₂)/ξ(t′₂)`, with `ξ` for `a` and the
@@ -43,9 +44,11 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
 
 The clauses of `EqRWCurvaturePullbacks` are not in the five cited papers either. The nearest printed forms are the
 line elements of Robertson 1935, p. 286, (0.3)–(0.4), and Walker 1937, p. 121, (90), with Walker's radial integral
-(96), p. 123. Robertson 1935 names the Einstein–de Sitter model (p. 300); none of the five gives its scale factor or
-density. Robertson 1935, p. 298, gives Milne's model as the special case `ξ(τ) = τ`, `k = −1` of his (2.1), and
-Walker 1937, (92), p. 121, has `R(t) = t` under Milne's hypothesis; neither evaluates `RWEq1`, `RWEq2` on it.
+(96), p. 123. Robertson 1935 names the Einstein–de Sitter model (p. 300), and his footnote 13, p. 297, has
+`ξ(τ) ∼ τ^{2/3}` for the Friedmann universes; none of the five gives the exact scale factor `a₀ (t/t₀)^{2/3}` or the
+density. Robertson 1935 gives Milne's model as the special case `R(T) = cT`, `k = −1` of his (0.1) (p. 287) and
+`ξ(τ) = τ`, `k = −1` of his (2.1) (p. 298), and Walker 1937, (92), p. 121, has `R(t) ≡ t` under Milne's hypothesis;
+none evaluates `RWEq1`, `RWEq2` on it.
 -/
 
 namespace Einstein1935.FLRW
@@ -77,7 +80,8 @@ def EqRWEinsteinEquations : Prop :=
 /-- Coordinate identities (`Jᵀ g J` with supplied Jacobians for `k = ±1`) from `gRW k a` to closed (`k = +1`,
 `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic
 (`k = −1`, Milne universe `a(t) = t`) cosmologies. Not in the five cited papers: Robertson 1935 gives Milne's metric
-(p. 298) and names the Einstein–de Sitter model (p. 300); none gives its scale factor or density (see the header). -/
+(pp. 287, 298) and names the Einstein–de Sitter model (p. 300); none gives its exact scale factor or its density (see
+the header). -/
 def EqRWCurvaturePullbacks : Prop :=
   (∀ (a : ℝ → ℝ) (x : Point 4), Real.cos (x 0) ≠ 0 →
     (rwClosedJac x).transpose * gRW 1 a (rwClosedMap x) * rwClosedJac x = gFLRW a x) ∧
@@ -91,8 +95,8 @@ def EqRWCurvaturePullbacks : Prop :=
   (∀ (κ t : ℝ), t ≠ 0 →
     RWEq1 κ 0 (-1) id (fun _ => 0) t ∧ RWEq2 κ 0 (-1) id (fun _ => 0) t)
 
-/-- `d_L = (1 + z)² d_A` for the FLRW closed forms (the distance duality that follows from Etherington's reciprocity
-relation (23), p. 770, which has the first power, with the luminosity distance taken as the flux distance), redshift
+/-- `d_L = (1 + z)² d_A` for the FLRW closed forms (Etherington's (23), p. 770, has the first power; the square
+needs a step the paper does not state, see the header), redshift
 for rays with fixed `∫ dt / a` (`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`; Robertson 1935, p. 292, (1.8)), and
 curvature-independent Hubble + deceleration expansion of `d_L` (not in the five cited papers). -/
 def EqRWRedshiftAndEtherington : Prop :=
