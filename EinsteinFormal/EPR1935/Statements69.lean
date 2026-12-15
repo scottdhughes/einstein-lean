@@ -41,7 +41,8 @@ open Matrix Finset MeasureTheory
 /-- Spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state). In print: `singletCorr a b = −cos (a − b)`
 is Bell's (1964) (3), p. 196, the negative scalar product of the two directions, here in one plane; the values `−1` at
 equal and `+1` at opposite directions are his (8), p. 197. Unprinted: the normalization, the algebra of `pauliDir`, the
-rotational invariance and the vanishing single-particle marginals. -/
+rotational invariance and the vanishing single-particle marginals; the nearest are Bohm (1951), p. 621, that the state
+has the same form for every component of the spin, and p. 617, that its two results are equally probable. -/
 def EqEPRSingletCorrelations : Prop :=
   (∑ i : Fin 4, psiSinglet i ^ 2 = 1) ∧
   (∀ θ : ℝ, (pauliDir θ)ᵀ = pauliDir θ ∧ pauliDir θ * pauliDir θ = 1) ∧
@@ -51,10 +52,11 @@ def EqEPRSingletCorrelations : Prop :=
   (∀ a : ℝ, singletExpect (kron2 (pauliDir a) id2) = 0 ∧ singletExpect (kron2 id2 (pauliDir a)) = 0)
 
 /-- Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary
-probability space `(Ω, μ)`, for responses in `[−1, 1]` (in both papers they are `±1`). In print: the three-angle
-inequality is Bell's (15), p. 198, under his (13), p. 197. Unprinted: the pointwise bound (1), and `|chshVal| ≤ 2`:
-Clauser–Horne–Shimony–Holt print `|P(a, b) − P(a, c)| ≤ 2 − P(b′, b) − P(b′, c)`, (1a), p. 881, for a pair with
-`P(b′, b) = 1 − δ`, `0 ≤ δ ≤ 1`, which is not assumed here. -/
+probability space `(Ω, μ)`, for responses in `[−1, 1]` (in both papers the results are `±1`; Bell's averaged ones, (20),
+p. 198, are bounded by 1). In print: the three-angle inequality is Bell's (15), p. 198, under his (13), p. 197; the
+pointwise bound (1) is the case of numbers of Cirel'son's (1980) display for commuting operators, p. 94. Unprinted:
+`|chshVal| ≤ 2` for the averages: Clauser–Horne–Shimony–Holt print `|P(a, b) − P(a, c)| ≤ 2 − P(b′, b) − P(b′, c)`,
+(1a), p. 881, for a pair with `P(b′, b) = 1 − δ`, `0 ≤ δ ≤ 1`, which is not assumed here. -/
 def EqBellCHSHBound : Prop :=
   (∀ x x' y y' : ℝ, |x| ≤ 1 → |x'| ≤ 1 → |y| ≤ 1 → |y'| ≤ 1 →
     |x * y - x * y' + x' * y + x' * y'| ≤ 2) ∧
@@ -68,8 +70,10 @@ def EqBellCHSHBound : Prop :=
 
 /-- Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local
 hidden-variable model reproducing `singletCorr`) and the exact `2 √2` bound on the singlet's CHSH value (singlet case
-of Tsirelson 1980: Cirel'son's `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94). Unprinted: the values at the angles of (1) and
-(2), and the lower side of (4). -/
+of Tsirelson 1980: Cirel'son's `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94). The non-existence (3) is Bell's (1964), pp. 196
+and 199, there for responses `±1` and all directions in space, here for responses in `[−1, 1]` and the directions of one
+plane. That `2√2` is obtained for a suitable choice of directions and state is in Cirel'son, p. 94. Unprinted: the
+values at the angles of (1) and (2), and the lower side of (4). -/
 def EqBellViolationAndTsirelson : Prop :=
   |chshVal singletCorr 0 (Real.pi / 2) (Real.pi / 4) (3 * Real.pi / 4)| = 2 * Real.sqrt 2 ∧
   2 < 2 * Real.sqrt 2 ∧

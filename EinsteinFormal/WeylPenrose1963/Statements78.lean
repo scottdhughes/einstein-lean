@@ -49,7 +49,9 @@ def EqWeylTensorSymmetriesAndTraceFree : Prop :=
     (∀ ρ σ μ ν : Fin 4, weylLow g x ρ σ μ ν = riemannLow g x ρ σ μ ν) ∧
     ((g x)ᵀ = g x → IsUnit (g x).det → weylSq g x = kretschmann g x))
 
-/-- Unprinted: Weyl conformal dichotomy in GR:
+/-- Unprinted: the Weyl tensor of the two families. The nearest are Penrose (1965), p. 180, that Einstein's static
+universe (`k = 1`, `a` constant) is conformally flat, and p. 181, that the eigenvalues of the Weyl tensor of
+Schwarzschild's solution rescaled by `Ω` are proportional to `R⁻³ Ω⁻² M`. The clauses:
 (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`,
     `ContDiffAt ℝ 2 a t`, `a(t) ≠ 0` on `rwChart k x`), i.e. the Weyl tensor vanishes;
 (2) Schwarzschild `gSchw α` on `schwChart` has the tidal Weyl component `C_{0303} = α / r³` and the invariant
@@ -74,7 +76,9 @@ def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
 (4) every outgoing radial null ray `t = u + r` tends as `r → +∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`
     (that this point lies on `ℐ⁺` is not stated).
 In print: the pullback of (2), as `ds² = Ω² ds̃²` with (8·2)–(8·4), p. 179, where (8·3) is half of `gEinsteinCylinder`;
-and `Ω = 0` on `ℐ⁺`, p. 180, one part of the boundary there. Unprinted: the rest. -/
+`Ω` as `cos p cos q`, half of the one here, p. 183; `Ω = 0` on `ℐ⁺`, p. 180, one part of the boundary there; and, in
+words, that the gradient of `Ω` does not vanish on `ℐ` (1963, p. 66; 1965, condition 3, p. 182) and that a null line
+meets `ℐ⁺` in one point (1965, p. 181). Unprinted: the rest, with the value `−sin χ` and the limits of (4). -/
 def EqPenroseConformalCompactification : Prop :=
   (∀ T χ : ℝ, penroseOmega T χ = Real.cos T + Real.cos χ) ∧
   (∀ y : Point 4, penroseDiamond y →

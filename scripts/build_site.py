@@ -3685,7 +3685,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99758, "Expected paper LOC sum 99758"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99793, "Expected paper LOC sum 99793"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

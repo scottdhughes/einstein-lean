@@ -51,8 +51,9 @@ open Einstein1939.OppenheimerSnyder (osMass osSurfaceRadius osHorizonAngle)
 of the velocity or ray vector of a congruence) into expansion `θ`, symmetric trace-free shear `σ`, and
 antisymmetric vorticity `ω`, yielding the exact quadratic identity `tr(B²) = θ² / d + ‖σ‖² − ‖ω‖²` and the
 irrotational focusing inequality for any real `Rkk ≥ 0`. In print: the decomposition for `d = 2`, Sachs (1961), (4·11),
-p. 319; the antisymmetry of `ω` for `d = 3`, in words, Raychaudhuri (1955), p. 1124. Unprinted: the rest; the nearest
-to the identity are Raychaudhuri's (8)–(10), p. 1124. -/
+p. 319; and, in words, for `d = 3`, the antisymmetry of `ω` and the signs of `‖σ‖²` and `‖ω‖²`, Raychaudhuri (1955),
+p. 1124. Unprinted: the rest; the nearest to the identity are Raychaudhuri's (8)–(10), p. 1124, for `d = 3`, and the
+display before Sachs's (4·16), p. 320, for `d = 2`. -/
 def EqRaychaudhuriDecomposition : Prop :=
   ∀ (d : ℕ), 0 < d → ∀ (B : Matrix (Fin d) (Fin d) ℝ),
     let θ := expansionScalar B

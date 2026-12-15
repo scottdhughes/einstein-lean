@@ -42,11 +42,11 @@ open Einstein1916.ReissnerNordstrom (rnFactor)
 /-- Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling
 `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for the closed-form Kerr–Newman horizon
 quantities. In print: `r_+² + a² = 2 M r_+ − Q²`, Bekenstein (1973), (5), p. 2335; the mass as a function of area, spin
-and charge, and `M = 2TA + 2ΩL + ΦQ`, Smarr (1973), p. 71; the Kerr area, Hawking (1971), (1), p. 1344, whose case
-`a = 0` is `16 π M²`; the Kerr `Ω_H`, Bardeen–Carter–Hawking (1973), (14), p. 164; and, as cases of Bekenstein's (9b),
-(9c), p. 2335, the values of `Ω_H` and `Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The zero of `rnFactor` at `r_+` is
-Nordström's (1918, p. 1242; see `ReissnerNordstrom1916`). Unprinted: the positivity clauses, the ceiling and its
-equality only for `a = Q = 0`. -/
+and charge, and `M = 2TA + 2ΩL + ΦQ`, Smarr (1973), p. 71, whose `T`, an effective surface tension, is `κ / 8π` here and
+whose `L` is `M a`; the Kerr area, Hawking (1971), (1), p. 1344, whose case `a = 0` is `16 π M²`; the Kerr `Ω_H`,
+Bardeen–Carter–Hawking (1973), (14), p. 164; and, as cases of Bekenstein's (9b), (9c), p. 2335, the values of `Ω_H` and
+`Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The zero of `rnFactor` at `r_+` is Nordström's (1918, p. 1242; see
+`ReissnerNordstrom1916`). Unprinted: the positivity clauses, the ceiling and its equality only for `a = Q = 0`. -/
 def EqSmarrAndChristodoulouRuffini : Prop :=
   (∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let rPlus := bhRPlus M a Q
@@ -74,8 +74,8 @@ def EqSmarrAndChristodoulouRuffini : Prop :=
 `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, M a, Q]`,
 thermodynamic identification `T_H dS_BH = (κ / 8π) dA` (for `ℓ_P² = ℏ`), and, for `κ > 0` and
 `δM := firstLawLinearMap M a Q ![δA, δJ, δQ]`, `δM − Ω_H δJ − Φ_H δQ ≥ 0 ↔ δA ≥ 0`. In print: the differential, with its
-charge term, Bekenstein (1973), (8)–(9c), p. 2335, and Hawking (1975), (3.1), p. 213 (the first law of
-Bardeen–Carter–Hawking (1973), (34), p. 167, has fluid terms and no charge term). Bekenstein, p. 2335, says that his
+charge term, Bekenstein (1973), (8)–(9c), p. 2335, Smarr (1973), p. 71, and Hawking (1975), (3.1), p. 213 (the first law
+of Bardeen–Carter–Hawking (1973), (34), p. 167, has fluid terms and no charge term). Bekenstein, p. 2335, says that his
 `Θ`, here `κ / 2`, is non-negative; here `κ > 0` below extremality. Unprinted: the rest. -/
 def EqFirstLawBlackHoleMechanics : Prop :=
   ∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
@@ -100,8 +100,9 @@ def EqFirstLawBlackHoleMechanics : Prop :=
 (`≤ 1 − 1/√2 < 29.3%`), Bekenstein–Hawking entropy, Hawking temperature with `dT_H/dM < 0` for Schwarzschild, and
 extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). In print: the bound `1 − 1/√2`, Hawking (1971), p. 1345,
 there strict and for uncharged holes; the Schwarzschild area, the case `a = 0` of his (1), p. 1344; `κ = 1/(4M)`,
-Hawking (1975), p. 209; `κ ≥ 0`, Bekenstein (1973), p. 2335, of his `Θ = κ / 2`, here `κ > 0` below extremality; and
-`κ = 0` at extremality, Bardeen–Carter–Hawking (1973), p. 164, for `Q = 0`. Unprinted: the rest. -/
+Hawking (1975), p. 209; `κ ≥ 0`, Bekenstein (1973), p. 2335, of his `Θ = κ / 2`, here `κ > 0` below extremality;
+`κ = 0` at extremality, Bardeen–Carter–Hawking (1973), p. 164, for `Q = 0`; and, in words, that the hole gets hotter as
+its mass falls, Hawking (1975), p. 202. Unprinted: the rest, with the closed forms of `T_H` and its derivative. -/
 def EqHawkingAreaTempAndLaws : Prop :=
   (∀ M₁ M₂ Mf af Qf : ℝ, 0 < M₁ → 0 < M₂ → 0 < Mf → af ^ 2 + Qf ^ 2 ≤ Mf ^ 2 →
     bhArea M₁ 0 0 + bhArea M₂ 0 0 ≤ bhArea Mf af Qf →

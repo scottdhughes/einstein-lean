@@ -31,7 +31,7 @@ Consequently, the trace-free 4D Weyl conformal curvature tensor is:
   `ℐ±` (`T ± χ = ±π`), of which only `ℐ⁺` facts (`Ω = 0`, `∂_T Ω ≠ 0`) are stated, not nullness.
 * `minkToPenroseChi r t`, `minkToPenroseT r t`: Minkowski-to-cylinder coordinate formulas (no inverse property
   is stated) tracking outgoing radial null rays
-  `t = u + r → ∞` to `ℐ⁺` at `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`.
+  `t = u + r → ∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`.
 -/
 
 namespace Einstein1963.WeylPenrose
@@ -47,7 +47,8 @@ noncomputable def riemannLow (g : MetricField 4) (x : Point 4) (ρ σ μ ν : Fi
   ∑ lam : Fin 4, g x ρ lam * riemann g x lam σ μ ν
 
 /-- Trace-free 4D Weyl conformal curvature tensor `C_{ρσμν}` matching `Core.CoordinateGR` (`R_{σμ} = g^{ρν} R_{ρσμν}`),
-with the opposite sign to the `C` of Penrose (1965), p. 184:
+with the opposite sign to the `C` of Penrose (1965), p. 184; the expression of Weyl (1918), p. 404, for `n` dimensions,
+formed from `riemannLow`, is for `n = 4` twice this one:
 `C_{ρσμν} = R_{ρσμν} + ½ (g_{ρμ} R_{σν} − g_{ρν} R_{σμ} − g_{σμ} R_{ρν} + g_{σν} R_{ρμ}) − (R/6)(g_{ρμ} g_{σν} − g_{ρν} g_{σμ})`. -/
 noncomputable def weylLow (g : MetricField 4) (x : Point 4) (ρ σ μ ν : Fin 4) : ℝ :=
   let Rmn := ricci g x
@@ -84,7 +85,8 @@ noncomputable def penroseOmega (T χ : ℝ) : ℝ :=
   2 * Real.cos ((T + χ) / 2) * Real.cos ((T - χ) / 2)
 
 /-- Penrose conformal map (bijectivity not stated) from the open diamond `(χ, θ, φ, T)` into spherical Minkowski
-`(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`: Penrose (1965), (8·4), p. 179, `w = tan p`, `t = tan q`. -/
+`(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`: Penrose (1965), (8·4), p. 179, `w = tan p`, `t = tan q`,
+where his `w`, `t` are `t + r`, `t − r` here. -/
 noncomputable def penroseToMink (y : Point 4) : Point 4 :=
   let uPlus := (y 3 + y 0) / 2
   let uMinus := (y 3 - y 0) / 2

@@ -18,7 +18,7 @@ Strictly proof-isolated statement file (imports only `Defs61b`). Each statement 
   reading of `r = α`:
   (1) exact radial null-ray conditions (`v = const` ingoing rays and `2 ṙ = (1 − α/r) v̇` outgoing rays, which
       freeze at `ṙ = 0` on the horizon `r = α`);
-  (2) causal-cone tilt: every causal vector off `u 3 = 0` (`efLineElem ≥ 0`, `v̇ > 0`) satisfies `ṙ ≤ 0` on the
+  (2) causal-cone tilt: every causal vector (`efLineElem ≥ 0`) with `v̇ > 0` satisfies `ṙ ≤ 0` on the
       horizon `r = α` (and `ṙ < 0` if strictly timelike) and strictly `ṙ < 0` throughout the interior `0 < r < α`;
   (3) the curve of radial free fall from rest at infinity with a supplied tangent (the geodesic equation is not
       stated): `infallRadius α τ₀` satisfies `r(τ₀ − 2α/3) = α`, `r(τ) → 0` as `τ → τ₀⁻`, `dr/dτ = −√(α/r)`, and
@@ -43,8 +43,10 @@ open EinsteinFormal.Core
 /-- Ingoing Eddington–Finkelstein coordinates (Eddington 1924 and Finkelstein 1958 display the time-reversed form, see
 `Defs61b`). `gEF α` matches `gSchw α` via pullback on `r > α` and has `det = −r⁴ sin² θ`; on `efChart` (`r > 0` and
 `sin θ ≠ 0`, including `r = α`) it is invertible and satisfies all 16 vacuum Einstein field equations `R_{μν} = 0`,
-`R = 0`, `G_{μν} = 0`. That `R_{μν} = 0` holds across `r = α` is Finkelstein's, p. 966, "it follows that `R_{μν} = 0`
-everywhere on 𝔐", for his form. Unprinted: the rest. -/
+`R = 0`, `G_{μν} = 0`. In print, for the time-reversed form: the pullback, as Eddington's step from (1) to (3), p. 192,
+and Finkelstein's (2.3), (2.4), p. 966; that the determinant does not vanish, in Finkelstein's coordinates, (2.2),
+p. 966; and `R_{μν} = 0` across `r = α`, Finkelstein, p. 966, "it follows that `R_{μν} = 0` everywhere on 𝔐".
+Unprinted: the rest. -/
 def EqEddingtonFinkelsteinRegular : Prop :=
   (∀ α : ℝ, ∀ x : Point 4, 0 < α → α < x 0 →
     (∀ a μ : Fin 4, pderiv (fun z => efCoordMapExt α z a) μ x = efJac α x a μ) ∧
@@ -59,9 +61,11 @@ def EqEddingtonFinkelsteinRegular : Prop :=
       ricciScalar (gEF α) y = 0 ∧
       (∀ μ ν : Fin 4, einsteinTensor (gEF α) y μ ν = 0)))
 
-/-- Tangent-vector statements and an infall curve, toward Finkelstein's (1958) "unidirectional membrane" at `r = α` (no
-trapped surface is stated). The curve, its slope `dr/dτ = −√(α/r)` and its end at `r = 0` are Szekeres's, (21), (22),
-p. 296, there inside `r = 2 m`, with `s = τ₀ − τ`. Unprinted: the rest:
+/-- Tangent-vector statements and an infall curve, toward Finkelstein's (1958) "unidirectional membrane" at `r = α`,
+pp. 965 and 967 (no trapped surface is stated). The curve, its slope `dr/dτ = −√(α/r)` and its end at `r = 0` are
+Szekeres's, (21), (22) and the display before them, p. 296, there inside `r = 2 m`, with `s = τ₀ − τ`. In words only:
+that causal influences cross `r = α` in one direction is Finkelstein's, pp. 965, 967, for the reversed time, and that a
+particle inside must reach `r = 0` is in the caption of Kruskal's Fig. 2, p. 1744. Unprinted: the rest. The clauses:
 (1) exact radial null-ray split (`v̇ = 0` or `2 ṙ = (1 − α/r) v̇`), freezing outgoing light at `r = α`;
 (2) causal-cone tilt: for any causal vector (`efLineElem α y u ≥ 0`) with `u 3 > 0` (this leaves out the ingoing null
     direction `u 3 = 0`), `u 0 ≤ 0` at `r = α` (strictly `< 0` if timelike `efLineElem > 0`), and strictly `u 0 < 0`
@@ -88,8 +92,10 @@ def EqHorizonTrappedSurface : Prop :=
 
 /-- Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime, toward its maximal
 analytic extension (maximality is not stated). The relation `X² − T² = kruskalImplicit α r` and the two pullbacks are in
-print: Kruskal, p. 1743 and p. 1744, Table II and the caption of Fig. 2, and Szekeres, (8)–(11), (8′), (9′), p. 287.
-Unprinted: the rest, with Szekeres, p. 287, the nearest for the `r` of (1) and the regularity in (2):
+print: Kruskal, p. 1743 and p. 1744, Table II and the caption of Fig. 2, with `u, v = X, T` and the opposite sign of
+`ds²`, and Szekeres, (8)–(11), (8′), (9′), pp. 286–287, with `u, v = 2e^{−1/2} X, 2e^{−1/2} T`. In words: the metric is
+regular for `T² − X² < 1` (the caption of Kruskal's Fig. 2; also Szekeres, p. 287). Unprinted: the rest, with the same
+pages the nearest for the `r` of (1). The clauses:
 (1) `kruskalImplicit α` is strictly increasing on `(0, ∞)` and takes every value in `(-1, ∞)` exactly once,
     uniquely assigning `r > 0` to every `(X, T)` with `T² − X² < 1` (that it takes no value `≤ −1` is not stated);
 (2) the matrix `gKruskal α r θ` is nondegenerate for all `r > 0`, `sin θ ≠ 0` (including `r = α`, the value at

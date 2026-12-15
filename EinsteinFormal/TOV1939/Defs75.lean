@@ -70,7 +70,7 @@ noncomputable def TOVMassODE (m ρ : ℝ → ℝ) (r : ℝ) : Prop :=
 
 /-- Gravitational-potential equation `B'(r) / (2 B(r)) = (m(r) + 4 π r³ p(r)) / (r (r − 2 m(r)))`: Buchdahl (1959),
 (2.9), p. 1028, `P = 2 y² ζ_,x / ζ − w`, with `P = 4 π p`, `x = r²`, `ζ = √B`, `w = m / r³` and `y² = 1 − 2 m / r`.
-Oppenheimer–Volkoff (1939) eliminate `ν′ = B′/B` and do not display it. -/
+Oppenheimer–Volkoff (1939) eliminate `ν′ = B′/B` between their (3) and (5), p. 375, and do not display this equation. -/
 noncomputable def TOVPotentialODE (B m p : ℝ → ℝ) (r : ℝ) : Prop :=
   deriv B r / (2 * B r) = (m r + 4 * Real.pi * r ^ 3 * p r) / (r * (r - 2 * m r))
 

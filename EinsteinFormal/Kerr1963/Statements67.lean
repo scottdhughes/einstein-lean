@@ -48,8 +48,9 @@ open Einstein1916.Schwarzschild (gSchw)
 /-- Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski
 (`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. In print: the limit `a = 0`, Boyer–Lindquist (1967),
 p. 270, there for `m > 0`, here for every real `M`; Kerr (1963), p. 238, names the Schwarzschild metric as a case.
-Unprinted: the rest; the nearest are Boyer–Lindquist's inverse (2.15), p. 270, in their other coordinates, and their
-remark that the metric becomes flat without mass, p. 281. -/
+Unprinted: the rest; the nearest are Boyer–Lindquist's inverse (2.15), p. 270, in their other coordinates, and, for the
+flat case, their transformation (2.6) with the metric (2.7), p. 269, and their remark that the metric becomes flat
+without mass, p. 281. -/
 def EqKerrMetricAndLimits : Prop :=
   (∀ (M a : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gKerr M a x μ ν = gKerr M a x ν μ) ∧
@@ -76,8 +77,11 @@ def EqKerrVacuum : Prop :=
 `gKerr M a` (`M > 0`, `a ≠ 0`): two roots `r_±` when `|a| < M`,
 outer ergosurface `r_E(θ)` with `g_{tt} < 0` on `(r_+, r_E(θ))`, a double root when `|a| = M`, and no root when
 `|a| > M`. In print: the two roots, (1.6) of Boyer–Lindquist (1967), p. 270, which "exist only when" `a² ≤ m²`, and
-their coincidence for `a = m`, same page. Unprinted: the order of the roots, the sign of `Δ`, its square form and
-derivative at `|a| = M`, and every clause on `r_E(θ)`. -/
+their coincidence for `a = m`, same page; `r_- < r_+`, in their intervals, p. 272; and, in words and without the
+exception on the axis, that the surface `g_{tt} = 0` lies outside the horizon for `a ≠ 0`: Penrose (1969), p. 270, with
+Fig. 5, p. 271, also Boyer–Lindquist, p. 281, note added in proof, and Christodoulou (1970), p. 1596, that the two do
+not coincide. Unprinted: the bounds `0 < r_- < M < r_+ < 2 M`, the sign of `Δ`, its square form and derivative at
+`|a| = M`, the formula for `r_E(θ)` and the other clauses on it. -/
 def EqKerrHorizonsAndErgosphere : Prop :=
   ∀ M a : ℝ, 0 < M →
     (0 < |a| → |a| < M →
@@ -103,9 +107,12 @@ def EqKerrHorizonsAndErgosphere : Prop :=
 forced corotation, negative-Killing-energy timelike vectors in the ergoregion (the setting of Penrose (1969)),
 energy bookkeeping as real arithmetic, and the irreducible-mass bound `M²/2 < M_irr² < M²` (`M > 0`, `0 < a < M`;
 Christodoulou (1970), p. 1596, conclusion (3), gives the range of reversible transformations by its endpoints, `L = 0`
-and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). In print: the null vector, one of
-the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271. Unprinted: the rest; the nearest, for
-particles of negative energy and the energy balance, are Christodoulou (1970), p. 1596, and Penrose (1969), p. 272. -/
+and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). In print: the value of `Ω_H`,
+Bardeen–Carter–Hawking (1973), (14), p. 164, and as the coefficient in Christodoulou's (4), p. 1597; the null vector,
+one of the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271; the energy balance of (4),
+Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular momentum of the hole
+falls, Penrose, p. 272, without the bound `δM / Ω_H`. Unprinted: the rest; the nearest, for a timelike vector of
+negative energy, are Christodoulou, p. 1596, and Penrose, p. 272. -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
     let rPlus := M + Real.sqrt (M ^ 2 - a ^ 2)

@@ -16,8 +16,8 @@ Primary historical sources:
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` (`c = 1`, signature `(−, −, −, +)`, spatial indices
 `i, j : Fin 3`, time coordinate index `3 : Fin 4`). Arnowitt, Deser and Misner have the opposite signature and the
-time index 0, so their four-dimensional metric is minus the one here; `γ`, `N` and `β^i` are their `g_{ij}`, `N` and
-`N^i`:
+time index 0, so their four-dimensional metric is minus the one here; `γ`, `N` and `β^i` are the `g_{ij}`, `N`
+and `N^i` of the 1962 chapter:
 
 * `SpatialMetric`, `ShiftVec`: spatial 3-metric `γ_{ij}` (entering spacetime as `g_{ij} = −γ_{ij}`) and
   contravariant shift vector `β^i` (`lowerShift γ β i = ∑ k, γ_{ik} β^k`).
@@ -83,7 +83,8 @@ noncomputable def gADMInv (N : ℝ) (β : ShiftVec) (γInv : SpatialMetric) : Ma
       else 1 / N ^ 2
 
 /-- Unit timelike normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` to the constant-`t` slice `Σ_t` (future-directed for
-`N > 0`). The 1962 chapter, p. 237, displays its covariant components, `n_μ = −N δ⁰_μ`. -/
+`N > 0`). The 1962 chapter, p. 237, displays its covariant components, `n_μ = −N δ⁰_μ`, with its
+metric; with the one here they are `+N` at the time index and 0 elsewhere. -/
 noncomputable def admNormal (N : ℝ) (β : ShiftVec) : Point 4 :=
   ![-(β 0) / N, -(β 1) / N, -(β 2) / N, 1 / N]
 

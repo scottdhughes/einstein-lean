@@ -24,8 +24,8 @@ paper, and the docstrings say, with page and display, what of it is printed and 
 [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. For `v2.0.6` the 29 statements of eight more
 works were compared in the same way; their docstrings say what is printed and what is not, and there is no clause table
 for them. The three statements of `KerrNewman1965` were not compared with the print. Each directory name and each
-`Einstein<year>` namespace is a label for where a statement is filed, not a claim about who wrote the result. The second table below says for each of
-these works what is stated and what is not.
+`Einstein<year>` namespace is a label for where a statement is filed, not a claim about who wrote the result. The second
+table below says for each of these works what is stated and what is not.
 
 Approximations are stated as derivatives or with explicit error bounds. For some misprints and argument slips a
 statement or theorem also shows the printed form false at an explicit witness.

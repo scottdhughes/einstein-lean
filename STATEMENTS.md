@@ -257,7 +257,7 @@ Namespace `Einstein1916.Schwarzschild`, 11 statements.
 | 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 191–194, with (5), p. 190): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has … |
 | 61 | `EqSchwarzschildKretschmann` | `eqSchwarzschildKretschmann` (Proofs61.lean) | Statements61.lean | Unprinted: exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild metric on `schwChart α x`. |
 | 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Ingoing Eddington–Finkelstein coordinates (Eddington 1924 and Finkelstein 1958 display the time-reversed form, see `Defs61b`). `gEF α` matches `gSchw α` via pullback on … |
-| 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Tangent-vector statements and an infall curve, toward Finkelstein's (1958) "unidirectional membrane" at `r = α` (no trapped surface is stated). The curve, its slope … |
+| 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Tangent-vector statements and an infall curve, toward Finkelstein's (1958) "unidirectional membrane" at `r = α`, pp. 965 and 967 (no trapped surface is stated). The … |
 | 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime, toward its maximal analytic extension (maximality is not stated). The … |
 | 61 | `EqGeometricVacuumTransport` | `eqGeometricVacuumTransport` (Proofs61c.lean) | Statements61c.lean | Unprinted route: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using … |
 | 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` (`G` the Einstein tensor) for Schwarzschild's Feb. 1916 incompressible fluid sphere ( … |
@@ -863,7 +863,7 @@ Namespace `Einstein1959.ADM`, 3 statements.
 |---|---|---|---|---|
 | 77 | `EqADMLapseShiftDecomposition` | `eqADMLapseShiftDecomposition` (Proofs77.lean) | Statements77.lean | Exact 4×4 ADM `3+1` metric reconstruction, block congruence, determinant `det(gADM) = −N² det(γ)`, and for `N ≠ 0` the explicit 4×4 block inverse `gADMInv` and the unit … |
 | 77 | `EqADMExtrinsicCurvatureAndConstraints` | `eqADMExtrinsicCurvatureAndConstraints` (Proofs77.lean) | Statements77.lean | Unprinted: the algebra of `admMomentum` (minus the momentum of the 1962 chapter, p. 237, for the same `K_{ij}`) and the normal projection `−2 G_{μν} n^μ n^ν` for Bianchi … |
-| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Unprinted: the `3+1` form of static Schwarzschild, of its flat-slice form (Painlevé's (2), p. 679, with the time reversed), and of FLRW cosmologies: (1) static exterior … |
+| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Unprinted: the `3+1` form of static Schwarzschild, of its flat-slice form (Painlevé's (2), p. 679, with the time reversed; that it is Euclidean for `dt = 0` is on his p. … |
 
 ## Asymptotic Properties of Fields and Space-Times (Penrose 1963), with Weyl's 1918 conformal curvature
 
@@ -872,7 +872,7 @@ Namespace `Einstein1963.WeylPenrose`, 3 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 78 | `EqWeylTensorSymmetriesAndTraceFree` | `eqWeylTensorSymmetriesAndTraceFree` (Proofs78.lean) | Statements78.lean | Skew-symmetry in the last index pair, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`) for every symmetric non-degenerate 4D metric with symmetric … |
-| 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | Unprinted: Weyl conformal dichotomy in GR: (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`, … |
+| 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | Unprinted: the Weyl tensor of the two families. The nearest are Penrose (1965), p. 180, that Einstein's static universe (`k = 1`, `a` constant) is conformally flat, and … |
 | 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1965, § 8) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder (conformal pullback identity on the open diamond; no … |
 
 ## Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (Kerr, Phys. Rev. Lett. 11, 1963), in Boyer–Lindquist 1967 coordinates

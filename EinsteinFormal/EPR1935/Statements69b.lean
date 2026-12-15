@@ -6,11 +6,12 @@ import EinsteinFormal.EPR1935.Defs69b
 Strictly proof-isolated statement file (imports only `Defs69b`). Connects `Einstein1935.EPR` to Mathlib's
 general noncommutative ordered ★-algebra theorem `tsirelson_inequality` (`Mathlib.Algebra.Star.CHSH`).
 
-The printed counterparts are in Cirel'son (1980), for Hermitian operators on a Hilbert space with spectra in
-`[−1, 1]`, the `A`'s commuting with the `B`'s (Theorem 1, pp. 93–94): the operator bound
+The printed counterparts are in Cirel'son (1980), for Hermitian elements with spectra in `[−1, 1]`, the `A`'s commuting
+with the `B`'s, of a C*-algebra with a state or of the operators on a Hilbert space (Theorem 1, pp. 93–94). His
+`A₁, A₂, B₁, B₂` are `A₁, A₀, B₀, B₁` here, where the squares are 1 (`IsCHSHTuple`). He has the operator bound
 `A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂ ≤ 2√2 · 𝟙`, p. 95, and `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2` for the correlations, p. 94; and, for
 commuting operators, `|A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂| ≤ |B₁ + B₂| + |B₁ − B₂| ≤ 2`, p. 94. Both quantum bounds are
-printed one-sided, and the classical bound in operator form only:
+printed one-sided, and the classical bound in operator form only.
 
 * `EqGeneralStarAlgebraTsirelson`:
   (1) General noncommutative Tsirelson operator & state bound: for ANY ordered ★-algebra `R` over `ℝ` and ANY
@@ -35,9 +36,9 @@ open scoped MatrixOrder
 
 /-- General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with
 its commutative classical `≤ 2` corollary via `CHSH_inequality_of_comm`. The upper bounds are Cirel'son's (1980),
-p. 95 (operators) and p. 94 (correlations), for Hilbert-space operators with spectra in `[−1, 1]`; the classical bound
-is his p. 94 display, in operator form. Unprinted: the lower operator bound and the state form of the classical
-bound. -/
+p. 95 (operators) and p. 94 (correlations), for Hilbert-space operators with spectra in `[−1, 1]` (here the squares
+are 1); the classical bound is his p. 94 display, in operator form. Unprinted: the two lower bounds and the state form
+of the classical bound. -/
 def EqGeneralStarAlgebraTsirelson : Prop :=
   (∀ (R : Type) [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
       [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R]

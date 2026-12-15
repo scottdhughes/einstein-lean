@@ -32,10 +32,11 @@ open Einstein1916.Schwarzschild (gSchw)
 open Einstein1935.FLRW (gRW rwChart)
 
 /-- Exact 4×4 ADM `3+1` metric reconstruction, block congruence, determinant `det(gADM) = −N² det(γ)`, and for `N ≠ 0`
-the explicit 4×4 block inverse `gADMInv` and the unit timelike normal `n^μ` orthogonal to `Σ_t`. The inverse is in the
-1962 chapter, (7–3.10), (7–3.11a), (7–3.11b), p. 235, for `N > 0`; the determinant is the square of
-`(−g)^{1/2} = N (³g)^{1/2}` (1959, (3.5), p. 1325; 1962, (7–3.12), p. 235). Unprinted: the symmetry, the congruence, and
-the two relations for the contravariant `n^μ` (the chapter's p. 237 has `n_μ = −N δ⁰_μ`). -/
+the explicit 4×4 block inverse `gADMInv` and the unit timelike normal `n^μ` orthogonal to `Σ_t`. The metric is in the
+1962 chapter, (7–3.9a), (7–3.10), p. 235, and the inverse in (7–3.11a), (7–3.11b) there, for `N > 0`; the determinant is
+the square of `(−g)^{1/2} = N (³g)^{1/2}` (1959, (3.5), p. 1325; 1962, (7–3.12), p. 235). Unprinted: the symmetry, the
+congruence, and the displays of the two relations for the contravariant `n^μ` (the chapter, p. 237, calls
+`n_μ = −N δ⁰_μ` the unit normal to the surface). -/
 def EqADMLapseShiftDecomposition : Prop :=
   (∀ (N : ℝ) (β : ShiftVec) (γ : SpatialMetric), γᵀ = γ →
     (gADM N β γ)ᵀ = gADM N β γ ∧
@@ -49,8 +50,8 @@ def EqADMLapseShiftDecomposition : Prop :=
     ∀ i : Fin 3, (∑ μ : Fin 4, gADM N β γ μ i.castSucc * admNormal N β μ) = 0)
 
 /-- Unprinted: the algebra of `admMomentum` (minus the momentum of the 1962 chapter, p. 237, for the same `K_{ij}`) and
-the normal projection `−2 G_{μν} n^μ n^ν` for Bianchi I; the nearest prints are the chapter's (7–3.14a), p. 235, and the
-1959 paper's (3.8a), p. 1325:
+the normal projection `−2 G_{μν} n^μ n^ν` for Bianchi I; the nearest prints are the chapter's (7–3.14a), p. 235, and
+(7–3.15a), p. 236, and the 1959 paper's (3.6a), (3.8a), p. 1325. The clauses:
 (1) `tr π = −2 √γ K`, `recoverExtrinsicCurv` inverts `admMomentum`, and `admKineticMomentum` equals `admKineticCurv`
     (`(1/det γ)(π_{ij}π^{ij} − ½ (tr π)²) = K_{ij}K^{ij} − K²`);
 (2) for any `C²` Bianchi I / Kasner `3+1` foliation `gHomog31 N a₁ a₂ a₃` (`N(t) ≠ 0`, `a_i(t) ≠ 0`),
@@ -74,7 +75,7 @@ def EqADMExtrinsicCurvatureAndConstraints : Prop :=
       (H₁ + H₂ + H₃) ^ 2 - (H₁ ^ 2 + H₂ ^ 2 + H₃ ^ 2))
 
 /-- Unprinted: the `3+1` form of static Schwarzschild, of its flat-slice form (Painlevé's (2), p. 679, with the time
-reversed), and of FLRW cosmologies:
+reversed; that it is Euclidean for `dt = 0` is on his p. 680), and of FLRW cosmologies. The clauses:
 (1) static exterior `gSchw α` equals `gADM √(1 − α/r) 0 γ_Schw` on `r > α`;
 (2) for `α ≥ 0`, `gPG α` equals `gADM 1 (βPG α x) (γFlatSph x)` for all `r > 0`, has
     determinant `−r⁴ sin² θ` there (including `r = α`), and the supplied `curvPG` satisfies
