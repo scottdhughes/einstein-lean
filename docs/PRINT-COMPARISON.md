@@ -619,13 +619,13 @@ The nearest printed material for every clause: Walker (90), p. 121, with its fac
 
 - §§ 4–5: the equations of motion of a test particle, (4.1)–(5.6).
 - p. 195: (6.1), n = d/R³; the dust tensor (6.2). P. 196: (6.3), Γ(τ, ω) = 0, ω = const.
-- § 6 b), pp. 196–201, (6.4)–(6.12): the relativistic extension of the Newtonian theory, with (6.4), footnotes 7 and 8, the six types of motion and the six empty space-times; (6.5), Lanczos's form; the field equation (6.7) of the potential.
+- § 6 b), pp. 196–201, (6.4)–(6.12): the relativistic extension of the Newtonian theory, with (6.4), footnotes 7 and 8, the six types of motion and the six empty space-times (one of them, k = −1, K = 0, is the case of the Milne rows above); (6.5), Lanczos's form; the field equation (6.7) of the potential.
 
 **Printed results of Robertson 1936b (pp. 257–271) no statement covers:**
 
 - § 7, (7.1)–(7.18): the statistical system that satisfies the cosmological postulate.
 - (8.1)–(8.6): the matter-energy tensor, and ρ and p from the distribution; (8.7) itself (the last clause of `EqRWEinsteinEquations` is its form from the field equations); radiation, (8.8), (8.9).
-- (8.10)–(8.15): the Newtonian extension; Milne's kinematical-statistical theory, with k = −1, ξ(τ) = τ (p. 268).
+- (8.10)–(8.15): the Newtonian extension; Milne's kinematical-statistical theory (its k = −1, ξ(τ) = τ, p. 268, is the case of the Milne rows above).
 
 **Printed results of Walker's paper (pp. 90–127) no statement covers:**
 
