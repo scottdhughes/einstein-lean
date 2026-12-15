@@ -46,8 +46,8 @@ Docstrings corrected to match:
   the equivalence ((3.1)–(3.2), p. 66) and the conservation law ((3.3), (3.6), p. 66), says that the statement has the
   first two in Walker's chart (90) at every point of `rwChart`, also where `1 − k r² < 0`, and that the inverse metric
   and the acceleration equation are unprinted.
-- `EqRWCurvaturePullbacks` (same file): the coordinate identities and the Einstein–de Sitter density are not in the
-  cited papers. Robertson (1933) prints the Einstein–de Sitter scale factor ((8.8), p. 78) and `R = ct` for `k = −1`
+- `EqRWCurvaturePullbacks` (same file): the `k = ±1` pullbacks, the `k = 0` identity and the Einstein–de Sitter
+  density are not stated in the cited papers. Robertson (1933) prints the Einstein–de Sitter scale factor ((8.8), p. 78) and `R = ct` for `k = −1`
   (Table II, p. 77); Robertson (1935) names the Einstein–de Sitter model (p. 300) and gives Milne's model as special
   cases of his line elements (pp. 287, 298), and Walker's (92), p. 121, has `R(t) ≡ t` under Milne's hypothesis.
 - `EqRWRedshiftAndEtherington` (same file): `d_L = (1 + z)² d_A` holds for the closed forms by their definitions;
