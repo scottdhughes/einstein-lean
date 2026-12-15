@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 40 statements in the eight directories below was compared with the printed pages of the paper it cites. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when the page states it in words or in a display. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
+Each clause of the 44 statements in the nine directories below was compared with the printed pages of the paper it cites. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when the page states it in words or in a display. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -28,6 +28,12 @@ Verdicts:
 - A. Einstein, *Bemerkung zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 11 (1922), 326.
 - A. Einstein, *Notiz zu der Arbeit von A. Friedmann „Über die Krümmung des Raumes“*, Zeitschrift für Physik 16 (1923), 228.
 - G. Lemaître, *Un Univers homogène de masse constante et de rayon croissant rendant compte de la vitesse radiale des nébuleuses extra-galactiques*, Annales de la Société Scientifique de Bruxelles 47A (1927), 49–59.
+- I. M. H. Etherington, *On the Definition of Distance in General Relativity*, Philosophical Magazine (7) 15 (1933), 761–773.
+- H. P. Robertson, *Relativistic Cosmology*, Reviews of Modern Physics 5 (1933), 62–90 (Robertson 1933).
+- H. P. Robertson, *Kinematics and World-Structure*, Astrophysical Journal 82 (1935), 284–301 (Robertson 1935).
+- H. P. Robertson, *Kinematics and World-Structure. II*, Astrophysical Journal 83 (1936), 187–201 (Robertson 1936a).
+- H. P. Robertson, *Kinematics and World-Structure. III*, Astrophysical Journal 83 (1936), 257–271 (Robertson 1936b).
+- A. G. Walker, *On Milne's Theory of World-Structure*, Proceedings of the London Mathematical Society (2) 42 (1937), 90–127.
 - J. R. Oppenheimer and H. Snyder, *On Continued Gravitational Contraction*, Physical Review 56 (1939), 455–459.
 - S. W. Hawking, *Particle Creation by Black Holes*, Communications in Mathematical Physics 43 (1975), 199–220.
 
@@ -531,6 +537,113 @@ The statements put c = 1. Their R_E is the print's R₀ ((15), p. 54); the print
 - p. 58: the reach of the Mount Wilson telescope, 5·10⁷ parsecs or R/120, and «Pour une distance de 0,087 R, il est égal à un».
 - p. 59: radiation pressure as a possible cause of the expansion (prose).
 
+## FLRW1935
+
+The statements put c = 1. Their scale factor a is Robertson's ξ(τ) (ξ(τ) = R(τ)/c, Robertson 1935, p. 294) and Walker's R(t); their k is Robertson's k and Walker's K; their comoving radius χ is Robertson's η of (0.3), (0.4), p. 286 of Robertson 1935; their λ is Robertson's (Robertson 1936a, footnote 8, λ = −3K). `gRW k a` is Walker's (90), p. 121, with R = a and K = k, the radial coordinate r of the statements being Walker's r. `RWEq1` and `RWEq2` are Robertson 1933's (3.2), p. 66, at c = 1, with his R(t) for a: κρc² = −λ + 3(k + R′²/c²)/R², κp = λ − 2R″/Rc² − (k + R′²/c²)/R². Robertson 1933 states them for the line element (2.2), ds² = c²dt² − R²(t)du², with du² of (2.3) any space of constant curvature k in which du² > 0 (p. 65); the statements write it in Walker's chart (90). Robertson 1936a, p. 195, and 1936b, p. 267, refer to the field equations without displaying them. Robertson 1935, 1936a and 1936b are the three parts of *Kinematics and World-Structure*; page numbers are those of each journal.
+
+### `EqRWEinsteinEquations` (`Statements74.lean`)
+
+The first four clauses hold on `rwChart k x` for a that is C² at t with a(t) ≠ 0.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| the inverse of gRW k a is gRWInv k a | Walker p. 121; Robertson 1933 p. 83 | (90); Note A | NOT IN PRINT | nearest: Walker (90), ds² = dt² − R²(dr²/(1 − Kr²) + r²dθ² + r² sin²θ dφ²), the metric itself; Robertson 1933, Note A, p. 83, defines g^μν through the cofactors of g_μν. No inverse is printed. |
+| the Ricci scalar of gRW k a is 6(a″/a + (a′² + k)/a²) | Robertson 1933 p. 83; Walker p. 121 | (A.9); (90) | GENERALIZATION | Robertson 1933, Note A, p. 83, «For the line element defined by (2.2), (2.3)»: (A.9), R = 6(RR″ + R′² + kc²)/R²c², the clause at c = 1 (the print's curvature conventions, (A.2)–(A.5), are those of the statements). The statement has it in Walker's chart (90) at every point of rwChart, also where 1 − kr² < 0, outside the print's du² > 0 (p. 65). |
+| all 16 components of G + λg = −κT for the perfect fluid ⟹ RWEq1 ∧ RWEq2 | Robertson 1933 pp. 63, 65–66; Walker p. 121 | (1.2), (2.2), (2.3), (3.1), (3.2); (90) | GENERALIZATION | Robertson 1933, p. 66: substituting (2.2) into the field equations (1.2), p. 63, R_μν − g_μν(R/2 − λ) = −κT_μν, «we find that the resulting stress-energy tensor may be written in the form» (3.1), T^μν = (ρ + p/c²)δ₀^μδ₀^ν − pg^μν, «where» (3.2); at c = 1 these are RWEq1 and RWEq2. The statement has them in Walker's chart (90), for every real k (p. 66 takes k = +1, 0 or −1; p. 65 reduces other values to these by a scaling of R), and at every point of rwChart, also where 1 − kr² < 0, outside the print's du² > 0 (p. 65). The 1935–37 papers refer to the field equations without displaying them; footnote 7 of Robertson 1936a, p. 197, obtains (6.4) from (A.7) and (B.3) of Robertson 1933 (pp. 83, 84). |
+| RWEq1 ∧ RWEq2 ⟹ all 16 components | Robertson 1933 pp. 66–67; Walker p. 121 | (3.1), (3.2); (90) | GENERALIZATION | Robertson 1933, p. 66: «The general line element (2.2) is thus found to satisfy the field equations» for matter and radiation at rest with ρ, p of (3.2), «without restriction on the three arbitrary elements k, R(t) and λ». Chart, k and domain as the row above. |
+| for a(t) ≠ 0, RWEq1 and RWEq2 ⟹ a″/a = −(κ/6)(ρ + 3p) + λ/3 | Robertson 1933 p. 66; Robertson 1936a p. 197 | (3.2); (6.4) | NOT IN PRINT | nearest: Robertson 1933 (3.2), p. 66, from which the clause follows by eliminating R′²; Robertson 1936a, the second equation of (6.4), which is the clause for ρ = p = 0 and λ = −3K, with footnote 7: «the second of our equations (6.4) is in general a consequence of the first». |
+| for κ ≠ 0, a(t) ≠ 0, a C³ at t, ρ differentiable at t, RWEq1 near t and RWEq2 at t: d(ρa³)/dt + p·d(a³)/dt = 0 | Robertson 1933 p. 66; Robertson 1936b pp. 266–267 | (3.3), (3.5), (3.6); (8.7) | SAME | Robertson 1933, p. 66: «The conservation equations (1.3), which are of course automatically satisfied by (3.1), reduce to the single relation» (3.3), Rρ′ + 3R′(ρ + p/c²) = 0, which with (3.5), V = R³, E = ρc²V, «now assumes the significant form» (3.6), dE + pdV = 0: the clause at c = 1. The print does not state the regularity hypotheses or κ ≠ 0. Robertson 1936b (8.7), p. 266, is the same law, there «merely a consequence of the condition of permanence» (p. 267). |
+
+### `EqRWCurvaturePullbacks` (`Statements74.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for cos χ ≠ 0: Jᵀ (gRW 1 a) J = gFLRW a, with r = sin χ and J = diag(cos χ, 1, 1, 1) | Robertson 1935 pp. 286, 295; Walker pp. 121, 123; Robertson 1933 p. 84 | (0.3), (0.4), (2.1); (90), (96); (B.8) | NOT IN PRINT | nearest: Robertson 1935 (0.3), du² = dη² + σ²(η)[dθ² + sin²θ dφ²], with (0.4), σ(η) = sin η (0 ≤ η ≤ π/2) for k = +1, in (2.1): together they are gFLRW with ξ = a and η = χ; likewise Robertson 1933 (B.8), p. 84, du² = ρ²(dχ² + sin²χ dθ² + sin²χ sin²θ dφ²). Walker (90) and his radial integral (96), σ(r) = ∫₀^r dr/(1 − Kr²)^½. The clause allows every χ with cos χ ≠ 0. |
+| gRW 0 a = gRWFlat a | Walker p. 121; Robertson 1935 p. 286; Robertson 1933 p. 84 | (90); (0.4); (B.4) | NOT IN PRINT | nearest: Walker (90) at K = 0; Robertson 1935 (0.4), σ(η) = η for k = 0; Robertson 1933 (B.4), p. 84, at k = 0, in Cartesian coordinates. |
+| for a₀, t₀, t > 0 and κ ≠ 0: a = a₀(t/t₀)^(2/3) and κρ = 4/(3t²) satisfy RWEq1 with k = λ = 0 | Robertson 1933 pp. 66, 78; Robertson 1935 pp. 297, 300 | (3.5), (8.8), (8.9); footnote 13 | NOT IN PRINT | nearest: Robertson 1933, p. 78, «Einstein's and de Sitter's case k = 0, λ = 0»: (8.8), R = (0.75κE)^(1/3)(ct)^(2/3), «where t is measured from the time at which R = 0», the statement's a with a₀t₀^(−2/3) = (0.75κE)^(1/3) at c = 1, and (8.9), R′/R = c(κc²ρ/3)^½, which is RWEq1 for k = λ = 0. The density κρ = 4/(3t²) follows from (8.8) and (3.5), E = ρc²V with V = R³ (p. 66), and is not printed. Robertson 1935, p. 300, names «the so-called Einstein-De Sitter universe»; its footnote 13, p. 297, has ξ(τ) ~ τ^(2/3) for all Friedmann universes. |
+| the same a with p = 0 satisfies RWEq2 | Robertson 1933 pp. 76–78 | Table II; (8.8) | SAME | Robertson 1933 prints (8.8) among the «Universes in which energy is conserved» (§ 8; Table II, p. 77, row k = 0, E > 0, λ = 0: «Einstein's and de Sitter's case (8.8)»), those in which the pressure vanishes (p. 76, with (3.6)). RWEq2 is homogeneous in a, so the coefficient of (8.8) does not enter; c = 1. |
+| Jᵀ (gRW (−1) a) J = gRWOpen a, with r = sinh χ and J = diag(cosh χ, 1, 1, 1) | Robertson 1935 p. 286; Walker pp. 121, 123; Robertson 1933 p. 87 | (0.4); (90), (96); (E.7) | NOT IN PRINT | nearest: Robertson 1935 (0.4), σ(η) = sinh η (0 ≤ η) for k = −1; Walker (90) at K = −1, and (96); Robertson 1933 (E.7), p. 87, d = R(t) sinh u for k = −1. |
+| for every κ and t ≠ 0: a = t, k = −1, ρ = 0, λ = 0 satisfy RWEq1 | Robertson 1933 pp. 66, 77; Robertson 1935 pp. 287, 298; Walker p. 121 | Table II, (3.5); (0.7), (2.1); (92) | SAME | Robertson 1933, Table II, p. 77, «Universes in which energy is conserved», row k = −1, E = 0, λ = 0: «Minkowski space R = ct.» With E = 0, ρ = 0 by (3.5), p. 66; at c = 1 this is the clause, which also has t < 0. Robertson 1933 does not call this case Milne's. The model is Milne's in Robertson 1935, p. 287, after (0.7), «contained in (0.1) as the special case R(T) = cT, k = −1», and p. 298, «the special case ξ(τ) = τ, k = −1 of (2.1)»; Walker (92), p. 121, has R(t) ≡ t under Milne's hypothesis. |
+| the same with p = 0 satisfies RWEq2 | Robertson 1933 pp. 76–77 | Table II | SAME | as the row above; the universes of Table II are those of vanishing pressure (p. 76, with (3.6)). |
+
+### `EqRWRedshiftAndEtherington` (`Statements74.lean`)
+
+In the last six clauses a is C² and positive with a′(t₀) > 0, H₀ = a′(t₀)/a(t₀) and q₀ = −a″(t₀)a(t₀)/a′(t₀)²; z and d_L are functions of the time of emission at fixed t₀, differentiated at t₀.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for a(tₑ), a(t₀) ≠ 0: luminosityDist = (1 + z)² angularDiamDist | Etherington pp. 763, 764, 770–771; Robertson 1936a p. 199 | (1), (23); (6.8) | DIFFERS | (23), p. 770, Δ = (1 + δλ/λ)Δ′, between Etherington's distance from apparent brightness Δ ((1), p. 763) and his distance from estimates of size Δ′, has the first power. P. 771, (a), on Tolman: «He found the ratio proportional to (1+δλ/λ)², the discrepancy being due to his different interpretation of "absolute brightness"». The statement's luminosityDist is (1 + z)·a(t₀)S_k(χ). Read as Etherington's Δ, its relation has the square where (23) has the first power; the square follows from (23) only with d_L = (1 + z)Δ, which the paper does not state (its § 2, p. 764, describes Tolman's procedure in words). Etherington gives no FLRW form of Δ or Δ′. The nearest in the other papers: Robertson 1936a, p. 199, where the denominator of (6.8) is «precisely that distance function of the two events defined by Tolman and by Whittaker»; Robertson 1933's distance d, (4.12), p. 69, d = R(t) sin u for k = +1, and (E.6), (E.7), p. 87, d = R(t)u, d = R(t) sinh u, with R(t) «computed at the time t of reception» (p. 87): a(t₀)S_k(χ), with no factor 1 + z. |
+| for a continuous and nowhere 0, t₀ differentiable at tₑ, and ∫ from s to t₀(s) of dt/a equal to χ₀ for s near tₑ: dt₀/dtₑ = a(t₀(tₑ))/a(tₑ) | Robertson 1935 pp. 291–292, 297; Robertson 1933 p. 68 | (1.5), (1.8); footnote 13; (4.7) | SAME | (1.8), p. 292, s(t₂) = dt₂/dt′₂ = ξ(t₂)/ξ(t′₂), «where F(t₂) = F(t′₂) + u», with F(z) = ∫ dz/ξ(z) of (1.5), p. 291: a = ξ, tₑ = t′₂, t₀ = t₂, χ₀ = u. (1.8) is stated in § 1, the kinematics of collinear observers; footnote 13, p. 297, carries the u-interval F(τ) − F(τ₀) to light in the space-time (2.1). The print takes ξ positive for t > 0 (p. 291); the clause asks a continuous and nowhere 0, and the print does not state its other regularity hypotheses. Earlier, Robertson 1933, p. 68: with (4.7), ∫ from t₁ to t₀ of dt/R(t) = u/c, light emitted «in the time interval Δt₁ is received at P₀ in the interval Δt₀ = Δt₁·R₀/R₁». |
+| the same derivative equals 1 + z | Robertson 1935 p. 292; Robertson 1933 p. 68 | (1.8); (4.7) | SAME | (1.8), with 1 + z for s(t₂), «the "Doppler shift-ratio"»; the statement defines 1 + z as a(t₀)/a(tₑ), so that the clause is the row above (Robertson 1933, p. 68, likewise). |
+| z′(t₀) = −H₀ | Robertson 1935 p. 292; Robertson 1933 p. 68 | unnumbered, (1.9); (4.8)–(4.10) | NOT IN PRINT | nearest: Robertson 1935, p. 292, for the infinitesimal transformation, s = 1 + ξ′(t₂)δu, and (1.9), v = cξ′(t₂)δu, first order in the u-interval δu; Robertson 1933, p. 68, (4.8), (4.9) and (4.10), h = (R′/R)₀, in the distance l of (4.5). Neither expands in the time of emission. |
+| z″(t₀) = (2 + q₀)H₀² | Robertson 1933 p. 68; Robertson 1935 p. 292 | (4.9); (1.8) | NOT IN PRINT | nearest: Robertson 1933 (4.9), p. 68, c(Δλ/λ) = v₀ − (1/2c)(v₀² + v₀′l) + ⋯, «correct to terms of order higher than the second», in the distance l of (4.5) and the velocity v of (4.6); Robertson 1935 (1.8). No deceleration parameter appears in the six papers. |
+| d_L′(t₀) = −1 | Etherington pp. 770–773; Robertson 1936a p. 199; Robertson 1933 pp. 68–69 | (23); § 6; (6.8); (4.9), (4.12) | NOT IN PRINT | nearest: (23), p. 770, and § 6, pp. 771–773, Δ and Δ′ in de Sitter's world (pp. 772–773); Robertson 1936a, p. 199, the Tolman–Whittaker distance R(τ)σ(u) in the denominator of (6.8); Robertson 1933 (4.9), p. 68, and (4.12), p. 69. |
+| d_L″(t₀) = 3H₀ | Etherington pp. 770–773; Robertson 1936a p. 199; Robertson 1933 pp. 68–69 | (23); § 6; (6.8); (4.9), (4.12) | NOT IN PRINT | nearest: as the row above. |
+| d_L′/z′ = 1/H₀ | Robertson 1935 p. 292; Robertson 1933 p. 68 | (1.9); (4.9), (4.10) | NOT IN PRINT | nearest: Robertson 1935 (1.9), v = cξ′(t₂)δu, a velocity linear in δu; Robertson 1933 (4.9) to first order, c(Δλ/λ) = v₀, with v₀ = hl by (4.6), (4.10). |
+| (d_L″z′ − d_L′z″)/z′³ = (1 − q₀)/H₀ | Robertson 1933 pp. 68–69; Robertson 1935 p. 292 | (4.9), (4.12); (1.8), (1.9) | NOT IN PRINT | nearest: Robertson 1933 (4.9), p. 68, to second order in l, and p. 69, where for k = +1 the distance (4.12) «differs from (4.5) only in terms of third and higher orders in u»; Robertson 1935 (1.8), (1.9). The clause holds for every k. |
+
+### `EqFLRWLorentzianDomain` (`Statements74b.lean`)
+
+The nearest printed material for every clause: Walker (90), p. 121, with its factor 1/(1 − Kr²); Walker (96), p. 123, whose integrand (1 − Kr²)^(−½) is real only for 1 − Kr² > 0 on [0, r]; Robertson 1935 (0.4), p. 286, 0 ≤ η ≤ π/2 for k = +1. On the signature: Robertson 1933, p. 65, takes the g_αβ of (2.1) «such that ds² < 0 for any two neighboring points in the same space t = const.», and (2.3) a space of constant curvature k «in which du² > 0 for any two distinct neighboring points»; Note A, p. 83, has «g = |g_μν| < 0» for its metrics; Robertson 1936a, p. 196, applies the Helmholtz–Lie problem «to a four-space of signature −2»; Walker, p. 110, shows that «the metric of V₃ is positive definite», before (65). None of the six papers considers 1 − Kr² < 0.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| rwLorentzianChart k a x ⟹ rwChart k x | Walker pp. 121, 123 | (90), (96) | NOT IN PRINT | nearest: as above. |
+| for a(t), r, sin θ ≠ 0: gRW k a x Lorentzian ⟹ 0 < 1 − kr² | Walker pp. 121, 123 | (90), (96) | NOT IN PRINT | nearest: as above. |
+| for a(t), r, sin θ ≠ 0: 0 < 1 − kr² ⟹ gRW k a x Lorentzian | Walker pp. 121, 123 | (90), (96) | NOT IN PRINT | nearest: as above. |
+| for a(t), r, sin θ ≠ 0: 0 < 1 − kr² ⟹ det gRW k a x < 0 | Walker p. 121 | (90) | NOT IN PRINT | nearest: as above. |
+| at x₀ = (2, π/2, 0, 0): rwChart 1 x₀ | Walker p. 121; Robertson 1935 p. 286 | (90); (0.4) | NOT IN PRINT | nearest: as above. |
+| gRW 1 1 x₀ = diag(1/3, −4, −4, 1) | Walker p. 121 | (90) | NOT IN PRINT | nearest: as above. |
+| 0 < (gRW 1 1 x₀)₀₀ | Walker p. 121 | (90) | NOT IN PRINT | nearest: as above. |
+| 0 < det gRW 1 1 x₀ | Walker p. 121 | (90) | NOT IN PRINT | nearest: as above. |
+| gRW 1 1 x₀ is not Lorentzian | Walker p. 121 | (90) | NOT IN PRINT | nearest: as above. |
+
+**Printed results of Robertson 1933 (pp. 62–90) no statement covers:**
+
+- pp. 63–64: the field equations (1.2) as such, the conservation laws (1.3), the geodesics and light rays (1.4)–(1.6), the tensors of a fluid (1.7) and of radiation (1.8), Hubble's density (1.9).
+- §§ 2–3, pp. 64–67, and Note C, pp. 84–86: the line element (2.2), (2.3) from the uniformity assumptions, the stationary cases (2.4), (2.5); matter and radiation (3.4); (3.5) and the quadrature (3.7), (3.8).
+- § 4, pp. 67–69: the projected geodesics (4.1)–(4.4); the distance l (4.5) and the apparent velocity (4.6); the frequency shift (4.8), the red-shift law (4.9) and h (4.10); the radius of the observable universe (4.11); the distance (4.12), with (E.1)–(E.7), p. 87.
+- §§ 5–6, pp. 69–72: the Einstein universe (5.1)–(5.5); the de Sitter universe (6.1)–(6.4); the empty universes (6.5)–(6.8).
+- §§ 7–9, pp. 72–80: the classification by the critical curve D(R, λ) = 0, (7.1)–(7.7), Table I; the universes of conserved energy, (8.1)–(8.9), Tables II and III (two rows of Table II are rows above); the universes of conserved matter and of annihilation, (9.1)–(9.9).
+- § 10, pp. 80–81: the perturbed Einstein universe, (10.1), (10.2); § 11, the summary.
+- Notes A, B, D, F, pp. 83–88: the curvature components (A.6)–(A.8) of (2.2); Riemannian curvature and Schur's theorem, (B.1)–(B.8); the five-dimensional representations (D.1)–(D.11); Tolman's thermodynamics (F.1)–(F.3).
+
+**Printed results of Robertson 1935 (pp. 284–301) no statement covers:**
+
+- pp. 284–287: the line element (0.1) and (0.2); (0.3), (0.4), the auxiliary metric du² for k = −1, 0, +1 (the statements use it only through definitions); Milne's map (0.5)–(0.8), with (0.7), p. 287, giving it as the case R(T) = cT, k = −1 of (0.1).
+- pp. 288–294, § 1: the group (1.2)–(1.3) of collinear observers, fixed by one function ξ; (1.5)–(1.7); the radial velocity (1.9); the one-dimensional metric (1.10); the forms (1.11), (1.12) with Milne's epoch and distance.
+- pp. 294–298, § 2: (2.1) from the cosmological principle; light paths as null geodesics; the theorem of p. 297 that every space-time satisfying the cosmological principle admits a metric of the form (2.1); footnote 13, the u-interval traversed by light.
+- pp. 298–301, § 3: Milne's solution, the conformally flat forms (3.1)–(3.3); the conclusion.
+
+**Printed results of Robertson 1936a (pp. 187–201) no statement covers:**
+
+- §§ 4–5: the equations of motion of a test particle, (4.1)–(5.6).
+- p. 195: (6.1), n = d/R³; the dust tensor (6.2). P. 196: (6.3), Γ(τ, ω) = 0, ω = const.
+- § 6 b), pp. 196–201, (6.4)–(6.12): the relativistic extension of the Newtonian theory, with (6.4), footnotes 7 and 8, the six types of motion and the six empty space-times; (6.5), Lanczos's form; the field equation (6.7) of the potential.
+
+**Printed results of Robertson 1936b (pp. 257–271) no statement covers:**
+
+- § 7, (7.1)–(7.18): the statistical system that satisfies the cosmological postulate.
+- (8.1)–(8.6): the matter-energy tensor, and ρ and p from the distribution; (8.7) itself (the last clause of `EqRWEinsteinEquations` is its form from the field equations); radiation, (8.8), (8.9).
+- (8.10)–(8.15): the Newtonian extension; Milne's kinematical-statistical theory, with k = −1, ξ(τ) = τ (p. 268).
+
+**Printed results of Walker's paper (pp. 90–127) no statement covers:**
+
+- (1)–(50): the derivation of the models from Milne's principles by groups of transformations.
+- (51)–(65), § 10: the invariant quadratic form; the space V₃ of constant curvature, positive definite, (64), p. 110; ds² = L(τ)dτ² − M(τ)dσ², (65).
+- (66)–(85): the distribution of particles, the free paths, light paths and the conditions (83)–(85).
+- (86)–(89): the Riemannian map ds² = dt² − R²(t)dσ² and the free paths.
+- (90) as a result (`gRW` is a definition), (91), (92).
+- (93)–(100): the light-path and finite-time conditions; the transformation (96)–(100) to Milne's coordinates.
+- § 19, (101)–(104): K = −1 gives Milne's system; (105)–(109), the statistical systems.
+
+**Printed results of Etherington's paper (pp. 761–773) no statement covers:**
+
+- p. 763: (1), the distance from apparent brightness.
+- (2)–(21): the pencil of rays and its area element; Δ in invariant form; the Doppler ratio 1 + δλ/λ = dτ/dτ̄.
+- (22), (23): the distance from estimates of size, and (23) with its conclusions (i), (ii), pp. 770–771 (the first clause of `EqRWRedshiftAndEtherington` differs from it).
+- § 6, pp. 771–773, (24)–(27): de Sitter's world.
+
 ## OppenheimerSnyder1939
 
 The print's gravitational radius r₀ is the statements' 2M (κ = 8π). The statements use a closed (k = +1) dust interior; the print chooses f² = 1 (p. 457), so its interior is a different solution, and it matches interior and exterior by continuity (p. 458). The print's L and M of (32) and (36) are functions, not the statements' mass M.
@@ -687,6 +800,7 @@ Clauses by verdict and directory.
 | ReissnerNordstrom1916 | 3 | 2 | 7 | 1 | 0 | 3 | 0 | 3 | 17 | 0 | 33 |
 | Friedmann1922 | 8 | 6 | 1 | 0 | 0 | 1 | 0 | 0 | 16 | 1 | 25 |
 | Lemaitre1927 | 5 | 8 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 | 14 |
+| FLRW1935 | 4 | 6 | 0 | 3 | 0 | 0 | 1 | 0 | 21 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 32 | 0 | 36 |
-| **Total** | **40** | **33** | **10** | **5** | **4** | **5** | **2** | **6** | **156** | **1** | **222** |
+| **Total** | **44** | **39** | **10** | **8** | **4** | **5** | **3** | **6** | **177** | **1** | **253** |

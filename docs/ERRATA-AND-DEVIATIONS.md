@@ -3,9 +3,9 @@
 This record lists where the Lean statements depart from the papers as first printed, and why. It covers the fifteen
 papers of Einstein (1905–1918) whose displayed equations are stated in Lean and were compared with the first print,
 and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen further directories of the repository hold
-selected results in modern notation. Apart from that claim they have no entries here. For eight of them the statements
-were compared clause by clause with the printed papers, six in release v2.0.2 and two in v2.0.4; that comparison is in
-[`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no misprints. The other ten were not compared with
+selected results in modern notation. Apart from that claim they have no entries here. For nine of them the statements
+were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5; that
+comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no misprints. The other nine were not compared with
 their prints. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is
@@ -67,8 +67,8 @@ unprinted go beyond the print.
 | Der Energiesatz in der allgemeinen Relativitätstheorie (1918) † | 3 | 5 |
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
-| Eight further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
-| The other ten further works | not compared | not compared |
+| Nine further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
+| The other nine further works | not compared | not compared |
 | **Total** | **102** | **45** |
 
 The papers marked † were added in release v1.1. The ten papers of release v1.0 account for 89 errata and 39
@@ -451,8 +451,8 @@ statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 620, 602 come from the comparison
 with the prints and 18 were added later and go beyond the print. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record; for 40 of
-them, in eight directories, the comparison with the prints is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md).
+Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record; for 44 of
+them, in nine directories, the comparison with the prints is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md).
 
 ## Changes since release v1.0
 

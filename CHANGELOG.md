@@ -22,6 +22,53 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.2` | 696 | The statements of six further directories compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.2`. See below. |
 | `v2.0.3` | 696 | Docstrings of `ReissnerNordstrom1916` and `Hawking1975` and a comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
 | `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match, and one date in `Hawking1974`. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
+| `v2.0.5` | 696 | The statements of `FLRW1935` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)), with Robertson's 1933 report added to its sources; docstrings of `FLRW1935` and `Kerr1963` corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.5`. See below. |
+
+## `v2.0.5`
+
+The comparison of `v2.0.2`, clause by clause, is extended to `FLRW1935` in
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): four statements and 31 clauses, against Robertson's *Relativistic
+Cosmology* (1933), the three parts of his *Kinematics and World-Structure* (1935–1936), Walker (1937) and Etherington
+(1933). With it the comparison covers nine of the eighteen further directories, 44 statements and 253 clauses. Of the
+31 new clauses, 6 state what the print states and 3 a generalization of it (the Ricci scalar and the two directions of
+the field equations, which Robertson (1933) gives for any spatial metric of constant curvature and the statements give
+in Walker's chart, also where 1 − k r² < 0); one states something different (`d_L = (1 + z)² d_A`, where Etherington's
+(23) has the first power), and 21 are not in the print. The rule of `v2.0.2` applies: a clause counts as printed only
+where the page states it in words or in a display.
+
+`FLRW1935/Defs74.lean` adds a source: H. P. Robertson, *Relativistic Cosmology*, Rev. Mod. Phys. 5 (1933), 62–90. It
+displays the field equations of the Robertson–Walker line element, (3.1)–(3.2), p. 66; Robertson 1936a, p. 195, and
+1936b, p. 267, refer to them without displaying them.
+
+Docstrings corrected to match:
+
+- `EqRWEinsteinEquations` (`FLRW1935/Statements74.lean`): cites Robertson (1933) for the Ricci scalar ((A.9), p. 83),
+  the equivalence ((3.1)–(3.2), p. 66) and the conservation law ((3.3), (3.6), p. 66), says that the statement has the
+  first two in Walker's chart (90) at every point of `rwChart`, also where `1 − k r² < 0`, and that the inverse metric
+  and the acceleration equation are unprinted.
+- `EqRWCurvaturePullbacks` (same file): the coordinate identities and the Einstein–de Sitter density are not in the
+  cited papers. Robertson (1933) prints the Einstein–de Sitter scale factor ((8.8), p. 78) and `R = ct` for `k = −1`
+  (Table II, p. 77); Robertson (1935) names the Einstein–de Sitter model (p. 300) and gives Milne's model as special
+  cases of his line elements (pp. 287, 298), and Walker's (92), p. 121, has `R(t) ≡ t` under Milne's hypothesis.
+- `EqRWRedshiftAndEtherington` (same file): `d_L = (1 + z)² d_A` holds for the closed forms by their definitions;
+  Etherington's (23), p. 770, has the first power, the square follows from it only with a step the paper does not
+  state, and the paper gives the square as Tolman's (p. 771). The redshift clause cites Robertson's (1.8), p. 292, of
+  1935 and p. 68 of 1933. The expansion of `d_L` is not in the cited papers; the nearest is Robertson's second-order
+  law (4.9), p. 68, of 1933.
+- `Kerr1963/Defs67.lean` and `Statements67.lean`: `Defs67` adds Christodoulou, Phys. Rev. Lett. 25 (1970), 1596–1597,
+  to its sources. The irreducible mass `M_irr² = M r_+ / 2` is derived from Christodoulou's (1), p. 1596, solved with
+  `L = a m` (p. 1597) on the branch `m_ir² ≥ m²/2`; the closed form is not printed. It was called
+  Christodoulou–Ruffini's; their 1971 paper is cited for the charged case. In `EqKerrFrameDraggingAndPenrose`,
+  conclusion (3), p. 1596, gives the range of reversible transformations by its endpoints, and Fig. 1 plots `m`
+  against `L`; the strict inequality `M²/2 < M_irr² < M²` is not printed.
+
+The README's account of which citations were checked now names Christodoulou (1970) for `Kerr1963`.
+
+No Lean statement and no proof changed: in the 4 Lean files that differ from `v2.0.4`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.5`. Of the Track 1 records, the three
+`FLRW1935` statements of `Statements74.lean` and `EqKerrFrameDraggingAndPenrose` differ in their docstrings and line
+numbers; the Track 2 and Track 3 records are those of `v2.0.2`, and so are the baselines
+([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.4`
 
