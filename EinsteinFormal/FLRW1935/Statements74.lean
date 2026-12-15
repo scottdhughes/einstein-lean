@@ -14,6 +14,11 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
       and the unified Friedmann–Robertson–Walker ODEs `RWEq1 κ lam k a ρ t ∧ RWEq2 κ lam k a p t`;
   (3) direct deduction of the cosmic acceleration equation `a'' / a = −(κ / 6)(ρ + 3 p) + λ / 3` and
       adiabatic fluid conservation `d(ρ a³)/dt + p d(a³)/dt = 0`.
+  Robertson 1933 states the Ricci scalar as (A.9), p. 83, the equivalence (2) as (3.1)–(3.2), p. 66 (`RWEq1`,
+  `RWEq2` at `c = 1`), and the conservation law as (3.3) and (3.6), p. 66, for the line element (2.2) with any
+  spatial metric of constant curvature `k` (2.3) in which `du² > 0` (p. 65). The statement has (1) and (2) in
+  Walker's chart (90) at every point of `rwChart`, also where `1 − k r² < 0`. The inverse metric and the
+  acceleration equation are unprinted (nearest, (3.2)).
 * `EqRWCurvaturePullbacks`:
   Exact coordinate bridges connecting `gRW k a` to all three classical spatial geometries and benchmark models:
   (1) `k = +1`: `Jᵀ g J` identity with the supplied Jacobian `J = rwClosedJac` of `rwClosedMap` (`r = sin χ`),
@@ -33,22 +38,25 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
   (2) redshift for rays with fixed `∫ dt / a`: along a family of radial light rays `t₀(tₑ)` maintaining constant
       comoving separation `comovingDist a tₑ (t₀ tₑ) = χ₀`, `deriv t₀ tₑ = a(t₀ tₑ) / a(tₑ) = 1 + z`
       (Robertson 1935, p. 292, (1.8): `s(t₂) = dt₂/dt′₂ = ξ(t₂)/ξ(t′₂)`, with `ξ` for `a` and the
-      "Doppler shift-ratio" `s` for `1 + z`);
+      "Doppler shift-ratio" `s` for `1 + z`; earlier, Robertson 1933, p. 68: `Δt₀ = Δt₁ · R₀ / R₁`);
   (3) exact first- and second-order Hubble–deceleration expansion of luminosity distance at `tₑ = t₀`
       for `H₀ = a'(t₀) / a(t₀) > 0` and `q₀ = −a''(t₀) a(t₀) / a'(t₀)²`:
       `z'(t₀) = −H₀`, `z''(t₀) = (2 + q₀) H₀²`, `d_L'(t₀) = −1`, `d_L''(t₀) = 3 H₀`, giving exact
       first and second redshift derivatives `d(d_L)/dz|_{z=0} = 1 / H₀` and
       `d²(d_L)/dz²|_{z=0} = (d_L'' z' − d_L' z'') / (z')³ = (1 − q₀) / H₀` (independent of `k` through `O(z²)`!).
-      Not in the five cited papers (Robertson 1935, 1936 (two papers), Walker 1937, Etherington 1933); the
-      nearest is Robertson 1935, p. 292, to first order.
+      Not in the six cited papers (Robertson 1933, 1935, 1936 (two papers), Walker 1937, Etherington 1933); the
+      nearest is Robertson 1933, p. 68, (4.9), a red-shift law to second order in the distance, not in the time
+      of emission, and Robertson 1935, p. 292, to first order.
 
-The clauses of `EqRWCurvaturePullbacks` are not in the five cited papers either. The nearest printed forms are the
-line elements of Robertson 1935, p. 286, (0.3)–(0.4), and Walker 1937, p. 121, (90), with Walker's radial integral
-(96), p. 123. Robertson 1935 names the Einstein–de Sitter model (p. 300), and his footnote 13, p. 297, has
-`ξ(τ) ∼ τ^{2/3}` for the Friedmann universes; none of the five gives the exact scale factor `a₀ (t/t₀)^{2/3}` or the
-density. Robertson 1935 gives Milne's model as the special case `R(T) = cT`, `k = −1` of his (0.1) (p. 287) and
-`ξ(τ) = τ`, `k = −1` of his (2.1) (p. 298), and Walker 1937, (92), p. 121, has `R(t) ≡ t` under Milne's hypothesis;
-none evaluates `RWEq1`, `RWEq2` on it.
+The coordinate identities of `EqRWCurvaturePullbacks` are not in the six cited papers. The nearest printed forms are
+the line elements of Robertson 1935, p. 286, (0.3)–(0.4), Robertson 1933, p. 84, (B.4) and (B.8), and Walker 1937,
+p. 121, (90), with Walker's radial integral (96), p. 123. Robertson 1933 prints the Einstein–de Sitter scale factor,
+`R = (0.75 κ E)^{1/3} (c t)^{2/3}`, (8.8), p. 78, among the universes of vanishing pressure (Table II, p. 77), which
+gives the statement's `a` and its second equation; the density `κ ρ = 4 / (3 t²)` is not printed. Robertson 1935 names the
+model (p. 300). Robertson 1933, Table II, p. 77, lists `R = c t` for `k = −1`, `E = 0`, `λ = 0` ("Minkowski space"),
+the statement's case `a(t) = t`. Robertson 1935 gives Milne's model as the special case `R(T) = cT`, `k = −1` of his
+(0.1) (p. 287) and `ξ(τ) = τ`, `k = −1` of his (2.1) (p. 298), and Walker 1937, (92), p. 121, has `R(t) ≡ t` under
+Milne's hypothesis.
 -/
 
 namespace Einstein1935.FLRW
@@ -59,7 +67,9 @@ open Einstein1922.Friedmann (gFLRW)
 open Einstein1927.Lemaitre (comovingDist)
 
 /-- Full 16-component unified FLRW Einstein field equations over `Core.CoordinateGR` for arbitrary spatial
-curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration equation, and adiabatic conservation. -/
+curvature `k : ℝ`, exact Ricci scalar, cosmic acceleration equation, and adiabatic conservation (Robertson 1933,
+(3.1)–(3.2), (3.3), (3.6), p. 66, and (A.9), p. 83, there for any spatial metric of constant curvature; the inverse
+metric and the acceleration equation unprinted; see the header). -/
 def EqRWEinsteinEquations : Prop :=
   (∀ (k κ lam : ℝ) (a ρ p : ℝ → ℝ) (x : Point 4),
     ContDiffAt ℝ 2 a (x 3) → a (x 3) ≠ 0 → rwChart k x →
@@ -79,9 +89,9 @@ def EqRWEinsteinEquations : Prop :=
 
 /-- Coordinate identities (`Jᵀ g J` with supplied Jacobians for `k = ±1`) from `gRW k a` to closed (`k = +1`,
 `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic
-(`k = −1`, Milne universe `a(t) = t`) cosmologies. Not in the five cited papers: Robertson 1935 gives Milne's metric
-(pp. 287, 298) and names the Einstein–de Sitter model (p. 300); none gives its exact scale factor or its density (see
-the header). -/
+(`k = −1`, Milne universe `a(t) = t`) cosmologies. The coordinate identities and the Einstein–de Sitter density are
+not in the six cited papers; Robertson 1933 prints the Einstein–de Sitter scale factor ((8.8), p. 78) and `R = c t` for
+`k = −1` (Table II, p. 77), and Robertson 1935 gives Milne's metric (pp. 287, 298) (see the header). -/
 def EqRWCurvaturePullbacks : Prop :=
   (∀ (a : ℝ → ℝ) (x : Point 4), Real.cos (x 0) ≠ 0 →
     (rwClosedJac x).transpose * gRW 1 a (rwClosedMap x) * rwClosedJac x = gFLRW a x) ∧
@@ -97,8 +107,9 @@ def EqRWCurvaturePullbacks : Prop :=
 
 /-- `d_L = (1 + z)² d_A` for the FLRW closed forms (Etherington's (23), p. 770, has the first power; the square
 needs a step the paper does not state, see the header), redshift
-for rays with fixed `∫ dt / a` (`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`; Robertson 1935, p. 292, (1.8)), and
-curvature-independent Hubble + deceleration expansion of `d_L` (not in the five cited papers). -/
+for rays with fixed `∫ dt / a` (`dt₀ / dtₑ = a(t₀)/a(tₑ) = 1 + z`; Robertson 1935, p. 292, (1.8); Robertson 1933,
+p. 68), and curvature-independent Hubble + deceleration expansion of `d_L` (not in the six cited papers; nearest,
+Robertson 1933, p. 68, (4.9)). -/
 def EqRWRedshiftAndEtherington : Prop :=
   (∀ (k : ℝ) (a : ℝ → ℝ) (tₑ t₀ : ℝ), a tₑ ≠ 0 → a t₀ ≠ 0 →
     luminosityDist k a tₑ t₀ = (1 + cosmoRedshift a tₑ t₀) ^ 2 * angularDiamDist k a tₑ t₀) ∧

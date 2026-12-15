@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 # Definitions for Robertson (1935–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
 
 Primary historical sources:
+* H. P. Robertson, *Relativistic Cosmology*, Rev. Mod. Phys. **5** (1933), 62–90.
 * H. P. Robertson, *Kinematics and World-Structure*,
   Astrophys. J. **82** (1935), 284–301; **83** (1936), 187–201, 257–271.
 * A. G. Walker, *On Milne's Theory of World-Structure*,
@@ -27,7 +28,7 @@ Conventions match `EinsteinFormal.Core.CoordinateGR`, `Einstein1922.Friedmann`, 
 * `TfluidRW k a ρ p x`: covariant perfect-fluid energy-momentum tensor `T_{μν} = (ρ + p) u_μ u_ν − p g_{μν}`
   in `gRW k a`.
 * `RWEq1 κ lam k a ρ t`, `RWEq2 κ lam k a p t`: unified Friedmann–Robertson–Walker energy and pressure ODEs
-  for arbitrary `k : ℝ`.
+  for arbitrary `k : ℝ` (Robertson 1933, (3.2), p. 66, at `c = 1`).
 * `gRWFlat a x`, `gRWOpen a x`: explicit flat (`k = 0`) and hyperbolic open (`k = −1`) metrics in comoving
   radial coordinate `χ`.
 * `transverseDist k χ`: transverse comoving distance `S_k(χ)` (`sin χ` for `k = 1`, `χ` for `k = 0`,

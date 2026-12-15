@@ -327,7 +327,7 @@ PAPERS_META = [
         "title": "Kinematics and World-Structure (+ Walker 1937; luminosity and angular-diameter distances)",
         "year": 1935,
         "date_sort": "1935-10-01",
-        "citation": "Robertson, ApJ 82 (1935), 284; 83 (1936), 187/257; Walker, PLMS 42 (1937), 90; Etherington, Phil. Mag. 15 (1933), 761",
+        "citation": "Robertson, RMP 5 (1933), 62; ApJ 82 (1935), 284; 83 (1936), 187/257; Walker, PLMS 42 (1937), 90; Etherington, Phil. Mag. 15 (1933), 761",
         "dir": "FLRW1935",
         "release": "v1.8 + v2.0",
         "errata_heading": "Kinematics and World-Structure (1935–1937)",
