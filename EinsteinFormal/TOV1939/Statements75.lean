@@ -9,31 +9,37 @@ Strictly proof-isolated statement file (imports only `Defs75`). Each statement i
 * `EqTOVFieldEquationsAndODE`:
   For any `C²` static spherically symmetric metric `gTOV A B` on `tovChart A B x` with enclosed mass
   `m = tovMass A`:
-  (1) `invMetric (gTOV A B) x = gTOVInv A B x`, and `tovFieldEq A B ρ p x` implies the TOV mass equation
-      `TOVMassODE m ρ r` and potential equation `TOVPotentialODE B m p r`;
+  (1) `invMetric (gTOV A B) x = gTOVInv A B x`, and `tovFieldEq A B ρ p x` implies the mass equation
+      `TOVMassODE m ρ r` (Oppenheimer–Volkoff (9), p. 376) and the potential equation `TOVPotentialODE B m p r`
+      (Buchdahl (1959), (2.9), p. 1028, there with a regular centre and `p`, `ρ` not negative);
   (2) when `tovFieldEq A B ρ p` holds on a neighborhood of `x` (`A` is `C²`, `B` is `C²`, `p` is differentiable),
-      pressure isotropy and the Bianchi identity derive the exact **Tolman–Oppenheimer–Volkoff (1939) ODE**
-      `TOVPressureODE m ρ p r`;
-  (3) relativistic gravity strictly steepens the pressure gradient relative to Newtonian hydrostatic equilibrium:
+      pressure isotropy and the Bianchi identity derive the hydrostatic-equilibrium equation
+      `TOVPressureODE m ρ p r`, Oppenheimer–Volkoff's (10), p. 376;
+  (3) (unprinted) relativistic gravity strictly steepens the pressure gradient relative to Newtonian hydrostatic
+      equilibrium:
       whenever `ρ > 0`, `p > 0`, `0 < m`, `2 m < r`, `TOVPressureODE m ρ p r` implies
       `deriv p r < -(ρ r * m r / r ^ 2)`.
 * `EqTOVSchwarzschildInteriorMatch`:
   Schwarzschild's Feb. 1916 constant-density fluid sphere (`Schwarzschild1916.gSchwInt Rc Ra`, `pSchwInt ρ₀ Rc Ra`)
-  with `ρ₀ = 3 / (8 π Rc²)` and `m(r) = r³ / (2 Rc²)` is an exact solution of all three TOV equations
-  (`TOVMassODE`, `TOVPotentialODE`, `TOVPressureODE`) throughout `0 < r < Ra`, with `gTOV` matching `gSchwInt`
-  identically and agreeing with `gSchw (2 M)` at `r = Ra`, with `p(Ra) = 0` (`M = (4 π / 3) ρ₀ Ra³`).
+  with `ρ₀ = 3 / (8 π Rc²)` and `m(r) = r³ / (2 Rc²)` satisfies `TOVMassODE`, `TOVPotentialODE` and
+  `TOVPressureODE` throughout `0 < r < Ra`, with `gTOV` matching `gSchwInt` identically and agreeing with
+  `gSchw (2 M)` at `r = Ra`, with `p(Ra) = 0`. `M = (4 π / 3) ρ₀ Ra³` is Schwarzschild's "Gravitationsmasse"
+  `α / 2k²` (p. 433, with (40), p. 432); the `M` of his (41), p. 432, is the mass `ρ₀ V`.
 * `EqBuchdahlCompactnessBound`:
-  **Buchdahl's (1959) compactness bound (`2 M / R < 8/9`) for supplied `m`, `ζ`:**
-  (1) **Buchdahl differential identity:** for any `C²` metric `gTOV A B` with `A = f⁻²`, `B = ζ²` (`f, ζ > 0`),
+  **Buchdahl's (1959) compactness bound, in the strict form `2 M / R < 8/9`, for supplied `m`, `ζ`.** He prints
+  `M ≤ 4R/9`, p. 1027, and `Δ = 1 − 2M/R ≥ 1/9`, (3.6), p. 1029; the strict form for `0 < ζ(0)` is unprinted. No sign of
+  `p` or `ρ` is assumed here; that `ζ` is `C²` and `m` differentiable on `(0, R]` is an added hypothesis.
+  (1) **Buchdahl's differential identity** ((2.14), p. 1028; (8.3), p. 1032)**:**
+      for any `C²` metric `gTOV A B` with `A = f⁻²`, `B = ζ²` (`f, ζ > 0`),
       and `f(r)² = 1 − 2 m(r)/r`, isotropic pressure (`G_{00}/A = G_{11}/r²`) yields the exact identity
       `deriv (fun r => f r * deriv ζ r / r) r = (ζ r / f r) * deriv (fun r => m r / r ^ 3) r`;
   (2) **Compactness bound:** for any functions `m`, `ζ` on `[0, R]` (`R > 0`,
-      total mass `M = m(R) > 0`, `2 M < R`) with positive continuous lapse `ζ` on `[0, R]` (`ζ` `C²` on `(0, R]`),
+      total mass `M = m(R) > 0`, `2 M < R`) with `ζ` continuous on `[0, R]`, positive and `C²` on `(0, R]`,
       positive `f = √(1 − 2 m/r)` on `(0, R]`, non-increasing average density `deriv (fun r => m r / r ^ 3) r ≤ 0`
       on `(0, R]`, exterior Schwarzschild surface matching `ζ(R) = √(1 − 2 M / R)` and
       `f(R) · ζ'(R) / R = M / R³`, and Buchdahl's identity (1) as a hypothesis on `(0, R]`:
-      the central lapse obeys `ζ(0) ≤ (3 / 2) √(1 − 2 M / R) − 1 / 2`, and consequently `0 < ζ(0)` forces
-      **`2 * M / R < 8 / 9`**!
+      the central lapse obeys `ζ(0) ≤ (3 / 2) √(1 − 2 M / R) − 1 / 2` ((3.8), p. 1029), and consequently `0 < ζ(0)`
+      forces `2 * M / R < 8 / 9`.
 -/
 
 namespace Einstein1939.TOV
@@ -42,9 +48,11 @@ open Matrix Filter Topology Set
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw gSchwInt schwIntS schwIntB pSchwInt TfluidStatic)
 
-/-- Derivation of the exact Tolman–Oppenheimer–Volkoff (1939) mass, potential, and hydrostatic-equilibrium
-equations directly from all 16 components of `Core.einsteinTensor` on `gTOV A B`, plus strict steepening
-relative to Newtonian gravity. -/
+/-- Derivation of the mass and hydrostatic-equilibrium equations of Oppenheimer–Volkoff (1939), (9) and (10),
+p. 376, and of the potential equation, directly from all 16 components of `Core.einsteinTensor` on `gTOV A B`, plus
+strict steepening relative to Newtonian gravity. The potential equation is Buchdahl's (1959) (2.9), p. 1028; he supposes
+`e^λ` regular at the centre (p. 1028) and neither `p` nor `ρ` negative (p. 1034), which is not assumed here. Unprinted:
+the inverse metric and the steepening (3). -/
 def EqTOVFieldEquationsAndODE : Prop :=
   (∀ (A B ρ p : ℝ → ℝ) (x : Point 4),
     ContDiffAt ℝ 2 A (x 0) → ContDiffAt ℝ 2 B (x 0) → tovChart A B x →
@@ -61,8 +69,12 @@ def EqTOVFieldEquationsAndODE : Prop :=
     TOVPressureODE m ρ p r →
     deriv p r < -(ρ r * m r / r ^ 2))
 
-/-- Exact identification of Schwarzschild's (1916) incompressible fluid sphere as an analytic constant-density
-solution of the Tolman–Oppenheimer–Volkoff equations matching exterior `gSchw (2 M)` at `r = Ra`. -/
+/-- Exact identification of Schwarzschild's (1916) incompressible fluid sphere as a constant-density solution of the
+mass, potential and hydrostatic-equilibrium equations, matching exterior `gSchw (2 M)` at `r = Ra`, for
+`Ra² / Rc² < 8/9`. Oppenheimer–Volkoff (p. 377) state that the assumption ρ = const., u₀ = 0 integrates their (9) and
+(10) explicitly and leads to Schwarzschild's interior solution; `p(Ra) = 0` is Schwarzschild's (p. 429). Unprinted: the
+closed forms of `m` inside the sphere, the potential equation for this solution, and the agreement with `gSchw` at
+`Ra`. -/
 def EqTOVSchwarzschildInteriorMatch : Prop :=
   ∀ (Rc Ra : ℝ), 0 < Rc → 0 < Ra → Ra < Rc → (9 / 8 : ℝ) * (Ra ^ 3 / Rc ^ 2) < Ra →
     let ρ₀ := 3 / (8 * Real.pi * Rc ^ 2)
@@ -79,11 +91,14 @@ def EqTOVSchwarzschildInteriorMatch : Prop :=
     (∀ x : Point 4, x 0 = Ra →
       gTOV A B x = gSchw (2 * tovMass A Ra) x ∧ p Ra = 0)
 
-/-- Buchdahl's (1959) compactness bound (`2 M / R < 8/9`) for supplied `m`, `ζ`:
+/-- Buchdahl's (1959) compactness bound, in the strict form `2 M / R < 8/9`, for supplied `m`, `ζ`:
 (1) exact derivation of Buchdahl's differential identity `d/dr (f ζ' / r) = (ζ / f) d/dr (m / r³)` from
     isotropic pressure `G_{00}/A = G_{11}/r²` in `Core.CoordinateGR`;
 (2) for any `m`, `ζ` satisfying Buchdahl's identity, non-increasing `m / r³` and the boundary matching at `R`,
-    `ζ(0) ≤ (3/2) √(1 − 2 M / R) − 1/2`, and hence `0 < ζ(0)` forces `2 M / R < 8/9`. -/
+    `ζ(0) ≤ (3/2) √(1 − 2 M / R) − 1/2`, and hence `0 < ζ(0)` forces `2 M / R < 8/9`.
+In print: (1) is his (2.14), p. 1028, and (8.3), p. 1032; the bound on `ζ(0)` is his (3.8), p. 1029; both here without
+his conditions on the signs of `p` and `ρ` (p. 1034), and with `ζ` `C²` and `m` differentiable on `(0, R]` as an
+added hypothesis. Unprinted: the strict `2 M / R < 8/9`; he prints `Δ = 1 − 2M/R ≥ 1/9`, (3.6), p. 1029. -/
 def EqBuchdahlCompactnessBound : Prop :=
   (∀ (f ζ : ℝ → ℝ) (x : Point 4),
     let A := fun r => (f r ^ 2)⁻¹

@@ -4,13 +4,19 @@ import EinsteinFormal.EPR1935.Defs69b
 # Statements for General Ordered ★-Algebra & Mathlib CHSH Tsirelson Bridge, leg 69b
 
 Strictly proof-isolated statement file (imports only `Defs69b`). Connects `Einstein1935.EPR` to Mathlib's
-general noncommutative ordered ★-algebra theorem `tsirelson_inequality` (`Mathlib.Algebra.Star.CHSH`):
+general noncommutative ordered ★-algebra theorem `tsirelson_inequality` (`Mathlib.Algebra.Star.CHSH`).
+
+The printed counterparts are in Cirel'son (1980), for Hermitian operators on a Hilbert space with spectra in
+`[−1, 1]`, the `A`'s commuting with the `B`'s (Theorem 1, pp. 93–94): the operator bound
+`A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂ ≤ 2√2 · 𝟙`, p. 95, and `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2` for the correlations, p. 94; and, for
+commuting operators, `|A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂| ≤ |B₁ + B₂| + |B₁ − B₂| ≤ 2`, p. 94. Both quantum bounds are
+printed one-sided, and the classical bound in operator form only:
 
 * `EqGeneralStarAlgebraTsirelson`:
   (1) General noncommutative Tsirelson operator & state bound: for ANY ordered ★-algebra `R` over `ℝ` and ANY
       CHSH tuple `IsCHSHTuple A₀ A₁ B₀ B₁`, `-(2 * √2 • 1) ≤ chshOperator A₀ A₁ B₀ B₁ ≤ 2 * √2 • 1`, and for
       EVERY positive normalized linear functional `ω` (`IsQuantumState ω`), `|ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2 √2`.
-  (2) Commutative classical Bell–CHSH corollary (via Mathlib's `CHSH_inequality_of_comm`): whenever `R` is
+  (2) Commutative classical CHSH bound (via Mathlib's `CHSH_inequality_of_comm`): whenever `R` is
       commutative, `|ω (chshOperator A₀ A₁ B₀ B₁)| ≤ 2`.
 * `EqMatrixCHSHTupleAndSingletRecovery`:
   (1) For EVERY unit state `ψ : Fin 4 → ℝ` (`∑ i, ψ i ^ 2 = 1`), `IsQuantumState (vecExpectLinear ψ)` holds in the
@@ -28,7 +34,10 @@ open Matrix Finset
 open scoped MatrixOrder
 
 /-- General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with
-its commutative classical `≤ 2` corollary via `CHSH_inequality_of_comm`. -/
+its commutative classical `≤ 2` corollary via `CHSH_inequality_of_comm`. The upper bounds are Cirel'son's (1980),
+p. 95 (operators) and p. 94 (correlations), for Hilbert-space operators with spectra in `[−1, 1]`; the classical bound
+is his p. 94 display, in operator form. Unprinted: the lower operator bound and the state form of the classical
+bound. -/
 def EqGeneralStarAlgebraTsirelson : Prop :=
   (∀ (R : Type) [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
       [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R]
@@ -45,7 +54,8 @@ def EqGeneralStarAlgebraTsirelson : Prop :=
 
 /-- Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of
 `vecExpectLinear ψ`, the `2 √2` bound for all real unit `ψ ∈ ℝ⁴` and x–z-plane directions, and recovery of the
-singlet bound. -/
+singlet bound. The bounds are special cases of Cirel'son's (1980) `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94. Unprinted: their
+lower sides, the state and tuple facts, and the product identity. -/
 def EqMatrixCHSHTupleAndSingletRecovery : Prop :=
   (∀ ψ : Fin 4 → ℝ, (∑ i : Fin 4, ψ i ^ 2 = 1) →
     IsQuantumState (vecExpectLinear ψ)) ∧

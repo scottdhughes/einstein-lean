@@ -9,7 +9,8 @@ central lapse lower bound `ζ(0) ≥ ε > 0`.
 
 namespace Einstein1939.TOV
 
-/-- Quantitative Buchdahl compactness ceiling `8/9 − (4/9) ζ₀ (1 + ζ₀)` as a function of the central lapse `ζ₀`. -/
+/-- Compactness ceiling `8/9 − (4/9) ζ₀ (1 + ζ₀)` as a function of the central lapse `ζ₀`: Buchdahl's (1959) (3.8),
+p. 1029, solved for `2M/R`, a form he does not display. -/
 noncomputable def buchdahlMaxCompactness (ζ₀ : ℝ) : ℝ :=
   8 / 9 - (4 / 9) * ζ₀ * (1 + ζ₀)
 

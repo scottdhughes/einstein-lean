@@ -21,8 +21,10 @@ namespace Einstein1939.TOV
 open Set
 open Einstein1916.Schwarzschild (schwIntB)
 
-/-- Unprinted: sharp quantitative central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and exact
-saturation by Schwarzschild's constant-density interior solution. -/
+/-- Central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and its exact saturation by Schwarzschild's
+constant-density interior solution. The margin is Buchdahl's (1959) (3.8), p. 1029, solved for `2M/R`. In print:
+`0 ≤ ζ(0)`, p. 1029, there a requirement on the sphere, here a conclusion. That `ζ` is `C²` and `m` differentiable on
+`(0, R]` is an added hypothesis. Unprinted: the rest. -/
 def EqBuchdahlQuantitativeMargin : Prop :=
   (∀ M R ζ₀ : ℝ, 0 < R → 2 * M < R → 0 ≤ ζ₀ →
     (ζ₀ ≤ (3 / 2 : ℝ) * Real.sqrt (1 - 2 * M / R) - 1 / 2 →

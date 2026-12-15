@@ -26,10 +26,10 @@ Strictly proof-isolated statement file (imports only `Defs67`). Each statement i
 * `EqKerrFrameDraggingAndPenrose`: frame dragging, ZAMO observers, nullity of `∂_t + Ω_H ∂_φ` at `r₊`, and
   negative-Killing-energy timelike vectors in the ergoregion (the setting of Penrose's (1969) energy extraction)
   for `M > 0`, `0 < a < M`:
-  (1) outside `r_+` (`sin θ ≠ 0`): `A > 0`, `ω = −g_{tφ}/g_{φφ} > 0`, ZAMO `u_ZAMO = ![0, 0, ω, 1]` has zero angular
-      momentum `g(u_ZAMO, ∂_φ) = 0` and strictly timelike norm `g(u_ZAMO, u_ZAMO) = Σ Δ / A > 0`;
-  (2) at `r = r_+`: `Ω_H = a / (r_+² + a²)` and `ξ_H = ∂_t + Ω_H ∂_φ`
+  (1) at `r = r_+`: `Ω_H = a / (r_+² + a²)` and `ξ_H = ∂_t + Ω_H ∂_φ`
       is null (`g_{33} + 2 Ω_H g_{23} + Ω_H² g_{22} = 0` at `r = r_+`);
+  (2) outside `r_+` (`sin θ ≠ 0`): `A > 0`, `ω = −g_{tφ}/g_{φφ} > 0`, ZAMO `u_ZAMO = ![0, 0, ω, 1]` has zero angular
+      momentum `g(u_ZAMO, ∂_φ) = 0` and strictly timelike norm `g(u_ZAMO, u_ZAMO) = Σ Δ / A > 0`;
   (3) inside the ergosphere (`r_+ < r < r_E(θ)`, `sin θ ≠ 0`): every causal circular observer `u = ![0, 0, Ω, 1]`
       (`g(u, u) ≥ 0`) must co-rotate (`0 < Ω`), AND there exists `Ω > 0` giving a strictly timelike,
       future-directed (`g(u, u_ZAMO) > 0`) vector `u` (no geodesic property stated) with strictly negative Killing
@@ -45,8 +45,11 @@ open Matrix Finset
 open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw)
 
-/-- Unprinted: Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski
-(`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. -/
+/-- Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski
+(`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. In print: the limit `a = 0`, Boyer–Lindquist (1967),
+p. 270, there for `m > 0`, here for every real `M`; Kerr (1963), p. 238, names the Schwarzschild metric as a case.
+Unprinted: the rest; the nearest are Boyer–Lindquist's inverse (2.15), p. 270, in their other coordinates, and their
+remark that the metric becomes flat without mass, p. 281. -/
 def EqKerrMetricAndLimits : Prop :=
   (∀ (M a : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gKerr M a x μ ν = gKerr M a x ν μ) ∧
@@ -60,17 +63,21 @@ def EqKerrMetricAndLimits : Prop :=
     (oblateJac a x)ᵀ * minkowskiEinstein x * oblateJac a x = gKerr 0 a x)
 
 /-- Kerr (1963) rotating vacuum metric in Boyer–Lindquist (1967) coordinates: all 16 components of the Ricci tensor
-and Einstein tensor of `gKerr M a` vanish identically across the entire Boyer–Lindquist chart `kerrChart M a x`. -/
+and Einstein tensor of `gKerr M a` vanish identically across the entire Boyer–Lindquist chart `kerrChart M a x`.
+In print: `ricci = 0`, Kerr (1963), pp. 237–238, in his coordinates; the Boyer–Lindquist form is their (2.13), p. 270
+(see `gKerr`). Unprinted: the scalar and the Einstein tensor. -/
 def EqKerrVacuum : Prop :=
   ∀ (M a : ℝ) (x : Point 4), kerrChart M a x →
     (∀ μ ν : Fin 4, ricci (gKerr M a) x μ ν = 0) ∧
     ricciScalar (gKerr M a) x = 0 ∧
     (∀ μ ν : Fin 4, einsteinTensor (gKerr M a) x μ ν = 0)
 
-/-- Unprinted: Classification of the roots of `Δ` and of the ergosurface of the Kerr metric
+/-- Classification of the roots of `Δ` and of the ergosurface of the Kerr metric
 `gKerr M a` (`M > 0`, `a ≠ 0`): two roots `r_±` when `|a| < M`,
 outer ergosurface `r_E(θ)` with `g_{tt} < 0` on `(r_+, r_E(θ))`, a double root when `|a| = M`, and no root when
-`|a| > M`. -/
+`|a| > M`. In print: the two roots, (1.6) of Boyer–Lindquist (1967), p. 270, which "exist only when" `a² ≤ m²`, and
+their coincidence for `a = m`, same page. Unprinted: the order of the roots, the sign of `Δ`, its square form and
+derivative at `|a| = M`, and every clause on `r_E(θ)`. -/
 def EqKerrHorizonsAndErgosphere : Prop :=
   ∀ M a : ℝ, 0 < M →
     (0 < |a| → |a| < M →
@@ -92,11 +99,13 @@ def EqKerrHorizonsAndErgosphere : Prop :=
       deriv (kerrDelta M a) M = 0) ∧
     (M < |a| → ∀ r : ℝ, 0 < kerrDelta M a r)
 
-/-- Unprinted: Frame dragging, zero-angular-momentum observers (ZAMOs), nullity of `ξ_H = ∂_t + Ω_H ∂_φ` at `r₊`,
+/-- Frame dragging, zero-angular-momentum observers (ZAMOs), nullity of `ξ_H = ∂_t + Ω_H ∂_φ` at `r₊`,
 forced corotation, negative-Killing-energy timelike vectors in the ergoregion (the setting of Penrose (1969)),
 energy bookkeeping as real arithmetic, and the irreducible-mass bound `M²/2 < M_irr² < M²` (`M > 0`, `0 < a < M`;
 Christodoulou (1970), p. 1596, conclusion (3), gives the range of reversible transformations by its endpoints, `L = 0`
-and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). -/
+and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). In print: the null vector, one of
+the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271. Unprinted: the rest; the nearest, for
+particles of negative energy and the energy balance, are Christodoulou (1970), p. 1596, and Penrose (1969), p. 272. -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
     let rPlus := M + Real.sqrt (M ^ 2 - a ^ 2)

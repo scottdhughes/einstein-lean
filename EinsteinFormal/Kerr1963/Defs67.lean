@@ -48,7 +48,9 @@ noncomputable def kerrA (M a r θ : ℝ) : ℝ :=
   (r ^ 2 + a ^ 2) ^ 2 - a ^ 2 * kerrDelta M a r * Real.sin θ ^ 2
 
 /-- Boyer–Lindquist Kerr metric (`signature (−, −, −, +)`, `c = 1`, coords `(r, θ, φ, t)`):
-`ds² = −(Σ/Δ) dr² − Σ dθ² − (A sin² θ / Σ) dφ² + (1 − 2Mr/Σ) dt² + (4Mra sin² θ / Σ) dt dφ`. -/
+`ds² = −(Σ/Δ) dr² − Σ dθ² − (A sin² θ / Σ) dφ² + (1 − 2Mr/Σ) dt² + (4Mra sin² θ / Σ) dt dφ`. This is the metric (2.13)
+of Boyer–Lindquist (1967), p. 270, with the opposite overall sign and with `−φ` for their `φ̄` (or, equally, `−a` for
+`a`). -/
 noncomputable def gKerr (M a : ℝ) : MetricField 4 :=
   fun x =>
     let r := x 0
@@ -110,15 +112,18 @@ noncomputable def oblateJac (a : ℝ) (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ
      c, -(r * s), 0, 0;
      0, 0, 0, 1]
 
-/-- Frame-dragging (ZAMO) angular velocity `ω(r, θ) = −g_{tφ} / g_{φφ} = 2 M r a / A(r, θ)`. -/
+/-- Frame-dragging (ZAMO) angular velocity `ω(r, θ) = −g_{tφ} / g_{φφ} = 2 M r a / A(r, θ)`; in none of the papers
+above. -/
 noncomputable def kerrOmega (M a r θ : ℝ) : ℝ :=
   2 * M * r * a / kerrA M a r θ
 
-/-- Event-horizon angular velocity `Ω_H = a / (2 M r_+) = a / (r_+² + a²)` where `r_+ = M + √(M² − a²)`. -/
+/-- Event-horizon angular velocity `Ω_H = a / (2 M r_+) = a / (r_+² + a²)` where `r_+ = M + √(M² − a²)`:
+Bardeen–Carter–Hawking, Commun. Math. Phys. 31 (1973), (14), p. 164. -/
 noncomputable def kerrOmegaH (M a : ℝ) : ℝ :=
   a / (2 * M * (M + Real.sqrt (M ^ 2 - a ^ 2)))
 
-/-- Outer ergosurface (static limit `g_{tt} = 0`): `r_E(θ) = M + √(M² − a² cos² θ)`. -/
+/-- Outer ergosurface (`g_{tt} = 0`): `r_E(θ) = M + √(M² − a² cos² θ)`. Penrose (1969), p. 270, calls the surface the
+"stationary limit"; he does not print the formula. -/
 noncomputable def kerrErgosurface (M a θ : ℝ) : ℝ :=
   M + Real.sqrt (M ^ 2 - a ^ 2 * Real.cos θ ^ 2)
 

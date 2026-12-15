@@ -3,23 +3,25 @@ import EinsteinFormal.WeylPenrose1963.Defs78
 /-!
 # Statements for Weyl (1918) Conformal Tensor & Penrose (1963–1965) Conformal Infinity, leg 78
 
-Strictly proof-isolated statement file (imports only `Defs78`). Each statement is a `Prop`, proved in `Proofs78`:
+Strictly proof-isolated statement file (imports only `Defs78`). Each statement is a `Prop`, proved in `Proofs78`.
+"Unprinted" means here: not in Weyl (1918), in Penrose's letter (1963) or on pp. 178–187 of his paper of 1965; the other
+pages of that paper were not compared.
 
 * `EqWeylTensorSymmetriesAndTraceFree`: proves antisymmetry in the last index pair, exact trace-freeness of
   `weylLow g x` under `g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0` for EVERY symmetric invertible 4D metric `g` with
   symmetric Ricci tensor, plus the Ricci-flat reduction `ricci = 0 → weylLow = riemannLow` and `weylSq = kretschmann`.
 * `EqWeylFLRWFlatAndSchwarzschildTidal`: proves that every arbitrary-curvature FLRW spacetime `gRW k a`
   (`k : ℝ`, `C²` `a(t) ≠ 0`) has vanishing Weyl tensor (`∀ ρ σ μ ν, weylLow (gRW k a) x ρ σ μ ν = 0` and
-  `weylSq = 0`), in contrast with exterior Schwarzschild `gSchw α`, whose Weyl component
-  `weylLow (gSchw α) x 0 3 0 3 = α / r³` and invariant `weylSq (gSchw α) x = 12 α² / r⁶ ≠ 0` (`α ≠ 0`) are
-  non-zero.
-* `EqPenroseConformalCompactification`: in the setting of Penrose's (1963/1965) conformal compactification of
+  `weylSq = 0`), in contrast with Schwarzschild `gSchw α` on `schwChart`, whose Weyl component
+  `weylLow (gSchw α) x 0 3 0 3 = α / r³` and invariant `weylSq (gSchw α) x = 12 α² / r⁶` are non-zero for `α ≠ 0`
+  (stated for the invariant).
+* `EqPenroseConformalCompactification`: in the setting of Penrose's (1965, § 8) conformal compactification of
   4D Minkowski spacetime into Einstein's 1917 static cylinder, the conformal pullback identity on the open diamond
   (`penroseOmega T χ = cos T + cos χ > 0` on `penroseDiamond`, exact Jacobian `penroseJac`,
   `Jᵀ gMink J = Ω⁻² gEinstein`), on `ℐ⁺` (`T = π − χ`) `Ω = 0, ∂_T Ω = −sin χ ≠ 0` and
   `det(gEinstein) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`; nullness of `ℐ⁺` and `ℐ⁻` are not stated), and outgoing
   null-ray limit
-  `t = u + r → ∞` landing at `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)` on `ℐ⁺`.
+  `t = u + r → ∞` equal to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)` (that this lies on `ℐ⁺` is not stated).
 -/
 
 namespace Einstein1963.WeylPenrose
@@ -30,7 +32,11 @@ open Einstein1916.Schwarzschild (gSchw schwChart kretschmann)
 open Einstein1935.FLRW (gRW rwChart)
 
 /-- Skew-symmetry in the last index pair, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`)
-for every symmetric non-degenerate 4D metric with symmetric Ricci tensor, and Ricci-flat reduction `C = R, C² = K`. -/
+for every symmetric non-degenerate 4D metric with symmetric Ricci tensor, and Ricci-flat reduction `C = R, C² = K`.
+In print: the skew-symmetry is one of the Riemann symmetries that Penrose (1965), p. 184, states for `C`; the trace over
+the first and third indices is his display there, and the other trace is in the words of his letter (1963), p. 67;
+`C = R` for `R_{μν} = 0` is on p. 187 (1965). That the Ricci tensor is symmetric is an added hypothesis. Unprinted:
+`C² = K`. -/
 def EqWeylTensorSymmetriesAndTraceFree : Prop :=
   (∀ (g : MetricField 4) (x : Point 4) (ρ σ μ ν : Fin 4),
     weylLow g x ρ σ μ ν = -(weylLow g x ρ σ ν μ)) ∧
@@ -46,7 +52,7 @@ def EqWeylTensorSymmetriesAndTraceFree : Prop :=
 /-- Unprinted: Weyl conformal dichotomy in GR:
 (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`,
     `ContDiffAt ℝ 2 a t`, `a(t) ≠ 0` on `rwChart k x`), i.e. the Weyl tensor vanishes;
-(2) exterior Schwarzschild `gSchw α` has non-zero tidal Weyl component `C_{0303} = α / r³` and invariant
+(2) Schwarzschild `gSchw α` on `schwChart` has the tidal Weyl component `C_{0303} = α / r³` and the invariant
     `C_{abcd} C^{abcd} = 12 α² / r⁶ ≠ 0` (`α ≠ 0`). -/
 def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
   (∀ (k : ℝ) (a : ℝ → ℝ) (x : Point 4),
@@ -58,7 +64,7 @@ def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
     weylSq (gSchw α) x = 12 * α ^ 2 / x 0 ^ 6 ∧
     (α ≠ 0 → weylSq (gSchw α) x ≠ 0))
 
-/-- Penrose (1963/1965) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder
+/-- Penrose (1965, § 8) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder
 (conformal pullback identity on the open diamond; no bijectivity is stated):
 (1) `Ω(T, χ) = cos T + cos χ > 0` and `r = penroseToMink y 0 > 0` on `penroseDiamond y`;
 (2) `pderiv (penroseToMink · a) μ y = penroseJac y a μ` and exact conformal pullback
@@ -66,7 +72,9 @@ def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
 (3) boundary `ℐ⁺` (`T = π − χ`, `0 < χ < π`; its nullness is not stated): `Ω = 0`, `∂_T Ω = −sin χ ≠ 0`, and
     `det(gEinsteinCylinder) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`);
 (4) every outgoing radial null ray `t = u + r` tends as `r → +∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`
-    on future null infinity `ℐ⁺`. -/
+    (that this point lies on `ℐ⁺` is not stated).
+In print: the pullback of (2), as `ds² = Ω² ds̃²` with (8·2)–(8·4), p. 179, where (8·3) is half of `gEinsteinCylinder`;
+and `Ω = 0` on `ℐ⁺`, p. 180, one part of the boundary there. Unprinted: the rest. -/
 def EqPenroseConformalCompactification : Prop :=
   (∀ T χ : ℝ, penroseOmega T χ = Real.cos T + Real.cos χ) ∧
   (∀ y : Point 4, penroseDiamond y →

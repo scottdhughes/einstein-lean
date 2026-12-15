@@ -23,6 +23,62 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.3` | 696 | Docstrings of `ReissnerNordstrom1916` and `Hawking1975` and a comment of `WeylPenrose1963` corrected. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.3`. See below. |
 | `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match, and one date in `Hawking1974`. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
 | `v2.0.5` | 696 | The statements of `FLRW1935` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)), with Robertson's 1933 report added to its sources; docstrings of `FLRW1935` and `Kerr1963` corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.5`. See below. |
+| `v2.0.6` | 696 | The statements of eight further directories compared with the prints, the result given in their docstrings; the docstrings of the horizon coordinates in `Schwarzschild1916` name their later sources. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.6`. See below. |
+
+## `v2.0.6`
+
+The 29 statements of `EPR1935`, `EinsteinRosen1935`, `TOV1939`, `ADM1959`, `WeylPenrose1963`, `Kerr1963`, `Penrose1965`
+and `Hawking1974` were compared with the prints, clause by clause, under the rule of `v2.0.2`: a clause counts as printed
+only where the page states it in words or in a display. The docstrings now say which clauses are printed, with page and
+display, and mark the rest "Unprinted". There is no table for these directories in
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md), and its counts are unchanged. The three statements of
+`KerrNewman1965` are not compared. Of Bohm (1951) only pp. 611–623 were read, of Penrose's paper in the *Proceedings of
+the Royal Society* (1965) only pp. 178–187; Gullstrand (1922) and Hawking and Ellis (1973) were not read, and Sachs (1961)
+was compared for `EqRaychaudhuriDecomposition` only.
+
+Marks and attributions corrected:
+
+- **"Unprinted" on a whole statement of which a part is printed.** Twelve docstrings had it: `EqEPRSingletCorrelations`;
+  `EqKerrMetricAndLimits`, `EqKerrHorizonsAndErgosphere`, `EqKerrFrameDraggingAndPenrose`; `EqRaychaudhuriDecomposition`,
+  `EqPenroseTrappedFocusing`; `EqSmarrAndChristodoulouRuffini`, `EqFirstLawBlackHoleMechanics`;
+  `EqBuchdahlQuantitativeMargin`; `EqEddingtonFinkelsteinRegular`, `EqHorizonTrappedSurface`, `EqKruskalSzekeres`. Each now
+  cites the printed clauses.
+- **No mark where nothing is printed.** `EqADMExtrinsicCurvatureAndConstraints` and `EqADMSchwarzschildAndFLRWFoliations`
+  are now marked "Unprinted".
+- `TOV1939`: the potential equation is Buchdahl's (1959) (2.9), p. 1028. It was called an equation of Tolman, Oppenheimer
+  and Volkoff; Oppenheimer and Volkoff eliminate `ν′` and do not display it. The strict bound `2M/R < 8/9` is not
+  printed: Buchdahl has `1 − 2M/R ≥ 1/9` ((3.6), p. 1029). The docstrings name the added hypothesis that `ζ` is `C²` and
+  `m` differentiable on `(0, R]`.
+- `Hawking1974`: the differential of the mass formula with its charge term is in Bekenstein (1973), (8)–(9c), p. 2335, and
+  Hawking (1975), (3.1), p. 213; the first law of Bardeen, Carter and Hawking (1973), (34), p. 167, has no charge term.
+  The mass as a function of area, spin and charge is displayed by Smarr (1973), p. 71. The temperature `ℏκ/(2πk_B)` is
+  cited to Hawking (1975), p. 199 (was 1974).
+- `ADM1959`: `admMomentum` is minus the momentum of Arnowitt, Deser and Misner for the same `K_{ij}` (1962, p. 237), and
+  the metric here is minus theirs. `gPG` is Painlevé's (2), p. 679, with the time reversed. The extrinsic curvatures of the
+  flat slices and of the Robertson–Walker slices are supplied.
+- `Schwarzschild1916`, leg `61b`: `gEF` is the ingoing form, displayed by Penrose (1965), p. 58; Eddington (1924) and
+  Finkelstein (1958) display its time reverse. That the Ricci tensor vanishes across `r = α` is Finkelstein's, p. 966; the
+  Kruskal relation and the two pullbacks are Kruskal's (p. 1743 and Table II, p. 1744) and Szekeres's (p. 287); the infall
+  curve is Szekeres's, (21), (22), p. 296. "Future-directed" is replaced by the condition of the statement, `v̇ > 0`, which
+  leaves out the ingoing null direction.
+- `Penrose1965`: the dust ball of clause (3) is the closed one of `OppenheimerSnyder1939/Defs68`, not the model of
+  Oppenheimer and Snyder's paper.
+- `WeylPenrose1963`: the conformal map and factor are cited to Penrose (1965), pp. 179–184; the docstring no longer says
+  that the limit point lies on `ℐ⁺`, which is not stated in Lean.
+- `Kerr1963`: the metric is Boyer and Lindquist's (2.13), p. 270, with the opposite overall sign and `−φ` for their `φ̄`.
+  `EqKerrFrameDraggingAndPenrose`: the module header lists the clauses in the order of the statement.
+- `EinsteinRosen1935`: Kruskal (1960) is added to the sources. Clause (3) of `EqEinsteinRosenKruskalNonTraversable` is
+  compared with the argument of Fuller and Wheeler (1962), p. 922.
+
+The [README](README.md), the [record](docs/ERRATA-AND-DEVIATIONS.md), `CITATION.cff` and the explorer now say that the
+statements of seventeen of the eighteen further works were compared with the prints. The sentence of `CITATION.cff` that
+none were had been out of date since `v2.0.2`.
+
+No Lean statement and no proof changed: in the 22 Lean files that differ from `v2.0.5`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.6`. Of the Track 1 records, 31 differ in
+their docstrings and line numbers (28 of the 29 statements above and the three of `Schwarzschild1916/Statements61b.lean`),
+and `EqConjugatePointFocusing` in its line numbers; the Track 2 and Track 3 records are those of `v2.0.2`, and so are the
+baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.5`
 

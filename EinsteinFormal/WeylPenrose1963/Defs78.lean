@@ -24,8 +24,9 @@ Consequently, the trace-free 4D Weyl conformal curvature tensor is:
   curvature tensors and full Weyl scalar invariant `C_{abcd} C^{abcd}`.
 * `gMinkSpherical`, `gEinsteinCylinder`: spherical 4D Minkowski metric (`gRW 0 1`) and Einstein's 1917
   static closed cylinder `ℝ × S³` (`gFLRW 1` in `(χ, θ, φ, T)`).
-* `penroseDiamond y`, `penroseOmega T χ`, `penroseToMink y`, `penroseJac y`: conformal map (setting of Penrose
-  1963) from the open diamond `0 < χ, |T| + χ < π` inside Einstein's static cylinder to 4D Minkowski space (conformal
+* `penroseDiamond y`, `penroseOmega T χ`, `penroseToMink y`, `penroseJac y`: conformal map of Penrose (1965), § 8,
+  (8·2)–(8·4), p. 179, with his `p, q = (T ± χ)/2` and his lengths divided by `√2`, from the
+  open diamond `0 < χ, |T| + χ < π` inside Einstein's static cylinder to 4D Minkowski space (conformal
   pullback identity `Jᵀ gMink J = Ω⁻² gEinstein` on the open diamond, `Ω = cos T + cos χ`); boundary pieces
   `ℐ±` (`T ± χ = ±π`), of which only `ℐ⁺` facts (`Ω = 0`, `∂_T Ω ≠ 0`) are stated, not nullness.
 * `minkToPenroseChi r t`, `minkToPenroseT r t`: Minkowski-to-cylinder coordinate formulas (no inverse property
@@ -45,7 +46,8 @@ open Einstein1935.FLRW (gRW rwChart)
 noncomputable def riemannLow (g : MetricField 4) (x : Point 4) (ρ σ μ ν : Fin 4) : ℝ :=
   ∑ lam : Fin 4, g x ρ lam * riemann g x lam σ μ ν
 
-/-- Trace-free 4D Weyl conformal curvature tensor `C_{ρσμν}` matching `Core.CoordinateGR` (`R_{σμ} = g^{ρν} R_{ρσμν}`):
+/-- Trace-free 4D Weyl conformal curvature tensor `C_{ρσμν}` matching `Core.CoordinateGR` (`R_{σμ} = g^{ρν} R_{ρσμν}`),
+with the opposite sign to the `C` of Penrose (1965), p. 184:
 `C_{ρσμν} = R_{ρσμν} + ½ (g_{ρμ} R_{σν} − g_{ρν} R_{σμ} − g_{σμ} R_{ρν} + g_{σν} R_{ρμ}) − (R/6)(g_{ρμ} g_{σν} − g_{ρν} g_{σμ})`. -/
 noncomputable def weylLow (g : MetricField 4) (x : Point 4) (ρ σ μ ν : Fin 4) : ℝ :=
   let Rmn := ricci g x
@@ -70,17 +72,19 @@ noncomputable def gMinkSpherical : MetricField 4 :=
 noncomputable def gEinsteinCylinder : MetricField 4 :=
   gFLRW (fun _ => 1)
 
-/-- Open conformal diamond `0 < χ` and `|T| + χ < π` inside Einstein's static cylinder `(χ, θ, φ, T)` (setting of
-Penrose 1963; the letter's Minkowski case, p. 67, gives no explicit map). -/
+/-- Open conformal diamond `0 < χ` and `|T| + χ < π` inside Einstein's static cylinder `(χ, θ, φ, T)`: the region of
+Penrose (1965), pp. 179–180, without its axis `p = q` (`χ = 0`). The letter of 1963 gives no explicit map for its
+Minkowski case, p. 67. -/
 def penroseDiamond (y : Point 4) : Prop :=
   0 < y 0 ∧ |y 3| + y 0 < Real.pi
 
-/-- Penrose conformal factor `Ω(T, χ) = 2 cos((T + χ)/2) cos((T − χ)/2) = cos T + cos χ`. -/
+/-- Conformal factor `Ω(T, χ) = 2 cos((T + χ)/2) cos((T − χ)/2) = cos T + cos χ`: twice the `cos p cos q` of Penrose
+(1965), p. 183. -/
 noncomputable def penroseOmega (T χ : ℝ) : ℝ :=
   2 * Real.cos ((T + χ) / 2) * Real.cos ((T - χ) / 2)
 
 /-- Penrose conformal map (bijectivity not stated) from the open diamond `(χ, θ, φ, T)` into spherical Minkowski
-`(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`. -/
+`(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`: Penrose (1965), (8·4), p. 179, `w = tan p`, `t = tan q`. -/
 noncomputable def penroseToMink (y : Point 4) : Point 4 :=
   let uPlus := (y 3 + y 0) / 2
   let uMinus := (y 3 - y 0) / 2

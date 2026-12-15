@@ -9,9 +9,10 @@ Strictly proof-isolated statement file (imports only `Defs69`). Each statement i
   (1) unit normalization `∑ i, psiSinglet i ^ 2 = 1`;
   (2) each directional spin observable `pauliDir θ` is symmetric (`(pauliDir θ)ᵀ = pauliDir θ`) and involutive
       (`pauliDir θ * pauliDir θ = 1`, eigenvalues `±1`);
-  (3) exact quantum correlation `singletCorr a b = −Real.cos (a − b)` (hence rotationally invariant:
+  (3) the quantum correlation `singletCorr a b = −Real.cos (a − b)`, Bell's (3), p. 196 (hence rotationally invariant:
       `singletCorr (a + φ) (b + φ) = singletCorr a b`);
-  (4) EPR perfect anti-correlation (`singletCorr θ θ = −1`, `singletCorr θ (θ + π) = 1`) and vanishing single-qubit
+  (4) perfect anti-correlation (`singletCorr θ θ = −1`, `singletCorr θ (θ + π) = 1`; Bell's (8), p. 197) and
+      vanishing single-qubit
       marginals (`singletExpect (kron2 (pauliDir a) id2) = 0`, `singletExpect (kron2 id2 (pauliDir b)) = 0`).
 * `EqBellCHSHBound`: measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities:
   (1) pointwise CHSH bound: `|x y − x y' + x' y + x' y'| ≤ 2` for all `|x|, |x'|, |y|, |y'| ≤ 1`;
@@ -37,8 +38,10 @@ namespace Einstein1935.EPR
 
 open Matrix Finset MeasureTheory
 
-/-- Unprinted: exact spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state), rotational
-invariance, EPR perfect anti-correlation, and vanishing single-particle marginals. -/
+/-- Spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state). In print: `singletCorr a b = −cos (a − b)`
+is Bell's (1964) (3), p. 196, the negative scalar product of the two directions, here in one plane; the values `−1` at
+equal and `+1` at opposite directions are his (8), p. 197. Unprinted: the normalization, the algebra of `pauliDir`, the
+rotational invariance and the vanishing single-particle marginals. -/
 def EqEPRSingletCorrelations : Prop :=
   (∑ i : Fin 4, psiSinglet i ^ 2 = 1) ∧
   (∀ θ : ℝ, (pauliDir θ)ᵀ = pauliDir θ ∧ pauliDir θ * pauliDir θ = 1) ∧
@@ -48,7 +51,10 @@ def EqEPRSingletCorrelations : Prop :=
   (∀ a : ℝ, singletExpect (kron2 (pauliDir a) id2) = 0 ∧ singletExpect (kron2 id2 (pauliDir a)) = 0)
 
 /-- Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary
-probability space `(Ω, μ)`. -/
+probability space `(Ω, μ)`, for responses in `[−1, 1]` (in both papers they are `±1`). In print: the three-angle
+inequality is Bell's (15), p. 198, under his (13), p. 197. Unprinted: the pointwise bound (1), and `|chshVal| ≤ 2`:
+Clauser–Horne–Shimony–Holt print `|P(a, b) − P(a, c)| ≤ 2 − P(b′, b) − P(b′, c)`, (1a), p. 881, for a pair with
+`P(b′, b) = 1 − δ`, `0 ≤ δ ≤ 1`, which is not assumed here. -/
 def EqBellCHSHBound : Prop :=
   (∀ x x' y y' : ℝ, |x| ≤ 1 → |x'| ≤ 1 → |y| ≤ 1 → |y'| ≤ 1 →
     |x * y - x * y' + x' * y + x' * y'| ≤ 2) ∧
@@ -62,7 +68,8 @@ def EqBellCHSHBound : Prop :=
 
 /-- Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local
 hidden-variable model reproducing `singletCorr`) and the exact `2 √2` bound on the singlet's CHSH value (singlet case
-of Tsirelson 1980). -/
+of Tsirelson 1980: Cirel'son's `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94). Unprinted: the values at the angles of (1) and
+(2), and the lower side of (4). -/
 def EqBellViolationAndTsirelson : Prop :=
   |chshVal singletCorr 0 (Real.pi / 2) (Real.pi / 4) (3 * Real.pi / 4)| = 2 * Real.sqrt 2 ∧
   2 < 2 * Real.sqrt 2 ∧

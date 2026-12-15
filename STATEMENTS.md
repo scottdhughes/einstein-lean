@@ -256,9 +256,9 @@ Namespace `Einstein1916.Schwarzschild`, 11 statements.
 | 61 | `EqSchwarzschildVacuum` | `eqSchwarzschildVacuum` (Proofs61.lean) | Statements61.lean | Exact vacuum Einstein field equations (Schwarzschild 1916, pp. 189–194): all 16 components of the Ricci tensor, the Ricci scalar, and the Einstein tensor of `gSchw α` … |
 | 61 | `EqSchwarzschildAuxCoord` | `eqSchwarzschildAuxCoord` (Proofs61.lean) | Statements61.lean | Schwarzschild's original Jan. 1916 unimodular coordinate formulation (eqs. (6)–(14), pp. 191–194, with (5), p. 190): (1) auxiliary radius `R(r) = (r³ + α³)^{1/3}` has … |
 | 61 | `EqSchwarzschildKretschmann` | `eqSchwarzschildKretschmann` (Proofs61.lean) | Statements61.lean | Unprinted: exact Kretschmann curvature invariant `K = R_{abcd} R^{abcd} = 12 α² / r⁶` for the exterior Schwarzschild metric on `schwChart α x`. |
-| 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Unprinted: Eddington (1924) coordinates; the horizon interpretation is Finkelstein's (1958), toward `r = α` as a coordinate singularity. `gEF α` matches `gSchw α` via … |
-| 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Unprinted: tangent-vector statements and a supplied infall curve, toward the one-way-membrane reading of `r = α` (no trapped surface is stated): (1) exact radial … |
-| 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Unprinted: Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime, toward its maximal analytic extension (maximality is not … |
+| 61 | `EqEddingtonFinkelsteinRegular` | `eqEddingtonFinkelsteinRegular` (Proofs61b.lean) | Statements61b.lean | Ingoing Eddington–Finkelstein coordinates (Eddington 1924 and Finkelstein 1958 display the time-reversed form, see `Defs61b`). `gEF α` matches `gSchw α` via pullback on … |
+| 61 | `EqHorizonTrappedSurface` | `eqHorizonTrappedSurface` (Proofs61b.lean) | Statements61b.lean | Tangent-vector statements and an infall curve, toward Finkelstein's (1958) "unidirectional membrane" at `r = α` (no trapped surface is stated). The curve, its slope … |
+| 61 | `EqKruskalSzekeres` | `eqKruskalSzekeres` (Proofs61b.lean) | Statements61b.lean | Kruskal (1960) & Szekeres (1960) coordinates on Regions I and II of the Schwarzschild spacetime, toward its maximal analytic extension (maximality is not stated). The … |
 | 61 | `EqGeometricVacuumTransport` | `eqGeometricVacuumTransport` (Proofs61c.lean) | Statements61c.lean | Unprinted route: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using … |
 | 62 | `EqSchwarzschildInterior` | `eqSchwarzschildInterior` (Proofs62.lean) | Statements62.lean | Exact 16-component interior Einstein field equations `G_{μν} = −κ T_{μν}` (`G` the Einstein tensor) for Schwarzschild's Feb. 1916 incompressible fluid sphere ( … |
 | 62 | `EqSchwarzschildJunction` | `eqSchwarzschildJunction` (Proofs62.lean) | Statements62.lean | Matching identities at `r = Ra` (toward the junction conditions; no extrinsic-curvature condition is stated) with Schwarzschild radius `α = Ra³ / Rc²` ((40), p. 432): … |
@@ -806,8 +806,8 @@ Namespace `Einstein1935.EPR`, 5 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 69 | `EqEPRSingletCorrelations` | `eqEPRSingletCorrelations` (Proofs69.lean) | Statements69.lean | Unprinted: exact spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state), rotational invariance, EPR perfect anti-correlation, and vanishing … |
-| 69 | `EqBellCHSHBound` | `eqBellCHSHBound` (Proofs69.lean) | Statements69.lean | Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary probability space `(Ω, μ)`. |
+| 69 | `EqEPRSingletCorrelations` | `eqEPRSingletCorrelations` (Proofs69.lean) | Statements69.lean | Spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state). In print: `singletCorr a b = −cos (a − b)` is Bell's (1964) (3), p. 196, the negative scalar … |
+| 69 | `EqBellCHSHBound` | `eqBellCHSHBound` (Proofs69.lean) | Statements69.lean | Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary probability space `(Ω, μ)`, for responses in `[−1, 1]` (in both papers … |
 | 69 | `EqBellViolationAndTsirelson` | `eqBellViolationAndTsirelson` (Proofs69.lean) | Statements69.lean | Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local hidden-variable model reproducing `singletCorr`) and the exact `2 √2` … |
 | 69 | `EqGeneralStarAlgebraTsirelson` | `eqGeneralStarAlgebraTsirelson` (Proofs69b.lean) | Statements69b.lean | General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with its commutative classical `≤ 2` corollary via … |
 | 69 | `EqMatrixCHSHTupleAndSingletRecovery` | `eqMatrixCHSHTupleAndSingletRecovery` (Proofs69b.lean) | Statements69b.lean | Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of `vecExpectLinear ψ`, the `2 √2` bound for all real unit … |
@@ -840,10 +840,10 @@ Namespace `Einstein1939.TOV`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 75 | `EqTOVFieldEquationsAndODE` | `eqTOVFieldEquationsAndODE` (Proofs75.lean) | Statements75.lean | Derivation of the exact Tolman–Oppenheimer–Volkoff (1939) mass, potential, and hydrostatic-equilibrium equations directly from all 16 components of `Core.einsteinTensor` … |
-| 75 | `EqTOVSchwarzschildInteriorMatch` | `eqTOVSchwarzschildInteriorMatch` (Proofs75.lean) | Statements75.lean | Exact identification of Schwarzschild's (1916) incompressible fluid sphere as an analytic constant-density solution of the Tolman–Oppenheimer–Volkoff equations matching … |
-| 75 | `EqBuchdahlCompactnessBound` | `eqBuchdahlCompactnessBound` (Proofs75.lean) | Statements75.lean | Buchdahl's (1959) compactness bound (`2 M / R &lt; 8/9`) for supplied `m`, `ζ`: (1) exact derivation of Buchdahl's differential identity … |
-| 75 | `EqBuchdahlQuantitativeMargin` | `eqBuchdahlQuantitativeMargin` (Proofs75b.lean) | Statements75b.lean | Unprinted: sharp quantitative central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and exact saturation by Schwarzschild's constant-density interior … |
+| 75 | `EqTOVFieldEquationsAndODE` | `eqTOVFieldEquationsAndODE` (Proofs75.lean) | Statements75.lean | Derivation of the mass and hydrostatic-equilibrium equations of Oppenheimer–Volkoff (1939), (9) and (10), p. 376, and of the potential equation, directly from all 16 … |
+| 75 | `EqTOVSchwarzschildInteriorMatch` | `eqTOVSchwarzschildInteriorMatch` (Proofs75.lean) | Statements75.lean | Exact identification of Schwarzschild's (1916) incompressible fluid sphere as a constant-density solution of the mass, potential and hydrostatic-equilibrium equations, … |
+| 75 | `EqBuchdahlCompactnessBound` | `eqBuchdahlCompactnessBound` (Proofs75.lean) | Statements75.lean | Buchdahl's (1959) compactness bound, in the strict form `2 M / R &lt; 8/9`, for supplied `m`, `ζ`: (1) exact derivation of Buchdahl's differential identity … |
+| 75 | `EqBuchdahlQuantitativeMargin` | `eqBuchdahlQuantitativeMargin` (Proofs75b.lean) | Statements75b.lean | Central-lapse compactness margin `2M/R ≤ 8/9 − (4/9) ζ(0) (1 + ζ(0))` and its exact saturation by Schwarzschild's constant-density interior solution. The margin is … |
 
 ## On Continued Gravitational Contraction (Oppenheimer & Snyder, Phys. Rev. 56, 1939)
 
@@ -861,9 +861,9 @@ Namespace `Einstein1959.ADM`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 77 | `EqADMLapseShiftDecomposition` | `eqADMLapseShiftDecomposition` (Proofs77.lean) | Statements77.lean | Exact 4×4 ADM `3+1` metric reconstruction, block congruence determinant `det(gADM) = −N² det(γ)`, explicit 4×4 block inverse `gADMInv`, and unit timelike normal `n^μ` … |
-| 77 | `EqADMExtrinsicCurvatureAndConstraints` | `eqADMExtrinsicCurvatureAndConstraints` (Proofs77.lean) | Statements77.lean | Canonical ADM momentum Legendre duality and the Bianchi I normal projection `−2 G_{μν} n^μ n^ν`: (1) `tr π = −2 √γ K`, `recoverExtrinsicCurv` inverts `admMomentum`, and … |
-| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Exact `3+1` ADM specializations to static Schwarzschild, Painlevé–Gullstrand, and FLRW cosmologies: (1) static exterior `gSchw α` equals `gADM √(1 − α/r) 0 γ_Schw` on … |
+| 77 | `EqADMLapseShiftDecomposition` | `eqADMLapseShiftDecomposition` (Proofs77.lean) | Statements77.lean | Exact 4×4 ADM `3+1` metric reconstruction, block congruence, determinant `det(gADM) = −N² det(γ)`, and for `N ≠ 0` the explicit 4×4 block inverse `gADMInv` and the unit … |
+| 77 | `EqADMExtrinsicCurvatureAndConstraints` | `eqADMExtrinsicCurvatureAndConstraints` (Proofs77.lean) | Statements77.lean | Unprinted: the algebra of `admMomentum` (minus the momentum of the 1962 chapter, p. 237, for the same `K_{ij}`) and the normal projection `−2 G_{μν} n^μ n^ν` for Bianchi … |
+| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Unprinted: the `3+1` form of static Schwarzschild, of its flat-slice form (Painlevé's (2), p. 679, with the time reversed), and of FLRW cosmologies: (1) static exterior … |
 
 ## Asymptotic Properties of Fields and Space-Times (Penrose 1963), with Weyl's 1918 conformal curvature
 
@@ -873,7 +873,7 @@ Namespace `Einstein1963.WeylPenrose`, 3 statements.
 |---|---|---|---|---|
 | 78 | `EqWeylTensorSymmetriesAndTraceFree` | `eqWeylTensorSymmetriesAndTraceFree` (Proofs78.lean) | Statements78.lean | Skew-symmetry in the last index pair, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`) for every symmetric non-degenerate 4D metric with symmetric … |
 | 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | Unprinted: Weyl conformal dichotomy in GR: (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`, … |
-| 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1963/1965) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder (conformal pullback identity on the open diamond; no … |
+| 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1965, § 8) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder (conformal pullback identity on the open diamond; no … |
 
 ## Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (Kerr, Phys. Rev. Lett. 11, 1963), in Boyer–Lindquist 1967 coordinates
 
@@ -881,10 +881,10 @@ Namespace `Einstein1963.Kerr`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 67 | `EqKerrMetricAndLimits` | `eqKerrMetricAndLimits` (Proofs67.lean) | Statements67.lean | Unprinted: Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski (`M = 0`) pullback of the Boyer–Lindquist Kerr metric … |
+| 67 | `EqKerrMetricAndLimits` | `eqKerrMetricAndLimits` (Proofs67.lean) | Statements67.lean | Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski (`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. In … |
 | 67 | `EqKerrVacuum` | `eqKerrVacuum` (Proofs67.lean) | Statements67.lean | Kerr (1963) rotating vacuum metric in Boyer–Lindquist (1967) coordinates: all 16 components of the Ricci tensor and Einstein tensor of `gKerr M a` vanish identically … |
-| 67 | `EqKerrHorizonsAndErgosphere` | `eqKerrHorizonsAndErgosphere` (Proofs67.lean) | Statements67.lean | Unprinted: Classification of the roots of `Δ` and of the ergosurface of the Kerr metric `gKerr M a` (`M > 0`, `a ≠ 0`): two roots `r_±` when `\|a\| &lt; M`, outer … |
-| 67 | `EqKerrFrameDraggingAndPenrose` | `eqKerrFrameDraggingAndPenrose` (Proofs67.lean) | Statements67.lean | Unprinted: Frame dragging, zero-angular-momentum observers (ZAMOs), nullity of `ξ_H = ∂_t + Ω_H ∂_φ` at `r₊`, forced corotation, negative-Killing-energy timelike vectors … |
+| 67 | `EqKerrHorizonsAndErgosphere` | `eqKerrHorizonsAndErgosphere` (Proofs67.lean) | Statements67.lean | Classification of the roots of `Δ` and of the ergosurface of the Kerr metric `gKerr M a` (`M > 0`, `a ≠ 0`): two roots `r_±` when `\|a\| &lt; M`, outer ergosurface … |
+| 67 | `EqKerrFrameDraggingAndPenrose` | `eqKerrFrameDraggingAndPenrose` (Proofs67.lean) | Statements67.lean | Frame dragging, zero-angular-momentum observers (ZAMOs), nullity of `ξ_H = ∂_t + Ω_H ∂_φ` at `r₊`, forced corotation, negative-Killing-energy timelike vectors in the … |
 
 ## Gravitational Collapse and Space-Time Singularities (Penrose, Phys. Rev. Lett. 14, 1965): a focusing comparison and trapped round spheres
 
@@ -892,9 +892,9 @@ Namespace `Einstein1965.Penrose`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 70 | `EqRaychaudhuriDecomposition` | `eqRaychaudhuriDecomposition` (Proofs70.lean) | Statements70.lean | Unprinted: Exact Raychaudhuri (1955) / Sachs (1961) decomposition of any `d × d` (`d ≥ 1`) real matrix `B` (standing for the transverse geodesic-deviation tensor) into … |
+| 70 | `EqRaychaudhuriDecomposition` | `eqRaychaudhuriDecomposition` (Proofs70.lean) | Statements70.lean | Raychaudhuri–Sachs decomposition of any `d × d` (`d ≥ 1`) real matrix `B` (standing for the projected gradient of the velocity or ray vector of a congruence) into … |
 | 70 | `EqConjugatePointFocusing` | `eqConjugatePointFocusing` (Proofs70.lean) | Statements70.lean | Unprinted: Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real `θ` with `θ(0) = θ₀ &lt; 0` obeying the supplied … |
-| 70 | `EqPenroseTrappedFocusing` | `eqPenroseTrappedFocusing` (Proofs70.lean) | Statements70.lean | Unprinted: the null expansions of the round spheres of the Eddington–Finkelstein form (`gEF`) and their signs, also at the radius `osSurfaceRadius` of Oppenheimer–Snyder … |
+| 70 | `EqPenroseTrappedFocusing` | `eqPenroseTrappedFocusing` (Proofs70.lean) | Statements70.lean | The null expansions of the round spheres of the Eddington–Finkelstein form (`gEF`) and their signs, also at the radius `osSurfaceRadius` of the closed dust ball of … |
 
 ## Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)
 
@@ -912,9 +912,9 @@ Namespace `Einstein1974.Hawking`, 3 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
-| 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Unprinted: Exact Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström ( … |
-| 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Unprinted: Differential of the Christodoulou–Ruffini mass formula, in the first-law form of Bardeen–Carter–Hawking (1973): multivariate Fréchet differential … |
-| 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking entropy, Hawking (1974) … |
+| 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for … |
+| 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Differential of the Christodoulou–Ruffini mass formula, in the first-law form: multivariate Fréchet differential … |
+| 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking entropy, Hawking … |
 
 ## Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations
 

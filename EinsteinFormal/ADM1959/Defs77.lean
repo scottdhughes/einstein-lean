@@ -15,7 +15,9 @@ Primary historical sources:
   A. Gullstrand, *Ark. Mat. Astron. Fys.* **16** (1922), no. 8, 1–15.
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` (`c = 1`, signature `(−, −, −, +)`, spatial indices
-`i, j : Fin 3`, time coordinate index `3 : Fin 4`):
+`i, j : Fin 3`, time coordinate index `3 : Fin 4`). Arnowitt, Deser and Misner have the opposite signature and the
+time index 0, so their four-dimensional metric is minus the one here; `γ`, `N` and `β^i` are their `g_{ij}`, `N` and
+`N^i`:
 
 * `SpatialMetric`, `ShiftVec`: spatial 3-metric `γ_{ij}` (entering spacetime as `g_{ij} = −γ_{ij}`) and
   contravariant shift vector `β^i` (`lowerShift γ β i = ∑ k, γ_{ik} β^k`).
@@ -25,11 +27,14 @@ Conventions match `EinsteinFormal.Core.CoordinateGR` (`c = 1`, signature `(−, 
 * `admNormal N β`: unit timelike hypersurface normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` (future-directed for `N > 0`).
 * `admCongruence β`, `admBlockDiag N γ`: upper-unitriangular block congruence decomposing `gADM N β γ` into
   `Lᵀ · blockDiag(−γ, N²) · L`, immediately yielding `det(gADM) = −N² det(γ)`.
-* `meanCurv`, `admMomentum`, `recoverExtrinsicCurv`, `admKineticMomentum`, `admKineticCurv`: ADM canonical
-  conjugate momentum density `π^{ij} = √γ (K^{ij} − K γ^{ij})`, its exact algebraic Legendre inverse `K_{ij}`,
-  and the DeWitt supermetric kinetic scalar `(1/det γ)(π_{ij}π^{ij} − ½ (tr π)²) = K_{ij}K^{ij} − K²`.
-* `gHomog31 N a₁ a₂ a₃`: spatially homogeneous Bianchi I / Kasner `3+1` foliation `diag(−a₁², −a₂², −a₃², N²)`.
-* `gPG α`, `γFlatSph`, `βPG α`, `K_PG`: Painlevé–Gullstrand flat-slice horizon-regular foliation of Schwarzschild.
+* `meanCurv`, `admMomentum`, `recoverExtrinsicCurv`, `admKineticMomentum`, `admKineticCurv`: the momentum density
+  `π^{ij} = √γ (K^{ij} − K γ^{ij})`, which for the same `K_{ij}` is minus that of the 1962 chapter, p. 237
+  (`π^{ij} = −√g (K^{ij} − g^{ij} K)` with `K_{ij} = −n_{i;j}`); its algebraic inverse `K_{ij}`; and the kinetic scalar
+  `(1/det γ)(π_{ij}π^{ij} − ½ (tr π)²) = K_{ij}K^{ij} − K²`, which is even in `π`.
+* `gHomog31 N a₁ a₂ a₃`: spatially homogeneous `3+1` foliation `diag(−a₁², −a₂², −a₃², N²)` (Bianchi I / Kasner, later
+  names).
+* `gPG α`, `γFlatSph`, `βPG α`, `curvPG`: the flat-slice form of the Schwarzschild metric. It is Painlevé's (2), p. 679,
+  with the time reversed: he prints `+2 dr dt √(a/r)`.
 -/
 
 namespace Einstein1959.ADM
@@ -54,7 +59,8 @@ def shiftNormSq (γ : SpatialMetric) (β : ShiftVec) : ℝ :=
   ∑ i : Fin 3, ∑ j : Fin 3, γ i j * β i * β j
 
 /-- Reconstructed 4×4 spacetime metric `g_{μν}` in signature `(−, −, −, +)` from ADM lapse `N`, shift `β^i`,
-and spatial 3-metric `γ_{ij}`: `g_{ij} = −γ_{ij}`, `g_{i3} = g_{3i} = −β_i`, `g_{33} = N² − β_k β^k`. -/
+and spatial 3-metric `γ_{ij}`: `g_{ij} = −γ_{ij}`, `g_{i3} = g_{3i} = −β_i`, `g_{33} = N² − β_k β^k` (minus the 1962
+chapter's (7–3.9a) and (7–3.10), p. 235). -/
 def gADM (N : ℝ) (β : ShiftVec) (γ : SpatialMetric) : Matrix (Fin 4) (Fin 4) ℝ :=
   fun μ ν =>
     if hμ : μ.val < 3 then
@@ -65,7 +71,8 @@ def gADM (N : ℝ) (β : ShiftVec) (γ : SpatialMetric) : Matrix (Fin 4) (Fin 4)
       else N ^ 2 - shiftNormSq γ β
 
 /-- Explicit 4×4 inverse metric `g^{μν}` in signature `(−, −, −, +)`:
-`g^{ij} = −γ^{ij} + β^i β^j / N²`, `g^{i3} = g^{3i} = −β^i / N²`, `g^{33} = 1 / N²`. -/
+`g^{ij} = −γ^{ij} + β^i β^j / N²`, `g^{i3} = g^{3i} = −β^i / N²`, `g^{33} = 1 / N²` (minus the 1962 chapter's
+(7–3.11a) and (7–3.11b), p. 235). -/
 noncomputable def gADMInv (N : ℝ) (β : ShiftVec) (γInv : SpatialMetric) : Matrix (Fin 4) (Fin 4) ℝ :=
   fun μ ν =>
     if hμ : μ.val < 3 then
@@ -76,11 +83,11 @@ noncomputable def gADMInv (N : ℝ) (β : ShiftVec) (γInv : SpatialMetric) : Ma
       else 1 / N ^ 2
 
 /-- Unit timelike normal `n^μ = (−β⁰/N, −β¹/N, −β²/N, 1/N)` to the constant-`t` slice `Σ_t` (future-directed for
-`N > 0`). -/
+`N > 0`). The 1962 chapter, p. 237, displays its covariant components, `n_μ = −N δ⁰_μ`. -/
 noncomputable def admNormal (N : ℝ) (β : ShiftVec) : Point 4 :=
   ![-(β 0) / N, -(β 1) / N, -(β 2) / N, 1 / N]
 
-/-- Block-diagonal `(−γ) ⊕ (N²)` core matrix of the `3+1` ADM Schur/Cholesky factorization. -/
+/-- Block-diagonal `(−γ) ⊕ (N²)` core matrix of the congruence `Lᵀ * admBlockDiag N γ * L = gADM N β γ`. -/
 def admBlockDiag (N : ℝ) (γ : SpatialMetric) : Matrix (Fin 4) (Fin 4) ℝ :=
   fun μ ν =>
     if hμ : μ.val < 3 then
@@ -104,7 +111,8 @@ def meanCurv (γInv K : SpatialMetric) : ℝ :=
 def raiseCurv (γInv K : SpatialMetric) : SpatialMetric :=
   γInv * K * γInv
 
-/-- ADM canonical conjugate momentum density `π^{ij} = √γ (K^{ij} − K γ^{ij})`. -/
+/-- Momentum density `π^{ij} = √γ (K^{ij} − K γ^{ij})`. For the same `K_{ij}` it is minus the momentum of Arnowitt,
+Deser and Misner, `π^{ij} = −√g (K^{ij} − g^{ij} K)` (1962, p. 237). -/
 def admMomentum (sqrtDetGamma : ℝ) (γInv K : SpatialMetric) : SpatialMetric :=
   fun i j => sqrtDetGamma * (raiseCurv γInv K i j - meanCurv γInv K * γInv i j)
 
@@ -112,12 +120,12 @@ def admMomentum (sqrtDetGamma : ℝ) (γInv K : SpatialMetric) : SpatialMetric :
 def admMomentumTrace (γ π : SpatialMetric) : ℝ :=
   ∑ i : Fin 3, ∑ j : Fin 3, γ i j * π i j
 
-/-- Inverse Legendre relation recovering `K_{ij}` from canonical momentum `π^{ij}`:
+/-- Algebraic inverse of `admMomentum`, recovering `K_{ij}` from `π^{ij}`:
 `K_{ij} = (1 / √γ) (π_{ij} − ½ (tr π) γ_{ij})`, where `π_{ij} = (γ · π · γ)_{ij}`. -/
 noncomputable def recoverExtrinsicCurv (sqrtDetGamma : ℝ) (γ π : SpatialMetric) : SpatialMetric :=
   fun i j => (1 / sqrtDetGamma) * ((γ * π * γ) i j - (1 / 2 : ℝ) * admMomentumTrace γ π * γ i j)
 
-/-- ADM DeWitt supermetric kinetic scalar in momentum variables:
+/-- Kinetic scalar in momentum variables, the combination of the 1962 chapter's (7–3.14a), p. 235, up to sign:
 `(1 / det γ) (∑_{i,j,k,l} γ_{ik} γ_{jl} π^{ij} π^{kl} − ½ (tr π)²)`. -/
 noncomputable def admKineticMomentum (detGamma : ℝ) (γ π : SpatialMetric) : ℝ :=
   (1 / detGamma) *
@@ -134,8 +142,9 @@ noncomputable def gHomog31 (N a₁ a₂ a₃ : ℝ → ℝ) : MetricField 4 :=
   fun x => Matrix.diagonal
     ![-(a₁ (x 3) ^ 2), -(a₂ (x 3) ^ 2), -(a₃ (x 3) ^ 2), N (x 3) ^ 2]
 
-/-- Painlevé–Gullstrand horizon-regular Schwarzschild metric in flat-slice coordinates `(r, θ, φ, T)`:
-`ds² = −dr² − 2 √(α/r) dr dT − r² dθ² − r² sin² θ dφ² + (1 − α/r) dT²`. Regular across `r = α`. -/
+/-- Schwarzschild metric in the flat-slice coordinates `(r, θ, φ, T)` of Painlevé and Gullstrand:
+`ds² = −dr² − 2 √(α/r) dr dT − r² dθ² − r² sin² θ dφ² + (1 − α/r) dT²`. Regular across `r = α`. Painlevé's (2),
+p. 679, is this form with `t = −T`. -/
 noncomputable def gPG (α : ℝ) : MetricField 4 :=
   fun x =>
     let ψ := Real.sqrt (α / x 0)
@@ -156,7 +165,8 @@ noncomputable def γFlatSphInv (x : Point 4) : SpatialMetric :=
 noncomputable def βPG (α : ℝ) (x : Point 4) : ShiftVec :=
   ![Real.sqrt (α / x 0), 0, 0]
 
-/-- Painlevé–Gullstrand flat-slice extrinsic curvature `K_{ij} = diag(−½ √(α/r³), r √(α/r), r sin² θ √(α/r))`. -/
+/-- Extrinsic curvature `K_{ij} = diag(−½ √(α/r³), r √(α/r), r sin² θ √(α/r))` of the flat slices of `gPG α`, supplied
+and not derived here. Its sign is that of Arnowitt, Deser and Misner, `K_{ij} = −N Γ⁰_{ij}` (1959, (3.2), p. 1325). -/
 noncomputable def curvPG (α r θ : ℝ) : SpatialMetric :=
   Matrix.diagonal
     ![-((1 / 2 : ℝ) * Real.sqrt (α / r ^ 3)),
@@ -177,7 +187,8 @@ noncomputable def γRWInv (k : ℝ) (a : ℝ → ℝ) (x : Point 4) : SpatialMet
       (a (x 3) ^ 2 * x 0 ^ 2)⁻¹,
       (a (x 3) ^ 2 * x 0 ^ 2 * Real.sin (x 1) ^ 2)⁻¹]
 
-/-- Extrinsic curvature `K_{ij} = −(a'(t)/a(t)) γ_{ij}` of the cosmological FLRW foliation `Σ_t`. -/
+/-- Extrinsic curvature `K_{ij} = −(a'(t)/a(t)) γ_{ij}` of the cosmological FLRW foliation `Σ_t`, supplied and not
+derived here, with the sign of `K_{ij} = −N Γ⁰_{ij}` (1959, (3.2), p. 1325). -/
 noncomputable def curvRW (k : ℝ) (a : ℝ → ℝ) (x : Point 4) : SpatialMetric :=
   fun i j => -(deriv a (x 3) / a (x 3)) * γRW k a x i j
 

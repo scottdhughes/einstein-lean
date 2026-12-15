@@ -132,7 +132,7 @@ The print numbers two equations (1): the equilibrium condition of § 3 (p. 554) 
 
 ## Schwarzschild1916
 
-In the exterior statements the radial coordinate `x 0` is the print's R of (14), p. 194. The exterior paper writes its field equations in the chart (7) with \|g_μν\| = −1; a change of chart or a four-dimensional trace reversal is treated as notation. The statements of `Statements61b.lean` use later charts (Eddington–Finkelstein, Kruskal–Szekeres) that neither paper has.
+In the exterior statements the radial coordinate `x 0` is the print's R of (14), p. 194. The exterior paper writes its field equations in the chart (7) with \|g_μν\| = −1; a change of chart or a four-dimensional trace reversal is treated as notation. The statements of `Statements61b.lean` use later charts (Eddington–Finkelstein, Kruskal–Szekeres) that neither paper has; their rows are rated against these two papers only, and their docstrings say which clauses are printed in Finkelstein (1958), Kruskal (1960), Szekeres (1960) and Penrose (1965).
 
 ### `EqSchwarzschildMetric` (`Statements61.lean`)
 

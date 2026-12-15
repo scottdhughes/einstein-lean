@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Primary historical sources:
 * A. Einstein and N. Rosen, *The Particle Problem in the General Theory of Relativity*,
   Physical Review **48** (1935), 73–77.
+* M. D. Kruskal, *Maximal Extension of Schwarzschild Metric*, Physical Review **119** (1960), 1743–1745.
 * R. W. Fuller and J. A. Wheeler, *Causality and Multiply Connected Space-Time*,
   Physical Review **128** (1962), 919–929.
 
@@ -78,7 +79,8 @@ noncomputable def erSphereArea (α u : ℝ) : ℝ :=
   4 * Real.pi * (u ^ 2 + α) ^ 2
 
 /-- Global two-sheeted Kruskal–Szekeres pullback map `(u, θ, φ, t) ↦ (X, θ, φ, T)` (collapsing the
-`t`-direction at the throat `u = 0`):
+`t`-direction at the throat `u = 0`): Kruskal's (1960) map, Table II, p. 1744, with Einstein–Rosen's `r = u² + α`,
+p. 75, and the sign of `u`. Neither paper has the composite.
 `X = (u / √α) exp((u² + α)/(2α)) cosh(t/(2α))`, `T = (u / √α) exp((u² + α)/(2α)) sinh(t/(2α))`. -/
 noncomputable def erKruskalMap (α : ℝ) (x : Point 4) : Point 4 :=
   let r := x 0 ^ 2 + α

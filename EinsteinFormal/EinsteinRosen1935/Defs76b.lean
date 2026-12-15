@@ -1,7 +1,7 @@
 import EinsteinFormal.EinsteinRosen1935.Defs76
 
 /-!
-# Definitions for Einstein–Rosen (1935) Throat Degeneracy & Fixed-Time Spatial Embedding, leg 76b
+# Definitions for Einstein–Rosen (1935) Throat Degeneracy & Injectivity on Fixed-Time Slices, leg 76b
 
 Complements leg 76 by isolating the exact rank-3 degeneracy of the 4D Kruskal pullback map `erKruskalMap` at the
 bridge throat `u = 0` (`g_{tt} = 0`, `det J₄ = 0`, vanishing `t`-column, non-injectivity along `t`) from the

@@ -28,12 +28,13 @@ explicit Planck's constant `ℏ`, Boltzmann's constant `k_B`, and Planck length 
   independent of `θ, φ` by construction).
 * `bhOmegaH M a Q`, `bhPhiH M a Q`: horizon angular velocity `Ω_H = a / (r_+² + a²)` and electrostatic potential
   `Φ_H = Q r_+ / (r_+² + a²)`.
-* `crMass A J Q`, `crMassVec v`: Christodoulou–Ruffini exact black-hole mass formula
+* `crMass A J Q`, `crMassVec v`: the black-hole mass as a function of area, spin and charge
+  (Christodoulou–Ruffini, Smarr)
   `M_CR(A, J, Q) = √(((A + 4 π Q²)² + 64 π² J²) / (16 π A))`.
 * `firstLawLinearMap M a Q`: exact First-Law differential `(κ / 8π) dA + Ω_H dJ + Φ_H dQ` as a continuous linear
   map `(Fin 3 → ℝ) →L[ℝ] ℝ`.
 * `bhEntropy kB lP M a Q`, `bhHawkingTemp hbar kB M a Q`: Bekenstein–Hawking entropy `S_BH = k_B A / (4 ℓ_P²)` and
-  Hawking temperature `T_H = ℏ κ / (2 π k_B)`.
+  Hawking temperature `T_H = ℏ κ / (2 π k_B)` (Hawking 1975, pp. 199 and 203).
 -/
 
 namespace Einstein1974.Hawking
@@ -65,8 +66,9 @@ noncomputable def bhOmegaH (M a Q : ℝ) : ℝ :=
 noncomputable def bhPhiH (M a Q : ℝ) : ℝ :=
   Q * bhRPlus M a Q / (bhRPlus M a Q ^ 2 + a ^ 2)
 
-/-- Christodoulou–Ruffini (1971) exact black-hole mass as a function of `(A, J, Q)`:
-`M_CR(A, J, Q) = √(((A + 4 π Q²)² + 64 π² J²) / (16 π A))`. -/
+/-- Black-hole mass as a function of `(A, J, Q)`: `M_CR(A, J, Q) = √(((A + 4 π Q²)² + 64 π² J²) / (16 π A))`. Smarr
+(1973), p. 71, displays `M(A, L, Q)`; Christodoulou–Ruffini (1971), p. 3553, give the mass through the irreducible mass,
+(2), with the surface area `16 π m_ir²`, (4). -/
 noncomputable def crMass (A J Q : ℝ) : ℝ :=
   Real.sqrt (((A + 4 * Real.pi * Q ^ 2) ^ 2 + 64 * Real.pi ^ 2 * J ^ 2) / (16 * Real.pi * A))
 
@@ -80,11 +82,12 @@ noncomputable def firstLawLinearMap (M a Q : ℝ) : (Fin 3 → ℝ) →L[ℝ] �
   (bhOmegaH M a Q) • ContinuousLinearMap.proj 1 +
   (bhPhiH M a Q) • ContinuousLinearMap.proj 2
 
-/-- Bekenstein–Hawking black-hole entropy `S_BH = k_B A / (4 ℓ_P²)`. -/
+/-- Bekenstein–Hawking black-hole entropy `S_BH = k_B A / (4 ℓ_P²)`, with the coefficient `1/4` of Hawking (1975),
+pp. 199 and 203. -/
 noncomputable def bhEntropy (kB lP M a Q : ℝ) : ℝ :=
   kB * bhArea M a Q / (4 * lP ^ 2)
 
-/-- Hawking (1974) black-hole radiation temperature `T_H = ℏ κ / (2 π k_B)`. -/
+/-- Hawking's black-hole temperature `T_H = ℏ κ / (2 π k_B)` (Hawking 1975, p. 199). -/
 noncomputable def bhHawkingTemp (hbar kB M a Q : ℝ) : ℝ :=
   hbar * bhSurfaceGravity M a Q / (2 * Real.pi * kB)
 

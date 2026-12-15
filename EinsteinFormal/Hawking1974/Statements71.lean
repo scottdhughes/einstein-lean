@@ -14,7 +14,7 @@ Strictly proof-isolated statement file (imports only `Defs71`). Each statement i
   (4) universal Schwarzschild area ceiling `bhArea M a Q ≤ 16 π M²`, with equality iff `a = 0 ∧ Q = 0`;
   (5) exact Kerr (`Q = 0`) and Reissner–Nordström (`a = 0`) specializations linking to `Defs67` and `Defs66`.
 * `EqFirstLawBlackHoleMechanics`: differential of the Christodoulou–Ruffini mass formula, in the first-law form of
-  Bardeen–Carter–Hawking (1973): for every `M > 0` and `a² + Q² ≤ M²`, the Christodoulou–Ruffini mass functional
+  Hawking (1975), (3.1), p. 213: for every `M > 0` and `a² + Q² ≤ M²`, the Christodoulou–Ruffini mass functional
   `crMassVec` is Fréchet differentiable at `![bhArea M a Q, M * a, Q]` with exact differential
   `firstLawLinearMap M a Q`, i.e., `dM = (κ / 8π) dA + Ω_H dJ + Φ_H dQ`, with exact partial derivatives
   `κ / 8π`, `Ω_H`, `Φ_H`;
@@ -22,14 +22,14 @@ Strictly proof-isolated statement file (imports only `Defs71`). Each statement i
   and for sub-extremal black holes (`κ > 0`), with `δM := (κ / 8π) δA + Ω_H δJ + Φ_H δQ` (by definition),
   `δM − Ω_H δJ − Φ_H δQ ≥ 0 ↔ δA ≥ 0` (equality iff `δA = 0`).
 * `EqHawkingAreaTempAndLaws`: Hawking (1971) merger bound assuming `A_f ≥ A₁ + A₂`, Bekenstein–Hawking entropy,
-  Hawking (1974) temperature, negative Schwarzschild heat capacity, and extremal `κ = 0`, `T_H = 0`:
+  Hawking temperature, `dT_H/dM < 0` for Schwarzschild, and extremal `κ = 0`, `T_H = 0`:
   (1) binary black-hole coalescence bound: if two Schwarzschild black holes of masses `M₁, M₂ > 0` merge into a
       Kerr–Newman black hole `(M_f, a_f, Q_f)` (`M_f > 0, a_f² + Q_f² ≤ M_f²`) obeying Hawking's Area Law
       `bhArea M_f a_f Q_f ≥ bhArea M₁ 0 0 + bhArea M₂ 0 0`, then `M_f ≥ √(M₁² + M₂²)`, the gravitational-wave
       efficiency satisfies `(M₁ + M₂ − M_f) / (M₁ + M₂) ≤ 1 − √(M₁² + M₂²) / (M₁ + M₂) ≤ 1 − 1 / √2 < 293 / 1000`;
-  (2) Hawking (1974) radiation temperature & negative heat capacity: for `ℏ > 0, k_B > 0, M > 0`,
+  (2) Hawking temperature of the Schwarzschild hole and its derivative: for `ℏ > 0, k_B > 0, M > 0`,
       `bhHawkingTemp hbar kB M 0 0 = hbar / (8 π k_B M) > 0` and
-      `HasDerivAt (fun m => bhHawkingTemp hbar kB m 0 0) (-(hbar / (8 π k_B M²))) M` (strictly negative!);
+      `HasDerivAt (fun m => bhHawkingTemp hbar kB m 0 0) (-(hbar / (8 π k_B M²))) M` (strictly negative);
   (3) sub-extremal positivity (`a² + Q² < M² → 0 < κ ∧ 0 < T_H`) and extremal vanishing
       (`a² + Q² = M² → κ = 0 ∧ T_H = 0 ∧ bhArea M a Q = 4 π (M² + a²) > 0`).
 -/
@@ -39,9 +39,14 @@ namespace Einstein1974.Hawking
 open Einstein1963.Kerr (kerrOmegaH kerrIrreducibleMassSq)
 open Einstein1916.ReissnerNordstrom (rnFactor)
 
-/-- Unprinted: Exact Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling
+/-- Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling
 `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for the closed-form Kerr–Newman horizon
-quantities. -/
+quantities. In print: `r_+² + a² = 2 M r_+ − Q²`, Bekenstein (1973), (5), p. 2335; the mass as a function of area, spin
+and charge, and `M = 2TA + 2ΩL + ΦQ`, Smarr (1973), p. 71; the Kerr area, Hawking (1971), (1), p. 1344, whose case
+`a = 0` is `16 π M²`; the Kerr `Ω_H`, Bardeen–Carter–Hawking (1973), (14), p. 164; and, as cases of Bekenstein's (9b),
+(9c), p. 2335, the values of `Ω_H` and `Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The zero of `rnFactor` at `r_+` is
+Nordström's (1918, p. 1242; see `ReissnerNordstrom1916`). Unprinted: the positivity clauses, the ceiling and its
+equality only for `a = Q = 0`. -/
 def EqSmarrAndChristodoulouRuffini : Prop :=
   (∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let rPlus := bhRPlus M a Q
@@ -65,10 +70,13 @@ def EqSmarrAndChristodoulouRuffini : Prop :=
     bhOmegaH M 0 Q = 0 ∧
     bhPhiH M 0 Q = Q / bhRPlus M 0 Q)
 
-/-- Unprinted: Differential of the Christodoulou–Ruffini mass formula, in the first-law form of Bardeen–Carter–Hawking
-(1973): multivariate Fréchet differential `HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, M a, Q]`,
+/-- Differential of the Christodoulou–Ruffini mass formula, in the first-law form: multivariate Fréchet differential
+`HasFDerivAt crMassVec (firstLawLinearMap M a Q) ![A, M a, Q]`,
 thermodynamic identification `T_H dS_BH = (κ / 8π) dA` (for `ℓ_P² = ℏ`), and, for `κ > 0` and
-`δM := firstLawLinearMap M a Q ![δA, δJ, δQ]`, `δM − Ω_H δJ − Φ_H δQ ≥ 0 ↔ δA ≥ 0`. -/
+`δM := firstLawLinearMap M a Q ![δA, δJ, δQ]`, `δM − Ω_H δJ − Φ_H δQ ≥ 0 ↔ δA ≥ 0`. In print: the differential, with its
+charge term, Bekenstein (1973), (8)–(9c), p. 2335, and Hawking (1975), (3.1), p. 213 (the first law of
+Bardeen–Carter–Hawking (1973), (34), p. 167, has fluid terms and no charge term). Bekenstein, p. 2335, says that his
+`Θ`, here `κ / 2`, is non-negative; here `κ > 0` below extremality. Unprinted: the rest. -/
 def EqFirstLawBlackHoleMechanics : Prop :=
   ∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let A := bhArea M a Q
@@ -89,9 +97,11 @@ def EqFirstLawBlackHoleMechanics : Prop :=
         (δM - ΩH * δJ - ΦH * δQ = 0 ↔ δA = 0))
 
 /-- Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂`
-(`≤ 1 − 1/√2 < 29.3%`),
-Bekenstein–Hawking entropy, Hawking (1974) radiation temperature with negative Schwarzschild heat capacity
-(`dT_H/dM < 0`), and extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). -/
+(`≤ 1 − 1/√2 < 29.3%`), Bekenstein–Hawking entropy, Hawking temperature with `dT_H/dM < 0` for Schwarzschild, and
+extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). In print: the bound `1 − 1/√2`, Hawking (1971), p. 1345,
+there strict and for uncharged holes; the Schwarzschild area, the case `a = 0` of his (1), p. 1344; `κ = 1/(4M)`,
+Hawking (1975), p. 209; `κ ≥ 0`, Bekenstein (1973), p. 2335, of his `Θ = κ / 2`, here `κ > 0` below extremality; and
+`κ = 0` at extremality, Bardeen–Carter–Hawking (1973), p. 164, for `Q = 0`. Unprinted: the rest. -/
 def EqHawkingAreaTempAndLaws : Prop :=
   (∀ M₁ M₂ Mf af Qf : ℝ, 0 < M₁ → 0 < M₂ → 0 < Mf → af ^ 2 + Qf ^ 2 ≤ Mf ^ 2 →
     bhArea M₁ 0 0 + bhArea M₂ 0 0 ≤ bhArea Mf af Qf →

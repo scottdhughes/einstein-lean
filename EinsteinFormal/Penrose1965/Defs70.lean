@@ -18,8 +18,8 @@ Primary historical sources:
 
 Definitions for the algebraic Raychaudhuri–Sachs decomposition of a real `d × d` matrix, the Riccati focusing
 model and its blow-up at a finite parameter, and the null expansions of the round spheres of the
-Eddington–Finkelstein form (`Einstein1916.Schwarzschild`), also used at the surface radius of Oppenheimer–Snyder
-collapse (`Einstein1939.OppenheimerSnyder`):
+Eddington–Finkelstein form (`Einstein1916.Schwarzschild`), also used at the surface radius of the closed dust ball of
+`Einstein1939.OppenheimerSnyder` (not Oppenheimer–Snyder's own model):
 
 * `expansionScalar B`: expansion scalar `θ = tr(B)`.
 * `vorticityTensor B`: antisymmetric twist/vorticity tensor `ω = ½ (B − Bᵀ)`.
@@ -42,7 +42,8 @@ open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gEF efLineElem efChart)
 open Einstein1939.OppenheimerSnyder (osMass osSurfaceRadius osHorizonAngle)
 
-/-- Expansion scalar `θ = tr(B)` of the transverse geodesic-deviation tensor `B ∈ M_{d×d}(ℝ)`. -/
+/-- Expansion scalar `θ = tr(B)` of a matrix `B ∈ M_{d×d}(ℝ)` that stands for the projected gradient of the velocity or
+ray vector of a congruence. The `θ` of Sachs (1961) is half of it. -/
 def expansionScalar {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   B.trace
 

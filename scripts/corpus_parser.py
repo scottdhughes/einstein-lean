@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.0.5"
+RELEASE_VERSION = "2.0.6"
 
 PAPERS_META = [
     {
@@ -145,7 +145,7 @@ PAPERS_META = [
         "title": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (+ Eddington–Finkelstein and Kruskal–Szekeres coordinates)",
         "year": 1916,
         "date_sort": "1916-01-13",
-        "citation": "Sitzungsberichte 1916, 189–196 & 424–434 (+ Eddington 1924, Finkelstein 1958, Kruskal–Szekeres 1960)",
+        "citation": "Sitzungsberichte 1916, 189–196 & 424–434 (+ Eddington 1924, Finkelstein 1958, Kruskal 1960, Szekeres 1960, Penrose 1965)",
         "dir": "Schwarzschild1916",
         "release": "v1.4–v1.5 + v2.0",
         "errata_heading": "Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (1916)",
@@ -314,7 +314,7 @@ PAPERS_META = [
         "title": "The Particle Problem in the General Theory of Relativity (+ a light-cone lemma in Kruskal coordinates)",
         "year": 1935,
         "date_sort": "1935-07-01",
-        "citation": "Phys. Rev. 48 (1935), 73–77; Fuller & Wheeler, Phys. Rev. 128 (1962), 919–929",
+        "citation": "Phys. Rev. 48 (1935), 73–77; Kruskal, Phys. Rev. 119 (1960), 1743–1745; Fuller & Wheeler, Phys. Rev. 128 (1962), 919–929",
         "dir": "EinsteinRosen1935",
         "release": "v1.9 + v2.0",
         "errata_heading": "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935)",

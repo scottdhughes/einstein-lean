@@ -1,7 +1,7 @@
 import EinsteinFormal.EinsteinRosen1935.Defs76b
 
 /-!
-# Statements for Einstein–Rosen (1935) Throat Degeneracy & Fixed-Time Spatial Embedding, leg 76b
+# Statements for Einstein–Rosen (1935) Throat Degeneracy & Injectivity on Fixed-Time Slices, leg 76b
 
 Strictly proof-isolated statement file (imports only `Defs76b`). Clarifies the exact geometric status of
 `erKruskalMap`: it is a 4D map satisfying the pullback identity onto `gKruskal`, NOT a 4D diffeomorphic
@@ -25,7 +25,8 @@ open EinsteinFormal.Core
 /-- Unprinted: exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for
 `erKruskalMap`: clarifies that the 4D bridge map collapses the time direction at `u = 0` (`det J₄ = 0`,
 non-injective) while mapping every fixed-`t₀` spatial slice injectively, with positive Jacobian determinant,
-across the throat. -/
+across the throat. The nearest print for the collapse is Kruskal (1960), p. 1744, Fig. 2: the whole line `r = 2m*` of
+the `(r, T)` plane corresponds to the origin `u = v = 0`. -/
 def EqEinsteinRosenThroatDegeneracyAndSliceEmbedding : Prop :=
   ∀ α : ℝ, 0 < α →
     (∀ x : Point 4,
