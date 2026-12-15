@@ -109,9 +109,9 @@ energy bookkeeping as real arithmetic, and the irreducible-mass bound `M²/2 < M
 Christodoulou (1970), p. 1596, conclusion (3), gives the range of reversible transformations by its endpoints, `L = 0`
 and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). In print: the value of `Ω_H`,
 Bardeen–Carter–Hawking (1973), (14), p. 164, and as the coefficient in Christodoulou's (4), p. 1597; the null vector,
-one of the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271; the energy balance of (4),
-Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular momentum of the hole
-falls, Penrose, p. 272, without the bound `δM / Ω_H`. Unprinted: the rest; the nearest, for a timelike vector of
+one of the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271; the energy balance of clause
+(4), Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular momentum of the
+hole falls, Penrose, p. 272, without the bound `δM / Ω_H`. Unprinted: the rest; the nearest, for a timelike vector of
 negative energy, are Christodoulou, p. 1596, and Penrose, p. 272. -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
