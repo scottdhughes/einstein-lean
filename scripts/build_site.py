@@ -279,7 +279,7 @@ FLAGSHIP_HIGHLIGHTS = [
             "component of the extrinsic curvature), the surface reaching R_s = 2 M at finite proper time, and "
             "dt/dτ → +∞ there. The 1939 paper treats the marginally bound case (f² = 1), not this closed interior, "
             "matches the two sides by continuity (p. 458) and states the approach to r = 2M only as a limit "
-            "(pp. 456, 459); none of these statements is printed there. No glued spacetime and no event horizon is stated."
+            "(pp. 455, 456, 459); none of these statements is printed there. No glued spacetime and no event horizon is stated."
         ),
         "latex": r"M = \frac{a_0}{2}\sin^3\chi_0, \qquad \eta_h = \pi - 2\chi_0, \qquad \frac{dt}{d\tau}\xrightarrow{\eta\to\eta_h^-}+\infty",
         "formula_fallback": "M = (a₀/2) sin³ χ₀,   η_h = π − 2χ₀,   dt/dτ → +∞",
@@ -358,8 +358,7 @@ FLAGSHIP_HIGHLIGHTS = [
             "normalization and a supplied ratio ‖α‖²/‖β‖² = e^{2π ω/κ}, the Bose–Einstein occupation number "
             "and its Fermi–Dirac and greybody variants; the Wien and Rayleigh–Jeans limits; P(M) ∝ M⁻²; and "
             "the lifetime M₀³/(3γ) for a supplied law dM/dt = −γ/M². No quantum field is defined, and the "
-            "ratio is not derived. Of the 36 clauses the paper states four: κ = 1/4M (p. 209), the step to "
-            "its (2.29) in general and for the fraction 1 (pp. 210–211), and its fermion form (p. 211)."
+            "ratio is not derived. Of the 36 clauses 15 are in the paper wholly or in part, about half of them in words only."
         ),
         "latex": r"|\alpha_\omega|^2 - |\beta_\omega|^2 = 1,\; |\alpha_\omega|^2 = e^{\hbar\omega/(k_B T_H)}|\beta_\omega|^2 \;\Longrightarrow\; |\beta_\omega|^2 = \frac{1}{e^{\hbar\omega/(k_B T_H)} - 1}",
         "formula_fallback": "|α|² − |β|² = 1 and |α|² = exp(ℏω/(k_B T_H)) |β|² ⇒ |β|² = (exp(ℏω/(k_B T_H)) − 1)⁻¹",
@@ -507,7 +506,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.6</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.0.7</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
@@ -542,7 +541,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           and each statement was compared with the first print; the errata tab lists where a statement departs from
           it. Eighteen further directories hold selected results, in modern notation, from two more of Einstein's 1905
           papers and from later papers by Einstein and by other authors (to 1975). The statements of nine of them were
-          compared with the prints in v2.0.2, v2.0.4 and v2.0.5 (<code>docs/PRINT-COMPARISON.md</code>), those of eight more
+          compared with the prints, and again in v2.0.7 (<code>docs/PRINT-COMPARISON.md</code>), those of eight more
           in v2.0.6 (the result is in their docstrings); those of Newman et al. (1965) were not. The
           statements are often narrower than the theorem their directory is named after, and the
           repository's README says for each what is stated and what is not. Everything is proved with zero
@@ -737,7 +736,7 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v2.0.6)</h3>
+          <h3>EinsteinBench (v2.0.7)</h3>
           <p>
             Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
@@ -746,9 +745,9 @@ python3 scripts/lean_audit.py --lean</code></pre>
             diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.6.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.6.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.0.6</code> file.</li>
-            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.6.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.0.7.jsonl</code>):</strong> 705 targets (696 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.0.7.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.0.7</code> file.</li>
+            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.0.7.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -2112,7 +2111,7 @@ APP_JS = r"""(function () {
   const COMPARED = new Set(["elektrodynamik-1905", "traegheit-1905", "schwerkraft-1911", "nov4-1915", "nov11-1915",
     "nov18-1915", "nov25-1915", "grundlage-1916", "naeherung-1916", "hamilton-1916", "kosmologie-1917",
     "gravitationswellen-1918", "prinzipielles-1918", "desitter-1918", "energiesatz-1918"]);
-  // Nine further works whose statements were compared with the prints in v2.0.2, v2.0.4 and v2.0.5 (docs/PRINT-COMPARISON.md).
+  // Nine further works whose statements were compared with the prints, and again in v2.0.7 (docs/PRINT-COMPARISON.md).
   const STMT_COMPARED = new Set(["lichtquanten-1905", "brownsche-1905", "schwarzschild-1916", "reissner-nordstrom-1916",
     "friedmann-1922", "lemaitre-1927", "flrw-1935", "oppenheimer-snyder-1939", "hawking-1975"]);
   // Eight more whose statements were compared with the prints in v2.0.6; the result is in their docstrings.
@@ -2126,7 +2125,7 @@ APP_JS = r"""(function () {
       : "not compared with the print";
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "2.0.6";
+    const ver = state.data?.version || "2.0.7";
     const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2267,7 +2266,7 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
-    const tag = `v${state.data?.version || "2.0.6"}`;
+    const tag = `v${state.data?.version || "2.0.7"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
     return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
@@ -3685,7 +3684,7 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 293, f"Expected 293 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert sum(p["loc"] for p in corpus["papers"]) == 99793, "Expected paper LOC sum 99793"
+        assert sum(p["loc"] for p in corpus["papers"]) == 99865, "Expected paper LOC sum 99865"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}

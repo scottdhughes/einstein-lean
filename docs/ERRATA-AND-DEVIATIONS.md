@@ -4,9 +4,9 @@ This record lists where the Lean statements depart from the papers as first prin
 papers of Einstein (1905–1918) whose displayed equations are stated in Lean and were compared with the first print,
 and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen further directories of the repository hold
 selected results in modern notation. Apart from that claim they have no entries here. For nine of them the statements
-were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5; that
-comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no misprints. For eight more this was
-done in release v2.0.6, with the result in the docstrings. The statements of `KerrNewman1965` were not compared with the
+were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5, and
+all nine again in v2.0.7; that comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no
+misprints. For eight more this was done in release v2.0.6, with the result in the docstrings. The statements of `KerrNewman1965` were not compared with the
 print. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is

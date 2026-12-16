@@ -50,8 +50,8 @@ def EqEinsteinRosenBridgeMetric : Prop :=
     condition `A'(0) = 0`, and strict flaring-out curvature `A''(0) = 16 π α > 0`.
 In print: `ricci = 0`, as the claim of p. 75 that (5a) satisfies (3a), the Ricci equations multiplied by `g²`; that
 claim includes `u = 0`, which `erChart` leaves out with the axis. Unprinted: the scalar, the Einstein tensor and (2), as
-statements on the area; that `r = u² + α` is least at `u = 0` is in words on p. 75, and in Fuller–Wheeler (1962),
-Fig. 5, p. 924. -/
+statements on the area; that `r = u² + α` is least at `u = 0` is in words on p. 75. The nearest to (2) is Fuller–Wheeler
+(1962), Fig. 5, p. 924, in Kruskal's `u` on `v = 0`, with the least circumference `2π r_min = 4π m*`. -/
 def EqEinsteinRosenVacuumAndThroat : Prop :=
   (∀ (α : ℝ) (x : Point 4), erChart α x →
     (∀ μ ν : Fin 4, ricci (gER α) x μ ν = 0) ∧

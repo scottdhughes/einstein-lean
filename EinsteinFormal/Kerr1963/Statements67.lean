@@ -109,10 +109,14 @@ energy bookkeeping as real arithmetic, and the irreducible-mass bound `M²/2 < M
 Christodoulou (1970), p. 1596, conclusion (3), gives the range of reversible transformations by its endpoints, `L = 0`
 and `L = m²`, and Fig. 1 plots `m` against `L`; the strict inequality is not printed). In print: the value of `Ω_H`,
 Bardeen–Carter–Hawking (1973), (14), p. 164, and as the coefficient in Christodoulou's (4), p. 1597; the null vector,
-one of the null generators of the two horizons in Boyer–Lindquist (1967), (2.18), p. 271; the energy balance of clause
-(4), Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular momentum of the
-hole falls, Penrose, p. 272, without the bound `δM / Ω_H`. Unprinted: the rest; the nearest, for a timelike vector of
-negative energy, are Christodoulou, p. 1596, and Penrose, p. 272. -/
+as `K^a + Ω_H K̃^a` in Bardeen–Carter–Hawking, (8), p. 163, and, up to a factor, as the generator `l₊` of the horizon
+`r = r₊` in Boyer–Lindquist (1967), (2.18), p. 271, with `−a` for `a`; `ω = −g_{tφ}/g_{φφ}` and the vanishing angular
+momentum of `u_ZAMO`, Bekenstein (1973), p. 2345, for a particle at rest in the locally nonrotating frame; the energy
+balance of clause (4), Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular
+momentum of the hole falls, Penrose, p. 272, with the bound `δM / Ω_H` as the case of greatest efficiency in
+Christodoulou, p. 1597, with (4). Unprinted: the rest; the nearest are, for the forced rotation, Bekenstein, p. 2345,
+without its sign, and, for a timelike vector of negative energy, Christodoulou, p. 1596, with Fig. 2, p. 1597 (an
+extreme hole; the angular momentum is negative there too), and Penrose, p. 272. -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
     let rPlus := M + Real.sqrt (M ^ 2 - a ^ 2)

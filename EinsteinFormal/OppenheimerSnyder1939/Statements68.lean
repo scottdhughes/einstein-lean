@@ -8,11 +8,13 @@ Strictly proof-isolated statement file (imports only `Defs68`). Each statement i
 None of the three statements is printed in J. R. Oppenheimer & H. Snyder, Phys. Rev. **56** (1939), 455–459. Their
 interior is the marginally bound case `f² = 1` (p. 457), not the closed (`k = +1`) dust ball used here. They match
 interior and exterior by continuity (p. 458), with no extrinsic curvature. They
-state the approach to `r₀` (`= 2 M`) as a limit: the boundary approaches `r₀` as the exterior time `t → ∞` (p. 456),
-while for a comoving observer `τ` tends to a finite limit `τ₀` (p. 459). The print states no crossing of `r₀` at a
-finite `τ` and has no null coordinate. The statements below treat the closed-interior analogue.
+state the approach to `r₀` (`= 2 M`) as a limit: the boundary approaches `r₀` asymptotically, in an infinite exterior
+time `t` (abstract, p. 455; p. 456), while for a comoving observer `τ` tends to a finite limit `τ₀` (p. 459). The print
+states no crossing of `r₀` at a finite `τ` and has no null coordinate. The statements below treat the closed-interior
+analogue.
 
-* `EqOSCycloidInterior` (unprinted; the paper puts `f² = 1`, p. 457): parametric closed (`k = +1`, `λ = 0`) dust
+* `EqOSCycloidInterior` (unprinted; the paper puts `f² = 1`, p. 457, and has in words a contraction towards `r₀`,
+  p. 456): parametric closed (`k = +1`, `λ = 0`) dust
   `a(η) = (a₀/2)(1 + cos η)`, `τ(η) = (a₀/2)(η + sin η)` (`a₀ > 0`, `κ > 0`):
   (1) `a(0) = a₀`, `τ(0) = 0`, `a(π) = 0`, finite total collapse proper time `τ(π) = (π/2) a₀`;
   (2) `StrictMonoOn (osProperTime a₀) (Icc 0 π)` and `StrictAntiOn (osScale a₀) (Icc 0 π)`;
@@ -24,8 +26,8 @@ finite `τ` and has no null coordinate. The statements below treat the closed-in
       `2 * osScale a₀ η * osScaleDDot a₀ η + osScaleDot η ^ 2 + 1 = 0`,
       and constant dust mass conservation `osDensity κ a₀ η * osScale a₀ η ^ 3 = 3 * a₀ / κ`.
 * `EqOSJunctionMatching` (unprinted; the print matches by continuity, p. 458, and its surface falls
-  from rest at infinity, where this one has `E = cos χ₀`): scalar boundary identities relating the collapsing
-  closed interior dust ball
+  as if from rest at infinity (`f² = 1`), where this one has `E = cos χ₀`): scalar boundary identities relating the
+  collapsing closed interior dust ball
   at comoving boundary `χ = χ₀ ∈ (0, π/2)` to the exterior Schwarzschild spacetime (its components written out in
   (4); `gSchw` itself is not used) with
   `M = (a₀ / 2) sin³ χ₀`:
@@ -37,7 +39,7 @@ finite `τ` and has no null coordinate. The statements below treat the closed-in
       `R_s * √(1 − 2 M / R_s + (dR_s/dτ)²) = osScale a₀ η * sin χ₀ * cos χ₀`;
   (4) exact Schwarzschild timelike normalization along the surface for `R_s > 2 M`:
       `(1 − 2 M / R_s) * (dt/dτ)² − (1 − 2 M / R_s)⁻¹ * (dR_s/dτ)² = 1`.
-* `EqOSHorizonFormation` (unprinted; the print states asymptotic approach to `r₀`, not a crossing, pp. 456, 459):
+* `EqOSHorizonFormation` (unprinted; the print states asymptotic approach to `r₀`, not a crossing, pp. 455, 456, 459):
   crossing of `r = 2 M` in finite proper time and divergence of the exterior `dt/dτ`:
   (1) at the conformal angle `η_h = π − 2 χ₀ ∈ (0, π)`: `osSurfaceRadius a₀ χ₀ η_h = 2 * osMass a₀ χ₀` (exact
       crossing of `r = 2 M`), with strictly positive proper time before crossing (`0 < τ(η_h)`) and strictly positive
@@ -60,7 +62,8 @@ open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (gSchw gEF)
 
 /-- Unprinted: parametric closed (`k = +1`, `λ = 0`) dust FLRW interior (cycloid). Oppenheimer & Snyder (1939)
-put `f² = 1` (p. 457), the marginally bound case; the closed interior is not their solution. -/
+put `f² = 1` (p. 457), the marginally bound case; the closed interior is not their solution. In words they
+have a star whose pressure cannot support it contract towards `r₀` (p. 456; abstract, p. 455). -/
 def EqOSCycloidInterior : Prop :=
   ∀ a₀ κ : ℝ, 0 < a₀ → 0 < κ →
     osScale a₀ 0 = a₀ ∧ osProperTime a₀ 0 = 0 ∧
@@ -80,7 +83,7 @@ def EqOSCycloidInterior : Prop :=
 /-- Unprinted: scalar boundary identities (mass, surface speed, angular extrinsic-curvature scalar, exterior
 normalization) relating the collapsing closed (`k = +1`) dust interior at comoving radius `χ₀ ∈ (0, π/2)` to the
 exterior Schwarzschild spacetime of mass `M = (a₀ / 2) sin³ χ₀`. Oppenheimer & Snyder's interior is `f² = 1`
-(p. 457), their surface falls from rest at infinity (here `E = cos χ₀`), and they match by continuity
+(p. 457), their surface falls as if from rest at infinity (here `E = cos χ₀`), and they match by continuity
 (p. 458). -/
 def EqOSJunctionMatching : Prop :=
   ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
@@ -99,9 +102,9 @@ def EqOSJunctionMatching : Prop :=
 /-- Unprinted: crossing of `r = 2 M` in finite comoving proper time for the closed (`k = +1`) dust ball,
 Eddington–Finkelstein unit normalization of the surface velocity across `R_s = 2 M` (coordinates from the later
 sources cited in `Defs61b`), and divergence of the exterior Schwarzschild coordinate-time rate `dt/dτ → +∞` as
-`η → η_h⁻`. For their `f² = 1` ball Oppenheimer & Snyder state only a limit: the boundary approaches `r₀` as the
-exterior time `t → ∞` (p. 456), while the comoving `τ` tends to a finite `τ₀` (p. 459). A divergent rate `dt/dτ` and
-their `t → ∞` are different claims; neither implies the other. -/
+`η → η_h⁻`. Oppenheimer & Snyder state only a limit: the boundary approaches `r₀` asymptotically, in an infinite
+exterior time `t` (abstract, p. 455; p. 456), while the comoving `τ` tends to a finite `τ₀` (p. 459). A divergent rate
+`dt/dτ` and their `t → ∞` are different claims; neither implies the other. -/
 def EqOSHorizonFormation : Prop :=
   ∀ a₀ χ₀ : ℝ, 0 < a₀ → χ₀ ∈ Ioo 0 (Real.pi / 2) →
     let M := osMass a₀ χ₀

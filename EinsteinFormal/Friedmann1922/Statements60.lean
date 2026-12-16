@@ -16,8 +16,9 @@ open EinsteinFormal.Core
 open Einstein1917.Kosmologie (Rel14)
 
 /-- Closed FLRW metric `gFLRW R` (Friedmann 1922, eq. `(D₃)`, p. 381) is symmetric, has determinant
-`−R(t)⁶ sin⁴ χ sin² θ ≠ 0` on the chart domain with `R(t) ≠ 0`, and has explicit inverse `gFLRWInv R`. The
-symmetry, determinant and inverse are unprinted (`(D₃)` is a diagonal line element). -/
+`−R(t)⁶ sin⁴ χ sin² θ ≠ 0` on the chart domain with `R(t) ≠ 0`, and has explicit inverse `gFLRWInv R`. The print
+gives `(D₃)` as a diagonal line element, of which the symmetry is a part. Unprinted: the determinant and the
+inverse. -/
 def EqFriedmannMetric : Prop :=
   ∀ (R : ℝ → ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gFLRW R x μ ν = gFLRW R x ν μ) ∧
@@ -35,8 +36,9 @@ def EqFriedmannFieldEquations : Prop :=
 
 /-- Exact covariant conservation of Friedmann's comoving dust tensor `T^μ_ν = diag(0, 0, 0, ρ(t))`:
 `∇_μ T^μ_ν = 0` for `ν ∈ {0, 1, 2}`, and `∇_μ T^μ_3 = ρ'(t) + 3 (R'(t)/R(t)) ρ(t) = (ρ R³)' / R³`.
-Thus `∇_μ T^μ_ν = 0` is equivalent to comoving mass conservation `d/dt (ρ R³) = 0`, NOT `ρ' = 0`. Unprinted as a
-computation; Einstein's *Bemerkung* (Z. Phys. 11, p. 326) displays `∂ρ/∂x₄ = 0` at this point, and his *Notiz*
+Thus `∇_μ T^μ_ν = 0` is equivalent to comoving mass conservation `d/dt (ρ R³) = 0`, NOT `ρ' = 0`. In print, with
+pressure, in Lemaître (1927), p. 52, (4) and (5) (see `Lemaitre1927`). The papers of 1922–1923 do not have this value of
+the divergence: Einstein's *Bemerkung* (Z. Phys. 11, p. 326) displays `∂ρ/∂x₄ = 0` at this point, and his *Notiz*
 (Z. Phys. 16, p. 228) says the objection rested "auf einem Rechenfehler". -/
 def EqFriedmannConservation : Prop :=
   ∀ (R ρ : ℝ → ℝ) (x : Point 4),
@@ -48,8 +50,9 @@ def EqFriedmannConservation : Prop :=
 
 /-- Mass integral of Friedmann (1922), from the ODEs `(4)` and `(5)`: if, at every point of `(a, b)`, `R` is `C²`
 and nonzero, `ρ` is differentiable, and Friedmann's `(4)` and `(5)` hold, with `κ ≠ 0`, then `ρ(t) R(t)³` is
-constant on `(a, b)`. Friedmann determines `ρ` from `(5)` in his `(8)`, p. 382. From `(5)` and the first integral
-`(6)`, p. 381, one has `ρ = 3A/(κR³)` (`c = 1`), so the constant is `κ ρ R³ = 3A`. The print obtains `(6)` under
+constant on `(a, b)`. Friedmann's `(8)`, p. 382, is `ρ = 3A/(κR³)` (`c = 1`), with `A` the constant of the first
+integral `(6)`, p. 381, so the constant `ρ R³` here is `3A/κ`. For every solution it is the case `p = 0` of
+Lemaître's (5) (1927, p. 52), `d(Vρ) + p dV = 0` with `V = π² R³`. Friedmann obtains `(6)` under
 `R′ ≠ 0` ("Da `R′` nicht `= 0` ist", p. 381); this statement does not need it. -/
 def EqFriedmannBianchiMass : Prop :=
   ∀ (κ lam a b : ℝ) (R ρ : ℝ → ℝ),
@@ -60,31 +63,34 @@ def EqFriedmannBianchiMass : Prop :=
 
 /-- Static specialization of Friedmann (1922) recovering Einstein's (1917) cylindrical static universe
 (`Kosmologie1917.Rel14`: `λ = κ ρ / 2 = 1 / R₀²`), which Friedmann quotes as "das bekannte Resultat Einsteins"
-(p. 380). He reaches it from the stationary world `(D₁)`; this statement sets `R′ = R″ = 0` in `(4)` and `(5)`. -/
+(p. 380). He reaches it from the stationary world `(D₁)`; this statement sets `R′ = R″ = 0` in `(4)` and `(5)`, as
+Lemaître (1927), p. 53, does in his (2) and (3). -/
 def EqFriedmannStaticLimit : Prop :=
   ∀ (κ lam R₀ ρ₀ : ℝ), R₀ ≠ 0 →
     (FriedmannEq4 lam (fun _ => R₀) 0 ∧ FriedmannEq5 κ lam (fun _ => R₀) (fun _ => ρ₀) 0 ↔
       Rel14 κ ρ₀ lam R₀)
 
-/-- Unprinted in Friedmann (1922): explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's
+/-- Explicit closed-form non-stationary vacuum (`ρ = 0`) solution of Friedmann's
 equations for `λ > 0`: `R(t) = √(3/λ) cosh(√(λ/3) t)` solves all 16 field equations everywhere on the chart and has
 `R'(t) ≠ 0` for every `t ≠ 0` (the scale factor of the closed slicing of de Sitter spacetime; that identification
 is not stated here). Friedmann's de Sitter world `(D₂)`, p. 379, is static. The same function, with `t − t₀` for
-`t`, is printed in Lemaître (1927), (12), p. 53, as "la solution de de Sitter" (his case `α = β = 0`). -/
+`t`, is printed in Lemaître (1927), (12), p. 53, as "la solution de de Sitter" (his case `α = β = 0`). Unprinted: that
+`R(t) > 0`, and that `R'(t) ≠ 0` for `t ≠ 0`. -/
 def EqFriedmannDeSitter : Prop :=
   ∀ (κ lam : ℝ), 0 < lam →
     (∀ x : Point 4, flrwChart x → flrwFieldEq κ lam (deSitterScale lam) (fun _ => 0) x) ∧
     (∀ t : ℝ, 0 < deSitterScale lam t) ∧
     (∀ t : ℝ, t ≠ 0 → deriv (deSitterScale lam) t ≠ 0)
 
-/-- Unprinted: Lean refutation of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann*
+/-- Refutation of Einstein (1922), *Bemerkung zu der Arbeit von A. Friedmann*
 (Z. Phys. 11, 326), confirming Einstein (1923), *Notiz* (Z. Phys. 16, 228): for every `κ > 0` and every `λ : ℝ`,
 there exists (existence only) a `C²` non-static positive-density closed universe `(R, ρ)` on `(−ε, ε)` satisfying all
 16 cosmological Einstein field equations AND exact covariant conservation `∇_μ T^μ_ν = 0`, yet having
 `R'(0) ≠ 0` and `ρ'(0) ≠ 0` (directly disproving Einstein's 1922 deduction that `∇_μ T^μ_ν = 0` leads to
-`∂ρ/∂x₄ = 0`, "welche zusammen mit (8) die zeitliche Konstanz des Weltradius R erfordert", p. 326). The witness
-and the refutation are unprinted; that non-static solutions exist is Friedmann's result (pp. 380–385), which the
-*Notiz* accepts (p. 228). -/
+`∂ρ/∂x₄ = 0`, "welche zusammen mit (8) die zeitliche Konstanz des Weltradius R erfordert", p. 326). That
+non-static solutions exist is Friedmann's result (pp. 380–385; the varying density is his `(8)`, p. 382), which the
+*Notiz* accepts (p. 228). The statement puts it as the existence of one such pair on an interval about `t = 0`, for
+every `κ > 0` and every `λ`, which no page does in this form. -/
 def EqEinstein1922Error : Prop :=
   ∀ (κ lam : ℝ), 0 < κ →
     ∃ (ε : ℝ) (R ρ : ℝ → ℝ), 0 < ε ∧

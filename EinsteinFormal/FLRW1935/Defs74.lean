@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
-# Definitions for Robertson (1935–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
+# Definitions for Robertson (1933–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
 
 Primary historical sources:
 * H. P. Robertson, *Relativistic Cosmology*, Rev. Mod. Phys. **5** (1933), 62–90.

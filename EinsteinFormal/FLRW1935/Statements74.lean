@@ -1,7 +1,7 @@
 import EinsteinFormal.FLRW1935.Defs74
 
 /-!
-# Statements for Robertson (1935–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
+# Statements for Robertson (1933–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
 
 Strictly proof-isolated statement file (imports only `Defs74`). Each statement is a standalone `Prop` proved in
 `Proofs74`:
@@ -46,10 +46,11 @@ Strictly proof-isolated statement file (imports only `Defs74`). Each statement i
       `d²(d_L)/dz²|_{z=0} = (d_L'' z' − d_L' z'') / (z')³ = (1 − q₀) / H₀` (independent of `k` through `O(z²)`!).
       Not in the six cited papers (Robertson 1933, 1935, 1936 (two papers), Walker 1937, Etherington 1933); the
       nearest is Robertson 1933, p. 68, (4.9), a red-shift law to second order in the distance, not in the time
-      of emission, and Robertson 1935, p. 292, to first order.
+      of emission; it expands (4.8), `1 − R₁/R₀`, not `z = R₀/R₁ − 1`. Robertson 1935, p. 292, is to first order.
 
-The pullbacks of `EqRWCurvaturePullbacks` for `k = ±1`, with their Jacobians, and its identity for `k = 0` are not
-stated in the six cited papers. The nearest printed forms are
+The pullbacks of `EqRWCurvaturePullbacks` for `k = ±1`, with their Jacobians, are not stated in the six cited papers;
+its identity for `k = 0` is Walker 1937, (90), p. 121, at `K = 0` (the flat form also in Robertson 1935, (0.3)–(0.4),
+p. 286). The nearest printed forms for `k = ±1` are
 the line elements of Robertson 1935, p. 286, (0.3)–(0.4), Robertson 1933, p. 84, (B.4) and (B.8), and Walker 1937,
 p. 121, (90), with Walker's radial integral (96), p. 123. Robertson 1933 prints the Einstein–de Sitter scale factor,
 `R = (0.75 κ E)^{1/3} (c t)^{2/3}`, (8.8), p. 78, among the universes of vanishing pressure (Table II, p. 77), which
@@ -90,9 +91,10 @@ def EqRWEinsteinEquations : Prop :=
 
 /-- Coordinate identities (`Jᵀ g J` with supplied Jacobians for `k = ±1`) from `gRW k a` to closed (`k = +1`,
 `Friedmann1922.gFLRW`), flat (`k = 0`, Einstein–de Sitter dust `a(t) = a₀ (t/t₀)^{2/3}`), and open hyperbolic
-(`k = −1`, Milne universe `a(t) = t`) cosmologies. The `k = ±1` pullbacks, the `k = 0` identity and the Einstein–de
-Sitter density are not stated in the six cited papers; Robertson 1933 prints the Einstein–de Sitter scale factor ((8.8), p. 78) and `R = c t` for
-`k = −1` (Table II, p. 77), and Robertson 1935 gives Milne's metric (pp. 287, 298) (see the header). -/
+(`k = −1`, Milne universe `a(t) = t`) cosmologies. The `k = ±1` pullbacks and the Einstein–de Sitter density are not
+stated in the six cited papers; the `k = 0` identity is Walker's (90) at `K = 0`; Robertson 1933 prints the Einstein–de
+Sitter scale factor ((8.8), p. 78) and `R = c t` for `k = −1` (Table II, p. 77), and Robertson 1935 gives Milne's metric
+(pp. 287, 298) (see the header). -/
 def EqRWCurvaturePullbacks : Prop :=
   (∀ (a : ℝ → ℝ) (x : Point 4), Real.cos (x 0) ≠ 0 →
     (rwClosedJac x).transpose * gRW 1 a (rwClosedMap x) * rwClosedJac x = gFLRW a x) ∧

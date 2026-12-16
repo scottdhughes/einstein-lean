@@ -8,15 +8,16 @@ A. Einstein, Annalen der Physik **17** (1905), 132–148.
 Strictly proof-isolated statement file (imports only `Defs64`). Each statement is a `Prop`, proved in `Proofs64`:
 
 * `EqRayleighJeansDiverge`: § 1 (p. 136) integrated energy `∫₀^M ρ_RJ(ν) dν = (8 π R T / (3 N c³)) M³` and
-  divergence `→ +∞` as `M → +∞`. The print has only `∫₀^∞ ϱ_ν dν = ∞`; the closed form for a finite `M` is
+  divergence `→ +∞` as `M → +∞`. The print has `∫₀^∞ ϱ_ν dν = (R/N)(8π/L³) T ∫₀^∞ ν² dν = ∞` (its `L` is `c`)
+  and says in words that the energy grows with the range of frequencies; the closed form for a finite `M` is
   unprinted.
 * `EqWienEntropyVolume`: `∂φ/∂ρ = 1/T` (§ 3, p. 138) along Wien's law (§ 4, p. 139), the volume law
   `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)` (§ 4, p. 139), and equality with the supplied Boltzmann form
   `(R / N) n ln(v / v₀)` (§ 5, p. 142; the § 5 counting argument is not formalized) iff `n = E / ((R / N) β ν)`
   (§ 6, pp. 142–143: quanta of energy `R β ν / N`).
 * `EqStokesRule1905`: § 7 (p. 144) Stokes's rule: single-quantum energy conservation
-  `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` (printed) and `λ₂ ≥ λ₁` (unprinted: § 7 states
-  the rule in frequencies only).
+  `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` and, the same rule in wavelengths, `λ₂ ≥ λ₁`
+  (§ 7 states it in frequencies only).
 * `EqPhotoelectric1905`: § 8 (p. 146) `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold
   `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. 145–147 give no threshold frequency), and the slope
   `dΠ/dν = (R / N) β / ε` (the print says only that `Π` as a function of `ν` is a straight line whose slope does
@@ -60,8 +61,8 @@ def EqWienEntropyVolume : Prop :=
 
 /-- § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁`
 produces an emitted quantum of frequency `ν₂` with non-negative energy loss `Q ≥ 0`, then `ν₂ ≤ ν₁`,
-and for `c, ν₁, ν₂ > 0`, the emitted wavelength `c / ν₂` is at least the incident wavelength `c / ν₁`. The
-wavelength form is unprinted: § 7 states the rule in frequencies only. -/
+and for `c, ν₁, ν₂ > 0`, the emitted wavelength `c / ν₂` is at least the incident wavelength `c / ν₁`. § 7 states the
+rule in frequencies only; the wavelength form is that inequality multiplied by `c / (ν₁ ν₂)`. -/
 def EqStokesRule1905 : Prop :=
   ∀ R N β c ν₁ ν₂ Q : ℝ, 0 < R → 0 < N → 0 < β → 0 ≤ Q →
     (R / N) * β * ν₁ = (R / N) * β * ν₂ + Q →

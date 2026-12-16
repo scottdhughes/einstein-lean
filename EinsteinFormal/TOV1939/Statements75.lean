@@ -27,9 +27,9 @@ Strictly proof-isolated statement file (imports only `Defs75`). Each statement i
   `α / 2k²` (p. 433, with (40), p. 432); the `M` of his (41), p. 432, is the mass `ρ₀ V`.
 * `EqBuchdahlCompactnessBound`:
   **Buchdahl's (1959) compactness bound, in the strict form `2 M / R < 8/9`, for supplied `m`, `ζ`.** He prints
-  `Δ = 1 − 2M/R ≥ 1/9`, (3.6), p. 1029, and from it `M ≤ 4R/9`, p. 1033; the strict form is in his words after (3.6),
-  that equality holds only if `ρ` is constant and `ζ(0) = 0`. No sign of `p` or `ρ` is assumed here; that `ζ` is `C²`
-  and `m` differentiable on `(0, R]` is an added hypothesis.
+  `Δ ≥ 1/9`, (3.6), p. 1029, with `Δ = 1 − 2M/R`, (1.1), p. 1027, and from it `M ≤ 4R/9`, p. 1033; the strict form is
+  in his words after (3.6), that equality holds only if `ρ` is constant and `ζ(0) = 0`. No sign of `p` or `ρ` is assumed
+  here; that `ζ` is `C²` and `m` differentiable on `(0, R]` is an added hypothesis.
   (1) **Buchdahl's differential identity** ((2.14), p. 1028; (8.3), p. 1032)**:**
       for any `C²` metric `gTOV A B` with `A = f⁻²`, `B = ζ²` (`f, ζ > 0`),
       and `f(r)² = 1 − 2 m(r)/r`, isotropic pressure (`G_{00}/A = G_{11}/r²`) yields the exact identity
@@ -76,7 +76,8 @@ mass, potential and hydrostatic-equilibrium equations, matching exterior `gSchw 
 `Ra² / Rc² < 8/9`. Oppenheimer–Volkoff (p. 377) state that the assumption ρ = const., u₀ = 0 integrates their (9) and
 (10) explicitly and leads to Schwarzschild's interior solution. The metric is Schwarzschild's (35), p. 431, and in the
 radius used here Tolman's (1939) (4.3), p. 367, with his constants fixed; `p(Ra) = 0` and, in words, the continuity with
-the exterior metric at the surface are Schwarzschild's (pp. 426, 428, 429). Unprinted: the closed forms of `m` inside
+the exterior metric at the surface are Schwarzschild's (pp. 426, 428, 429), and so is the limit `8/9` (pp. 433–434,
+`cos χ_a = 1/3`; also Tolman, p. 368, note 4). Unprinted: the closed forms of `m` inside
 the sphere and the potential equation for this solution. -/
 def EqTOVSchwarzschildInteriorMatch : Prop :=
   ∀ (Rc Ra : ℝ), 0 < Rc → 0 < Ra → Ra < Rc → (9 / 8 : ℝ) * (Ra ^ 3 / Rc ^ 2) < Ra →
@@ -101,9 +102,10 @@ def EqTOVSchwarzschildInteriorMatch : Prop :=
     `ζ(0) ≤ (3/2) √(1 − 2 M / R) − 1/2`, and hence `0 < ζ(0)` forces `2 M / R < 8/9`.
 In print: (1) is his (2.14), p. 1028, and (8.3), p. 1032; the bound on `ζ(0)` is his (3.8), p. 1029; both here without
 his conditions on the signs of `p` and `ρ` (p. 1034) and his regular centre (p. 1028). The non-increasing `m / r³` is
-his (2.15), p. 1028, for a density that does not increase outwards; that `ζ` is `C²` and `m` differentiable on `(0, R]`
-is an added hypothesis. The strict `2 M / R < 8/9` is in words after his (3.6), `Δ = 1 − 2M/R ≥ 1/9`, p. 1029: equality
-holds only if `ρ` is constant and `ζ(0) = 0`. -/
+his (2.15), p. 1028, for a density that does not increase outwards, and the boundary values of `ζ` and `ζ′` at `R` are
+his (3.3) and the words after it, p. 1029; that `ζ` is `C²` and `m` differentiable on `(0, R]` is an added hypothesis.
+The strict `2 M / R < 8/9` is in words after his (3.6), `Δ ≥ 1/9`, p. 1029, with `Δ = 1 − 2M/R`, (1.1), p. 1027:
+equality holds only if `ρ` is constant and `ζ(0) = 0`. -/
 def EqBuchdahlCompactnessBound : Prop :=
   (∀ (f ζ : ℝ → ℝ) (x : Point 4),
     let A := fun r => (f r ^ 2)⁻¹

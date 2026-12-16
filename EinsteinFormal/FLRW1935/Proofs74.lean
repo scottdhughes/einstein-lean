@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
-# Proofs for Robertson (1935–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
+# Proofs for Robertson (1933–1936), Walker (1937), and Etherington (1933): Unified FLRW Cosmology, leg 74
 
 Proves all three statements of `EinsteinFormal.FLRW1935.Statements74`:
 * `eqRWEinsteinEquations`

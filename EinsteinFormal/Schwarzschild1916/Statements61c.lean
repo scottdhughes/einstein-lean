@@ -22,11 +22,14 @@ namespace Einstein1916.Schwarzschild
 open Filter Topology
 open EinsteinFormal.Core
 
-/-- Unprinted route: exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α`
-(leg 61b) using `Core.Interop.pullbackMetric_einsteinTensor`, plus transport to the time-first `(+,-,-,-)` and MTW
-`(-,+,+,+)` sign conventions. The Ricci clause of (1) states, on `0 < α < r`, the result the print states for (14)
-(p. 194; see `EqSchwarzschildVacuum`); the germ equality, the scalar and Einstein-tensor clauses, and the two
-convention clauses are unprinted. -/
+/-- Exterior Schwarzschild vacuum derived by geometric curvature pullback transport from `gEF α` (leg 61b) using
+`Core.Interop.pullbackMetric_einsteinTensor`, plus transport to the time-first `(+,-,-,-)` and MTW `(-,+,+,+)` sign
+conventions. The route is unprinted: Finkelstein (1958), p. 966, carries `R_{μν} = 0` the other way, from the
+Schwarzschild form to the extended manifold. The Ricci clause of (1) states, on `0 < α < r`, the result the print
+states for (14) (p. 194; see `EqSchwarzschildVacuum`); the germ equality is Finkelstein's (2.3), (2.4), p. 966, for the
+time-reversed form; the Einstein-tensor clauses are the same systems of equations as the printed `R_{μν} = 0`, for
+`gSchw` in (1) and in the last clause (Kruskal (1960), (1), p. 1743, writes it in that signature with the time first),
+and for the time-reversed `gEF` in (2). Unprinted: the scalar clause. -/
 def EqGeometricVacuumTransport : Prop :=
   (∀ α : ℝ, ∀ x : Point 4, schwExtDomain α x →
     pullbackMetric (efCoordMapExt α) (gEF α) =ᶠ[𝓝 x] gSchw α ∧

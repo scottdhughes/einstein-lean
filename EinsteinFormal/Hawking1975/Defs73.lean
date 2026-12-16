@@ -21,7 +21,7 @@ and Stefan–Boltzmann constant `σ` in the thermal spectrum and evaporation law
   and `V = T + X = e^{κ v}` on Region I (`r > α`).
 * `peelingRetarded κ v₀ C v`, `peelingIngoing κ v₀ C u`: exact exponential horizon peeling map
   `u(v) = v₀ − (1/κ) log((v₀ − v)/C)` and inverse `v(u) = v₀ − C exp(−κ (u − v₀))`.
-* `hawkingModeUpper ω κ v`, `hawkingModeAnalyticCont ω κ v`: late-time oscillatory mode `exp(i (ω/κ) log v)`
+* `hawkingModeUpper ω κ v`, `hawkingModeAnalyticCont ω κ v`: oscillatory mode `exp(i (ω/κ) log v)` on `v > 0`
   and the defined continued mode, with the lower-half-plane rule `log(−v) ↦ log v − i π` built into its definition.
 * `bosonOccupation ω κ`, `fermionOccupation ω κ`: exact Bose–Einstein `(e^{2π ω / κ} − 1)⁻¹` and
   Fermi–Dirac `(e^{2π ω / κ} + 1)⁻¹` Bogoliubov occupation numbers.
@@ -60,7 +60,8 @@ noncomputable def peelingRetarded (κ v₀ C v : ℝ) : ℝ :=
 noncomputable def peelingIngoing (κ v₀ C u : ℝ) : ℝ :=
   v₀ - C * Real.exp (-κ * (u - v₀))
 
-/-- Positive-frequency oscillatory mode `exp(i (ω / κ) log v)` on `v > 0`. -/
+/-- Oscillatory mode `exp(i (ω / κ) log v)` on `v > 0`, a pure phase. Hawking's (2.18), p. 209, has
+the phase factor `exp(−i (ω / κ) log((v₀ − v) / (CD)))`, for `v₀ − v` small and positive. -/
 noncomputable def hawkingModeUpper (ω κ v : ℝ) : ℂ :=
   Complex.exp (Complex.I * ((ω / κ : ℝ) : ℂ) * (Real.log v : ℂ))
 

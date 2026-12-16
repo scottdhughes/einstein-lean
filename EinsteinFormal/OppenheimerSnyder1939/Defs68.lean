@@ -9,8 +9,9 @@ Primary historical source:
   Phys. Rev. **56** (1939), 455–459.
 
 Relates a closed `k = +1` dust Friedmann–Lemaître interior with the exterior Schwarzschild spacetime and ingoing
-Eddington–Finkelstein coordinates (`Einstein1916.Schwarzschild`). None of this is the paper's own construction: its
-interior is the case `f² = 1` (p. 457), matched by continuity (p. 458). The statements use
+Eddington–Finkelstein coordinates (`Einstein1916.Schwarzschild`). The closed interior, the cycloid and the
+Eddington–Finkelstein coordinates are not the paper's: its interior is the case `f² = 1` (p. 457), joined to the
+exterior Schwarzschild form by continuity (p. 458). The statements use
 `gEF` and write the other metric components out; `gFLRW` and `gSchw` are opened but not used.
 
 * `osScale a₀ η`: parametric closed dust scale factor `a(η) = (a₀ / 2) (1 + cos η)` collapsing from rest at `η = 0`

@@ -24,6 +24,77 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.4` | 696 | The statements of `ReissnerNordstrom1916` and `Hawking1975` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)); docstrings corrected to match, and one date in `Hawking1974`. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.4`. See below. |
 | `v2.0.5` | 696 | The statements of `FLRW1935` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)), with Robertson's 1933 report added to its sources; docstrings of `FLRW1935` and `Kerr1963` corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.5`. See below. |
 | `v2.0.6` | 696 | The statements of eight further directories compared with the prints, the result given in their docstrings; the docstrings of the horizon coordinates in `Schwarzschild1916` name their later sources. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.6`. See below. |
+| `v2.0.7` | 696 | The nine tables of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) compared with the printed pages a second time: 65 of the 253 verdicts corrected, most of them clauses marked "not in print" that are printed; docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.7`. See below. |
+
+## `v2.0.7`
+
+The 253 clauses of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) (44 statements in nine directories) were compared
+with the printed pages a second time. The verdicts of 65 clauses change, and the page, display or note of 81 more. Sixty of
+the 65 were "not in print":
+
+| New verdict | Clauses | Earlier verdict |
+|---|---:|---|
+| Same | 26 | not in print 22, stronger 3, weaker 1 |
+| Special case | 13 | not in print |
+| Generalization | 10 | not in print 9, same 1 |
+| Weaker | 10 | not in print |
+| Stronger | 5 | not in print |
+| Print wrong | 1 | not in print |
+
+"Not in print" falls from 177 clauses to 117, and "same" rises from 39 to 64. The reasons:
+
+- **The clause had been compared without the paper that prints it (31 clauses).** 24 of them are in `Schwarzschild1916`: the
+  statements in Eddington–Finkelstein and Kruskal–Szekeres coordinates had been compared with Schwarzschild's two papers
+  only, and are now compared with Eddington (1924), Finkelstein (1958), Kruskal (1960), Szekeres (1960) and Penrose's letter
+  (1965). Four are in `Friedmann1922`: the conservation law, the constancy of `ρR³` and the static solution are in
+  Lemaître (1927), pp. 52–53. Three are in `Lemaitre1927`: the acceleration near Einstein's static radius is in Eddington
+  (1930), p. 670, which is added to the sources.
+- **A passage had been missed or read too narrowly (17 clauses).** Eleven are in `Hawking1975`, whose sentences in words had
+  been passed over: the last ray that escapes and the infinite number of cycles just before `v₀` (p. 208), the order of the frequency factor (p. 210),
+  the fraction of the thermal number that escapes (p. 218), the temperature (pp. 199, 211), and the loss of mass, the rising
+  temperature and the finite lifetime (pp. 199, 202). Three are in `ReissnerNordstrom1916`: Birkhoff (1923), pp. 253–256,
+  extends the Schwarzschild form from the static field to every spherically symmetric vacuum field. Three are in
+  `Schwarzschild1916`, on the surface and the centre of the fluid sphere.
+- **The rule is now explicit (17 clauses).** The page had been read, and the clause is a nonzero multiple of a printed formula,
+  a part of a printed claim (the symmetry of a diagonal metric, a determinant that does not vanish), a printed formula at one
+  value of a parameter or on a larger domain, or the field equations in their other form. One of the 17 is the new "print wrong": `ρ′(0) ≠ 0` in
+  `EqEinstein1922Error` contradicts the same display of Einstein's 1922 remark as the conservation law of
+  `EqFriedmannConservation`, which already had this verdict. Einstein withdrew the remark in 1923.
+
+The rule is that of `v2.0.2`, a clause counts as printed only where the page states it in words or in a display. The
+introduction now also says what counts as notation (a nonzero factor, a change of chart, the reversal of time), that the
+field equations with the Ricci tensor and with the Einstein tensor are counted as one system, and that Jacobians,
+inverses and the values of determinants are not notation, and that a definition or convention for all metrics is not counted
+as a statement about the metric of a clause. The introduction of each section names the papers compared.
+
+Docstrings corrected to match, and marks or citations corrected in other directories:
+
+- `Schwarzschild1916`: legs `61`, `61b` and `61c` say for each clause that is printed where it is printed, and name those that
+  are not. The germ equality of `EqGeometricVacuumTransport` is Finkelstein's (2.3), (2.4), p. 966, for the reversed time.
+- `ReissnerNordstrom1916`: the value `1 − α/r` is cited to Birkhoff (1923), pp. 251 and 253–256 (it was called unprinted).
+- `Friedmann1922`: `EqFriedmannConservation` cites Lemaître (1927), p. 52; `EqFriedmannBianchiMass` cites Lemaître's (5), p. 52, and Friedmann's (8), p. 382;
+  `EqFriedmannStaticLimit` cites Lemaître (1927), p. 53.
+- `Lemaitre1927`: the condition of `EqEinsteinStaticUnstable` is `κ ρ R³ = 2 R_E`; a comment of `Defs63.lean` wrote it as a
+  condition on the total mass, `κ M_E = 2 R_E`. The double root `R₀` is cited to p. 58.
+- `Hawking1975`: the header counts 15 of the 36 clauses as in the paper, wholly or in part (it said four).
+- `FLRW1935`: the `k = 0` identity is Walker's (90), p. 121, at `K = 0` (it was called unprinted). Robertson's (4.9), p. 68,
+  expands (4.8), `1 − R₁/R₀`, not `R₀/R₁ − 1`.
+- `OppenheimerSnyder1939`: the surface falls as if from rest at infinity; the asymptotic approach to `r₀` is also in the
+  abstract, p. 455; the nearest passage on the contraction, in words on p. 456, is named.
+- `Lichtquanten1905` and `Brownsche1905`: the rule in wavelengths and the second moment differ from the print by a nonzero
+  factor and are no longer called unprinted.
+- `Kerr1963`: the vanishing angular momentum of `u_ZAMO` and `ω = −g_{tφ}/g_{φφ}` are cited to Bekenstein (1973), p. 2345, and
+  the bound `δM / Ω_H` to Christodoulou (1970), p. 1597; both were called unprinted.
+- `Hawking1974`, `Penrose1965`, `TOV1939`, `EinsteinRosen1935`, `WeylPenrose1963`: one or two citations each, for clauses or
+  nearest passages that the docstrings of `v2.0.6` did not give: Christodoulou and Ruffini (1971), (4), p. 3553; Penrose
+  (1965), p. 59; Buchdahl (1959), (1.1), p. 1027, and (3.3), p. 1029; Schwarzschild (1916), pp. 433–434; Fuller and Wheeler
+  (1962), Fig. 5, p. 924; Penrose (1963), p. 66.
+
+No Lean statement and no proof changed: in the 24 Lean files that differ from `v2.0.6`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.7`. Of the Track 1 records, 34 differ in their
+docstrings and 16 more in their line numbers only; the Track 2
+and Track 3 records are those of `v2.0.2`, and so are the baselines
+([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.6`
 

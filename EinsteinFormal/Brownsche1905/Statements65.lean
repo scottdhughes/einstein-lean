@@ -14,9 +14,9 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
   solution of the 1D diffusion PDE `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`, `x ∈ ℝ`. The print calls it the
   solution of (1) with its conditions at `t = 0`; neither that initial condition nor uniqueness is stated here.
 * `EqMeanSqDisplacement1905`: §§ 4–5 (pp. 558–559) Lebesgue integrals: `∫ x, f(x, t) = n` (p. 558, imposed by the
-  print as a condition on `f`), the second moment `∫ x, x² f(x, t) = 2 D t n` (unprinted: an intermediate step the
-  print does not display), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0` (p. 559), and Einstein's RMS
-  displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
+  print as a condition on `f`), the second moment `∫ x, x² f(x, t) = 2 D t n` (the mean times `n`; the print
+  displays the root of the mean and not this integral), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0`
+  (p. 559), and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
 
 The print does not use the names van 't Hoff, Stokes, Fick or Stokes–Einstein (for the drag of a
 sphere its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
@@ -48,9 +48,9 @@ def EqDiffusionKernel1905 : Prop :=
       D * deriv (fun y => deriv (fun z => brownianDensity n D z t) y) x
 
 /-- §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a
-condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` (unprinted: an intermediate step), mean-squared
-displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`; p. 559, `λ_x = √(2 D t)`), and Einstein's RMS displacement formula
-`λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559, § 5). -/
+condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` (the mean times `n`; the integral is not displayed),
+mean-squared displacement `⟨x²⟩ = 2 D t` (for `n ≠ 0`; p. 559, `λ_x = √(2 D t)`), and Einstein's RMS displacement
+formula `λ_x = √(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559, § 5). -/
 def EqMeanSqDisplacement1905 : Prop :=
   (∀ (n D t : ℝ), 0 < D → 0 < t →
     (∫ x : ℝ, brownianDensity n D x t) = n ∧

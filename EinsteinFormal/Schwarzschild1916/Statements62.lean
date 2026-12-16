@@ -73,7 +73,8 @@ def EqSchwarzschildJunction : Prop :=
 /-- Schwarzschild's (1916, pp. 433–434, unnumbered) 9/8 limit `Ra > (9/8) α` for the uniform-density sphere (the
 special case later generalized by Buchdahl 1959): characterization of positive central lapse,
 monotonicity/positivity of interior pressure on `[0, Ra]`, and blowup of the central-pressure expression,
-written in `u = Ra² / Rc²`, as `u → (8/9)⁻`. -/
+written in `u = Ra² / Rc²`, as `u → (8/9)⁻`. In print on pp. 430, 433–434, but for the non-negativity of the pressure,
+which is not stated as such (see the header). -/
 def EqBuchdahlBound : Prop :=
   (∀ Rc Ra : ℝ, 0 < Rc → 0 < Ra → Ra < Rc →
     let α := Ra ^ 3 / Rc ^ 2

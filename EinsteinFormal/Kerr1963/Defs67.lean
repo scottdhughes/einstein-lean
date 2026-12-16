@@ -14,6 +14,10 @@ Primary historical sources:
   Phys. Rev. Lett. **25** (1970), 1596–1597.
 * D. Christodoulou & R. Ruffini, *Reversible Transformations of a Charged Black Hole*,
   Phys. Rev. D **4** (1971), 3552–3555.
+* J. M. Bardeen, B. Carter & S. W. Hawking, *The Four Laws of Black Hole Mechanics*,
+  Commun. Math. Phys. **31** (1973), 161–170.
+* J. D. Bekenstein, *Black Holes and Entropy*,
+  Phys. Rev. D **7** (1973), 2333–2346.
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` and `Einstein1916.Schwarzschild` (`c = 1`, signature `(−, −, −, +)`,
 Boyer–Lindquist coordinates `x = (r, θ, φ, t)` with `x 0 = r`, `x 1 = θ`, `x 2 = φ`, `x 3 = t`):
@@ -112,8 +116,8 @@ noncomputable def oblateJac (a : ℝ) (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ
      c, -(r * s), 0, 0;
      0, 0, 0, 1]
 
-/-- Frame-dragging (ZAMO) angular velocity `ω(r, θ) = −g_{tφ} / g_{φφ} = 2 M r a / A(r, θ)`; in none of the papers
-above. -/
+/-- Frame-dragging (ZAMO) angular velocity `ω(r, θ) = −g_{tφ} / g_{φφ} = 2 M r a / A(r, θ)`. The ratio is
+Bekenstein's (1973), p. 2345; the closed form is in none of the pages cited here. -/
 noncomputable def kerrOmega (M a r θ : ℝ) : ℝ :=
   2 * M * r * a / kerrA M a r θ
 

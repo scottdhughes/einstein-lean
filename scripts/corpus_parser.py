@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.0.6"
+RELEASE_VERSION = "2.0.7"
 
 PAPERS_META = [
     {
@@ -288,7 +288,7 @@ PAPERS_META = [
         "title": "Un Univers homogène de masse constante et de rayon croissant",
         "year": 1927,
         "date_sort": "1927-04-25",
-        "citation": "Ann. Soc. Sci. Bruxelles 47A (1927), 49–59",
+        "citation": "Ann. Soc. Sci. Bruxelles 47A (1927), 49–59; Eddington, MNRAS 90 (1930), 668–678",
         "dir": "Lemaitre1927",
         "release": "v1.4",
         "errata_heading": "Un Univers homogène de masse constante et de rayon croissant (1927)",

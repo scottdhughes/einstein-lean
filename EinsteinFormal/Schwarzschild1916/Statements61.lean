@@ -8,11 +8,12 @@ Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften **1916*
 
 Strictly proof-isolated statement file (imports only `Defs61`). Each statement is a `Prop`, proved in `Proofs61`:
 
-* `EqSchwarzschildMetric` (unprinted): symmetry, determinant `−r⁴ sin² θ`, and explicit diagonal inverse of
-  `gSchw α`.
+* `EqSchwarzschildMetric`: symmetry, determinant `−r⁴ sin² θ`, and explicit diagonal inverse of `gSchw α` (the value
+  of the determinant in this chart and the inverse are unprinted).
 * `EqSchwarzschildVacuum`: all 16 components of `Core.ricci`, `Core.ricciScalar`, and `Core.einsteinTensor`
   vanish identically on `schwChart α x` (`R_{μν} = 0`, `R = 0`, `G_{μν} = 0`). The Ricci clause is the print's
-  result (p. 194) in the chart of (14); the scalar and Einstein-tensor clauses are unprinted.
+  result (p. 194) in the chart of (14), and the Einstein-tensor clause is the same system of equations in its other
+  form; the scalar clause is unprinted.
 * `EqSchwarzschildAuxCoord`: Schwarzschild's original 1916 auxiliary radius `R(r) = (r³ + α³)^{1/3}`
   (mapping `r = 0` to `R = α`), unimodular determinant `det (gSchwUnimod α u) = −1` (`√−g = 1`), and exact
   metric pullback `(schwJac x)ᵀ * gSchwUnimod α (schwCoordMap α x) * schwJac x = gSchw α x` with exact
@@ -23,7 +24,8 @@ Strictly proof-isolated statement file (imports only `Defs61`). Each statement i
 
 The domains are larger than the print's: `schwChart` admits every real `α`, `0 < R < α` and `R < 0`, and the
 coordinate change of `EqSchwarzschildAuxCoord` (its last clause) every real `α` and `0 < R < α`, where the print's
-range is `α > 0`, `r > 0`, i.e. `R > α`. The first clause of `EqSchwarzschildAuxCoord` assumes `0 ≤ α`.
+range is `α > 0` (used on p. 196, not stated on p. 194), `r > 0`, i.e. `R > α`. The first clause of
+`EqSchwarzschildAuxCoord` assumes `0 ≤ α`.
 -/
 
 namespace Einstein1916.Schwarzschild
@@ -31,9 +33,10 @@ namespace Einstein1916.Schwarzschild
 open Matrix
 open EinsteinFormal.Core
 
-/-- Unprinted: metric symmetry, determinant `det g = −r⁴ sin² θ`, and exact diagonal inverse of the exterior
-Schwarzschild metric `gSchw α`. The print gives (14), p. 194, as a diagonal line element and computes no
-determinant or inverse in its chart. -/
+/-- Metric symmetry, determinant `det g = −r⁴ sin² θ`, and exact diagonal inverse of the exterior Schwarzschild metric
+`gSchw α`. The print gives (14), p. 194, as a diagonal line element, of which the symmetry is a part, and has the
+determinant `−1` in its chart (7) ((5), p. 190, and d), p. 193), so that it does not vanish in the chart of (14)
+either. Unprinted: the value of the determinant in the chart of (14), and the inverse. -/
 def EqSchwarzschildMetric : Prop :=
   ∀ (α : ℝ) (x : Point 4),
     (∀ μ ν, gSchw α x μ ν = gSchw α x ν μ) ∧
@@ -45,9 +48,10 @@ Ricci tensor, the Ricci scalar, and the Einstein tensor of `gSchw α` vanish ide
 The print states the field equations as (4) with (5) `|g_{μν}| = −1` (p. 190), solves them in the chart (7), (9)
 at the equator `x₂ = 0` (p. 192), and calls (14) "die strenge Lösung des Einsteinschen Problems" (p. 194). Where
 `√−g = 1`, `ricci` is the left side of (4) term for term; this statement is in the chart of (14), where
-`det g = −r⁴ sin² θ`, so the Ricci clause is the printed result carried over by the tensor law. The scalar and
-Einstein-tensor clauses are unprinted (the paper's field equations are (4) only). `schwChart` admits every real
-`α` and `0 < r < α`, `r < 0`, outside the print's range `r > α`. -/
+`det g = −r⁴ sin² θ`, so the Ricci clause is the printed result carried over by the tensor law. The Einstein-tensor
+clause is the same system of equations in the form that the paper does not write (its field equations are (4) only).
+Unprinted: the scalar clause. `schwChart` admits every real `α` and `0 < r < α`, `r < 0`, outside the print's range
+`r > α`. -/
 def EqSchwarzschildVacuum : Prop :=
   ∀ (α : ℝ) (x : Point 4), schwChart α x →
     (∀ μ ν : Fin 4, ricci (gSchw α) x μ ν = 0) ∧

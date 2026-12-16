@@ -4,10 +4,12 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 /-!
 # Definitions for Lemaître (1927): expanding universe, cosmological redshift, and Hubble–Lemaître law, leg 63
 
-Primary historical source:
+Primary historical sources:
 * G. Lemaître, *Un Univers homogène de masse constante et de rayon croissant rendant compte de la vitesse radiale
   des nébuleuses extra-galactiques*, Annales de la Société Scientifique de Bruxelles **47A** (1927), 49–59
   (English translation: *Monthly Notices of the Royal Astronomical Society* **91** (1931), 483–490).
+* A. S. Eddington, *On the Instability of Einstein's Spherical World*, Monthly Notices of the Royal Astronomical
+  Society **90** (1930), 668–678.
 
 Conventions match `EinsteinFormal.Core.CoordinateGR` and `Einstein1922.Friedmann` (`c = 1`, signature `(−, −, −, +)`,
 coordinates `x = (χ, θ, φ, t)` with `x 3 = t`):
@@ -19,8 +21,9 @@ coordinates `x = (χ, θ, φ, t)` with `x 3 = t`):
 * `LemaitreEq4 R ρ p t`: Lemaître's conservation law, eqs. (4)–(5), in the form of (5): `d(ρ R³)/dt + p d(R³)/dt = 0`.
 * `comovingDist R t₁ t₂`: comoving radial distance `χ = ∫_{t₁}^{t₂} dt / R(t)` along a radial null geodesic.
 * `eddLemaitrePotential R_E r`: exact factored Friedmann–Lemaître potential
-  `(r − R_E)² (r + 2 R_E) / (3 R_E² r)` for Einstein's critical mass `κ M_E = 2 R_E` and `λ = 1 / R_E²` (`R_E` is
-  the print's `R₀`, (15), p. 54; the print's own `R_E`, (17), p. 54, is a different radius).
+  `(r − R_E)² (r + 2 R_E) / (3 R_E² r)` for dust with `κ ρ R³ = 2 R_E`, as in Einstein's universe (the
+  print's `α` is `κ ρ R³`, with the value `2 R₀` there), and `λ = 1 / R_E²` (`R_E` is the print's `R₀`, (15), p. 54; the
+  print's own `R_E`, (17), p. 54, is a different radius).
 -/
 
 namespace Einstein1927.Lemaitre

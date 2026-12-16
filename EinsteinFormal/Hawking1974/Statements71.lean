@@ -43,10 +43,11 @@ open Einstein1916.ReissnerNordstrom (rnFactor)
 `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for the closed-form Kerr–Newman horizon
 quantities. In print: `r_+² + a² = 2 M r_+ − Q²`, Bekenstein (1973), (5), p. 2335; the mass as a function of area, spin
 and charge, and `M = 2TA + 2ΩL + ΦQ`, Smarr (1973), p. 71, whose `T`, an effective surface tension, is `κ / 8π` here and
-whose `L` is `M a`; the Kerr area, Hawking (1971), (1), p. 1344, whose case `a = 0` is `16 π M²`; the Kerr `Ω_H`,
-Bardeen–Carter–Hawking (1973), (14), p. 164; and, as cases of Bekenstein's (9b), (9c), p. 2335, the values of `Ω_H` and
-`Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The zero of `rnFactor` at `r_+` is Nordström's (1918, p. 1242; see
-`ReissnerNordstrom1916`). Unprinted: the positivity clauses, the ceiling and its equality only for `a = Q = 0`. -/
+whose `L` is `M a`; the Kerr area, Hawking (1971), (1), p. 1344, whose case `a = 0` is `16 π M²`, and, as
+`16 π M_irr²`, Christodoulou–Ruffini (1971), (4), p. 3553; the Kerr `Ω_H`, Bardeen–Carter–Hawking (1973), (14), p. 164;
+and, as cases of Bekenstein's (9b), (9c), p. 2335, the values of `Ω_H` and `Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The
+zero of `rnFactor` at `r_+` is Nordström's (1918, p. 1242; see `ReissnerNordstrom1916`). Unprinted: the positivity
+clauses, the ceiling and its equality only for `a = Q = 0`. -/
 def EqSmarrAndChristodoulouRuffini : Prop :=
   (∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let rPlus := bhRPlus M a Q

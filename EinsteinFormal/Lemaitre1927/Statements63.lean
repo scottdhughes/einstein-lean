@@ -14,14 +14,16 @@ Strictly proof-isolated statement file (imports only `Defs63`). Each statement i
   `d(ρ R³)/dt + p d(R³)/dt = 0` (equivalently `ρ' + 3 (R'/R) (ρ + p) = 0`).
 * `EqLemaitreRedshift`: exact radial null-geodesic cosmological redshift law (eqs. (20)–(22), pp. 54–55):
   for constant comoving distance `comovingDist R s (τ s) = χ`, the arrival-time rate satisfies
-  `deriv τ t_e = R (τ t_e) / R t_e` (`1 + z = λ₀ / λ_e = R(t₀) / R(t_e)`).
+  `deriv τ t_e = R (τ t_e) / R t_e` (in later notation `1 + z = λ₀ / λ_e = R(t₀) / R(t_e)`; the print compares the
+  periods `δt₂ / δt₁` and writes `v / c`).
 * `EqEinsteinStaticUnstable`: exact Eddington–Lemaître potential factorization (the radicand of (11), p. 53, at
-  `β = 0`, `α = 2 R₀`, `λ = 1 / R₀²`, factored as in the integrand of the print's (16), p. 54), and, unprinted,
-  the acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` at one instant (positive above, negative
-  below Einstein's static radius `R_E`) and the functions `A e^{t/R_E} + B e^{-t/R_E}` solving
-  `δ'' = (1 / R_E²) δ` (no linearization is stated; these perturbation modes are not in Lemaître's 1927 paper,
-  and Eddington 1930 pointed out the instability). `R_E` is the print's `R₀` ((15), p. 54); the print's own `R_E`,
-  (17), p. 54, is a different radius.
+  `β = 0`, `α = 2 R₀`, `λ = 1 / R₀²`, factored as in the integrand of the print's (16), p. 54); the acceleration
+  `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` at one instant (positive above, negative below Einstein's
+  static radius `R_E`), which is not in Lemaître's paper and which Eddington (1930), p. 670, prints as
+  `3 d²a/dt² = a(λ − 4πρ)`, with the words that it is positive for `ρ < λ/4π` and that an
+  excess of mass gives a growing contraction; and, unprinted, the functions `A e^{t/R_E} + B e^{-t/R_E}`
+  solving `δ'' = (1 / R_E²) δ` (no linearization is stated). `R_E` is the print's `R₀` ((15), p. 54); the print's
+  own `R_E`, (17), p. 54, is a different radius.
 * `EqHubbleLemaitreLaw`: Lemaître's (1927, eq. (23), p. 55) first-order velocity-distance law, stated as an exact
   limit: as `t_e → t₀⁻`, the ratio of exact redshift `z = R(t₀)/R(t_e) − 1` to proper distance
   `d = R(t₀) ∫_{t_e}^{t₀} dt / R(t)` converges to `H(t₀) = R'(t₀) / R(t₀)`.
@@ -50,8 +52,9 @@ def EqLemaitreEnergyCons : Prop :=
     LemaitreEq4 R ρ p t ∧
     deriv ρ t + 3 * (deriv R t / R t) * (ρ t + p t) = 0
 
-/-- Lemaître (1927) eqs. (20)–(22), pp. 54–55: exact cosmological redshift `1 + z = δt₀ / δt_e = R(t₀) / R(t_e)`
-derived by differentiating the radial null-geodesic integral `∫_{s}^{τ s} dt / R(t) = χ`. -/
+/-- Lemaître (1927) eqs. (20)–(22), pp. 54–55: the exact ratio of the periods, `δt₀ / δt_e = R(t₀) / R(t_e)` (`1 + z`
+in later notation; also Eddington (1930), (9), p. 674), derived by differentiating the radial null-geodesic integral
+`∫_{s}^{τ s} dt / R(t) = χ`. -/
 def EqLemaitreRedshift : Prop :=
   ∀ (R τ : ℝ → ℝ) (t_e χ : ℝ),
     Continuous R → (∀ t, 0 < R t) → DifferentiableAt ℝ τ t_e →
@@ -60,14 +63,15 @@ def EqLemaitreRedshift : Prop :=
 
 /-- Lemaître (1927) eq. (11), p. 53, at `β = 0`, `α = 2 R_E`, `λ = 1 / R_E²` (`R_E` is the print's `R₀`, (15), p. 54):
 (1) exact factorization `(λ/3) r² − 1 + 2 R_E / (3 r) = eddLemaitrePotential R_E r` for `λ = 1 / R_E²` (the print's
-    (16), p. 54, has the factored integrand), with a zero at `r = R_E` (double by the factorization; the statement
-    gives the zero) and positivity for `r > R_E` (unprinted);
-(2) unprinted: exact acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` for critical-mass dust
+    (16), p. 54, has the factored integrand), with a zero at `r = R_E` ("une racine double `R₀`", p. 58; the
+    statement gives the zero, not its multiplicity) and positivity for `r > R_E` (unprinted);
+(2) exact acceleration `R'' = (R − R_E)(R² + R R_E + R_E²) / (3 R_E² R²)` for critical-mass dust
     (`κ ρ R³ = 2 R_E`, `p = 0`, `λ = 1 / R_E²`), with `R'' > 0` for `R > R_E` and `R'' < 0` for `0 < R < R_E` at that
-    instant;
+    instant: not in Lemaître's paper; Eddington (1930), p. 670, prints it as `3 d²a/dt² = a(λ − 4πρ)`; he has in
+    words that it is positive for `ρ < λ/4π` and that an excess of mass gives a growing contraction, and concludes
+    that Einstein's world is unstable;
 (3) unprinted: the functions `δ(t) = A exp(t/R_E) + B exp(−t/R_E)` solve `δ'' = (1/R_E²) δ` (no linearization is
-    stated; these perturbation modes are not in Lemaître's 1927 paper, and Eddington 1930 pointed out the
-    instability). -/
+    stated; the nearest is Eddington (1930), p. 672, that `da/dt → 0` like `a − a_e`). -/
 def EqEinsteinStaticUnstable : Prop :=
   (∀ R_E r : ℝ, 0 < R_E → 0 < r →
     (1 / R_E ^ 2) / 3 * r ^ 2 - 1 + 2 * R_E / (3 * r) = eddLemaitrePotential R_E r ∧

@@ -53,7 +53,9 @@ antisymmetric vorticity `ω`, yielding the exact quadratic identity `tr(B²) = �
 irrotational focusing inequality for any real `Rkk ≥ 0`. In print: the decomposition for `d = 2`, Sachs (1961), (4·11),
 p. 319; and, in words, for `d = 3`, the antisymmetry of `ω` and the signs of `‖σ‖²` and `‖ω‖²`, Raychaudhuri (1955),
 p. 1124. Unprinted: the rest; the nearest to the identity are Raychaudhuri's (8)–(10), p. 1124, for `d = 3`, and the
-display before Sachs's (4·16), p. 320, for `d = 2`. -/
+display before Sachs's (4·16), p. 320, for `d = 2`; to the inequality, for `d = 2`, Penrose (1965), p. 59,
+`(A^{1/2})″ = −A^{1/2} (|σ|² + Φ) ≤ 0` along a null ray, and, for `d = 3`, Raychaudhuri's (14), p. 1124, at `Λ = 0`,
+with his words after (8) for the case of equality. -/
 def EqRaychaudhuriDecomposition : Prop :=
   ∀ (d : ℕ), 0 < d → ∀ (B : Matrix (Fin d) (Fin d) ℝ),
     let θ := expansionScalar B
