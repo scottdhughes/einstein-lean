@@ -832,7 +832,7 @@ Namespace `Einstein1935.EinsteinRosen`, 4 statements.
 | 76 | `EqEinsteinRosenBridgeMetric` | `eqEinsteinRosenBridgeMetric` (Proofs76.lean) | Statements76.lean | Einstein–Rosen (1935) two-sheeted bridge geometry: symmetry, `ℤ₂` reflection invariance (`u ↦ −u`), throat metric values at `u = 0`, determinant … |
 | 76 | `EqEinsteinRosenVacuumAndThroat` | `eqEinsteinRosenVacuumAndThroat` (Proofs76.lean) | Statements76.lean | Vacuum Einstein field equations and throat flare-out for the Einstein–Rosen bridge (`erChart α x`, `0 &lt; α`): (1) all 16 components `ricci (gER α) x μ ν = 0`, … |
 | 76 | `EqEinsteinRosenKruskalNonTraversable` | `eqEinsteinRosenKruskalNonTraversable` (Proofs76.lean) | Statements76.lean | Global Kruskal–Szekeres pullback (collapsing the `t`-direction at the throat `u = 0`) and a light-cone lemma in the setting of Fuller–Wheeler (1962) non-traversability: … |
-| 76 | `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` | `eqEinsteinRosenThroatDegeneracyAndSliceEmbedding` (Proofs76b.lean) | Statements76b.lean | Unprinted: exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for `erKruskalMap`: clarifies that the 4D bridge map collapses the … |
+| 76 | `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` | `eqEinsteinRosenThroatDegeneracyAndSliceEmbedding` (Proofs76b.lean) | Statements76b.lean | Exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for `erKruskalMap`: clarifies that the 4D bridge map collapses the time direction … |
 
 ## Static Solutions of Einstein's Field Equations for Spheres of Fluid & On Massive Neutron Cores (Phys. Rev. 55, 1939), with Buchdahl's 1959 bound under supplied hypotheses
 
@@ -863,7 +863,7 @@ Namespace `Einstein1959.ADM`, 3 statements.
 |---|---|---|---|---|
 | 77 | `EqADMLapseShiftDecomposition` | `eqADMLapseShiftDecomposition` (Proofs77.lean) | Statements77.lean | Exact 4×4 ADM `3+1` metric reconstruction, block congruence, determinant `det(gADM) = −N² det(γ)`, and for `N ≠ 0` the explicit 4×4 block inverse `gADMInv` and the unit … |
 | 77 | `EqADMExtrinsicCurvatureAndConstraints` | `eqADMExtrinsicCurvatureAndConstraints` (Proofs77.lean) | Statements77.lean | Unprinted: the algebra of `admMomentum` (minus the momentum of the 1962 chapter, p. 237, for the same `K_{ij}`) and the normal projection `−2 G_{μν} n^μ n^ν` for Bianchi … |
-| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | Unprinted: the `3+1` form of static Schwarzschild, of its flat-slice form (Painlevé's (2), p. 679, with the time reversed; that it is Euclidean for `dt = 0` is on his p. … |
+| 77 | `EqADMSchwarzschildAndFLRWFoliations` | `eqADMSchwarzschildAndFLRWFoliations` (Proofs77.lean) | Statements77.lean | The `3+1` form of static Schwarzschild, of its flat-slice form, and of FLRW cosmologies. In print, as line elements from which `N`, `β^i` and `γ_ij` are read off: … |
 
 ## Asymptotic Properties of Fields and Space-Times (Penrose 1963), with Weyl's 1918 conformal curvature
 
@@ -872,7 +872,7 @@ Namespace `Einstein1963.WeylPenrose`, 3 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 78 | `EqWeylTensorSymmetriesAndTraceFree` | `eqWeylTensorSymmetriesAndTraceFree` (Proofs78.lean) | Statements78.lean | Skew-symmetry in the last index pair, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`) for every symmetric non-degenerate 4D metric with symmetric … |
-| 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | Unprinted: the Weyl tensor of the two families. The nearest are Penrose (1965), p. 180, that Einstein's static universe (`k = 1`, `a` constant) is conformally flat, and … |
+| 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | The Weyl tensor of the two families. In print, in words: `C_{0303}`, which is here, up to sign, an eigenvalue of the Weyl tensor (`g₀₀ g₃₃ = −1`), as Penrose's (1965), … |
 | 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1965, § 8) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder (conformal pullback identity on the open diamond; no … |
 
 ## Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (Kerr, Phys. Rev. Lett. 11, 1963), in Boyer–Lindquist 1967 coordinates
@@ -893,7 +893,7 @@ Namespace `Einstein1965.Penrose`, 3 statements.
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 70 | `EqRaychaudhuriDecomposition` | `eqRaychaudhuriDecomposition` (Proofs70.lean) | Statements70.lean | Raychaudhuri–Sachs decomposition of any `d × d` (`d ≥ 1`) real matrix `B` (standing for the projected gradient of the velocity or ray vector of a congruence) into … |
-| 70 | `EqConjugatePointFocusing` | `eqConjugatePointFocusing` (Proofs70.lean) | Statements70.lean | Unprinted: Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real `θ` with `θ(0) = θ₀ &lt; 0` obeying the supplied … |
+| 70 | `EqConjugatePointFocusing` | `eqConjugatePointFocusing` (Proofs70.lean) | Statements70.lean | Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real `θ` with `θ(0) = θ₀ &lt; 0` obeying the supplied `θ' ≤ −θ² / d` ( … |
 | 70 | `EqPenroseTrappedFocusing` | `eqPenroseTrappedFocusing` (Proofs70.lean) | Statements70.lean | The null expansions of the round spheres of the Eddington–Finkelstein form (`gEF`) and their signs, also at the radius `osSurfaceRadius` of the closed dust ball of … |
 
 ## Metric of a Rotating, Charged Mass (Newman, Couch, Chinnapared, Exton, Prakash & Torrence, J. Math. Phys. 6, 1965)

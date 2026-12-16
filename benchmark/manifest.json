@@ -1,6 +1,6 @@
 {
   "name": "EinsteinBench",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "repo_url": "https://github.com/scottdhughes/einstein-lean",
   "license": "Apache-2.0",
   "lean_toolchain": "leanprover/lean4:v4.35.0",
@@ -11,7 +11,7 @@
   ],
   "tracks": {
     "proving": {
-      "file": "einstein_proving_v2.0.7.jsonl",
+      "file": "einstein_proving_v2.0.8.jsonl",
       "count": 705,
       "prop_statements_isolated": 696,
       "indexed_theorems": 9,
@@ -21,10 +21,10 @@
         "short": 91,
         "very_long": 51
       },
-      "sha256": "9d213a30f5d70929e10b0b35a02e8e60c1e88d32b0a68f371064f37baed54d45"
+      "sha256": "e5d90e6effea1c5df32386635cf240532e462955e3586740dbb16738efcee0f7"
     },
     "referee": {
-      "file": "einstein_referee_v2.0.7.jsonl",
+      "file": "einstein_referee_v2.0.8.jsonl",
       "count": 147,
       "errata": 102,
       "deviations": 45,
@@ -51,7 +51,7 @@
       "sha256": "6af6198af286ec9f8b48c5fbd9a0f383be9dbf059e7012e799d24046649d5879"
     },
     "blind_referee": {
-      "file": "einstein_blind_referee_v2.0.7.jsonl",
+      "file": "einstein_blind_referee_v2.0.8.jsonl",
       "count": 88,
       "controls": 44,
       "defects": 44,

@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "track2_referee": {
     "total_items": 147,
     "baselines": {

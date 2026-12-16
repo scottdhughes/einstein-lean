@@ -39,10 +39,13 @@ namespace Einstein1935.EPR
 open Matrix Finset MeasureTheory
 
 /-- Spin-½ singlet correlations (Bohm's 1951 spin version of the EPR state). In print: `singletCorr a b = −cos (a − b)`
-is Bell's (1964) (3), p. 196, the negative scalar product of the two directions, here in one plane; the values `−1` at
-equal and `+1` at opposite directions are his (8), p. 197. Unprinted: the normalization, the algebra of `pauliDir`, the
-rotational invariance and the vanishing single-particle marginals; the nearest are Bohm (1951), p. 621, that the state
-has the same form for every component of the spin, and p. 617, that its two results are equally probable. -/
+is Bell's (1964) (3), p. 196, the negative scalar product of the two directions, here in one plane; it contains the
+rotational invariance. The values `−1` at equal and `+1` at opposite directions are his (8), p. 197. That `pauliDir θ`
+is symmetric with square 1 is how Cirel'son (1980), p. 94, has the spin components: the Hermitian operators of square
+`𝟙` of his Theorem 1 (2), (3), which for two settings "can be interpreted as spin components along two different
+directions". The vanishing single-particle means are, for results `±1`, what Bohm (1951), p. 617, says of `σ_z`, that
+the two results are equally probable; he carries it over to `σ_x`, p. 618, and has the same form of the state for an
+arbitrary component, p. 621. Unprinted: the normalization. -/
 def EqEPRSingletCorrelations : Prop :=
   (∑ i : Fin 4, psiSinglet i ^ 2 = 1) ∧
   (∀ θ : ℝ, (pauliDir θ)ᵀ = pauliDir θ ∧ pauliDir θ * pauliDir θ = 1) ∧
@@ -54,9 +57,10 @@ def EqEPRSingletCorrelations : Prop :=
 /-- Measure-theoretic Bell (1964) and CHSH (1969) local hidden-variable inequalities over an arbitrary
 probability space `(Ω, μ)`, for responses in `[−1, 1]` (in both papers the results are `±1`; Bell's averaged ones, (20),
 p. 198, are bounded by 1). In print: the three-angle inequality is Bell's (15), p. 198, under his (13), p. 197; the
-pointwise bound (1) is the case of numbers of Cirel'son's (1980) display for commuting operators, p. 94. Unprinted:
-`|chshVal| ≤ 2` for the averages: Clauser–Horne–Shimony–Holt print `|P(a, b) − P(a, c)| ≤ 2 − P(b′, b) − P(b′, c)`,
-(1a), p. 881, for a pair with `P(b′, b) = 1 − δ`, `0 ≤ δ ≤ 1`, which is not assumed here. -/
+pointwise bound (1) is the case of numbers of Cirel'son's (1980) display for commuting operators, p. 94; and
+`|chshVal| ≤ 2` for the averages is Clauser–Horne–Shimony–Holt's (1a), p. 881,
+`|P(a, b) − P(a, c)| ≤ 2 − P(b′, b) − P(b′, c)`, there for a pair with `P(b′, b) = 1 − δ`, `0 ≤ δ ≤ 1` (their `b′`, `c`
+are `a'`, `b'` here), here without that condition and with the modulus of the whole sum. -/
 def EqBellCHSHBound : Prop :=
   (∀ x x' y y' : ℝ, |x| ≤ 1 → |x'| ≤ 1 → |y| ≤ 1 → |y'| ≤ 1 →
     |x * y - x * y' + x' * y + x' * y'| ≤ 2) ∧
@@ -70,10 +74,15 @@ def EqBellCHSHBound : Prop :=
 
 /-- Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local
 hidden-variable model reproducing `singletCorr`) and the exact `2 √2` bound on the singlet's CHSH value (singlet case
-of Tsirelson 1980: Cirel'son's `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94). The non-existence (3) is Bell's (1964), pp. 196
-and 199, there for responses `±1` and all directions in space, here for responses in `[−1, 1]` and the directions of one
-plane. That `2√2` is obtained for a suitable choice of directions and state is in Cirel'son, p. 94. Unprinted: the
-values at the angles of (1) and (2), and the lower side of (4). -/
+of Tsirelson 1980). In print:
+(1) that `2√2` is obtained for a suitable choice of directions and state, against 2 in the classical case, Cirel'son
+    (1980), p. 94; the singlet and the angles are added here;
+(2) that under his (15) the correlation cannot equal the quantum mechanical value (3), Bell (1964), p. 198; the angles
+    are added here (his example, p. 199, is for his (22), at other angles);
+(3) Bell's result, pp. 196 and 199, there for responses `±1` and all directions in space, here for responses in
+    `[−1, 1]` and the directions of one plane;
+(4) Cirel'son's `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94, for arbitrary observables, here for the singlet and directions of
+    one plane; with `−A₁, −A₂` for `A₁, A₂` it gives the lower side. -/
 def EqBellViolationAndTsirelson : Prop :=
   |chshVal singletCorr 0 (Real.pi / 2) (Real.pi / 4) (3 * Real.pi / 4)| = 2 * Real.sqrt 2 ∧
   2 < 2 * Real.sqrt 2 ∧

@@ -6,8 +6,8 @@ and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen furth
 selected results in modern notation. Apart from that claim they have no entries here. For nine of them the statements
 were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5, and
 all nine again in v2.0.7; that comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no
-misprints. For eight more this was done in release v2.0.6, with the result in the docstrings. The statements of `KerrNewman1965` were not compared with the
-print. The [README](../README.md) says for each of the eighteen what is stated and what is not.
+misprints. For eight more this was done in release v2.0.6 and again in v2.0.8, with the result in the docstrings. The
+statements of `KerrNewman1965` were not compared with the print. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is
 a defect of the printed paper: a misprint or letter slip (a wrong symbol, index, factor or number, M in the tables), or
@@ -69,7 +69,7 @@ unprinted go beyond the print.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, statements compared for v2.0.6, result in the docstrings | not listed | not listed |
+| Eight further works, statements compared for v2.0.6 and v2.0.8, result in the docstrings | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 

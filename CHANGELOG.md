@@ -25,6 +25,55 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.5` | 696 | The statements of `FLRW1935` compared with the prints, clause by clause ([`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md)), with Robertson's 1933 report added to its sources; docstrings of `FLRW1935` and `Kerr1963` corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.5`. See below. |
 | `v2.0.6` | 696 | The statements of eight further directories compared with the prints, the result given in their docstrings; the docstrings of the horizon coordinates in `Schwarzschild1916` name their later sources. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.6`. See below. |
 | `v2.0.7` | 696 | The nine tables of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) compared with the printed pages a second time: 65 of the 253 verdicts corrected, most of them clauses marked "not in print" that are printed; docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.7`. See below. |
+| `v2.0.8` | 696 | The 29 statements of the eight directories compared for `v2.0.6` compared with the printed pages a second time; 27 docstrings corrected, in most of them because a clause called unprinted is in print. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.8`. See below. |
+
+## `v2.0.8`
+
+The 29 statements of `EPR1935`, `EinsteinRosen1935`, `TOV1939`, `ADM1959`, `WeylPenrose1963`, `Kerr1963`, `Penrose1965`
+and `Hawking1974` were compared with the printed pages a second time, under the rule as it is worded since `v2.0.7` in the
+introduction of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md). 27 docstrings change; those of
+`EqBuchdahlCompactnessBound` and `EqWeylTensorSymmetriesAndTraceFree` stand. There is still no clause table for these
+directories; the docstrings give the result.
+
+- **Four statements were marked "Unprinted" as a whole, and clauses of each are in print:**
+  `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` (the collapse at `u = 0`: Kruskal 1960, p. 1744, Fig. 2);
+  `EqADMSchwarzschildAndFLRWFoliations` (the three line elements: Schwarzschild 1916, p. 194; Painlevé 1921, p. 679; Walker
+  1937, p. 121; and the last relation, for the third: Robertson 1933, p. 66); `EqConjugatePointFocusing` (in words, that the
+  parameter is bounded: Penrose 1965, p. 59, and Raychaudhuri 1955, p. 1125); `EqWeylFLRWFlatAndSchwarzschildTidal` (in
+  words and without its factor, the component `α / r³`: Penrose 1965, p. 181). For the one of `ADM1959` this withdraws the
+  mark that `v2.0.6` had given it; `EqADMExtrinsicCurvatureAndConstraints` keeps its mark, and its docstring now says what
+  it takes from the general identity of Arnowitt, Deser and Misner (1959), (3.8a), p. 1325.
+- **In five more no clause is called unprinted any longer:** `EqBellCHSHBound`, `EqBellViolationAndTsirelson`,
+  `EqGeneralStarAlgebraTsirelson`, `EqTOVSchwarzschildInteriorMatch` and `EqFirstLawBlackHoleMechanics`. The docstrings say
+  where the statement is wider or narrower than the print, and which values it adds.
+- **The clauses not in print are named.** Nine docstrings had "Unprinted: the rest". The clauses that remain are
+  mostly values of determinants, inverses, Jacobians, curvature scalars, the equality cases of inequalities, and signs.
+
+Single corrections:
+
+- `TOV1939`: the potential equation is also Oppenheimer and Volkoff's (1939) (3), p. 375, solved for `ν′`. The docstring of
+  `TOVPotentialODE`, and the entry of `v2.0.6` below, said that they do not display it.
+- `EPR1935`: the averaged bound 2 is cited to Clauser, Horne, Shimony and Holt (1969), (1a), p. 881, and the lower sides of
+  the bound `2√2` to Cirel'son's (1980) upper bound for arbitrary observables, p. 94.
+- `EinsteinRosen1935`: the regions of the Kruskal map are cited to the caption of Kruskal's (1960) Fig. 2, p. 1744, and the
+  least area to the words of Einstein and Rosen, p. 75, on `r`.
+- `Kerr1963`: `Δ = (r − r_-)(r − r_+)` is Bekenstein's (1973) (A4), p. 2343, and `0 < r_-` is in Boyer and Lindquist (1967),
+  p. 279. The comment of `kerrOmega` said that its closed form is in none of the pages cited; it now says this of general
+  `θ` only.
+- `Hawking1974`: `T_H dS_BH = (κ / 8π) dA` is in Hawking (1975), p. 203, and the sign of `δM − Ω_H δJ − Φ_H δQ` in his (3.2),
+  p. 213, and in words in Bekenstein (1973), p. 2344. Christodoulou (1970) is added to the sources.
+- `Penrose1965`: Eddington (1924) and Finkelstein (1958) are added to the sources.
+
+`ADM1959` was compared in addition with Schwarzschild (1916), Walker (1937), p. 121, and Robertson (1933), pp. 63–66, 83 and
+84; `Penrose1965` with Eddington (1924), Finkelstein (1958) and Oppenheimer and Snyder (1939), and with Sachs (1961) for all
+its statements. Not read are still Gullstrand (1922) and Hawking and Ellis (1973), and the pages of Bohm (1951) and of
+Penrose's paper in the *Proceedings of the Royal Society* (1965) that `v2.0.6` left out. The three statements of
+`KerrNewman1965` are not compared.
+
+No Lean statement and no proof changed: in the 15 Lean files that differ from `v2.0.7`, the differences are inside
+comments and docstrings only. The benchmark files are exported again as `v2.0.8`. Of the Track 1 records, 27 differ in their
+docstrings and one more in its line numbers only; the Track 2 and Track 3 records are those of `v2.0.2`, and so are the
+baselines ([`benchmark/BASELINES.md`](benchmark/BASELINES.md)).
 
 ## `v2.0.7`
 

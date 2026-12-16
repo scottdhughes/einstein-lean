@@ -11,7 +11,8 @@ with the `B`'s, of a C*-algebra with a state or of the operators on a Hilbert sp
 `A₁, A₂, B₁, B₂` are `A₁, A₀, B₀, B₁` here, where the squares are 1 (`IsCHSHTuple`). He has the operator bound
 `A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂ ≤ 2√2 · 𝟙`, p. 95, and `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2` for the correlations, p. 94; and, for
 commuting operators, `|A₁B₁ + A₁B₂ + A₂B₁ − A₂B₂| ≤ |B₁ + B₂| + |B₁ − B₂| ≤ 2`, p. 94. Both quantum bounds are
-printed one-sided, and the classical bound in operator form only.
+printed as upper bounds; with `−A₁, −A₂` for `A₁, A₂` they are the lower bounds. The classical bound is printed for the
+operators, not for a state.
 
 * `EqGeneralStarAlgebraTsirelson`:
   (1) General noncommutative Tsirelson operator & state bound: for ANY ordered ★-algebra `R` over `ℝ` and ANY
@@ -36,9 +37,10 @@ open scoped MatrixOrder
 
 /-- General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with
 its commutative classical `≤ 2` corollary via `CHSH_inequality_of_comm`. The upper bounds are Cirel'son's (1980),
-p. 95 (operators) and p. 94 (correlations), for Hilbert-space operators with spectra in `[−1, 1]` (here the squares
-are 1); the classical bound is his p. 94 display, in operator form. Unprinted: the two lower bounds and the state form
-of the classical bound. -/
+p. 95 (operators) and p. 94 (correlations), and with `−A₀, −A₁` for `A₀, A₁` they are the two lower bounds. The
+classical bound is his p. 94 display for commuting operators, here taken under a state. His operators are Hermitian
+elements of a C*-algebra, or act on a Hilbert space, with spectra in `[−1, 1]`; here the squares are 1, in any ordered
+★-algebra over `ℝ`. -/
 def EqGeneralStarAlgebraTsirelson : Prop :=
   (∀ (R : Type) [Ring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
       [Algebra ℝ R] [IsOrderedModule ℝ R] [StarModule ℝ R]
@@ -55,8 +57,13 @@ def EqGeneralStarAlgebraTsirelson : Prop :=
 
 /-- Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of
 `vecExpectLinear ψ`, the `2 √2` bound for all real unit `ψ ∈ ℝ⁴` and x–z-plane directions, and recovery of the
-singlet bound. The bounds are special cases of Cirel'son's (1980) `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94. Unprinted: their
-lower sides, the state and tuple facts, and the product identity. -/
+singlet bound. In print: the bounds are special cases of Cirel'son's (1980) `c₁₁ + c₁₂ + c₂₁ − c₂₂ ≤ 2√2`, p. 94, for
+arbitrary observables (with `−A₁, −A₂` for `A₁, A₂` the lower sides); the tuple facts are how his Theorem 1 (2), (3),
+p. 94, and the text after it have the spin components of two particles: Hermitian, each `A_k` commuting with each `B_l`,
+with squares `𝟙`, `A_k = A_k⁽¹⁾ ⊗ 𝟙⁽²⁾`, `B_l = 𝟙⁽¹⁾ ⊗ B_l⁽²⁾`; and `vecExpectLinear psiSinglet = singletExpect` is, for
+functions of the second spin, how Bohm (1951), p. 619, first display, writes the mean in the singlet state. Unprinted:
+that `vecExpectLinear ψ` is a state (Cirel'son's density matrix, p. 94, is one by definition), and the product identity.
+-/
 def EqMatrixCHSHTupleAndSingletRecovery : Prop :=
   (∀ ψ : Fin 4 → ℝ, (∑ i : Fin 4, ψ i ^ 2 = 1) →
     IsQuantumState (vecExpectLinear ψ)) ∧

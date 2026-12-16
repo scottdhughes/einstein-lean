@@ -46,8 +46,11 @@ and charge, and `M = 2TA + 2ΩL + ΦQ`, Smarr (1973), p. 71, whose `T`, an effec
 whose `L` is `M a`; the Kerr area, Hawking (1971), (1), p. 1344, whose case `a = 0` is `16 π M²`, and, as
 `16 π M_irr²`, Christodoulou–Ruffini (1971), (4), p. 3553; the Kerr `Ω_H`, Bardeen–Carter–Hawking (1973), (14), p. 164;
 and, as cases of Bekenstein's (9b), (9c), p. 2335, the values of `Ω_H` and `Φ_H` at `a = 0` and of `Φ_H` at `Q = 0`. The
-zero of `rnFactor` at `r_+` is Nordström's (1918, p. 1242; see `ReissnerNordstrom1916`). Unprinted: the positivity
-clauses, the ceiling and its equality only for `a = Q = 0`. -/
+zero of `rnFactor` at `r_+` is Nordström's (1918, p. 1242; see `ReissnerNordstrom1916`). The ceiling is, for `Q = 0`,
+conclusion (3) of Christodoulou (1970), p. 1596, that `m²` runs from `m_ir²` to `2 m_ir²`, with the area `16 π m_ir²` of
+Christodoulou–Ruffini (1971), (4), p. 3553; here with charge.
+Unprinted: the positivity clauses, and that equality holds in the ceiling only for `a = Q = 0` (the nearest is
+Bekenstein, p. 2334, for a Schwarzschild hole). -/
 def EqSmarrAndChristodoulouRuffini : Prop :=
   (∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let rPlus := bhRPlus M a Q
@@ -76,8 +79,11 @@ def EqSmarrAndChristodoulouRuffini : Prop :=
 thermodynamic identification `T_H dS_BH = (κ / 8π) dA` (for `ℓ_P² = ℏ`), and, for `κ > 0` and
 `δM := firstLawLinearMap M a Q ![δA, δJ, δQ]`, `δM − Ω_H δJ − Φ_H δQ ≥ 0 ↔ δA ≥ 0`. In print: the differential, with its
 charge term, Bekenstein (1973), (8)–(9c), p. 2335, Smarr (1973), p. 71, and Hawking (1975), (3.1), p. 213 (the first law
-of Bardeen–Carter–Hawking (1973), (34), p. 167, has fluid terms and no charge term). Bekenstein, p. 2335, says that his
-`Θ`, here `κ / 2`, is non-negative; here `κ > 0` below extremality. Unprinted: the rest. -/
+of Bardeen–Carter–Hawking (1973), (34), p. 167, has fluid terms and no charge term); the identification, Hawking (1975),
+p. 203, where `κ / 2π` is the temperature and `A / 4` the entropy; `δA ≥ 0 → δM − Ω_H δJ − Φ_H δQ ≥ 0`, his (3.2),
+p. 213, for a wave packet, and the converse, in words, Bekenstein, p. 2344, before (A10), for an uncharged particle; and
+that both vanish together, Christodoulou–Ruffini (1971), p. 3554, (8) with the caption of Fig. 2, on reversible
+transformations. That `κ ≥ 0` is in words in Bekenstein, p. 2335, of his `Θ = κ / 2`; here `κ > 0` below extremality. -/
 def EqFirstLawBlackHoleMechanics : Prop :=
   ∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 →
     let A := bhArea M a Q
@@ -99,11 +105,20 @@ def EqFirstLawBlackHoleMechanics : Prop :=
 
 /-- Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂`
 (`≤ 1 − 1/√2 < 29.3%`), Bekenstein–Hawking entropy, Hawking temperature with `dT_H/dM < 0` for Schwarzschild, and
-extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). In print: the bound `1 − 1/√2`, Hawking (1971), p. 1345,
-there strict and for uncharged holes; the Schwarzschild area, the case `a = 0` of his (1), p. 1344; `κ = 1/(4M)`,
-Hawking (1975), p. 209; `κ ≥ 0`, Bekenstein (1973), p. 2335, of his `Θ = κ / 2`, here `κ > 0` below extremality;
-`κ = 0` at extremality, Bardeen–Carter–Hawking (1973), p. 164, for `Q = 0`; and, in words, that the hole gets hotter as
-its mass falls, Hawking (1975), p. 202. Unprinted: the rest, with the closed forms of `T_H` and its derivative. -/
+extremal vanishing (`κ = 0`, `T_H = 0` at `a² + Q² = M²`). In print:
+(1) that the efficiency is limited by the area law, Hawking (1971), p. 1345, the limit written out here; and the bound
+    `1 − 1/√2`, same page, there strict and for uncharged holes;
+(2) the Schwarzschild area, the case `a = 0` of his (1), p. 1344; `κ = 1/(4M)`, Hawking (1975), p. 209, which with the
+    temperature of p. 199 gives the value of `T_H`; the entropy `A / 4`, p. 203, here at `A = 16 π M²`; and, in words,
+    that the hole gets hotter as its mass falls, p. 202 (also Hawking (1974), p. 30, of `κ`), the derivative added here;
+(3) that `Θ = κ / 2` is non-negative, as the temperature is, Bekenstein (1973), p. 2335, here `κ > 0` and `T_H > 0`
+    below extremality; `κ = 0` at extremality, Bardeen–Carter–Hawking (1973), pp. 164 and 170, for `Q = 0`, which with
+    the temperature of Hawking (1975), p. 199, gives `T_H = 0`; and the extremal area, from Bekenstein's (5) and (7),
+    p. 2335.
+Unprinted: `M_f ≥ √(M₁² + M₂²)` (the nearest are Hawking's (1971) inequality (2), p. 1345, between the areas, and
+Bekenstein's (2), p. 2334, where the root is the degraded energy of the two holes); `1 − 1/√2 < 0.293` (the nearest is
+the 29% of Christodoulou–Ruffini (1971), p. 3555, for the energy of an extreme rotating hole); and that the extremal
+area is positive. -/
 def EqHawkingAreaTempAndLaws : Prop :=
   (∀ M₁ M₂ Mf af Qf : ℝ, 0 < M₁ → 0 < M₂ → 0 < Mf → af ^ 2 + Qf ^ 2 ≤ Mf ^ 2 →
     bhArea M₁ 0 0 + bhArea M₂ 0 0 ≤ bhArea Mf af Qf →

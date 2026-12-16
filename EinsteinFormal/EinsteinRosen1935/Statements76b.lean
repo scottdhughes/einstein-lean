@@ -22,11 +22,15 @@ namespace Einstein1935.EinsteinRosen
 open Matrix Set
 open EinsteinFormal.Core
 
-/-- Unprinted: exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for
-`erKruskalMap`: clarifies that the 4D bridge map collapses the time direction at `u = 0` (`det J₄ = 0`,
-non-injective) while mapping every fixed-`t₀` spatial slice injectively, with positive Jacobian determinant,
-across the throat. The nearest print for the collapse is Kruskal (1960), p. 1744, Fig. 2: the whole line `r = 2m*` of
-the `(r, T)` plane corresponds to the origin `u = v = 0`. -/
+/-- Exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for `erKruskalMap`:
+clarifies that the 4D bridge map collapses the time direction at `u = 0` (`det J₄ = 0`, non-injective) while mapping
+every fixed-`t₀` spatial slice injectively, with positive Jacobian determinant, across the throat. In print: the
+collapse, in the caption of Kruskal's (1960) Fig. 2, p. 1744: "the whole line `r = 2m*`" of the `(r, T)` plane
+corresponds to the origin `u = v = 0` (his `T`, `u`, `v` are `t`, `X`, `T` here), so that points told apart by `t` go to
+one point. Unprinted: the determinant and its zero set; the vanishing `t`-column at the throat (the nearest is
+Fuller–Wheeler (1962), p. 922, where the origin is a "singular point of Killing vector field"); the injectivity on the
+slices (the nearest is Fuller–Wheeler's Fig. 5, p. 924, where, at `t = 0`, Kruskal's `u` runs from `+∞` to `−∞` over the
+two sheets), and the spatial Jacobian with its positive determinant. -/
 def EqEinsteinRosenThroatDegeneracyAndSliceEmbedding : Prop :=
   ∀ α : ℝ, 0 < α →
     (∀ x : Point 4,

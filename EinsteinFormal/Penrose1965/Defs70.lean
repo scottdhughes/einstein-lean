@@ -8,7 +8,10 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 (no geodesic incompleteness or singularity theorem is stated)
 
 Primary historical sources:
+* A. S. Eddington, *A Comparison of Whitehead's and Einstein's Formulæ*, Nature **113** (1924), 192.
 * A. Raychaudhuri, *Relativistic Cosmology. I*, Phys. Rev. **98** (1955), 1123–1126.
+* D. Finkelstein, *Past-Future Asymmetry of the Gravitational Field of a Point Particle*, Phys. Rev. **110** (1958),
+  965–967.
 * R. Sachs, *Gravitational Waves in General Relativity. VI. The Outgoing Radiation Condition*,
   Proc. Roy. Soc. Lond. A **264** (1961), 309–338.
 * R. Penrose, *Gravitational Collapse and Space-Time Singularities*,

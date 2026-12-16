@@ -21,9 +21,9 @@ authors. The statements are written in modern notation and in the conventions of
 displayed equations of those papers, and several state results that are later than the paper their directory is
 named after. For nine of these works (44 statements) each statement was compared clause by clause with the printed
 papers, and the docstrings say, with page and display, what of it is printed and what is not;
-[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. For `v2.0.6` the 29 statements of eight more
-works were compared in the same way; their docstrings say what is printed and what is not, and there is no clause table
-for them. The three statements of `KerrNewman1965` were not compared with the print. Each directory name and each
+[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The 29 statements of eight more works were
+compared in the same way for `v2.0.6`, and again for `v2.0.8`; their docstrings say what is printed and what is not, and
+there is no clause table for them. The three statements of `KerrNewman1965` were not compared with the print. Each directory name and each
 `Einstein<year>` namespace is a label for where a statement is filed, not a claim about who wrote the result. The second
 table below says for each of these works what is stated and what is not.
 
@@ -113,6 +113,11 @@ For `v2.0.7` the 253 clauses of the table were compared with the printed pages a
 coordinates in `Schwarzschild1916` were compared with the later papers that print them, where the first comparison had used
 Schwarzschild's two papers only, and some clauses of `Friedmann1922` and `Lemaitre1927` with Lemaître 1927 and Eddington
 1930. The verdicts of 65 clauses changed, 60 of them from "not in print"; [`CHANGELOG.md`](CHANGELOG.md) gives the reasons.
+
+For `v2.0.8` the same was done for the 29 statements of the eight directories compared for `v2.0.6`. `ADM1959` was compared
+in addition with Schwarzschild 1916, Walker 1937 (p. 121) and Robertson 1933 (pp. 63–66, 83 and 84), and `Penrose1965` with
+Eddington 1924, Finkelstein 1958 and Oppenheimer and Snyder 1939. 27 docstrings changed, in most of them because a clause
+called unprinted is in print.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
@@ -207,7 +212,7 @@ Slips in German words and equation numbering are not counted.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, statements compared for `v2.0.6`, result in the docstrings | not listed | not listed |
+| Eight further works, statements compared for `v2.0.6` and `v2.0.8`, result in the docstrings | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 
@@ -237,7 +242,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.0.7`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.0.8`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 705 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

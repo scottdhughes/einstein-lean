@@ -11,7 +11,8 @@ Strictly proof-isolated statement file (imports only `Defs75`). Each statement i
   `m = tovMass A`:
   (1) `invMetric (gTOV A B) x = gTOVInv A B x`, and `tovFieldEq A B ρ p x` implies the mass equation
       `TOVMassODE m ρ r` (Oppenheimer–Volkoff (9), p. 376) and the potential equation `TOVPotentialODE B m p r`
-      (Buchdahl (1959), (2.9), p. 1028, there with a regular centre and `p`, `ρ` not negative);
+      (Oppenheimer–Volkoff (3), p. 375, with (8), p. 376; Buchdahl (1959), (2.9), p. 1028, there with a regular centre
+      and `p`, `ρ` not negative);
   (2) when `tovFieldEq A B ρ p` holds on a neighborhood of `x` (`A` is `C²`, `B` is `C²`, `p` is differentiable),
       pressure isotropy and the Bianchi identity derive the hydrostatic-equilibrium equation
       `TOVPressureODE m ρ p r`, Oppenheimer–Volkoff's (10), p. 376;
@@ -52,9 +53,9 @@ open Einstein1916.Schwarzschild (gSchw gSchwInt schwIntS schwIntB pSchwInt Tflui
 /-- Derivation of the mass and hydrostatic-equilibrium equations of Oppenheimer–Volkoff (1939), (9) and (10),
 p. 376, and of the potential equation, directly from all 16 components of `Core.einsteinTensor` on `gTOV A B`, plus
 strict steepening relative to Newtonian gravity. Theirs are written for an equation of state `ρ = ρ(p)`, which is not
-assumed here. The potential equation is Buchdahl's (1959) (2.9), p. 1028; he supposes
-`e^λ` regular at the centre (p. 1028) and neither `p` nor `ρ` negative (p. 1034), which is not assumed here. Unprinted:
-the inverse metric and the steepening (3). -/
+assumed here. The potential equation is Oppenheimer–Volkoff's (3), p. 375, with (8), and Buchdahl's (1959) (2.9),
+p. 1028; he supposes `e^λ` regular at the centre (p. 1028) and neither `p` nor `ρ` negative (p. 1034), which is not
+assumed here. Unprinted: the inverse metric and the steepening (3). -/
 def EqTOVFieldEquationsAndODE : Prop :=
   (∀ (A B ρ p : ℝ → ℝ) (x : Point 4),
     ContDiffAt ℝ 2 A (x 0) → ContDiffAt ℝ 2 B (x 0) → tovChart A B x →
@@ -77,8 +78,10 @@ mass, potential and hydrostatic-equilibrium equations, matching exterior `gSchw 
 (10) explicitly and leads to Schwarzschild's interior solution. The metric is Schwarzschild's (35), p. 431, and in the
 radius used here Tolman's (1939) (4.3), p. 367, with his constants fixed; `p(Ra) = 0` and, in words, the continuity with
 the exterior metric at the surface are Schwarzschild's (pp. 426, 428, 429), and so is the limit `8/9` (pp. 433–434,
-`cos χ_a = 1/3`; also Tolman, p. 368, note 4). Unprinted: the closed forms of `m` inside
-the sphere and the potential equation for this solution. -/
+`cos χ_a = 1/3`; also Tolman, p. 368, note 4). `m = r³/(2Rc²)` is Tolman's `e^{−λ} = 1 − r²/R²`, the assumption of his
+Solution III, p. 367, and `m = (4π/3) ρ₀ r³` is Buchdahl's (1959) (2.1), (2.2), (2.4), (2.7) and (2.8), p. 1028, at
+constant density. The potential equation is Tolman's (3.2), p. 367, with `Λ = 0`, of which he gives (4.3) as a solution.
+-/
 def EqTOVSchwarzschildInteriorMatch : Prop :=
   ∀ (Rc Ra : ℝ), 0 < Rc → 0 < Ra → Ra < Rc → (9 / 8 : ℝ) * (Ra ^ 3 / Rc ^ 2) < Ra →
     let ρ₀ := 3 / (8 * Real.pi * Rc ^ 2)

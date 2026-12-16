@@ -5,8 +5,8 @@ import EinsteinFormal.Penrose1965.Defs70
 (no geodesic incompleteness or singularity theorem is stated)
 
 Strictly proof-isolated statement file (imports only `Defs70`). Each statement is a `Prop`, proved in `Proofs70`.
-"Unprinted" means here: not in Raychaudhuri (1955) or Penrose (1965), nor, for the decomposition, in Sachs (1961).
-Sachs's paper was compared for the decomposition only, and Hawking–Ellis (1973) was not compared.
+"Unprinted" means here: not in Raychaudhuri (1955), Sachs (1961) or Penrose (1965), nor, for the third statement, in
+Eddington (1924), Finkelstein (1958) or Oppenheimer–Snyder (1939). Hawking–Ellis (1973) was not compared.
 
 * `EqRaychaudhuriDecomposition`: algebraic Raychaudhuri–Sachs decomposition of every real `d × d` matrix `B`
   (`d ≥ 1`; the setting of the deformation matrix of a congruence, `d = 3` timelike or `d = 2` null, but no
@@ -50,12 +50,15 @@ open Einstein1939.OppenheimerSnyder (osMass osSurfaceRadius osHorizonAngle)
 /-- Raychaudhuri–Sachs decomposition of any `d × d` (`d ≥ 1`) real matrix `B` (standing for the projected gradient
 of the velocity or ray vector of a congruence) into expansion `θ`, symmetric trace-free shear `σ`, and
 antisymmetric vorticity `ω`, yielding the exact quadratic identity `tr(B²) = θ² / d + ‖σ‖² − ‖ω‖²` and the
-irrotational focusing inequality for any real `Rkk ≥ 0`. In print: the decomposition for `d = 2`, Sachs (1961), (4·11),
-p. 319; and, in words, for `d = 3`, the antisymmetry of `ω` and the signs of `‖σ‖²` and `‖ω‖²`, Raychaudhuri (1955),
-p. 1124. Unprinted: the rest; the nearest to the identity are Raychaudhuri's (8)–(10), p. 1124, for `d = 3`, and the
-display before Sachs's (4·16), p. 320, for `d = 2`; to the inequality, for `d = 2`, Penrose (1965), p. 59,
-`(A^{1/2})″ = −A^{1/2} (|σ|² + Φ) ≤ 0` along a null ray, and, for `d = 3`, Raychaudhuri's (14), p. 1124, at `Λ = 0`,
-with his words after (8) for the case of equality. -/
+irrotational focusing inequality for any real `Rkk ≥ 0`. In print, for `d = 2` or `d = 3`, here for every `d ≥ 1`: the
+decomposition into "irreducible parts", with `σ` symmetric and its trace taken off, for `d = 2`, Sachs (1961), (4·11),
+p. 319; the antisymmetry of `ω` and, in words, the signs of `‖σ‖²` and `‖ω‖²`, for `d = 3`, Raychaudhuri (1955),
+p. 1124; the identity, for `d = 3`, in his (6)–(10), p. 1124, and, for `d = 2`, in the display before Sachs's (4·16),
+p. 320; `ω = 0` and `‖ω‖² = 0` for `B = Bᵀ`, Sachs's (2·4), p. 312, for the gradient of a function; the inequality, for
+`d = 2`, as Penrose's (1965) `(A^{1/2})″ = −A^{1/2} (|σ|² + Φ) ≤ 0` along a null ray, p. 59, and, for `d = 3`, in
+Raychaudhuri's (14), p. 1124, at `Λ = 0`; and, for `d = 3` and without the term `Rkk`, that equality holds exactly for
+`σ = 0`, in words, Raychaudhuri, p. 1124, before (7) and after (8). Unprinted: `tr(ω) = 0`, and that equality with the
+term `Rkk` needs `Rkk = 0`. -/
 def EqRaychaudhuriDecomposition : Prop :=
   ∀ (d : ℕ), 0 < d → ∀ (B : Matrix (Fin d) (Fin d) ℝ),
     let θ := expansionScalar B
@@ -71,9 +74,14 @@ def EqRaychaudhuriDecomposition : Prop :=
         -(B * B).trace - Rkk ≤ -(θ ^ 2 / (d : ℝ)) ∧
         (-(B * B).trace - Rkk = -(θ ^ 2 / (d : ℝ)) ↔ σ = 0 ∧ Rkk = 0))
 
-/-- Unprinted: Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real
-`θ` with `θ(0) = θ₀ < 0` obeying the supplied `θ' ≤ −θ² / d` (`d > 0`) on `[0, L]` has `L < λ_* = −d / θ₀`,
-is bounded above by `focusingModel d θ₀`, and the model blows up to `−∞` at `λ_*`. -/
+/-- Riccati focusing comparison lemma (toward Raychaudhuri (1955) / Penrose (1965) focusing): any real `θ` with
+`θ(0) = θ₀ < 0` obeying the supplied `θ' ≤ −θ² / d` (`d > 0`) on `[0, L]` has `L < λ_* = −d / θ₀`, is bounded above by
+`focusingModel d θ₀`, and the model blows up to `−∞` at `λ_*`. In print, in words, that the parameter is bounded:
+Penrose, p. 59, the area "becomes zero at a finite affine distance", and Raychaudhuri, p. 1125, "a singularity at a
+finite time in the past"; the bound `−d / θ₀` is added here. The equation that the model satisfies is, for `d = 2`,
+Sachs's (1961) (4·16), p. 320, without its rotation, shear and curvature terms, solved in his (5·12), p. 323, by
+`θ = 1/v`; his `θ` is half of the one here. Unprinted: `θ(λ) ≤ θ₀ < 0`, the bound on `θ(λ)⁻¹`, the comparison with the
+model, its value at 0 and its limit `−∞` (the nearest is Penrose's "caustic", p. 59). -/
 def EqConjugatePointFocusing : Prop :=
   ∀ (d θ₀ : ℝ), 0 < d → θ₀ < 0 →
     (∀ (L : ℝ) (θ θ' : ℝ → ℝ), 0 ≤ L →
@@ -92,9 +100,17 @@ def EqConjugatePointFocusing : Prop :=
 /-- The null expansions of the round spheres of the Eddington–Finkelstein form (`gEF`) and their signs, also at the
 radius `osSurfaceRadius` of the closed dust ball of `Defs68` (not Oppenheimer–Snyder's model); `L < 2 r² / (α − r)` for
 every `θ` with `θ 0` equal to `efNullExpansionOut α r` and the supplied `θ' ≤ −θ² / 2` (no closed surface, horizon or
-collapse spacetime is built). Penrose (1965), p. 58, displays `gEF` (with `α = 2 m`) and states in words that the sphere
-`t = const`, `2 m > r = const` is a trapped surface: that is (2)'s `0 < r < α → IsTrappedSphere α r`. Unprinted: the
-rest. -/
+collapse spacetime is built). In print: `gEF` (with `α = 2 m`), Penrose (1965), p. 58, from which the null and
+orthogonality relations of (1) are read off (that `l` is null, by the two terms that cancel), here for every real `α`;
+that the speed of the second null direction depends on `r`, Eddington (1924), p. 192, in words, and Finkelstein (1958),
+p. 967, by the light cones of Fig. 1, both with the time reversed, its value added here; in words, Penrose, p. 58, that
+the sphere `t = const`, `2 m > r = const` is a trapped surface, whose two systems of null normals converge: that is
+(2)'s `0 < r < α → IsTrappedSphere α r`, the rates of (1) added here; that such a system reaches area zero at a finite
+distance, p. 59, the number `2 r² / (α − r)` added here; and that there are trapped surfaces after the matter has
+contracted within `r = 2 m`, p. 58, of which the last clause of (3) is the case of this dust ball's surface. Unprinted:
+`gEF(n, l) = 1`; the signs for `r > α` and the values at `r = α`; that a trapped sphere has `r < α`; `−2 / θ_- = r`,
+`−2 / θ_+ = 2 r² / (α − r)` and that they are positive; and the signs of (3) for `η ≤ η_h` (the nearest is
+Oppenheimer–Snyder (1939), p. 459, for their own ball). -/
 def EqPenroseTrappedFocusing : Prop :=
   (∀ (α : ℝ) (y : Point 4), 0 < y 0 →
     let r := y 0

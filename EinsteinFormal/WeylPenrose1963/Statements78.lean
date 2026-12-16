@@ -49,9 +49,12 @@ def EqWeylTensorSymmetriesAndTraceFree : Prop :=
     (∀ ρ σ μ ν : Fin 4, weylLow g x ρ σ μ ν = riemannLow g x ρ σ μ ν) ∧
     ((g x)ᵀ = g x → IsUnit (g x).det → weylSq g x = kretschmann g x))
 
-/-- Unprinted: the Weyl tensor of the two families. The nearest are Penrose (1965), p. 180, that Einstein's static
-universe (`k = 1`, `a` constant) is conformally flat, and p. 181, that the eigenvalues of the Weyl tensor of
-Schwarzschild's solution rescaled by `Ω` are proportional to `R⁻³ Ω⁻² M`. The clauses:
+/-- The Weyl tensor of the two families. In print, in words: `C_{0303}`, which is here, up to sign, an eigenvalue of the
+Weyl tensor (`g₀₀ g₃₃ = −1`), as Penrose's (1965), p. 181, that the eigenvalues of the Weyl tensor of Schwarzschild's
+solution rescaled by `Ω` are proportional to `R⁻³ Ω⁻² M`, here at `Ω = 1`, the factor added. Unprinted: that `C` and
+`C²` vanish for the FLRW family (the nearest is Penrose, p. 180, that Einstein's static universe, `k = 1` and `a`
+constant, is conformally flat, and Weyl (1918), p. 404, that this requires `C = 0`), and the value of `C²` for
+Schwarzschild with its being non-zero. The clauses:
 (1) all 256 components of the 4D Weyl tensor vanish identically for EVERY FLRW cosmology `gRW k a` (`k : ℝ`,
     `ContDiffAt ℝ 2 a t`, `a(t) ≠ 0` on `rwChart k x`), i.e. the Weyl tensor vanishes;
 (2) Schwarzschild `gSchw α` on `schwChart` has the tidal Weyl component `C_{0303} = α / r³` and the invariant
@@ -75,12 +78,14 @@ def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
     `det(gEinsteinCylinder) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`);
 (4) every outgoing radial null ray `t = u + r` tends as `r → +∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`
     (that this point lies on `ℐ⁺` is not stated).
-In print: the pullback of (2), as `ds² = Ω² ds̃²` with (8·2)–(8·4), p. 179, where (8·3) is half of `gEinsteinCylinder`;
-`Ω` as `cos p cos q`, half of the one here, p. 183; `Ω = 0` on `ℐ⁺`, p. 180, one part of the boundary there; as a
-condition on a general boundary, `∇_μ Ω ≠ 0` on `ℐ` (1963, p. 66; 1965, condition 3, p. 182); and, in words, that a null
-line meets `ℐ⁺` in one point (1965, p. 181). The nearest to the limits of (4) are (8·4), p. 179, `t = tan q`, with
-`p = π/2` on `ℐ⁺`, p. 180, and to `∂_T Ω ≠ 0` there p. 183, where `∇_μ Ω = 0` is stated at `I⁻`, `I⁰` and `I⁺`.
-Unprinted: the rest, with the value `−sin χ` and the limits of (4). -/
+In print: `r > 0`, as the conditions `w − t ≥ 0`, p. 179, and `p − q ≥ 0`, p. 180, of which it is the case off the axis;
+the pullback of (2), as `ds² = Ω² ds̃²` with (8·2)–(8·4), p. 179, where (8·3) is half of `gEinsteinCylinder`; `Ω = 0` on
+`ℐ⁺`, p. 180, one part of the boundary there; `∂_T Ω ≠ 0` on it, as `∇_μ Ω ≠ 0` on `ℐ` (1963, p. 66; 1965, condition 3,
+p. 182), which p. 183 applies to Minkowski space without the points `I⁻`, `I⁰` and `I⁺`, that it is the `T` component
+and its value `−sin χ` added here; and the limits of (4), in words, as the one point in which a null line meets `ℐ⁺`
+(1965, p. 181), their values added here (they follow from `t = tan q`, (8·4), p. 179, with `p = π/2` on `ℐ⁺`, p. 180).
+Unprinted: `Ω` as a sum (p. 183 has `cos p cos q`, half of it) and that it is positive on the diamond (p. 182 requires
+it of a general space), the Jacobian, and the determinant. -/
 def EqPenroseConformalCompactification : Prop :=
   (∀ T χ : ℝ, penroseOmega T χ = Real.cos T + Real.cos χ) ∧
   (∀ y : Point 4, penroseDiamond y →

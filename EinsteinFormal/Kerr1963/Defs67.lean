@@ -117,7 +117,7 @@ noncomputable def oblateJac (a : ℝ) (x : Point 4) : Matrix (Fin 4) (Fin 4) ℝ
      0, 0, 0, 1]
 
 /-- Frame-dragging (ZAMO) angular velocity `ω(r, θ) = −g_{tφ} / g_{φφ} = 2 M r a / A(r, θ)`. The ratio is
-Bekenstein's (1973), p. 2345; the closed form is in none of the pages cited here. -/
+Bekenstein's (1973), p. 2345; the closed form for general `θ` is in none of the pages cited here. -/
 noncomputable def kerrOmega (M a r θ : ℝ) : ℝ :=
   2 * M * r * a / kerrA M a r θ
 

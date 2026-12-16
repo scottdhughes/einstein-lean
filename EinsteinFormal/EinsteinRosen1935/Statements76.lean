@@ -26,8 +26,11 @@ open Einstein1916.Schwarzschild
 /-- Einstein–Rosen (1935) two-sheeted bridge geometry: symmetry, `ℤ₂` reflection invariance (`u ↦ −u`),
 throat metric values at `u = 0`, determinant `−4 (u² + α)⁴ u² sin² θ`, explicit inverse `gERInv α`,
 and exact isometric pullback from `gSchw α` on both exterior sheets (`u > 0` and `u < 0`). In print, all on p. 75: the
-pullback, as the step from (5) to (5a) by `u² = r − 2m`; `g₄₄ = 0`, and with it `g = 0`, at `u = 0`; and, in words, the
-symmetry about `u = 0` (note 2; here for every real `α`). Unprinted: the rest. -/
+pullback, as the step from (5) to (5a) by `u² = r − 2m`; (5a), a diagonal line element, of which the symmetry is a part,
+and which at `u = 0` has `g_uu = −4α`; `g₄₄ = 0`, and with it `g = 0`, at `u = 0`; and, in words, the symmetry about
+`u = 0` ("two congruent parts", and note 2; here for every real `α`). Unprinted: that the reflection is an involution,
+the value of the determinant and that it is not zero off the throat and the axis (the nearest is note 2, that the sign
+of `g` does not change at `u = 0`), the inverse and the Jacobian. -/
 def EqEinsteinRosenBridgeMetric : Prop :=
   (∀ (α : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gER α x μ ν = gER α x ν μ) ∧
@@ -48,10 +51,12 @@ def EqEinsteinRosenBridgeMetric : Prop :=
 (1) all 16 components `ricci (gER α) x μ ν = 0`, `ricciScalar (gER α) x = 0`, `einsteinTensor (gER α) x μ ν = 0`;
 (2) minimal throat 2-sphere area `A(u) = 4 π (u² + α)² ≥ 4 π α²` (equality iff `u = 0`), critical throat
     condition `A'(0) = 0`, and strict flaring-out curvature `A''(0) = 16 π α > 0`.
-In print: `ricci = 0`, as the claim of p. 75 that (5a) satisfies (3a), the Ricci equations multiplied by `g²`; that
-claim includes `u = 0`, which `erChart` leaves out with the axis. Unprinted: the scalar, the Einstein tensor and (2), as
-statements on the area; that `r = u² + α` is least at `u = 0` is in words on p. 75. The nearest to (2) is Fuller–Wheeler
-(1962), Fig. 5, p. 924, in Kruskal's `u` on `v = 0`, with the least circumference `2π r_min = 4π m*`. -/
+In print: the field equations, as the claim of p. 75 that (5a) satisfies (3a), the Ricci equations multiplied by `g²`
+(`einsteinTensor = 0` is the same system in its other form); that claim includes `u = 0`, which `erChart` leaves out
+with the axis. `A(u) ≥ 4 π α²`, with equality only at `u = 0`, is, for the radius, in words on p. 75: as `u` goes from
+`−∞` to `+∞`, `r` goes from `+∞` to `2m` and again to `+∞`; Fuller–Wheeler (1962), Fig. 5, p. 924, has the least
+circumference `2π r_min = 4π m*`, in Kruskal's `u` on `v = 0`. Unprinted: the scalar, and the two derivatives of the
+area at `u = 0` with the sign of the second. -/
 def EqEinsteinRosenVacuumAndThroat : Prop :=
   (∀ (α : ℝ) (x : Point 4), erChart α x →
     (∀ μ ν : Fin 4, ricci (gER α) x μ ν = 0) ∧
@@ -73,12 +78,19 @@ a light-cone lemma in the setting of Fuller–Wheeler (1962) non-traversability:
     and `u < 0` lands in Region III (`X < −|T|`);
 (3) a curve `(X(s), T(s))` with `|X'(s)| ≤ T'(s)` on `[s₀, s₁]` beginning in Region I (`|T(s₀)| < X(s₀)`)
     has `0 < X(s₁) + T(s₁)`, and so does not end in Region III (`¬ (X(s₁) < −|T(s₁)|)`).
-In print: (3)'s conclusion, as Fuller–Wheeler's statement that no experimenter in one region can send a signal through
-the throat to an observer in the other, p. 922 (see also Kruskal (1960), p. 1745), argued from the 45° light lines of
-Fig. 4, p. 923, for light rays and timelike geodesics; here for every differentiable curve with `|X'| ≤ T'`, from
-Region I to III only. Unprinted: (1), (2) and the inequality `0 < X(s₁) + T(s₁)`; the nearest are Kruskal's Table II
-and Fig. 2, p. 1744, for the map in `r` and `t`, and Fuller–Wheeler's Table II, p. 926, for the regions and the sign of
-the map in Region III. -/
+In print: of (1), the equation for `X² − T²`, in Kruskal's (1960) Table II, p. 1744, and Fuller–Wheeler's (3), p. 924,
+and the pullback, as Kruskal's transformation of Schwarzschild's form (1) into his (3), pp. 1743–1744, with the caption
+of Fig. 2 for the other quadrants, after Einstein–Rosen's `u² = r − 2m`, p. 75 (neither paper has the two steps
+together); `u = 0` is added here. (2): for `u > 0` the map is Kruskal's, Table II, p. 1744, at `r = u² + α`; the regions
+are in the caption of his Fig. 2, p. 1744: the exterior corresponds to `|v| < u`, "the whole line `r = 2m*`" to the
+origin, and the left-hand quadrant has `u` and `v` replaced by their negatives (his `u`, `v` are `X`, `T`); see also
+Fuller–Wheeler's Table II, p. 926. (3)'s conclusion is Fuller–Wheeler's statement that no experimenter in one region can
+send a signal through the throat to an observer in the other, p. 922 (see also Kruskal, p. 1745), argued from the 45°
+light lines of Fig. 4, p. 923, for light rays and timelike geodesics; here for every differentiable curve with
+`|X'| ≤ T'`, from Region I to III only. `0 < X(s₁) + T(s₁)` is, for the boundary `X + T = 0` and a curve that starts in
+Region I, what the caption of that figure says of the light rays between III and I, "boundaries which no other light
+rays can ever cross"; the formula and the other curves are added here. Unprinted: that `erKruskalJac` is the Jacobian.
+-/
 def EqEinsteinRosenKruskalNonTraversable : Prop :=
   (∀ (α : ℝ) (x : Point 4), 0 < α →
     erKruskalMap α x 0 ^ 2 - erKruskalMap α x 3 ^ 2 = kruskalImplicit α (x 0 ^ 2 + α) ∧

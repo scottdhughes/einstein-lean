@@ -6,6 +6,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 # Definitions for Kerr–Newman horizon identities (setting of black-hole mechanics, 1971–1973, and Hawking 1974), leg 71
 
 Primary historical sources:
+* D. Christodoulou, *Reversible and Irreversible Transformations in Black-Hole Physics*, Phys. Rev. Lett. **25** (1970),
+  1596–1597.
 * D. Christodoulou & R. Ruffini, *Reversible Transformations of a Charged Black Hole*,
   Phys. Rev. D **4** (1971), 3552–3555.
 * S. W. Hawking, *Gravitational Radiation from Colliding Black Holes*,

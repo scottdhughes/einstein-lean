@@ -47,10 +47,13 @@ open Einstein1916.Schwarzschild (gSchw)
 
 /-- Algebraic invariants, inverse, Schwarzschild (`a = 0`) limit, and flat oblate-spheroidal Minkowski
 (`M = 0`) pullback of the Boyer–Lindquist Kerr metric `gKerr M a`. In print: the limit `a = 0`, Boyer–Lindquist (1967),
-p. 270, there for `m > 0`, here for every real `M`; Kerr (1963), p. 238, names the Schwarzschild metric as a case.
-Unprinted: the rest; the nearest are Boyer–Lindquist's inverse (2.15), p. 270, in their other coordinates, and, for the
-flat case, their transformation (2.6) with the metric (2.7), p. 269, and their remark that the metric becomes flat
-without mass, p. 281. -/
+p. 270, there for `m > 0`, here for every real `M` (Kerr (1963), p. 238, names the Schwarzschild metric as a case); and
+the flat case, as their transformation (2.6) with the metric (2.7), p. 269, taken at `m = 0`, where (2.11), p. 270, only
+shifts `φ` by a function of `r` (also p. 281, that the metric becomes flat without mass). Unprinted: the symmetry (a
+convention of line elements; Boyer–Lindquist, p. 270, count `g_{φt}` as the "only one off-diagonal component" of
+(2.13)); the determinant and that it is not 0 (the nearest are Boyer–Lindquist, p. 270, that the form (2.7) "remains
+regular at r = 0" off the ring, and Kerr, p. 238, that his solution is analytic off the ring); the inverse (the nearest
+is (2.15), p. 270, that of the form (2.7), in other coordinates); and the Jacobian of `oblateMap`. -/
 def EqKerrMetricAndLimits : Prop :=
   (∀ (M a : ℝ) (x : Point 4),
     (∀ μ ν : Fin 4, gKerr M a x μ ν = gKerr M a x ν μ) ∧
@@ -65,8 +68,8 @@ def EqKerrMetricAndLimits : Prop :=
 
 /-- Kerr (1963) rotating vacuum metric in Boyer–Lindquist (1967) coordinates: all 16 components of the Ricci tensor
 and Einstein tensor of `gKerr M a` vanish identically across the entire Boyer–Lindquist chart `kerrChart M a x`.
-In print: `ricci = 0`, Kerr (1963), pp. 237–238, in his coordinates; the Boyer–Lindquist form is their (2.13), p. 270
-(see `gKerr`). Unprinted: the scalar and the Einstein tensor. -/
+In print: the field equations, Kerr (1963), pp. 237–238, in his coordinates (`einsteinTensor = 0` is the same system in
+its other form); the Boyer–Lindquist form is their (2.13), p. 270 (see `gKerr`). Unprinted: the scalar. -/
 def EqKerrVacuum : Prop :=
   ∀ (M a : ℝ) (x : Point 4), kerrChart M a x →
     (∀ μ ν : Fin 4, ricci (gKerr M a) x μ ν = 0) ∧
@@ -77,11 +80,16 @@ def EqKerrVacuum : Prop :=
 `gKerr M a` (`M > 0`, `a ≠ 0`): two roots `r_±` when `|a| < M`,
 outer ergosurface `r_E(θ)` with `g_{tt} < 0` on `(r_+, r_E(θ))`, a double root when `|a| = M`, and no root when
 `|a| > M`. In print: the two roots, (1.6) of Boyer–Lindquist (1967), p. 270, which "exist only when" `a² ≤ m²`, and
-their coincidence for `a = m`, same page; `r_- < r_+`, in their intervals, p. 272; and, in words and without the
-exception on the axis, that the surface `g_{tt} = 0` lies outside the horizon for `a ≠ 0`: Penrose (1969), p. 270, with
-Fig. 5, p. 271, also Boyer–Lindquist, p. 281, note added in proof, and Christodoulou (1970), p. 1596, that the two do
-not coincide. Unprinted: the bounds `0 < r_- < M < r_+ < 2 M`, the sign of `Δ`, its square form and derivative at
-`|a| = M`, the formula for `r_E(θ)` and the other clauses on it. -/
+their coincidence for `a = m`, same page; `r_- < r_+`, in their intervals, p. 272, and `0 < r_-` for `a ≠ 0`, in the
+interval of p. 279; `Δ = (r − r_-)(r − r_+)`, Bekenstein (1973), (A4), p. 2343, which at `|a| = M` is the square; for
+`|a| > M`, that `Δ` has no real zero, Boyer–Lindquist, p. 270, its sign added here; in words and without the exception
+on the axis, that the surface `g_{tt} = 0` lies outside the horizon for `a ≠ 0`: Penrose (1969), p. 270, with Fig. 5,
+p. 271, also Boyer–Lindquist, p. 281, note added in proof, and Christodoulou (1970), p. 1596, that the two do not
+coincide; and the signs of `g_{tt}` on its two sides, by the light cones of Penrose's Fig. 5, p. 271, as he reads them
+for Schwarzschild on p. 269, and, for the inner side, in words, Bekenstein, p. 2345, that nothing can stay at rest
+between it and the horizon. Unprinted: `r_- < M < r_+ < 2 M`, the sign of `Δ` for `|a| < M`, `Δ'(M) = 0`, the formula
+for `r_E(θ)` (the nearest is Christodoulou–Ruffini (1971), (14), p. 3555, for the surface that bounds the states of
+negative energy), and with it `r_E(θ) ≤ 2 M`, the contact on the axis and the value `2 M` on the equator. -/
 def EqKerrHorizonsAndErgosphere : Prop :=
   ∀ M a : ℝ, 0 < M →
     (0 < |a| → |a| < M →
@@ -114,9 +122,13 @@ as `K^a + Ω_H K̃^a` in Bardeen–Carter–Hawking, (8), p. 163, and, up to a f
 momentum of `u_ZAMO`, Bekenstein (1973), p. 2345, for a particle at rest in the locally nonrotating frame; the energy
 balance of clause (4), Christodoulou, p. 1596 (also Penrose (1969), p. 272, footnote); and, in words, that the angular
 momentum of the hole falls, Penrose, p. 272, with the bound `δM / Ω_H` as the case of greatest efficiency in
-Christodoulou, p. 1597, with (4). Unprinted: the rest; the nearest are, for the forced rotation, Bekenstein, p. 2345,
-without its sign, and, for a timelike vector of negative energy, Christodoulou, p. 1596, with Fig. 2, p. 1597 (an
-extreme hole; the angular momentum is negative there too), and Penrose, p. 272. -/
+Christodoulou, p. 1597, with (4). Also in print: that the norm of `u_ZAMO` is positive, in words, as a particle can be
+at rest in that frame, Bekenstein, p. 2345, there just outside the horizon, here for every `r > r₊`; the forced
+rotation, same page, its sense added here; and a timelike vector whose energy is negative at infinity and positive in
+the local frame, Christodoulou, p. 1596, with Fig. 2, p. 1597 (an extreme hole; the angular momentum is negative there
+too), also Penrose, p. 272, there let down from a structure that rotates with the hole; here at every point between the
+two surfaces off the axis, and with a circular vector, `Ω > 0`. Unprinted: that `Ω_H`, `A` and `ω` are positive, and the
+closed form `Σ Δ / A` of the norm. -/
 def EqKerrFrameDraggingAndPenrose : Prop :=
   ∀ M a : ℝ, 0 < M → 0 < a → a < M →
     let rPlus := M + Real.sqrt (M ^ 2 - a ^ 2)
