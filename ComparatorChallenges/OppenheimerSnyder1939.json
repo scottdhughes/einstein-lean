@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.OppenheimerSnyder1939",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1939.OppenheimerSnyder.eqOSCycloidInterior",
+    "Einstein1939.OppenheimerSnyder.eqOSJunctionMatching",
+    "Einstein1939.OppenheimerSnyder.eqOSHorizonFormation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

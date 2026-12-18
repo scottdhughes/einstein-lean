@@ -1,0 +1,27 @@
+{
+  "challenge_module": "ComparatorChallenges.Nov25_1915",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1915.Nov25.eq2a_T",
+    "Einstein1915.Nov25.eq6_T",
+    "Einstein1915.Nov25.eq7_7a",
+    "Einstein1915.Nov25.eq845",
+    "Einstein1915.Nov25.div2a",
+    "Einstein1915.Nov25.eq7_of_6",
+    "Einstein1915.Nov25.eq8a",
+    "Einstein1915.Nov25.eq5_8b",
+    "Einstein1915.Nov25.eq8",
+    "Einstein1915.Nov25.eq9",
+    "Einstein1915.Nov25.eq9_21",
+    "Einstein1915.Nov25.eq10",
+    "Einstein1915.Nov25.eq10_9",
+    "Einstein1915.Nov25.noOtherAssumption"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

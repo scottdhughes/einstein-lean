@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ComparatorChallenges.Prinzipielles1918",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1918.Prinzipielles.eq1Const",
+    "Einstein1918.Prinzipielles.eq2Const",
+    "Einstein1918.Prinzipielles.eqNov243",
+    "Einstein1918.Prinzipielles.eqFn243",
+    "Einstein1918.Prinzipielles.eqVac243",
+    "Einstein1918.Prinzipielles.eqStatic243",
+    "Einstein1918.Prinzipielles.eqMuss244"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

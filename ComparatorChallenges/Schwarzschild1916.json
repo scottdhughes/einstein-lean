@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ComparatorChallenges.Schwarzschild1916",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1916.Schwarzschild.eqSchwarzschildMetric",
+    "Einstein1916.Schwarzschild.eqSchwarzschildVacuum",
+    "Einstein1916.Schwarzschild.eqSchwarzschildAuxCoord",
+    "Einstein1916.Schwarzschild.eqSchwarzschildKretschmann",
+    "Einstein1916.Schwarzschild.eqEddingtonFinkelsteinRegular",
+    "Einstein1916.Schwarzschild.eqHorizonTrappedSurface",
+    "Einstein1916.Schwarzschild.eqKruskalSzekeres",
+    "Einstein1916.Schwarzschild.eqGeometricVacuumTransport",
+    "Einstein1916.Schwarzschild.eqSchwarzschildInterior",
+    "Einstein1916.Schwarzschild.eqSchwarzschildJunction",
+    "Einstein1916.Schwarzschild.eqBuchdahlBound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

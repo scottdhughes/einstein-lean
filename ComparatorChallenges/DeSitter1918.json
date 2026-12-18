@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.DeSitter1918",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1918.DeSitter.eq2",
+    "Einstein1918.DeSitter.eqDet271",
+    "Einstein1918.DeSitter.eqScheinbar",
+    "Einstein1918.DeSitter.eqEcht"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

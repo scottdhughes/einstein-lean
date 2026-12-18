@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.ADM1959",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1959.ADM.eqADMLapseShiftDecomposition",
+    "Einstein1959.ADM.eqADMExtrinsicCurvatureAndConstraints",
+    "Einstein1959.ADM.eqADMSchwarzschildAndFLRWFoliations"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

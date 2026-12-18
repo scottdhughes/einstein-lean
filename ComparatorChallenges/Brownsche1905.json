@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.Brownsche1905",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1905.Brownsche.eqStokesEinstein1905",
+    "Einstein1905.Brownsche.eqDiffusionKernel1905",
+    "Einstein1905.Brownsche.eqMeanSqDisplacement1905"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

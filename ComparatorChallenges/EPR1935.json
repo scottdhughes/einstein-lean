@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ComparatorChallenges.EPR1935",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1935.EPR.eqEPRSingletCorrelations",
+    "Einstein1935.EPR.eqBellCHSHBound",
+    "Einstein1935.EPR.eqBellViolationAndTsirelson",
+    "Einstein1935.EPR.eqGeneralStarAlgebraTsirelson",
+    "Einstein1935.EPR.eqMatrixCHSHTupleAndSingletRecovery",
+    "Einstein1935.EPR.eqPlanarMeanWidthAndSharedBitTriangle",
+    "Einstein1935.EPR.eqSquareCutObstructionAndHadamardCAT0"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

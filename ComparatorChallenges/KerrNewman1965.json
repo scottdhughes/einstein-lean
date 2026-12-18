@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.KerrNewman1965",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1965.KerrNewman.eqKerrNewmanMetricAndLimits",
+    "Einstein1965.KerrNewman.eqKerrNewmanMaxwell",
+    "Einstein1965.KerrNewman.eqKerrNewmanEinsteinMaxwell"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

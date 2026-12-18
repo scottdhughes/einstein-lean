@@ -1,0 +1,22 @@
+{
+  "challenge_module": "ComparatorChallenges.Traegheit1905",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1905.Traegheit.energy_ratio_section8",
+    "Einstein1905.Traegheit.two_complexes",
+    "Einstein1905.Traegheit.balance_difference",
+    "Einstein1905.Traegheit.kinetic_difference",
+    "Einstein1905.Traegheit.second_order",
+    "Einstein1905.Traegheit.second_order_isBigO",
+    "Einstein1905.Traegheit.coeff_eq_zero_of_isBigO",
+    "Einstein1905.Traegheit.mass_decrease",
+    "Einstein1905.Traegheit.traegheit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.WeylPenrose1963",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1963.WeylPenrose.eqWeylTensorSymmetriesAndTraceFree",
+    "Einstein1963.WeylPenrose.eqWeylFLRWFlatAndSchwarzschildTidal",
+    "Einstein1963.WeylPenrose.eqPenroseConformalCompactification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.Lichtquanten1905",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1905.Lichtquanten.eqRayleighJeansDiverge",
+    "Einstein1905.Lichtquanten.eqWienEntropyVolume",
+    "Einstein1905.Lichtquanten.eqStokesRule1905",
+    "Einstein1905.Lichtquanten.eqPhotoelectric1905"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

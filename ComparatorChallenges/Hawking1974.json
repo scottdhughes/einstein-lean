@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.Hawking1974",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1974.Hawking.eqSmarrAndChristodoulouRuffini",
+    "Einstein1974.Hawking.eqFirstLawBlackHoleMechanics",
+    "Einstein1974.Hawking.eqHawkingAreaTempAndLaws",
+    "Einstein1974.Hawking.eqKerrNewmanAreaSpinChargeIdentity",
+    "Einstein1974.Hawking.eqKerrNewmanPenroseMonotonicityAndEMTailShift"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

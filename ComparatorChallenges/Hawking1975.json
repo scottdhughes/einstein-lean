@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.Hawking1975",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1975.HawkingRadiation.eqHorizonPeelingAndRedshift",
+    "Einstein1975.HawkingRadiation.eqBogoliubovThermalRatio",
+    "Einstein1975.HawkingRadiation.eqHawkingPlanckSpectrumAndEvaporation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

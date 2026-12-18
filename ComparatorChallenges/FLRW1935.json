@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.FLRW1935",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1935.FLRW.eqRWEinsteinEquations",
+    "Einstein1935.FLRW.eqRWCurvaturePullbacks",
+    "Einstein1935.FLRW.eqRWRedshiftAndEtherington",
+    "Einstein1935.FLRW.eqFLRWLorentzianDomain"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

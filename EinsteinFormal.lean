@@ -91,11 +91,13 @@ import EinsteinFormal.Lichtquanten1905.Proofs64
 import EinsteinFormal.Brownsche1905.Proofs65
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.EPR1935.Proofs69b
+import EinsteinFormal.EPR1935.Proofs69c
 import EinsteinFormal.OppenheimerSnyder1939.Proofs68
 import EinsteinFormal.Kerr1963.Proofs67
 import EinsteinFormal.Penrose1965.Proofs70
 import EinsteinFormal.KerrNewman1965.Proofs72
 import EinsteinFormal.Hawking1974.Proofs71
+import EinsteinFormal.Hawking1974.Proofs71b
 import EinsteinFormal.FLRW1935.Proofs74
 import EinsteinFormal.FLRW1935.Proofs74b
 import EinsteinFormal.TOV1939.Proofs75
