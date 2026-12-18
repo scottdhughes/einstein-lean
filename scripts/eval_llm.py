@@ -795,15 +795,37 @@ def _merge_preambles(stage1_preamble: str, stage2_preamble: str) -> str:
         return s2
     if s2 in s1:
         return s1
-    chunks = [c.strip() for c in _HELPER_DECL_START_RE.split(s1) if c.strip()]
-    names2 = {m.group(1) for ln in s2.splitlines() if (m := _HELPER_DECL_NAME_RE.match(ln))}
-    kept: List[str] = []
-    for ch in chunks:
+    chunks1 = [c.strip() for c in _HELPER_DECL_START_RE.split(s1) if c.strip()]
+    chunks2 = [c.strip() for c in _HELPER_DECL_START_RE.split(s2) if c.strip()]
+    names1 = {m.group(1) for ch in chunks1 if (m := _HELPER_DECL_NAME_RE.match(ch))}
+    seen1 = set(chunks1)
+    leading2: List[str] = []
+    replacements: Dict[str, str] = {}
+    trailing2: List[str] = []
+    seen_decl2 = False
+    for ch in chunks2:
         m = _HELPER_DECL_NAME_RE.match(ch)
-        if m and m.group(1) in names2:
-            continue
-        kept.append(ch)
-    return "\n\n".join(kept + [s2]) if kept else s2
+        if m:
+            seen_decl2 = True
+            nm = m.group(1)
+            if nm in names1:
+                replacements[nm] = ch
+            else:
+                trailing2.append(ch)
+        elif not seen_decl2:
+            if ch not in seen1:
+                leading2.append(ch)
+        else:
+            trailing2.append(ch)
+    merged: List[str] = list(leading2)
+    for ch in chunks1:
+        m = _HELPER_DECL_NAME_RE.match(ch)
+        if m and m.group(1) in replacements:
+            merged.append(replacements.pop(m.group(1)))
+        else:
+            merged.append(ch)
+    merged.extend(trailing2)
+    return "\n\n".join(merged) if merged else s2
 
 
 def _load_existing_checkpoint(
@@ -1444,6 +1466,12 @@ def run_self_test() -> None:
         "private lemma h1 : 1 = 1 := rfl\nprivate lemma h2 : True := trivial",
     )
     assert "lemma h0" in merged_pre and merged_pre.count("lemma h1") == 1 and "lemma h2" in merged_pre
+    merged_dep = _merge_preambles(
+        "private lemma h0 : True := trivial\n\nprivate lemma h1 : True := h0",
+        "private lemma h0 : True := And.left ⟨trivial, trivial⟩\nprivate lemma h2 : True := h1",
+    )
+    assert merged_dep.count("lemma h0") == 1 and "And.left" in merged_dep, merged_dep
+    assert merged_dep.index("lemma h0") < merged_dep.index("lemma h1") < merged_dep.index("lemma h2"), merged_dep
 
     # 4. Verify pass@k estimator & failure taxonomy classifier
     assert abs(estimate_pass_at_k(4, 1, 1) - 0.25) < 1e-9
