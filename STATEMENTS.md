@@ -802,7 +802,7 @@ Namespace `Einstein1927.Lemaitre`, 5 statements.
 
 ## Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (Phys. Rev. 47, 1935), with Bohm 1951, Bell 1964, CHSH 1969, Tsirelson 1980
 
-Namespace `Einstein1935.EPR`, 5 statements.
+Namespace `Einstein1935.EPR`, 7 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -811,6 +811,8 @@ Namespace `Einstein1935.EPR`, 5 statements.
 | 69 | `EqBellViolationAndTsirelson` | `eqBellViolationAndTsirelson` (Proofs69.lean) | Statements69.lean | Bell's theorem (quantum violation of CHSH and Bell's 3-angle inequality, non-existence of any local hidden-variable model reproducing `singletCorr`) and the exact `2 √2` … |
 | 69 | `EqGeneralStarAlgebraTsirelson` | `eqGeneralStarAlgebraTsirelson` (Proofs69b.lean) | Statements69b.lean | General ordered ★-algebra Tsirelson operator & state inequality via Mathlib's `tsirelson_inequality`, paired with its commutative classical `≤ 2` corollary via … |
 | 69 | `EqMatrixCHSHTupleAndSingletRecovery` | `eqMatrixCHSHTupleAndSingletRecovery` (Proofs69b.lean) | Statements69b.lean | Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of `vecExpectLinear ψ`, the `2 √2` bound for all real unit … |
+| 69 | `EqPlanarMeanWidthAndSharedBitTriangle` | `eqPlanarMeanWidthAndSharedBitTriangle` (Proofs69c.lean) | Statements69c.lean | Unprinted: Cauchy half-perimeter angular average `(1 / 4) ∫_0^{2π} projSpan(θ) dθ` (`π / 2` times the `(1 / (2 π)) ∫_0^{2π}` directional mean width) for 2 points ( … |
+| 69 | `EqSquareCutObstructionAndHadamardCAT0` | `eqSquareCutObstructionAndHadamardCAT0` (Proofs69c.lean) | Statements69c.lean | Unprinted: Arithmetic comparison `2 √2 &lt; 3`, metric axioms and unit-square four-point violation (`8 > 4`) for the planar `ℓ¹` metric `hammingSquareDist`, and … |
 
 ## Kinematics and World-Structure (Robertson 1935–1936; Walker 1937), with luminosity and angular-diameter distances
 
@@ -908,13 +910,15 @@ Namespace `Einstein1965.KerrNewman`, 3 statements.
 
 ## Identities among the Kerr–Newman horizon formulas (Christodoulou–Ruffini 1971; Hawking 1971/1974; Smarr 1973; Bardeen–Carter–Hawking 1973)
 
-Namespace `Einstein1974.Hawking`, 3 statements.
+Namespace `Einstein1974.Hawking`, 5 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for … |
 | 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Differential of the Christodoulou–Ruffini mass formula, in the first-law form: multivariate Fréchet differential … |
 | 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking entropy, Hawking … |
+| 71 | `EqKerrNewmanAreaSpinChargeIdentity` | `eqKerrNewmanAreaSpinChargeIdentity` (Proofs71b.lean) | Statements71b.lean | Kerr–Newman horizon area-spin-charge factorization `A² − 16 π² (Q⁴ + 4 J²) = 16 π M √(M² − a² − Q²) A = 4 M κ A²`, lower bound `4 π √(Q⁴ + 4 J²) ≤ A` complementing … |
+| 71 | `EqKerrNewmanPenroseMonotonicityAndEMTailShift` | `eqKerrNewmanPenroseMonotonicityAndEMTailShift` (Proofs71b.lean) | Statements71b.lean | Unprinted: Equivalence of `crMass A J Q ^ 2` with the expanded Kerr–Newman Penrose functional `A / (16 π) + Q² / 2 + π (Q⁴ + 4 J²) / A`, its `A`-derivative, global … |
 
 ## Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations
 

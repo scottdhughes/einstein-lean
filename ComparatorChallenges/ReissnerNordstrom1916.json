@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.ReissnerNordstrom1916",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1916.ReissnerNordstrom.eqBirkhoffTheorem",
+    "Einstein1916.ReissnerNordstrom.eqReissnerNordstrom",
+    "Einstein1916.ReissnerNordstrom.eqReissnerNordstromHorizons"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

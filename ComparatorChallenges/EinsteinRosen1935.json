@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.EinsteinRosen1935",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1935.EinsteinRosen.eqEinsteinRosenBridgeMetric",
+    "Einstein1935.EinsteinRosen.eqEinsteinRosenVacuumAndThroat",
+    "Einstein1935.EinsteinRosen.eqEinsteinRosenKruskalNonTraversable",
+    "Einstein1935.EinsteinRosen.eqEinsteinRosenThroatDegeneracyAndSliceEmbedding"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

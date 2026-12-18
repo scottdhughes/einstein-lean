@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.Nov11_1915",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1915.Nov11.eqDust",
+    "Einstein1915.Nov11.eq16b_16",
+    "Einstein1915.Nov11.eqDet1",
+    "Einstein1915.Nov11.eq21a_const",
+    "Einstein1915.Nov11.eqScalar",
+    "Einstein1915.Nov11.eqScalarLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "ComparatorChallenges.Hamilton1916",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1916.Hamilton.eq2",
+    "Einstein1916.Hamilton.eq11_12",
+    "Einstein1916.Hamilton.eq13",
+    "Einstein1916.Hamilton.eq15",
+    "Einstein1916.Hamilton.eqFn1113",
+    "Einstein1916.Hamilton.eq16",
+    "Einstein1916.Hamilton.eq17",
+    "Einstein1916.Hamilton.eq18",
+    "Einstein1916.Hamilton.eq21",
+    "Einstein1916.Hamilton.eq1116",
+    "Einstein1916.Hamilton.eq22",
+    "Einstein1916.Hamilton.eq1918",
+    "Einstein1916.Hamilton.eqEulerLagrangeIntegral",
+    "Einstein1916.Hamilton.eqHamiltonIntegralGstar"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

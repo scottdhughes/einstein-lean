@@ -6,7 +6,8 @@ and one claim of Einstein's 1922 remark on Friedmann's paper. The eighteen furth
 selected results in modern notation. Apart from that claim they have no entries here. For nine of them the statements
 were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5, and
 all nine again in v2.0.7; that comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no
-misprints. For eight more this was done in release v2.0.6 and again in v2.0.8, with the result in the docstrings. The
+misprints. For eight more this was done in release v2.0.6 and again in v2.0.8, with the result in the docstrings
+(four statements added to `EPR1935` leg `69c` and `Hawking1974` leg `71b` in `v2.1.0` were outside those passes). The
 statements of `KerrNewman1965` were not compared with the print. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is
@@ -69,7 +70,7 @@ unprinted go beyond the print.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, statements compared for v2.0.6 and v2.0.8, result in the docstrings | not listed | not listed |
+| Eight further works, pre-`v2.1.0` statements compared for v2.0.6 and v2.0.8, result in the docstrings (`v2.1.0` legs `69c` and `71b` added later) | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 
@@ -453,9 +454,12 @@ statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
 [`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 620, 602 come from the comparison
 with the prints and 18 were added later and go beyond the print. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 76 statements of the eighteen further directories are outside this record; for 44 of
-them, in nine directories, the comparison with the prints is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), and for 29
-more, in eight directories, it is in their docstrings.
+Einstein's 1922 remark, the 80 statements of the eighteen further directories are outside this record; for 44 of them,
+in nine directories, the comparison with the prints is in
+[`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 29 more, in eight directories, it is in their docstrings, four
+statements were added in `v2.1.0` (`EPR1935` leg `69c`, `Hawking1974` leg `71b`: three marked unprinted, and
+`EqKerrNewmanAreaSpinChargeIdentity` noting its printed `Q = 0` and extremal bounds and unprinted factorizations), and
+the three statements of `KerrNewman1965` were not compared.
 
 ## Changes since release v1.0
 

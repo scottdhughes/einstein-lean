@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.Penrose1965",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1965.Penrose.eqRaychaudhuriDecomposition",
+    "Einstein1965.Penrose.eqConjugatePointFocusing",
+    "Einstein1965.Penrose.eqPenroseTrappedFocusing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

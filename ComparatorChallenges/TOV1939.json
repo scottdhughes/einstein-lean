@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.TOV1939",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1939.TOV.eqTOVFieldEquationsAndODE",
+    "Einstein1939.TOV.eqTOVSchwarzschildInteriorMatch",
+    "Einstein1939.TOV.eqBuchdahlCompactnessBound",
+    "Einstein1939.TOV.eqBuchdahlQuantitativeMargin"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

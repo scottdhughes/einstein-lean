@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.Lemaitre1927",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1927.Lemaitre.eqLemaitreFieldEqs",
+    "Einstein1927.Lemaitre.eqLemaitreEnergyCons",
+    "Einstein1927.Lemaitre.eqLemaitreRedshift",
+    "Einstein1927.Lemaitre.eqEinsteinStaticUnstable",
+    "Einstein1927.Lemaitre.eqHubbleLemaitreLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

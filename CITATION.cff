@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: fifteen papers of Einstein (1905–1918) and selected later results in Lean 4"
-version: 2.0.8
-date-released: "2026-12-16"
+version: 2.1.0
+date-released: "2026-12-18"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
 url: "https://scottdhughes.github.io/einstein-lean/"
@@ -11,14 +11,15 @@ authors:
   - family-names: "Hughes"
     given-names: "Scott D."
 abstract: >-
-  A Lean 4 and Mathlib library of 696 proved statements and the nine theorems of the E = mc² paper, in two
+  A Lean 4 and Mathlib library of 700 proved statements and the nine theorems of the E = mc² paper, in two
   parts. The first states the displayed equations of fifteen papers of Albert Einstein (1905–1918) and was
   compared with the first prints; a record lists where a Lean statement departs from the
-  print (102 errata and 45 deviations, all but one in these papers). The second holds 76 statements of selected results, in modern notation,
+  print (102 errata and 45 deviations, all but one in these papers). The second holds 80 statements of selected results, in modern notation,
   from eighteen further works (1905–1975): two more of Einstein's 1905 papers and papers of Schwarzschild,
   Reissner, Friedmann, Lemaître, Robertson, Einstein–Podolsky–Rosen, Einstein–Rosen, Tolman,
   Oppenheimer–Volkoff, Oppenheimer–Snyder, Arnowitt–Deser–Misner, Penrose, Kerr, Newman et al. and Hawking.
-  The statements of seventeen of these works were compared with the prints, those of Newman et al. were not; the
+  The pre-v2.1.0 statements of seventeen of these works were compared with the prints (apart from four statements
+  added in v2.1.0 in EPR1935 leg 69c and Hawking1974 leg 71b), while those of Newman et al. were not; the
   README says for each work what is stated and what is not.
   The repository also holds a coordinate general-relativity core, a web explorer and a three-track benchmark
   (proving targets, refereeing items, and blind-refereeing passages written for the benchmark).

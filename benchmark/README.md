@@ -1,24 +1,25 @@
-# EinsteinBench (v2.0.8)
+# EinsteinBench (v2.1.0)
 
 A three-track Lean 4 benchmark exported from the library in
 [`scottdhughes/einstein-lean`](https://github.com/scottdhughes/einstein-lean). In most theorem-proving benchmarks
 every problem statement is true. Here Track 1 asks for proofs, Track 2 asks whether a printed claim holds, and Track 3 asks whether the claim of a
 short English paraphrase holds (some paraphrases carry a planted defect).
 
-1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.0.8.jsonl`, 705 targets):**
-   Prove the 696 statements and nine theorems of the library in Lean 4 + Mathlib (`v4.35.0`): the displayed equations
-   and prose claims of fifteen papers of Einstein (1905–1918), and the 76 statements of selected results in the
+1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.1.0.jsonl`, 709 targets):**
+   Prove the 700 statements and nine theorems of the library in Lean 4 + Mathlib (`v4.35.0`): the displayed equations
+   and prose claims of fifteen papers of Einstein (1905–1918), and the 80 statements of selected results in the
    eighteen further directories (1905–1975). The statements of those directories are often narrower than the theorem
    the directory is named after; the repository's [README](../README.md) lists what each of them states. The
    `docstring` field of a record describes the statement. Outside the fifteen papers it is not a quotation of a print;
-   in six of the further directories it cites the print by page and display, with brief quotations
-   ([`docs/PRINT-COMPARISON.md`](../docs/PRINT-COMPARISON.md)).
-2. **Track 2 — Formal Referee (`einstein_referee_v2.0.8.jsonl`, 147 findings):**
+   in nine of the further directories it cites the print by page and display, with brief quotations
+   ([`docs/PRINT-COMPARISON.md`](../docs/PRINT-COMPARISON.md)), and in eight more the docstrings report the print comparison directly
+   (apart from four `v2.1.0` statements added later in `EPR1935` leg `69c` and `Hawking1974` leg `71b`).
+2. **Track 2 — Formal Referee (`einstein_referee_v2.1.0.jsonl`, 147 findings):**
    Given a printed historical claim or equation from the first printings, classify whether it is
    false as printed (`false_as_printed`), syntactically ill-formed (`ill_formed`), missing a premise or convention
    (`needs_premise_or_convention`), or a notation/wording slip (`notation_or_wording`), and distinguish printed
    errata (`erratum`) from argument deviations (`deviation`).
-3. **Track 3 — Blind Referee (`einstein_blind_referee_v2.0.8.jsonl`, 88 passages):**
+3. **Track 3 — Blind Referee (`einstein_blind_referee_v2.1.0.jsonl`, 88 passages):**
    Track 2 has a defect in every item. Track 3 pairs **44 control passages** (`correct_as_printed`) with **44 passages
    that have a defect or need a premise** (**11** each across `false_as_printed`, `ill_formed`,
    `needs_premise_or_convention`, and `notation_or_wording`), with the same number of each from each of 13 works
@@ -33,7 +34,7 @@ short English paraphrase holds (some paraphrases carry a planted defect).
 Across the entire library, **zero** `Defs*.lean` or `Statements*.lean` files import any `Proofs*.lean` module
 or `Traegheit1905.lean`. Consequently:
 
-* All **696 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
+* All **700 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
   (e.g., `EinsteinFormal.Schwarzschild1916.Statements61c`, `EinsteinFormal.Kosmologie1917.Statements59e`,
   `EinsteinFormal.ADM1959.Statements77`, or `EinsteinFormal.WeylPenrose1963.Statements78`), which exposes the required
   definitions and exact target `Prop` with zero access to any proving theorem in `Proofs*.lean`.
@@ -53,19 +54,19 @@ All JSONL records, `manifest.json`, baseline reports, and LLM evaluation reports
 in [`schema.json`](schema.json) (enforced automatically across all 940+ track records + manifest/baseline JSONs by
 `python3 scripts/export_benchmark.py --check`).
 
-### Track 1: Physics Proving (`einstein_proving_v2.0.8.jsonl`)
+### Track 1: Physics Proving (`einstein_proving_v2.1.0.jsonl`)
 
 | Bucket (amortized proof LOC) | Count | Description |
 |---|---:|---|
 | `short` (≤ 40 lines) | 91 | Direct algebraic / coordinate verifications |
 | `medium` (41–100 lines) | 369 | Multi-step calculus, Lorentz/tensor identities, expansions, 1905 quantum & statistical physics, FLRW domain (`EqFLRWLorentzianDomain`), & Oppenheimer–Snyder |
-| `long` (101–250 lines) | 194 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild vacuum pullback (`EqGeometricVacuumTransport`), EPR–CHSH (`EqGeneralStarAlgebraTsirelson`), Einstein–Rosen throat degeneracy & slice embedding (`EqEinsteinRosenThroatDegeneracyAndSliceEmbedding`), Buchdahl margin (`EqBuchdahlQuantitativeMargin`), Raychaudhuri–Penrose & Hawking (1974–1975) |
+| `long` (101–250 lines) | 198 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild vacuum pullback (`EqGeometricVacuumTransport`), EPR–CHSH & planar mean-width / `CAT(0)` legs (`EqGeneralStarAlgebraTsirelson`, `EqPlanarMeanWidthAndSharedBitTriangle`, `EqSquareCutObstructionAndHadamardCAT0`), Einstein–Rosen throat degeneracy & slice embedding (`EqEinsteinRosenThroatDegeneracyAndSliceEmbedding`), Buchdahl margin (`EqBuchdahlQuantitativeMargin`), Raychaudhuri–Penrose & Hawking / Kerr–Newman Penrose (`EqKerrNewmanAreaSpinChargeIdentity`, `EqKerrNewmanPenroseMonotonicityAndEMTailShift`) |
 | `very_long` (> 250 lines) | 51 | Deep constructions (`EqStars143`, `EqStarsScaleRegimes`, `EqFlatSufficient`, `EqHamiltonIntegralGstar`, `EqKruskalSzekeres`, `EqBirkhoffTheorem`, `EqReissnerNordstrom`, `EqKerrVacuum`, `EqKerrNewmanEinsteinMaxwell`, `EqRWEinsteinEquations`, `EqBuchdahlCompactnessBound`, `EqADMSchwarzschildAndFLRWFoliations`, `EqPenroseConformalCompactification`) |
-| **Total** | **705** | **696 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
+| **Total** | **709** | **700 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
 
 *(Amortized proof LOC divides each `Proofs*.lean` file's total line count across the statements proved in that file—taking the maximum with the wrapper theorem's own line count—so helper-lemma-heavy proofs are not misclassified as short.)*
 
-### Track 2: Formal Referee (`einstein_referee_v2.0.8.jsonl`)
+### Track 2: Formal Referee (`einstein_referee_v2.1.0.jsonl`)
 
 | Gold Verdict | Count | Included Kinds |
 |---|---:|---|
@@ -75,7 +76,7 @@ in [`schema.json`](schema.json) (enforced automatically across all 940+ track re
 | `notation_or_wording` | 46 | `notation` (30), `wording` (12), `notation, no change of value` (4) |
 | **Total** | **147** | **102 errata + 45 deviations (40 with explicit Lean refutation witnesses; 140 stated in Lean)** |
 
-### Track 3: Blind Referee (`einstein_blind_referee_v2.0.8.jsonl`)
+### Track 3: Blind Referee (`einstein_blind_referee_v2.1.0.jsonl`)
 
 | Gold Verdict | Count | Category & Source Balance |
 |---|---:|---|
@@ -100,8 +101,13 @@ python3 scripts/export_benchmark.py --check  # verify committed files match Lean
 ### Grading Track 1 (Physics Proving)
 
 Supply a JSONL where each line contains `id`, `proof` (Lean proof term or `by ...` tactic block), and an optional
-`preamble` (local helper lemmas only—`Proofs*` imports, `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`,
-`implemented_by`, and `extern` are rejected statically and by kernel `Lean.collectAxioms`):
+`preamble` (local helper lemmas only—`Proofs*` and unauthorized imports, `sorry`, `sorryAx`, `admit`, `axiom`,
+`variable`/`include`, `namespace`/`section`, `skipKernelTC`, `#exit`, `stop`, non-`@[simp]` attributes,
+`Lean`/`IO`/`System`/`Elab` APIs, metaprogramming escape hatches, `native_decide`, `unsafe`, `implemented_by`, and
+`extern` are rejected statically, and candidates compile in an isolated temporary directory—wrapped in `sandbox-exec`
+on macOS when permitted—plus `.olean` SHA-256 verification before copying only `BenchCand.olean` into a separate
+verifier running `Lean.Kernel.Environment.replay`, `.olean` import checks, `CoreM` `ConstantInfo.type` equality,
+and `Lean.collectAxioms`):
 
 ```json
 {"id": "Einstein1915.Nov4.Eq6", "preamble": "", "proof": "by ..."}
@@ -140,8 +146,10 @@ python3 scripts/eval_llm.py --self-test
 
 `scripts/eval_llm.py` (Python 3 standard library only, zero external packages) evaluates OpenAI, Anthropic, Gemini,
 or any OpenAI-compatible local/hosted endpoint (`--base-url`) across all three tracks with strict proof isolation,
-transitive `Defs*`/`Core.*` context loading (`--context-mode transitive`), non-leaking Track 2/3 prompts, `pass@k`
-sampling, optional Lean compiler-feedback repair rounds (`--repair-rounds`), and resumable JSONL checkpointing:
+transitive `Defs*`/`Core.*` context loading (`--context-mode transitive`), optional two-stage helper-lemma
+decomposition (`--proving-strategy {direct,decompose}`), non-leaking Track 2/3 prompts with optional symmetric
+proof-or-counterexample verification (`--referee-mode {standard,balanced}`), `pass@k` sampling, Lean compiler-feedback
+repair rounds (`--repair-rounds`), and resumable JSONL checkpointing:
 
 ```sh
 # Track 3 (Blind Referee, 88 items: 44 controls + 44 defects)
@@ -150,9 +158,14 @@ python3 scripts/eval_llm.py --track blind_referee --provider openai --model gpt-
 # Track 2 (Formal Referee, all 147 items)
 python3 scripts/eval_llm.py --track referee --provider gemini --model gemini-2.5-pro --out results/referee_gemini.jsonl
 
-# Track 1 (Physics Proving, 64-target stratified slice, pass@4 with 2 Lean repair rounds & transitive Defs* context)
+# Track 1 (Physics Proving, 64-target stratified slice, default direct mode + 2 Lean repair rounds)
 python3 scripts/eval_llm.py --track proving --context-mode transitive --provider openai --model o3 \
   --slice stratified --per-bucket 16 --samples 4 --repair-rounds 2 --out results/proving_o3.jsonl
+
+# Optional v2.1.0 prompting strategies (two-stage helper decomposition & symmetric proof-or-counterexample refereeing)
+python3 scripts/eval_llm.py --track proving --proving-strategy decompose --provider openai --model o3 \
+  --slice stratified --per-bucket 16 --samples 4 --repair-rounds 2 --out results/proving_o3_decomp.jsonl
+python3 scripts/eval_llm.py --track blind_referee --referee-mode balanced --provider openai --model gpt-4.1 --out results/blind_gpt41_balanced.jsonl
 ```
 
 ---

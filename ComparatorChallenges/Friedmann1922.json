@@ -1,0 +1,21 @@
+{
+  "challenge_module": "ComparatorChallenges.Friedmann1922",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1922.Friedmann.eqFriedmannMetric",
+    "Einstein1922.Friedmann.eqFriedmannFieldEquations",
+    "Einstein1922.Friedmann.eqFriedmannConservation",
+    "Einstein1922.Friedmann.eqFriedmannBianchiMass",
+    "Einstein1922.Friedmann.eqFriedmannStaticLimit",
+    "Einstein1922.Friedmann.eqFriedmannDeSitter",
+    "Einstein1922.Friedmann.eqEinstein1922Error",
+    "Einstein1922.Friedmann.eqFriedmannCycloid"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.Kerr1963",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1963.Kerr.eqKerrMetricAndLimits",
+    "Einstein1963.Kerr.eqKerrVacuum",
+    "Einstein1963.Kerr.eqKerrHorizonsAndErgosphere",
+    "Einstein1963.Kerr.eqKerrFrameDraggingAndPenrose"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

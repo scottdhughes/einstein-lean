@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.0.8"
+RELEASE_VERSION = "2.1.0"
 
 PAPERS_META = [
     {
@@ -303,7 +303,7 @@ PAPERS_META = [
         "date_sort": "1935-05-15",
         "citation": "Phys. Rev. 47 (1935), 777–780; Bohm 1951; Bell 1964; CHSH 1969; Tsirelson 1980",
         "dir": "EPR1935",
-        "release": "v1.6 + v2.0",
+        "release": "v1.6 + v2.0–v2.1",
         "errata_heading": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (1935)",
         "topic": "Quantum & Statistical",
     },
@@ -433,7 +433,7 @@ PAPERS_META = [
         "date_sort": "1974-03-01",
         "citation": "Nature 248 (1974), 30–31; Commun. Math. Phys. 31 (1973), 161–170; Phys. Rev. Lett. 26 (1971), 1344; 30 (1973), 71",
         "dir": "Hawking1974",
-        "release": "v1.7",
+        "release": "v1.7 + v2.1",
         "errata_heading": "Kerr–Newman horizon formulas (1971–1974)",
         "topic": "Exact Solutions",
     },

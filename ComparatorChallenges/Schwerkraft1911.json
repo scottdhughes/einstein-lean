@@ -1,0 +1,28 @@
+{
+  "challenge_module": "ComparatorChallenges.Schwerkraft1911",
+  "solution_module": "EinsteinFormal",
+  "theorem_names": [
+    "Einstein1911.Schwerkraft.eq899",
+    "Einstein1911.Schwerkraft.eq901",
+    "Einstein1911.Schwerkraft.eq902First",
+    "Einstein1911.Schwerkraft.eq902Bridge",
+    "Einstein1911.Schwerkraft.eq1Eq2",
+    "Einstein1911.Schwerkraft.eq903Cycle",
+    "Einstein1911.Schwerkraft.eq905",
+    "Einstein1911.Schwerkraft.eq3",
+    "Einstein1911.Schwerkraft.eq907",
+    "Einstein1911.Schwerkraft.eq907Nach3",
+    "Einstein1911.Schwerkraft.eq4Sun",
+    "Einstein1911.Schwerkraft.eq908Theta",
+    "Einstein1911.Schwerkraft.eq908Bridge11",
+    "Einstein1911.Schwerkraft.eq908Exact",
+    "Einstein1911.Schwerkraft.eq908Numbers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
