@@ -553,7 +553,11 @@ def build_verifier_lean_file(item: dict, ok_marker: str, cand_path: str = "Bench
         '      "section", "export", "universe", "universes",',
         '      "attribute", "local", "dbg_trace", "native_decide"',
         "    ]",
-        '    if bannedAtoms.contains val || (val.startsWith "#" && val.length > 1) then',
+        "    let isHashCmd : Bool :=",
+        "      match val.toList with",
+        "      | '#' :: c :: _ => c.isAlpha || c == '_'",
+        "      | _ => false",
+        "    if bannedAtoms.contains val || isHashCmd then",
         '      throwError "FORBIDDEN_SYNTAX_ATOM: {val}"',
         '    if !isTraegheit && (val == "namespace" || val == "end") then',
         '      throwError "FORBIDDEN_SYNTAX_SCOPE: {val}"',
@@ -1085,6 +1089,7 @@ def run_self_test() -> None:
     assert not check_proof_hygiene("by trivial", "@[simp] private lemma helper_ok : 1 = 1 := rfl"), "Falsely rejected @[simp] helper lemma"
     assert not check_proof_hygiene('by have r := r"sorry #exit"; have «x_1» : Nat := 0; trivial'), "Falsely rejected zero-hash raw string or clean guillemet"
     assert not check_proof_hygiene('by have r := Foo.r"\\" + run_cmd_in_str"; trivial'), "Falsely treated dot-qualified r as raw string"
+    assert not check_proof_hygiene("by have a : Array Nat := #[1, 2]; trivial"), "Falsely rejected array literal"
     assert not check_proof_hygiene("by intro x; ring"), "Falsely rejected clean tactic proof"
 
     # 2. Candidate, Traegheit base, and separate-process kernel replay builders work cleanly without leaking nonces

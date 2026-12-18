@@ -914,6 +914,7 @@ def _default_leanlink_root() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--no-build", action="store_true", help="Skip running `lake build EinsteinFormal` before auditing (assumes `.olean`s are already current)")
     ap.add_argument("--skip-external", action="store_true", help="Run Gates 1-2 only (Lean 4 kernel, reachability, hygiene, bridge)")
     ap.add_argument("--skip-leanlink", action="store_true", help="Skip Gate 5 (Wolfram LeanLink)")
     ap.add_argument("--threads", type=int, default=4, help="Worker threads for nanoda-check and con-leche")
@@ -941,6 +942,9 @@ def main() -> int:
 
     scratch = pathlib.Path(tempfile.mkdtemp(prefix="einstein_formal_audit_"))
     try:
+        if not args.no_build:
+            print("=== [Pre-Check] Building EinsteinFormal ===", flush=True)
+            subprocess.run([lake_bin, "build", "EinsteinFormal"], cwd=str(ROOT), check=True)
         prop_thm_pairs, tr_thms, all_thms, thm_to_mod = collect_corpus_theorems()
         g1 = run_gate1_reachability_hygiene_and_bridge(lake_bin)
         g2 = run_gate2_lean_kernel(lake_bin, prop_thm_pairs, tr_thms)
