@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Four-Kernel Verification, Module-Reachability, and External-Bridge Audit Gate for EinsteinFormal.
+"""Kernel-Replay Verification, Module-Reachability, and External-Bridge Audit Gate for EinsteinFormal.
 
 Python 3 standard library only.
 
@@ -25,14 +25,20 @@ Gates:
      - Verifies the exported `v4.35.0` NDJSON declaration stream (checking all 709 target `thm` records
        are present) in the verified Rocq-extracted kernel and confirms rejection of both a malformed
        NDJSON stream and the schema-valid ill-typed NDJSON kernel mutant.
-  5. Wolfram `LeanLink` (`KernelCheck`) Independent Kernel + Positive & Bad-Proof Controls:
+  5. Wolfram `LeanLink` (`KernelCheck`, a replay through Lean's own kernel, not an independent kernel)
+     + Positive & Bad-Proof Controls:
      - Verifies 8 theorems across 6 modules (`EinsteinFormal.Traegheit1905`,
        `Schwarzschild1916.Proofs61b`, `KerrNewman1965.Proofs72`, `EPR1935.Proofs69b`, `EPR1935.Proofs69c`,
        `Hawking1974.Proofs71b`), plus a positive `LeanImportString` + `KernelCheck` control (`GoodStringAccepted`)
        and `LeanImportString` rejection of `theorem mutant_false : (1 : Nat) = 2 := rfl`.
 
+Gates 1-2 need only Lean. Gates 3-5 need tools that are not distributed with this repository: `nanoda-check` and
+`con-leche` on the PATH, and for Gate 5 a Wolfram Engine with the `LeanLink` paclet and a runner script, given by
+`--leanlink-root` / `LEANLINK_ROOT` and `--wolfram-local` / `WOLFRAM_LOCAL`.
+
 Usage:
-    python3 scripts/verify_kernels.py                   # run all 5 gates and write docs/MULTI_KERNEL_AUDIT.json
+    python3 scripts/verify_kernels.py --leanlink-root DIR --wolfram-local FILE
+                                                        # run all 5 gates and write docs/MULTI_KERNEL_AUDIT.json
     python3 scripts/verify_kernels.py --skip-leanlink   # run Gates 1-4 (skip Wolfram LeanLink)
     python3 scripts/verify_kernels.py --skip-external   # run Gates 1-2 only (Lean 4 kernel + bridge + hygiene)
 """
@@ -899,17 +905,11 @@ def _default_wolfram_local() -> str:
     env_p = os.environ.get("WOLFRAM_LOCAL")
     if env_p:
         return env_p
-    found = shutil.which("wolfram_local.py")
-    if found:
-        return found
-    return str(pathlib.Path.home().joinpath("math_code", "scripts", "wolfram_local.py"))
+    return shutil.which("wolfram_local.py") or ""
 
 
 def _default_leanlink_root() -> str:
-    env_p = os.environ.get("LEANLINK_ROOT")
-    if env_p:
-        return env_p
-    return str(pathlib.Path.home().joinpath("math_code", "integrations", "leanlink"))
+    return os.environ.get("LEANLINK_ROOT", "")
 
 
 def main() -> int:
@@ -940,6 +940,30 @@ def main() -> int:
         print("FAIL: `lake` not found on PATH or ~/.elan/bin/lake", file=sys.stderr)
         return 1
 
+    # Check the external tools before any gate runs, so a missing tool fails at once.
+    nanoda_bin = con_leche_bin = None
+    wolfram_local = leanlink_root = ""
+    if not args.skip_external:
+        nanoda_bin = _find_bin("nanoda-check", "~/.local/bin/nanoda-check")
+        con_leche_bin = _find_bin("con-leche", "~/.local/bin/con-leche")
+        if not nanoda_bin or not con_leche_bin:
+            print(
+                f"FAIL: missing external kernel checker(s): nanoda-check={nanoda_bin!r}, con-leche={con_leche_bin!r}. "
+                f"Pass --skip-external to run Gates 1-2 only.",
+                file=sys.stderr,
+            )
+            return 1
+        if not args.skip_leanlink:
+            wolfram_local = os.path.expanduser(args.wolfram_local or "")
+            leanlink_root = os.path.expanduser(args.leanlink_root or "")
+            if not wolfram_local or not leanlink_root or not os.path.exists(wolfram_local) or not os.path.exists(os.path.join(leanlink_root, "upstream", "LeanLink")):
+                print(
+                    "FAIL: Wolfram LeanLink (v4.35.0) not found. Pass --leanlink-root / --wolfram-local (or set "
+                    "LEANLINK_ROOT / WOLFRAM_LOCAL), or --skip-leanlink to run Gates 1-4.",
+                    file=sys.stderr,
+                )
+                return 1
+
     scratch = pathlib.Path(tempfile.mkdtemp(prefix="einstein_formal_audit_"))
     try:
         if not args.no_build:
@@ -958,24 +982,11 @@ def main() -> int:
         }
 
         if not args.skip_external:
-            nanoda_bin = _find_bin("nanoda-check", "~/.local/bin/nanoda-check")
-            con_leche_bin = _find_bin("con-leche", "~/.local/bin/con-leche")
-            if not nanoda_bin or not con_leche_bin:
-                raise RuntimeError(
-                    f"Missing external kernel checker(s): nanoda-check={nanoda_bin!r}, con-leche={con_leche_bin!r}. "
-                    f"Pass --skip-external to run Gates 1-2 only."
-                )
             g3, g4 = run_gate3_and_4_nanoda_con_leche(lake_bin, nanoda_bin, con_leche_bin, scratch, all_thms, threads=args.threads)
             report["gate3_nanoda"] = g3
             report["gate4_con_leche"] = g4
 
             if not args.skip_leanlink:
-                wolfram_local = os.path.expanduser(args.wolfram_local)
-                leanlink_root = os.path.expanduser(args.leanlink_root)
-                if not os.path.exists(wolfram_local) or not os.path.exists(os.path.join(leanlink_root, "upstream", "LeanLink")):
-                    raise RuntimeError(
-                        "Wolfram LeanLink (v4.35.0) not found. Pass --leanlink-root / --wolfram-local or --skip-leanlink."
-                    )
                 g5 = run_gate5_leanlink(wolfram_local, leanlink_root, scratch, thm_to_mod)
                 report["gate5_wolfram_leanlink"] = g5
 

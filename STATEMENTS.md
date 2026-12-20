@@ -917,8 +917,8 @@ Namespace `Einstein1974.Hawking`, 5 statements.
 | 71 | `EqSmarrAndChristodoulouRuffini` | `eqSmarrAndChristodoulouRuffini` (Proofs71.lean) | Statements71.lean | Christodoulou–Ruffini (1971) mass identity, Smarr (1973) mass formula, universal area ceiling `A ≤ 16 π M²`, and Kerr (`Q = 0`) / Reissner–Nordström (`a = 0`) limits for … |
 | 71 | `EqFirstLawBlackHoleMechanics` | `eqFirstLawBlackHoleMechanics` (Proofs71.lean) | Statements71.lean | Differential of the Christodoulou–Ruffini mass formula, in the first-law form: multivariate Fréchet differential … |
 | 71 | `EqHawkingAreaTempAndLaws` | `eqHawkingAreaTempAndLaws` (Proofs71.lean) | Statements71.lean | Hawking (1971) merger efficiency bound for two Schwarzschild black holes, assuming `A_f ≥ A₁ + A₂` (`≤ 1 − 1/√2 &lt; 29.3%`), Bekenstein–Hawking entropy, Hawking … |
-| 71 | `EqKerrNewmanAreaSpinChargeIdentity` | `eqKerrNewmanAreaSpinChargeIdentity` (Proofs71b.lean) | Statements71b.lean | Kerr–Newman horizon area-spin-charge factorization `A² − 16 π² (Q⁴ + 4 J²) = 16 π M √(M² − a² − Q²) A = 4 M κ A²`, lower bound `4 π √(Q⁴ + 4 J²) ≤ A` complementing … |
-| 71 | `EqKerrNewmanPenroseMonotonicityAndEMTailShift` | `eqKerrNewmanPenroseMonotonicityAndEMTailShift` (Proofs71b.lean) | Statements71b.lean | Unprinted: Equivalence of `crMass A J Q ^ 2` with the expanded Kerr–Newman Penrose functional `A / (16 π) + Q² / 2 + π (Q⁴ + 4 J²) / A`, its `A`-derivative, global … |
+| 71 | `EqKerrNewmanAreaSpinChargeIdentity` | `eqKerrNewmanAreaSpinChargeIdentity` (Proofs71b.lean) | Statements71b.lean | Kerr–Newman horizon area-spin-charge factorization `A² − 16 π² (Q⁴ + 4 J²) = 16 π M √(M² − a² − Q²) A = 4 M κ A²`, the bounds `4 π √(Q⁴ + 4 J²) ≤ A ≤ 16 π M²` (the upper … |
+| 71 | `EqKerrNewmanPenroseMonotonicityAndEMTailShift` | `eqKerrNewmanPenroseMonotonicityAndEMTailShift` (Proofs71b.lean) | Statements71b.lean | Identity of `crMass A J Q ^ 2` with the expanded Kerr–Newman Penrose functional `A / (16 π) + Q² / 2 + π (Q⁴ + 4 J²) / A`, its `A`-derivative, the lower bound … |
 
 ## Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations
 

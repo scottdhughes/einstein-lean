@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.1.0"
+RELEASE_VERSION = "2.1.1"
 
 PAPERS_META = [
     {

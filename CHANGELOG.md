@@ -27,6 +27,53 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.7` | 696 | The nine tables of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) compared with the printed pages a second time: 65 of the 253 verdicts corrected, most of them clauses marked "not in print" that are printed; docstrings corrected to match. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.7`. See below. |
 | `v2.0.8` | 696 | The 29 statements of the eight directories compared for `v2.0.6` compared with the printed pages a second time; 27 docstrings corrected, in most of them because a clause called unprinted is in print. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.8`. See below. |
 | `v2.1.0` | 700 | `EPR1935` leg `69c` and `Hawking1974` leg `71b` (four statements); `scripts/verify_kernels.py`, `ComparatorChallenges/`, `formalization.yaml` (`v0.4`), `bridges/InteropAndCHSHBridge.lean`, and `--proving-strategy decompose` / `--referee-mode balanced` in `scripts/eval_llm.py`. See below. |
+| `v2.1.1` | 700 | The four statements of `v2.1.0` compared with the prints; their docstrings corrected, and the description of the kernel checks. No Lean statement or proof changed. The benchmark files are exported again as `v2.1.1`. See below. |
+
+## `v2.1.1`
+
+The four statements added in `v2.1.0` were compared clause by clause with the prints of their directories, as the
+other statements of those directories were for `v2.0.8`. No Lean statement or proof changed; the changes are to
+docstrings, documentation and scripts.
+
+- `Hawking1974` leg `71b`. What `v2.1.0` marked printed and unprinted stands: of
+  `EqKerrNewmanAreaSpinChargeIdentity` only the two area bounds at `Q = 0` are printed, as conclusion (3) of
+  Christodoulou (1970) with Christodoulou and Ruffini's area (4), the reading `EqSmarrAndChristodoulouRuffini` gives the
+  ceiling, and no clause of `EqKerrNewmanPenroseMonotonicityAndEMTailShift` is printed as stated. The docstrings now name the nearest prints:
+  `knPenroseRHS` is the square of Smarr's mass formula (p. 71) and `crMass` is Christodoulou and Ruffini's (2) with
+  (4), so `crMass² = knPenroseRHS` is the identity of two printed forms of the mass; the `A`-derivative and the second
+  factorization are Smarr's `T` (p. 72) times `2M` and `32πMA²`; the minimum over the area is the square of the
+  extreme mass that Christodoulou and Ruffini's (6) gives. They also say that the clauses other than the monotonicity
+  hold for every `A > 0`, a wider range than the prints'. The masses of the shift satisfy `crMass A J Q ≤ m`, which the
+  docstring had written as an open interval, and the lower bound is attained only when `Q⁴ + 4J² > 0`, where the
+  docstring had called it a global minimum. A consequence of Bekenstein's (5) and (7), listed as printed although it is
+  no clause of the statement, and the sentence saying the clauses were not compared are gone.
+- `EPR1935` leg `69c`. The docstrings named Bohm 1951 among the prints that do not contain the clauses; only
+  pp. 611–623 of it were read, and the docstrings now say so.
+- The docstrings of both legs name the manuscripts whose setting the legs follow, *The Kerr–Newman Penrose Inequality
+  for Axisymmetric Electrovacuum Exteriors* and *Electromagnetic tails and the Kerr–Newman Penrose inequality*
+  (5 October 2026) for `71b` and *Euclidean geometry in the asymptotic spectrum of tensors* (24 November 2026) for
+  `69c`, all in `github.com/openai/math`. For `71b` they also say that the first presents a proof of the Kerr–Newman
+  Penrose inequality for a class of exteriors, with the total angular momentum including its electromagnetic part,
+  and the second exteriors of zero total charge that violate it with the gravitational angular momentum alone and
+  electromagnetic fields decaying only like `r⁻²`. No result of these manuscripts is formalized.
+- The README's `Hawking1974` row says that the lower bound is printed for `Q = 0` only and lists the minimum over the
+  area. The sentences in the README,
+  `CITATION.cff`, the record, the explorer and `formalization.yaml` that placed the four statements outside the print
+  comparison now say that they were compared for `v2.1.1`.
+- [`scripts/verify_kernels.py`](scripts/verify_kernels.py): Gate 5, Wolfram `LeanLink` `KernelCheck`, replays the
+  declarations through Lean's own kernel and is not an independent kernel. The script's title ("Four-Kernel") and the
+  heading of Gate 5 are corrected, and the README and `ComparatorChallenges/README.md` say so. `--wolfram-local` and
+  `--leanlink-root` defaulted to a location outside the repository; they now default to `WOLFRAM_LOCAL` (or a
+  `wolfram_local.py` on the `PATH`) and `LEANLINK_ROOT` only, and a missing checker stops the script before any gate
+  runs. The README says which external checkers Gates 3–5 need and that they are not distributed with the repository.
+- `ComparatorChallenges/README.md`: compiling the stubs checks only that they elaborate, not that they match
+  `EinsteinFormal`, as the old comment said, and the configurations are not run by continuous integration.
+- [`benchmark/BASELINES.md`](benchmark/BASELINES.md): the `v2.0.0`–`v2.0.8` Track 1 latency of `tactic_unfold_aesop` was
+  `6.77 s`, not `8.04 s`. The baselines were run again on this tree (`baselines_v2.1.1.json`).
+- Continuous integration also runs `scripts/export_comparator.py --check` and Gates 1–2 of
+  `scripts/verify_kernels.py`.
+- The benchmark files are exported again as `v2.1.1`. The Track 2 and Track 3 files are byte-identical to `v2.1.0`; in
+  Track 1 only the docstrings and line numbers of the four records of legs `69c` and `71b` changed.
 
 ## `v2.1.0`
 

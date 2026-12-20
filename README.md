@@ -24,9 +24,8 @@ papers, and the docstrings say, with page and display, what of it is printed and
 [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The 29 statements of eight more works were
 compared in the same way for `v2.0.6`, and again for `v2.0.8`; their docstrings say what is printed and what is not,
 with no clause table. Four further statements were added to two of those directories in `v2.1.0` (`EPR1935` leg `69c`,
-`Hawking1974` leg `71b`: three marked unprinted, and `EqKerrNewmanAreaSpinChargeIdentity` noting what of `Q = 0` and
-the extremal area is printed and what is unprinted). The three statements of `KerrNewman1965` were not compared with the
-print. Each directory name and each `Einstein<year>` namespace is a label for where a statement is filed, not a claim
+`Hawking1974` leg `71b`) and compared in the same way for `v2.1.1`. The three statements of `KerrNewman1965` were not
+compared with the print. Each directory name and each `Einstein<year>` namespace is a label for where a statement is filed, not a claim
 about who wrote the result. The second table below says for each of these works what is stated and what is not.
 
 Approximations are stated as derivatives or with explicit error bounds. For some misprints and argument slips a
@@ -81,7 +80,7 @@ written into the definition or the statement and is not derived.
 | Kerr, *Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics*, Phys. Rev. Lett. 11 (1963), 237–238; Boyer and Lindquist 1967 | `Kerr1963` | 4 | The Kerr metric in Boyer–Lindquist coordinates: determinant, inverse, the limits `a = 0` and `M = 0`, and the vacuum equations computed from the metric on the chart; the roots of `Δ` and bounds on the ergosurface; at `r₊` the vector `∂_t + Ω_H ∂_φ` is null; a timelike vector of negative Killing energy in the ergoregion. The Penrose process is not stated: the vector is not shown to be tangent to a geodesic, and the energy balance is arithmetic. |
 | Penrose, *Gravitational Collapse and Space-Time Singularities*, Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri 1955 | `Penrose1965` | 3 | The decomposition of `tr(B²)` for a real matrix; a comparison lemma for a real function with `θ′ ≤ −θ²/d`; the signs of the two supplied null expansions of round spheres in the Eddington–Finkelstein form. Penrose's singularity theorem is not stated: there is no incompleteness, energy condition or congruence in these statements. |
 | Newman, Couch, Chinnapared, Exton, Prakash and Torrence, *Metric of a Rotating, Charged Mass*, J. Math. Phys. 6 (1965), 918–919 | `KerrNewman1965` | 3 | The Kerr–Newman metric in Boyer–Lindquist coordinates with its limits; the field as the exterior derivative of the potential, with both Maxwell equations; the Einstein–Maxwell equations, with curvature and stress tensor computed from the metric and the field. |
-| Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 5 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality; also, marked unprinted (leg `71b`), the factorization `A² − 16π²(Q⁴ + 4J²) = 4MκA²` with the lower bound `4π√(Q⁴ + 4J²) ≤ A`, monotonicity of the Christodoulou–Ruffini mass on `A ≥ 4π√(Q⁴ + 4J²)`, and the shift `4π δJ(2J + δJ)/A` under `J ↦ J + δJ`. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
+| Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 5 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality; also (leg `71b`) the lower bound `4π√(Q⁴ + 4J²) ≤ A`, printed for `Q = 0` only, and, marked unprinted, the factorization `A² − 16π²(Q⁴ + 4J²) = 4MκA²`, the minimum of the mass over the area, the monotonicity of the Christodoulou–Ruffini mass on `A ≥ 4π√(Q⁴ + 4J²)`, and the shift `4π δJ(2J + δJ)/A` under `J ↦ J + δJ`. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
 | Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. Of the 36 clauses 15 are in the paper wholly or in part, about half of them in words only; among the formulas are `κ = 1/4M` (p. 209), the step to its (2.29) in general and for the fraction 1 (pp. 210–211), and its fermion form (p. 211). |
 
 The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstein1963.Kerr`);
@@ -120,6 +119,12 @@ For `v2.0.8` the same was done for the 29 statements of the eight directories co
 in addition with Schwarzschild 1916, Walker 1937 (p. 121) and Robertson 1933 (pp. 63–66, 83 and 84), and `Penrose1965` with
 Eddington 1924, Finkelstein 1958 and Oppenheimer and Snyder 1939. 27 docstrings changed, in most of them because a clause
 called unprinted is in print.
+
+For `v2.1.1` the same was done for the four statements added in `v2.1.0`. In `Hawking1974` leg `71b` the area bounds
+are printed for `Q = 0` only, as the ceiling of `EqSmarrAndChristodoulouRuffini` is, and the mass formula in its
+expanded form is Smarr's (p. 71); the bounds with charge, the factorizations, the minimum over the area and the
+monotonicity are not printed as stated. The clauses of `EPR1935` leg `69c` are in none of the prints of that directory. The docstrings of
+both legs also name the 2026 manuscripts whose setting the legs follow; no result of those manuscripts is formalized.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
@@ -186,8 +191,12 @@ the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges
 (`v0.4`), and (when the external checkers are installed) checks all 709 theorems through Lean `v4.35.0` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
-verifies 8 theorems across 6 modules in Wolfram `LeanLink` `KernelCheck` with positive and bad-proof string-import
-controls (`docs/MULTI_KERNEL_AUDIT.json`).
+replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
+string-import controls (`docs/MULTI_KERNEL_AUDIT.json`); `KernelCheck` is a second route to Lean's kernel, not an
+independent kernel. The external checkers are not distributed with this repository: `nanoda-check` (a wrapper that
+exports the declarations and runs the [nanoda](https://github.com/ammkrn/nanoda_lib) kernel on them),
+[`con-leche`](https://github.com/leanprover/con-leche), and a Wolfram Engine with the `LeanLink` paclet and a runner
+script, given by `--leanlink-root` and `--wolfram-local`. `--skip-external` runs the part that needs only Lean.
 
 These checks show that each statement is proved. They do not show that a statement says what its docstring or this
 README says; for the fifteen papers that was the comparison with the prints, for nine of the eighteen further works it
@@ -224,17 +233,15 @@ Slips in German words and equation numbering are not counted.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, pre-`v2.1.0` statements compared for `v2.0.6` and `v2.0.8`, result in the docstrings (`v2.1.0` legs `69c` and `71b` added later) | not listed | not listed |
+| Eight further works, statements compared for `v2.0.6` and `v2.0.8` (the four added in `v2.1.0` for `v2.1.1`), result in the docstrings | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 
 The ten papers of release `v1.0` account for 89 errata and 39 deviations (release `v1.0` listed 40 deviations; one
 entry is withdrawn, see the record's last section), and the five papers marked † for 12 and 6. The one entry outside
 the fifteen papers is the claim of Einstein's 1922 remark on Friedmann's paper. For seventeen of the eighteen further
-works the pre-`v2.1.0` statements were compared with the prints, nine in `docs/PRINT-COMPARISON.md` and eight in their
-docstrings (apart from the four statements added in `v2.1.0` in `EPR1935` leg `69c` and `Hawking1974` leg `71b`, three
-of which are marked unprinted and `EqKerrNewmanAreaSpinChargeIdentity` noting its printed `Q = 0` and extremal bounds
-and unprinted factorizations); that comparison records where a statement departs from the print and lists no misprints
+works the statements were compared with the prints, nine in `docs/PRINT-COMPARISON.md` and eight in their
+docstrings; that comparison records where a statement departs from the print and lists no misprints
 ("not listed"). The statements of `KerrNewman1965` were not compared. Neither "not listed" nor "not compared" is a
 finding that those prints are free of misprints.
 
@@ -256,7 +263,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.1.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.1.1`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 709 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

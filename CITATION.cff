@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: fifteen papers of Einstein (1905–1918) and selected later results in Lean 4"
-version: 2.1.0
-date-released: "2026-12-18"
+version: 2.1.1
+date-released: "2026-12-20"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
 url: "https://scottdhughes.github.io/einstein-lean/"
@@ -18,8 +18,7 @@ abstract: >-
   from eighteen further works (1905–1975): two more of Einstein's 1905 papers and papers of Schwarzschild,
   Reissner, Friedmann, Lemaître, Robertson, Einstein–Podolsky–Rosen, Einstein–Rosen, Tolman,
   Oppenheimer–Volkoff, Oppenheimer–Snyder, Arnowitt–Deser–Misner, Penrose, Kerr, Newman et al. and Hawking.
-  The pre-v2.1.0 statements of seventeen of these works were compared with the prints (apart from four statements
-  added in v2.1.0 in EPR1935 leg 69c and Hawking1974 leg 71b), while those of Newman et al. were not; the
+  The statements of seventeen of these works were compared with the prints, while those of Newman et al. were not; the
   README says for each work what is stated and what is not.
   The repository also holds a coordinate general-relativity core, a web explorer and a three-track benchmark
   (proving targets, refereeing items, and blind-refereeing passages written for the benchmark).

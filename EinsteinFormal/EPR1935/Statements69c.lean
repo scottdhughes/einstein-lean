@@ -30,6 +30,9 @@ Strictly proof-isolated statement file (imports only `Defs69c`). Each statement 
       `‖z − x‖² + ‖z − y‖² = 2 ‖z − m‖² + ½ ‖x − y‖²` (`m = ½(x + y)`) and the four-point quadrilateral defect
       identity `‖A − B‖² + ‖B − C‖² + ‖C − D‖² + ‖D − A‖² − (‖A − C‖² + ‖B − D‖²) = ‖(A + C) − (B + D)‖²`,
       yielding `‖A − C‖² + ‖B − D‖² ≤ ‖A − B‖² + ‖B − C‖² + ‖C − D‖² + ‖D − A‖²` with equality iff `A + C = B + D`.
+
+"Unprinted" means here: not in Einstein–Podolsky–Rosen (1935), Bell (1964), CHSH (1969),
+Cirel'son (1980) or pp. 611–623 of Bohm (1951).
 -/
 
 namespace Einstein1935.EPR
@@ -37,10 +40,15 @@ namespace Einstein1935.EPR
 open Matrix
 
 /-- Unprinted: Cauchy half-perimeter angular average `(1 / 4) ∫_0^{2π} projSpan(θ) dθ` (`π / 2` times the
-`(1 / (2 π)) ∫_0^{2π}` directional mean width) for 2 points (`= ‖a − b‖₂`) and 3 points (`= P / 2 < P`), invariance
-under inserting a fourth point along `[a, b]`, and algebraic identities for the hand-entered matrices `ghzFlatten3`
-(`2 × 4`) and `triWireFlatten3` (`4 × 4` identity; no tensor product or rank is formalized; none of these clauses is in
-Einstein–Podolsky–Rosen 1935, Bohm 1951, Bell 1964, CHSH 1969, or Cirel'son 1980). -/
+`(1 / (2 π)) ∫_0^{2π}` directional mean width) for 2 points (`= ‖a − b‖₂`) and 3 points (`= P / 2`, less than `P`
+for `a ≠ b`), invariance under inserting a fourth point along `[a, b]`, and algebraic identities for the hand-entered
+matrices `ghzFlatten3` (`2 × 4`) and `triWireFlatten3` (`4 × 4` identity; no tensor product or rank is formalized;
+none of these clauses is in Einstein–Podolsky–Rosen (1935), Bell (1964), CHSH (1969), Cirel'son (1980) or
+pp. 611–623 of Bohm (1951)). The
+setting is that of the manuscript *Euclidean geometry in the asymptotic spectrum of tensors* (24 November 2026,
+`github.com/openai/math`, `preprints/`), in which the price of a bit shared by sites on a Euclidean flat is the mean
+width of their convex hull, half the perimeter for three sites, and copying the label to a point of the hull does not
+change it; no result of that manuscript is formalized. -/
 def EqPlanarMeanWidthAndSharedBitTriangle : Prop :=
   (∀ a b : Site2, planarMeanWidth2 a b = euclidDist2 a b) ∧
   (∀ a b c : Site2,
@@ -58,7 +66,10 @@ def EqPlanarMeanWidthAndSharedBitTriangle : Prop :=
 /-- Unprinted: Arithmetic comparison `2 √2 < 3`, metric axioms and unit-square four-point violation (`8 > 4`) for
 the planar `ℓ¹` metric `hammingSquareDist`, and inner-product midpoint (Apollonius) and four-point parallelogram-defect
 identities (Euler quadrilateral / Berg–Nikolaev `CAT(0)` condition) in any real inner-product space `E` (no tensor
-cut rank or completeness of `E` is formalized; none of these clauses is in the 1935–1980 prints of `Defs69`). -/
+cut rank or completeness of `E` is formalized; none of these clauses is in Einstein–Podolsky–Rosen (1935), Bell
+(1964), CHSH (1969), Cirel'son (1980) or pp. 611–623 of Bohm (1951)). The square divided by its two midlines,
+`2 √2` against `3`, and the four-point inequality (stated there for its spectral spaces) come from the manuscript
+named at `EqPlanarMeanWidthAndSharedBitTriangle`; no result of it is formalized. -/
 def EqSquareCutObstructionAndHadamardCAT0 : Prop :=
   (Real.sqrt (2 * 1) + Real.sqrt (1 * 2) = 2 * Real.sqrt 2 ∧
     Real.sqrt ((2 + 1) * (1 + 2)) = 3 ∧

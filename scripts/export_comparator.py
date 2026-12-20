@@ -250,30 +250,36 @@ by the challenge must match `solution_module = "EinsteinFormal"` definitionally)
 
 Note: Upstream `leanprover/comparator` is deprecated on Lean `v4.35.0` in favor of `lake comparator`, and
 `lakefile.toml` omits `ComparatorChallenges` by default so the tracked library has zero `sorry` tokens.
-Challenge stub `.lean` files are generated on demand rather than committed:
+Challenge stub `.lean` files are generated on demand rather than committed. The configurations are not run by the
+repository's continuous integration:
 
 ```sh
 # 1. Materialize temporary challenge stub modules (adds zero changes to EinsteinFormal/)
 python3 scripts/export_comparator.py --materialize-stubs
 
-# 2. Check all 33 stub files against EinsteinFormal statements (or run external `comparator`
-#    after temporarily adding `[[lean_lib]] name = "ComparatorChallenges"` to lakefile.toml)
+# 2. Check that the 33 stub files elaborate (this checks the stubs only; the comparison with
+#    EinsteinFormal is what `comparator` does, after temporarily adding
+#    `[[lean_lib]] name = "ComparatorChallenges"` to lakefile.toml)
 for f in ComparatorChallenges/*.lean; do lake env lean "$f"; done
 
 # 3. Clean up stub .lean files when finished
 python3 scripts/export_comparator.py --clean-stubs
 ```
 
-For full out-of-the-box multi-kernel verification without external `comparator`/`landrun`, run:
+For the multi-kernel check without `comparator`/`landrun`, run:
 
 ```sh
-python3 scripts/verify_kernels.py
+python3 scripts/verify_kernels.py --leanlink-root DIR --wolfram-local FILE
 ```
+
+(Gates 3–5 need `nanoda-check`, `con-leche` and a Wolfram Engine with the `LeanLink` paclet and a runner script, which
+are not distributed with this repository; `--skip-external` runs Gates 1–2, which need only Lean.)
 
 which checks all 709 corpus theorems across `Lean 4.35.0` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
 Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml `con-leche --verified` (plus schema-valid
-ill-typed NDJSON kernel mutants), and verifies 8 theorems across 6 modules in Wolfram `LeanLink` (`KernelCheck`)
-with positive and bad-proof string-import controls together with the external statement bridge
+ill-typed NDJSON kernel mutants), and replays 8 theorems across 6 modules through Lean's own kernel in Wolfram
+`LeanLink` (`KernelCheck`, not an independent kernel) with positive and bad-proof string-import controls, together
+with the external statement bridge
 (`bridges/InteropAndCHSHBridge.lean`).
 """
 
@@ -393,11 +399,8 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             "  divergences: "
             + _yaml_quote(
                 "602 statements from equation-by-equation comparison of the 15 Einstein papers against the first prints "
-                "(plus 18 statements added later beyond the print) and 73 pre-v2.1.0 statements across 17 further works "
-                "were compared against the historical journal prints (four statements added in v2.1.0 in EPR1935 leg 69c "
-                "and Hawking1974 leg 71b were outside those passes: three marked unprinted, and "
-                "EqKerrNewmanAreaSpinChargeIdentity noting its printed Q = 0 and extremal bounds and unprinted "
-                "factorizations); 147 itemized differences (102 errata and 45 deviations) are catalogued in "
+                "(plus 18 statements added later beyond the print) and 77 statements across 17 further works "
+                "were compared against the historical journal prints; 147 itemized differences (102 errata and 45 deviations) are catalogued in "
                 "docs/ERRATA-AND-DEVIATIONS.md. KerrNewman1965 (3 statements) was formalized from standard Boyer-Lindquist "
                 "secondary formulas and has not been compared against the 1965 J. Math. Phys. print."
             ),
@@ -411,7 +414,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
                 "formulas), and scripts/verify_kernels.py (100% module reachability from EinsteinFormal.lean; all 709 "
                 "theorems checked in Lean 4.35.0 CoreM, Rust nanoda_bin 0.4.31, and Rocq-extracted OCaml "
                 "con-leche --verified with schema-valid ill-typed NDJSON mutants; plus 8 theorems across 6 modules "
-                "checked in Wolfram LeanLink KernelCheck with positive and bad-proof string-import controls)."
+                "replayed through Lean's kernel in Wolfram LeanLink KernelCheck with positive and bad-proof string-import controls)."
             ),
             "",
         ]

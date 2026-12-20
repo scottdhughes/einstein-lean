@@ -36,6 +36,9 @@ jobs:
       - name: Check multi-provider LLM evaluation harness
         run: python3 scripts/eval_llm.py --self-test
 
+      - name: Check Comparator configs and formalization.yaml are up to date
+        run: python3 scripts/export_comparator.py --check
+
   lean-audit:
     name: Lean Build, Statement Check & Axiom Audit
     runs-on: ubuntu-latest
@@ -61,3 +64,6 @@ jobs:
 
       - name: Run full Lean audit (build + all statement checks + axiom audit)
         run: python3 scripts/lean_audit.py --lean
+
+      - name: Module reachability, source hygiene, external bridge and kernel type pairing (Gates 1-2)
+        run: python3 scripts/verify_kernels.py --no-build --skip-external

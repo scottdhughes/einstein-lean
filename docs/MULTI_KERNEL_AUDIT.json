@@ -24,7 +24,7 @@
     "traegheit_theorems_checked": 9,
     "environment_constants_checked": 11839,
     "axioms_summary": "axioms: 11839 constants checked, 0 dependencies outside propext, Classical.choice, Quot.sound",
-    "elapsed_s": 67.33
+    "elapsed_s": 280.28
   },
   "gate3_nanoda": {
     "theorems_requested": 709,
@@ -34,7 +34,7 @@
     "missing_name_control_rejected": true,
     "ill_typed_mutant_rejected": true,
     "ill_typed_mutant_rc": 101,
-    "elapsed_s": 280.75
+    "elapsed_s": 988.0
   },
   "gate4_con_leche": {
     "stdout": "con-leche: accepted 71279 declarations (--verified)",
@@ -42,12 +42,12 @@
     "target_theorems_present_in_ndjson": 709,
     "total_thm_records_in_ndjson": 56162,
     "declaration_count_note": "nanoda counts inductive types, constructors, and recursors individually, whereas con-leche counts top-level NDJSON declaration records.",
-    "stats": "con-leche: stats: phases: parse 2.0s (index 0.0s), check 17.0s\ncon-leche: stats: check pool: 17.098s wall, 4 workers, 71279 records, busy 67.555s (98.7%); tail 0.279s after the last start, 4 busy then, 0.300s worker-time in it (26.8%)",
+    "stats": "con-leche: stats: phases: parse 6.0s (index 0.0s), check 54.9s\ncon-leche: stats: check pool: 54.899s wall, 4 workers, 71279 records, busy 217.605s (99.0%); tail 0.650s after the last start, 4 busy then, 0.703s worker-time in it (27.0%)\ncon-leche: stats: slowest checks: 10.144s theorem Einstein1918.Gravitationswellen.ttA_sq (#63428)",
     "corrupted_stream_rejected": true,
     "corrupted_stream_rc": 3,
     "ill_typed_mutant_rejected": true,
     "ill_typed_mutant_rc": 1,
-    "elapsed_s": 19.19
+    "elapsed_s": 60.99
   },
   "gate5_wolfram_leanlink": {
     "capstones_checked": 8,
@@ -65,6 +65,6 @@
     "string_import_positive_control": true,
     "elaborator_bad_proof_rejected": true,
     "stdout": "LL_Batch[1/6, EinsteinFormal.Traegheit1905]_Head=LeanEnvironment\n  KC[Einstein1905.Traegheit.traegheit]=Success\nLL_Batch[2/6, EinsteinFormal.Schwarzschild1916.Proofs61b]_Head=LeanEnvironment\n  KC[Einstein1916.Schwarzschild.eqKruskalSzekeres]=Success\nLL_Batch[3/6, EinsteinFormal.KerrNewman1965.Proofs72]_Head=LeanEnvironment\n  KC[Einstein1965.KerrNewman.eqKerrNewmanEinsteinMaxwell]=Success\nLL_Batch[4/6, EinsteinFormal.EPR1935.Proofs69b]_Head=LeanEnvironment\n  KC[Einstein1935.EPR.eqGeneralStarAlgebraTsirelson]=Success\nLL_Batch[5/6, EinsteinFormal.EPR1935.Proofs69c]_Head=LeanEnvironment\n  KC[Einstein1935.EPR.eqPlanarMeanWidthAndSharedBitTriangle]=Success\n  KC[Einstein1935.EPR.eqSquareCutObstructionAndHadamardCAT0]=Success\nLL_Batch[6/6, EinsteinFormal.Hawking1974.Proofs71b]_Head=LeanEnvironment\n  KC[Einstein1974.Hawking.eqKerrNewmanAreaSpinChargeIdentity]=Success\n  KC[Einstein1974.Hawking.eqKerrNewmanPenroseMonotonicityAndEMTailShift]=Success\n  GoodStringAccepted=True\n  MutantRejected=True",
-    "elapsed_s": 53.64
+    "elapsed_s": 147.84
   }
 }
