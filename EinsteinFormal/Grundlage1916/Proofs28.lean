@@ -102,7 +102,7 @@ theorem pd_ext1 {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {A : Pt → Fin 4 → �
   rw [hF, pd_sub (differentiableAt_pd (hA μ) σ)
       (DifferentiableAt.fun_sum fun ρ _ => (hC μ σ ρ).fun_mul (hA1 ρ)),
     pd_sum (F := fun ρ z => chr23 g μ σ ρ z * A z ρ) (fun ρ => (hC μ σ ρ).fun_mul (hA1 ρ))]
-  arith_congr
+  refine congrArg₂ (· - ·) rfl ?_
   exact sum_congr rfl fun ρ _ => pd_mul (hC μ σ ρ) (hA1 ρ) τ
 
 theorem eqAmst : EqAmst := by
@@ -146,7 +146,7 @@ theorem eqQuotientB : EqQuotientB := by
   obtain ⟨κ, rfl⟩ : ∃ κ, i' = ![κ] := ⟨i' 0, by funext k; fin_cases k; rfl⟩
   have hrow : cov1 J (J κ) = fun ρ => if κ = ρ then 1 else 0 := by
     funext ρ
-    rw [cov1, ← Matrix.one_apply, ← mul_nonsing_inv J (isUnit_iff_ne_zero.mpr hJ), mul_apply]
+    rw [cov1, ← Matrix.one_apply, ← mul_nonsing_inv J (isUnit_iff_ne_zero.mpr hJ), Matrix.mul_apply]
     exact sum_congr rfl fun ν _ => mul_comm _ _
   have hA := congrFun (h (J κ)) i
   simp only [hrow, sum_delta'] at hA
@@ -159,6 +159,7 @@ theorem eqQuotientB : EqQuotientB := by
 
 /-! ## The laws -/
 
+set_option maxHeartbeats 1000000 in
 theorem eqAmstTensor : EqAmstTensor := by
   intro g g' e A A' y he he' hg' hA' hg hs hd hA μ σ τ
   have hg1 : ∀ z μ ν, DifferentiableAt ℝ (fun z => g z μ ν) z := fun z μ ν =>
@@ -177,11 +178,15 @@ theorem eqAmstTensor : EqAmstTensor := by
     eq27 g g' e (fun z => ext1 g A z) (fun z => ext1 g' A' z) y he he' hg' hF' hFd (hg1 y) (hs y) (hd y) a b c
   refine ⟨h1 μ σ τ, ?_⟩
   rw [h1, h1, covN3, covN3, covN3]
+  clear h1 hFd hC hF' hA1 hg1
+  generalize Amst g A y = T
+  generalize (jac e y)⁻¹ = K
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.tail_cons, mul_sub, sum_sub_distrib]
   arith_congr
   sum3_ring
 
+set_option maxHeartbeats 1000000 in
 /-- The print's route to the law of B at one vector: the field A_ϱ = Σ_σ (∂x′_σ/∂x_ϱ) a′_σ, whose law is the constant
 a′, has (42) in both systems, and A_{μστ} − A_{μτσ} is a tensor. -/
 theorem riem_vec_law {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ} {e : Pt ≃ Pt} (he : ContDiff ℝ 3 e)
@@ -325,7 +330,7 @@ theorem contract31 (J : Matrix (Fin 4) (Fin 4) ℝ) (hJ : J.det ≠ 0) (T : Fin 
     ∑ ρ, ∑ p, ∑ q, ∑ r, ∑ s, J⁻¹ p μ * J⁻¹ q ν * J⁻¹ r ρ * J ρ s * T s p q r
       = ∑ p, ∑ q, J⁻¹ p μ * J⁻¹ q ν * ∑ r, T r p q r := by
   have hδ : ∀ r s, ∑ ρ, J⁻¹ r ρ * J ρ s = if r = s then 1 else 0 := fun r s => by
-    rw [← mul_apply, nonsing_inv_mul J (isUnit_iff_ne_zero.mpr hJ), Matrix.one_apply]
+    rw [← Matrix.mul_apply, nonsing_inv_mul J (isUnit_iff_ne_zero.mpr hJ), Matrix.one_apply]
   conv_lhs => rw [sum_comm]
   refine sum_congr rfl fun p _ => ?_
   conv_lhs => rw [sum_comm]

@@ -1321,7 +1321,6 @@ theorem eqRotTensor : EqRotTensor := by
   · rw [← r1, h26, h26]
     simp only [cov2, r0, mul_sub, sum_sub_distrib]
     arith_congr
-    refine congrArg Neg.neg ?_
     rw [sum_comm]
     exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by ring
   · simp only [rot36, of_apply]; ring
