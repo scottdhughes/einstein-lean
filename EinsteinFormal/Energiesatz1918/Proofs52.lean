@@ -217,8 +217,8 @@ def boxP : Set Pt := {z | 0 < z 0 ∧ z 0 < Real.pi ∧ 0 < z 1 ∧ z 1 < Real.p
 theorem isOpen_boxP : IsOpen boxP := by
   have c0 : Continuous fun z : Pt => z 0 := continuous_apply 0
   have c1 : Continuous fun z : Pt => z 1 := continuous_apply 1
-  exact (isOpen_lt continuous_const c0).inter ((isOpen_lt c0 continuous_const).inter
-    ((isOpen_lt continuous_const c1).inter (isOpen_lt c1 continuous_const)))
+  exact (isOpen_lt continuous_const c0).and ((isOpen_lt c0 continuous_const).and
+    ((isOpen_lt continuous_const c1).and (isOpen_lt c1 continuous_const)))
 
 theorem boxP_sin {z : Pt} (hz : z ∈ boxP) : 0 < Real.sin (z 0) ∧ 0 < Real.sin (z 1) :=
   ⟨Real.sin_pos_of_pos_of_lt_pi hz.1 hz.2.1, Real.sin_pos_of_pos_of_lt_pi hz.2.2.1 hz.2.2.2⟩
@@ -1175,9 +1175,10 @@ theorem eqBall459 : EqBall459 := by
       field_simp
       try ring
     have hcont : Continuous (fun y : ℝ => y ^ 2 * Gball κ R (y ^ 2)) := by
+      have hw : Continuous fun y : ℝ => wq R (y ^ 2) := by unfold wq; fun_prop
+      have hw0 : ∀ y : ℝ, wq R (y ^ 2) ^ 3 ≠ 0 := fun y => (pow_pos (wq_pos R (sq_nonneg y)) 3).ne'
       unfold Gball
-      exact (continuous_pow 2).mul (Continuous.div (by fun_prop) (by unfold wq; fun_prop)
-        fun y => (pow_pos (wq_pos R (sq_nonneg y)) 3).ne')
+      fun_prop (disch := assumption)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun y _ => hD y) (hcont.intervalIntegrable 0 r)]
     have h0 : 16 * R ^ 2 * (0 : ℝ) ^ 3 / (κ * (4 * R ^ 2 + (0 : ℝ) ^ 2) ^ 2) = 0 := by simp
     rw [h0]

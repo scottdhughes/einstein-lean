@@ -13,11 +13,12 @@ A modern statement; it is not taken from a historical paper. Each statement is a
   initial data.
 * `InitialSingularity`: if moreover `ρ(t₀) > 0` and `a → 0` at `tb`, then through every present event the comoving
   timelike geodesic reaches unbounded density and unbounded `R_{abcd} R^{abcd}` within proper time `1/H₀`.
-* `PastIncompleteness`: this geodesic, of proper time at most `1/H₀`, has no continuation: neither to an event of the
-  universe itself, nor in any larger space on which the scalar `R_{abcd} R^{abcd}` is still continuous.
+* `PastIncompleteness`: this geodesic has proper time at most `1/H₀` and no continuation: it leaves the region
+  `t > tb`, and in no larger space is there an end point at which the scalar `R_{abcd} R^{abcd}` is still continuous.
 * `BlowUpAlong`: the same divergence along every `PastCurve` on which `t → tb`.
 * `RadiationUniverse` (every `k`), `DustUniverse` (`k = 0`): both satisfy all hypotheses of `InitialSingularity`.
-* `MilneControl`: with `ρ = 0` the first three statements still apply, and the Riemann tensor is zero.
+* `MilneControl`: the empty Milne universe satisfies the hypotheses of the first three statements, and its Riemann
+  tensor is zero.
 * `DeSitterControl`: without `ρ + 3p ≥ 0` the regular past can be arbitrarily long.
 
 `a → 0` is a hypothesis: the regular past could also end while `a` stays positive, with `a''` unbounded. For
@@ -65,12 +66,16 @@ def InitialSingularity : Prop :=
       Tendsto (fun s => ρ (comoving x₀ s 3)) (𝓝[<] (t₀ - tb)) atTop ∧
       Tendsto (fun s => kretschmann (gRW k a) (comoving x₀ s)) (𝓝[<] (t₀ - tb)) atTop
 
-/-- `S = t₀ − tb`. The second clause: `X` is any space containing the universe, `δ` the image of the geodesic in it,
-and `K` a function that agrees along it with `R_{abcd} R^{abcd}`. -/
+/-- `S = t₀ − tb`. The curve is a past-directed timelike geodesic on `0 ≤ s < S`, `s` its proper time, and `S ≤ 1/H₀`.
+It has no end point in the region `t > tb`; this clause uses only the time coordinate. The last clause uses the curvature:
+`X` is any space, `δ` any curve in it and `K` any function on it that agrees along `δ` with `R_{abcd} R^{abcd}` along the
+geodesic; if `δ` has an end point, `K` is not continuous there. -/
 def PastIncompleteness : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
     0 < ρ t₀ → Tendsto a (𝓝[>] tb) (𝓝 0) →
     ∀ x₀ : Point 4, rwLorentzianChart k a x₀ → x₀ 3 = t₀ →
+      PastCurve k a tb t₀ 1 (comoving x₀) (t₀ - tb) ∧
+      (∀ s ∈ Ico 0 (t₀ - tb), IsGeodesicAt (gRW k a) (comoving x₀) s) ∧
       t₀ - tb ≤ a t₀ / deriv a t₀ ∧
       (¬ ∃ δ : ℝ → Point 4, (∀ s ∈ Ico 0 (t₀ - tb), δ s = comoving x₀ s) ∧
         ContinuousAt δ (t₀ - tb) ∧ tb < δ (t₀ - tb) 3) ∧

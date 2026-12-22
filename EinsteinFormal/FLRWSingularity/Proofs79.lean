@@ -309,9 +309,9 @@ theorem initialSingularity : InitialSingularity := by
 
 theorem pastIncompleteness : PastIncompleteness := by
   intro κ k a ρ p tb t₀ hκ h hρ ha x₀ hx ht
-  obtain ⟨-, -, -, hage, -, hK⟩ := initialSingularity κ k a ρ p tb t₀ hκ h hρ ha x₀ hx ht
+  obtain ⟨-, hγ, hgeo, hage, -, hK⟩ := initialSingularity κ k a ρ p tb t₀ hκ h hρ ha x₀ hx ht
   have hev : ∀ᶠ s in 𝓝[<] (t₀ - tb), s ∈ Ico 0 (t₀ - tb) := Ico_mem_nhdsLT (sub_pos.2 h.lt)
-  refine ⟨hage, ?_, ?_⟩
+  refine ⟨hγ, hgeo, hage, ?_, ?_⟩
   · rintro ⟨δ, hδ, hcont, hlt⟩
     have h1 : Tendsto (fun s => δ s 3) (𝓝[<] (t₀ - tb)) (𝓝 (δ (t₀ - tb) 3)) :=
       ((continuous_apply 3).continuousAt.comp hcont).tendsto.mono_left nhdsWithin_le_nhds

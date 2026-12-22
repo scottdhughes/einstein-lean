@@ -204,6 +204,7 @@ theorem rhs52_sub (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (κ : ℝ) (T : Fin 4 
   rw [rhs52_trace, rhs52]
   split_ifs <;> ring
 
+set_option maxHeartbeats 1000000 in
 /-- The left side of (52a) is that of (52) minus ½δ times its contraction, where g is C² with det g ≠ 0 nearby. -/
 theorem div52a_eq {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hU : IsOpen U)
     (hC2 : ∀ μ ν, ContDiffOn ℝ 2 (fun y => g y μ ν) U) (hdet : ∀ y ∈ U, (g y).det ≠ 0) {x : Pt} (hx : x ∈ U)
