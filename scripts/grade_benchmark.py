@@ -1168,20 +1168,14 @@ LEAN_SELF_TEST = [
 
 def run_lean_self_test(timeout: int) -> None:
     """Grade known proofs through Lean, so that a grader that rejects every submission fails here."""
-    from concurrent.futures import ThreadPoolExecutor
-
     manifest = _load_manifest()
     rows = {r["id"]: r for r in _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"]))}
-
-    def one(case):
-        tid, proof, want = case
-        return tid, want, grade_proving_one(rows[tid], {"id": tid, "preamble": "", "proof": proof}, timeout)
-
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        results = list(ex.map(one, LEAN_SELF_TEST))
-    for tid, want, res in results:
+    # One at a time: a Lean process that loads Mathlib can take 7 GB, and a hosted runner has 16 GB.
+    for tid, proof, want in LEAN_SELF_TEST:
+        res = grade_proving_one(rows[tid], {"id": tid, "preamble": "", "proof": proof}, timeout)
         assert res["passed"] == want, f"{tid}: expected passed={want}, got {res['reason']}"
-    print(f"grade_benchmark.py Lean self-test PASS ({len(results)} known submissions graded as expected)")
+        print(f"  {tid}: passed={res['passed']} as expected ({res['elapsed_s']} s)", flush=True)
+    print(f"grade_benchmark.py Lean self-test PASS ({len(LEAN_SELF_TEST)} known submissions graded as expected)")
 
 
 def main() -> None:
