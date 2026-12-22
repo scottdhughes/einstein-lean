@@ -4,7 +4,8 @@ import EinsteinFormal.FLRWSingularity.Defs79
 # Statements for the initial singularity of Robertson–Walker universes, leg 79
 
 A modern statement; it is not taken from a historical paper. Each statement is a standalone `Prop`, proved in
-`Proofs79`.
+`Proofs79`. Throughout, `κ > 0` and everything takes place in the regular chart on `(tb, t₀]`; timelike curves are
+parametrized by proper time, null geodesics affinely.
 
 * `FiniteAge`: the regular past of an expanding universe with `ρ + 3p ≥ 0` is no longer than `1/H₀ = a(t₀)/a'(t₀)`.
 * `PastTimelikeBound`: neither is the proper time along any past-directed timelike curve in the chart, accelerated or
@@ -13,8 +14,9 @@ A modern statement; it is not taken from a historical paper. Each statement is a
   initial data.
 * `InitialSingularity`: if moreover `ρ(t₀) > 0` and `a → 0` at `tb`, then through every present event the comoving
   timelike geodesic reaches unbounded density and unbounded `R_{abcd} R^{abcd}` within proper time `1/H₀`.
-* `PastIncompleteness`: this geodesic has proper time at most `1/H₀` and no continuation: it leaves the region
-  `t > tb`, and in no larger space is there an end point at which the scalar `R_{abcd} R^{abcd}` is still continuous.
+* `PastIncompleteness`: this geodesic has proper time at most `1/H₀` and no continuation: it approaches `t = tb` as
+  `s → t₀ − tb`, and in no larger space is there an end point at which the scalar `R_{abcd} R^{abcd}` is still continuous.
+  Whether the whole spacetime can be extended in some other way is a separate question.
 * `BlowUpAlong`: the same divergence along every `PastCurve` on which `t → tb`.
 * `RadiationUniverse` (every `k`), `DustUniverse` (`k = 0`): both satisfy all hypotheses of `InitialSingularity`.
 * `MilneControl`: the empty Milne universe satisfies the hypotheses of the first three statements, and its Riemann
@@ -68,7 +70,7 @@ def InitialSingularity : Prop :=
 
 /-- `S = t₀ − tb`. The curve is a past-directed timelike geodesic on `0 ≤ s < S`, `s` its proper time, and `S ≤ 1/H₀`.
 It has no end point in the region `t > tb`; this clause uses only the time coordinate. The last clause uses the curvature:
-`X` is any space, `δ` any curve in it and `K` any function on it that agrees along `δ` with `R_{abcd} R^{abcd}` along the
+`X` is any topological space (`X : Type`), `δ` any curve in it and `K` any real function on it that agrees along `δ` with `R_{abcd} R^{abcd}` along the
 geodesic; if `δ` has an end point, `K` is not continuous there. -/
 def PastIncompleteness : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →

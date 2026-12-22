@@ -11,8 +11,9 @@ A modern statement; it is not taken from a historical paper. Conventions are tho
   the full Einstein equations (`Λ = 0`) hold with a perfect fluid, and `ρ + 3p ≥ 0`; at `t₀` the universe expands.
   Nothing is assumed about `a`, `ρ`, `p` at `tb` or before it. (`ContDiffAt` at `t₀` refers to a neighbourhood of `t₀`.)
 * `IsGeodesicAt g γ s`: the geodesic equation of `g` for the curve `γ` at parameter `s`.
-* `PastCurve k a tb t₀ q γ S`: a curve on `0 ≤ s < S` that stays in the spacetime region `tb < t ≤ t₀`, runs into
-  the past, and has `g(γ', γ') = q` (`q = 1`: timelike, `s` is proper time; `q = 0`: null).
+* `PastCurve k a tb t₀ q γ S`: a curve on `0 ≤ s < S` that stays in the spacetime region `tb < t ≤ t₀`, has `t`
+  decreasing, and has `g(γ', γ') = q` (`q = 1`: timelike, `s` is proper time; `q = 0`: null). For `q ≥ 0` it is
+  past-directed.
 * `comoving x₀`: the past-directed world line of the matter through the event `x₀`.
 -/
 
@@ -41,7 +42,8 @@ def IsGeodesicAt (g : MetricField 4) (γ : ℝ → Point 4) (s : ℝ) : Prop :=
 noncomputable def speedSq (g : MetricField 4) (γ : ℝ → Point 4) (s : ℝ) : ℝ :=
   ∑ μ : Fin 4, ∑ ν : Fin 4, g (γ s) μ ν * deriv (fun u => γ u μ) s * deriv (fun u => γ u ν) s
 
-/-- A past-directed curve in the region `tb < t ≤ t₀`, for parameters `0 ≤ s < S`, with `g(γ', γ') = q`. -/
+/-- A curve in the region `tb < t ≤ t₀` along which `t` decreases (past-directed if `q ≥ 0`), for parameters
+`0 ≤ s < S`, with `g(γ', γ') = q`. -/
 structure PastCurve (k : ℝ) (a : ℝ → ℝ) (tb t₀ q : ℝ) (γ : ℝ → Point 4) (S : ℝ) : Prop where
   pos : 0 < S
   diff : ∀ s ∈ Ico 0 S, DifferentiableAt ℝ γ s
