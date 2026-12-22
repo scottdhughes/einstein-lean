@@ -160,14 +160,20 @@ theorem gamFam_entry_diff {γ : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt}
     funext fun z => gamFam_apply γ ε z a b
   rw [e]; exact (differentiableAt_const _).add ((hγ a b).const_mul ε)
 
+set_option maxHeartbeats 1000000 in
 theorem energy157_ii {γ : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt}
     (hγ : ∀ a b, DifferentiableAt ℝ (fun z => γ z a b) y) (ϱ σ μ : Fin 4) :
     HasDerivAt (fun ε => pd (fun z => (gamFam γ ε z)⁻¹ ϱ σ) μ y) (-pd (fun z => γ z ϱ σ) μ y) 0 := by
   set F : ℝ → ℝ := fun ε =>
     -∑ p, ∑ q, (gamFam γ ε y)⁻¹ ϱ p * pd (fun z => γ z p q) μ y * (gamFam γ ε y)⁻¹ q σ with hFdef
   have hF : ContinuousAt F 0 := by
-    refine ContinuousAt.neg (contAt_sum _ fun p => contAt_sum _ fun q => ?_)
-    exact ((contAt_inv_gamFam γ y ϱ p).mul continuousAt_const).mul (contAt_inv_gamFam γ y q σ)
+    have h1 : ∀ p q, ContinuousAt
+        (fun ε => (gamFam γ ε y)⁻¹ ϱ p * pd (fun z => γ z p q) μ y * (gamFam γ ε y)⁻¹ q σ) 0 := fun p q =>
+      ((contAt_inv_gamFam γ y ϱ p).fun_mul continuousAt_const).fun_mul (contAt_inv_gamFam γ y q σ)
+    have h2 : ContinuousAt
+        (fun ε => ∑ p, ∑ q, (gamFam γ ε y)⁻¹ ϱ p * pd (fun z => γ z p q) μ y * (gamFam γ ε y)⁻¹ q σ) 0 :=
+      contAt_sum _ fun p => contAt_sum _ fun q => h1 p q
+    exact h2.fun_neg
   have hF0 : F 0 = -pd (fun z => γ z ϱ σ) μ y := by
     simp [hFdef, inv_gamFam0, Matrix.one_apply]
   have hdet0 : ∀ᶠ ε in 𝓝 (0 : ℝ), (gamFam γ ε y).det ≠ 0 :=
@@ -1100,7 +1106,9 @@ theorem gDS_pull_g4b {y : Pt} (hy : rr y ≠ 0) (a b : Fin 4) :
       intro μ ν
       have hc : ContinuousAt (fun q : ℝ => h4 (y + q • xiDS y) μ ν) 0 := by
         have hl : ContinuousAt (fun q : ℝ => y + q • xiDS y) 0 := by fun_prop
-        exact ContinuousAt.comp_of_eq (contDiffAt_h4 hy μ ν).continuousAt hl (by simp)
+        have hh : ContinuousAt (fun z => h4 z μ ν) y := (contDiffAt_h4 hy μ ν).continuousAt
+        exact ContinuousAt.comp_of_eq (g := fun z => h4 z μ ν) (f := fun q : ℝ => y + q • xiDS y) hh hl
+          (by rw [zero_smul, add_zero])
       simpa using (hasDerivAt_mul_self hc).const_add (eta4 μ ν)
     have h := HasDerivAt.fun_sum (u := Finset.univ) fun ν _ =>
       (HasDerivAt.fun_sum (u := Finset.univ) fun μ _ => (hJ μ a).mul (hM μ ν)).mul (hJ ν b)

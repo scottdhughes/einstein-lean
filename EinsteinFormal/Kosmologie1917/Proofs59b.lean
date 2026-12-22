@@ -660,6 +660,7 @@ theorem wideGap_hasDerivAt (c s : ℝ) (hs : -(1 / 2) < s) :
     HasDerivAt (fun x => wideN x - c * x) (wideRho s * s ^ 2 - c) s :=
   ((wideN_hasDerivAt s hs).sub ((hasDerivAt_id' s).const_mul c)).congr_deriv (by ring)
 
+set_option maxRecDepth 10000 in
 /-- ρ r² has no positive lower bound for all large r: otherwise the mass would grow at least like r. -/
 theorem eqMean_thin (c : ℝ) (hc : 0 < c) (R : ℝ) : ∃ r : ℝ, R ≤ r ∧ wideRho r * r ^ 2 < c := by
   by_contra hcon
