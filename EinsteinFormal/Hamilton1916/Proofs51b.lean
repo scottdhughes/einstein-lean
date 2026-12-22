@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Hamilton1916.Proofs51
 
 /-!
@@ -210,7 +211,7 @@ lemma jf_pd_sqrtg {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
       rw [← mul_assoc, mul_inv_cancel₀ hs, one_mul]
     _ = sqrtg g y * ∑ β, chr23 g β c β y := by rw [he]
     _ = _ := by
-      congr 1
+      arith_congr
       exact sum_congr rfl fun β _ => chr23_symm h.1 hy h.2.2.1 β c β
 
 lemma jf_pd_density {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
@@ -274,7 +275,7 @@ lemma jf_Bfd_contract (κ lam : ℝ) {g : Pt → Matrix (Fin 4) (Fin 4) ℝ}
           1 / 2 * (∑ μ, g y μ σ * gup (g y) μ ν) *
             ((∑ ρ, gup (g y) ρ α * ∑ β, chr23 g ρ β β y) -
               ∑ ρ, ∑ τ, gup (g y) ρ τ * chr23 g ρ τ α y)) := by
-      congr 1
+      arith_congr
       simp only [Fin.sum_univ_four]
       ring
     _ = _ := by rw [hδ, hgg]
@@ -398,7 +399,7 @@ lemma jf_double_div (κ : ℝ) (B H : Fin 4 → Fin 4 → Pt → ℝ) {U : Set P
       1 / 2 * ∑ b, ∑ a, pd (fun z => pd2 (H a b) a b z) σ y := by
     simp only [dl, mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
       Finset.sum_ite_eq', mem_univ, ite_true, ← mul_sum]
-    congr 1
+    arith_congr
     exact sum_congr rfl fun b _ => sum_congr rfl fun a _ =>
       pd2_comm ((hP a b a).contDiffAt (hU.mem_nhds hy)) σ b
   have hsum := congrArg (fun f : Fin 4 → Fin 4 → ℝ => ∑ b, ∑ a, f a b)
@@ -696,7 +697,7 @@ lemma jg_pd_GsG {κ lam : ℝ} {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set 
   have hdir : fderiv ℝ (fun z => ((fun μ ν => gup (g z) μ ν), gupd g z)) y (Pi.single σ 1)
       = ((fun μ ν => gupd g y σ μ ν), fun c μ ν => pd (fun z => gupd g z c μ ν) σ y) := by
     erw [hGp.fderiv_prodMk hDp, ContinuousLinearMap.prod_apply]
-    congr 1
+    arith_congr
     · ext μ ν
       erw [fderiv_pi (fun μ => differentiableAt_pi.2 (hG μ)), ContinuousLinearMap.pi_apply,
         fderiv_pi (hG μ), ContinuousLinearMap.pi_apply]
@@ -746,7 +747,7 @@ theorem eq1116 : Eq1116 := by
       (∑ μ, ∑ α, dFg (GsG κ lam) (gup (g y)) (gupd g y) μ α * D σ μ α y)
       + ∑ ν, ∑ μ, ∑ α, F μ α ν y * pd (D σ μ α) ν y := by
     rw [show pd L σ y = _ from jg_pd_GsG hf hy σ]
-    congr 1
+    arith_congr
     apply sum_congr rfl; intro ν _
     apply sum_congr rfl; intro μ _
     apply sum_congr rfl; intro α _
@@ -786,7 +787,7 @@ theorem eq1116 : Eq1116 := by
       - ∑ ν, ∑ μ, ∑ α, F μ α ν y * pd (D σ μ α) ν y) := by
     simp_rw [hpdB]
     rw [← mul_sum]
-    congr 1
+    arith_congr
     simp only [sum_sub_distrib, sum_add_distrib]
     rw [hdelta, hmove]
     ring
@@ -809,7 +810,7 @@ theorem eq1116 : Eq1116 := by
       exact mul_comm _ _
     calc
       _ = (∑ ν, pd (t20b κ lam g ν σ) ν y) + 1 / 2 * ∑ μ, ∑ ν, gupd g y σ μ ν * m μ ν y := by
-        congr 1
+        arith_congr
         exact sum_congr rfl fun ν _ => pd_eq_of_eventuallyEq (heq ν) ν
       _ = 0 := by rw [hmain, hswap]; ring
 
@@ -994,7 +995,7 @@ lemma jk_Tlow_T19 (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (m : Fin 4 → Fin 4 �
         -∑ ρ, m ρ μ y * ∑ σ, g y ν σ * gup (g y) ρ σ := by
       simp only [Tlow, T19, mul_neg, Finset.sum_neg_distrib, Finset.mul_sum]
       rw [Finset.sum_comm]
-      congr 1
+      arith_congr
       apply Finset.sum_congr rfl
       intro ρ _
       apply Finset.sum_congr rfl
@@ -1008,7 +1009,7 @@ lemma jk_contraction {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
     (∑ μ, ∑ ν, gupd g y σ μ ν * Tlow g (T19 g m) μ ν y) =
       -(∑ μ, ∑ ν, gupd g y σ μ ν * m μ ν y) := by
   simp_rw [jk_Tlow_T19 g m y (h.2.2.2 y hy).ne, mul_neg, Finset.sum_neg_distrib]
-  congr 1
+  arith_congr
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro μ _

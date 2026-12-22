@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs31
 import EinsteinFormal.Grundlage1916.Statements32
 
@@ -279,7 +280,7 @@ theorem row47_symm {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} {x : Pt}
       simp only [Gam45, chr23_symm hU hz hs μ ν α]) α
   unfold row47
   rw [Finset.sum_congr rfl fun α _ => hpd α]
-  congr 1
+  arith_congr
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => mul_comm _ _
 
@@ -376,7 +377,7 @@ theorem eqTensorGl_part1 : ∀ (g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ) (T T' 
     rw [eq47.1 g U y hU hy hU1 (fun z _ => hs z) (C2at hU hC2U hy)]; exact h53 μ ν
   have hB' : ∀ μ ν, B44 g' (e y) μ ν = rhs53 g' κ T' μ ν (e y) := fun μ ν => by
     rw [eq44Tensor g g' e y he he' hg' hC hs hd μ ν, rhs53_eq, rhs53lam_law hJ (hg' y) (hT' y) κ (1 / 2) μ ν]
-    congr 1
+    arith_congr
     ext a b
     simp only [Matrix.of_apply, hB a b, rhs53_eq]
   have hC2V : ∀ μ ν, ContDiffOn ℝ 2 (fun z => g' z μ ν) V := fun μ ν => (hg'C μ ν).contDiffOn

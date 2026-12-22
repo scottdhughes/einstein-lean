@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Hamilton1916.Statements51
 import EinsteinFormal.Hamilton1916.Statements51b
 import EinsteinFormal.Energiesatz1918.Proofs53
@@ -48,7 +49,7 @@ open Einstein1918.Energiesatz (sG PG GsG chrG dGg gupd Pbr S23 t19 t1 t2 Ucx Gst
 theorem symE_symm (μ ν b c : Fin 4) : symE μ ν b c = symE μ ν c b := by
   simp only [symE, Matrix.of_apply]
   rw [add_comm]
-  congr 1 <;> exact if_congr and_comm rfl rfl
+  arith_congr <;> exact if_congr and_comm rfl rfl
 
 theorem symE3_symm (α μ ν : Fin 4) : ∀ a b c, symE3 α μ ν a b c = symE3 α μ ν a c b := by
   intro a b c
@@ -253,7 +254,7 @@ lemma jd_trace_dG11 (G dx : Matrix (Fin 4) (Fin 4) ℝ) (hG : G.det ≠ 0)
   simp only [dG11, Matrix.of_apply, sum_add_distrib]
   rw [jd_sym_contraction (fun μ ν => G⁻¹ ν μ) (fun μ ν => ∑ α, G μ α * dx ν α)
     (fun μ ν => Einstein1915.Nov4.inv_symm hGs ν μ)]
-  congr 1
+  arith_congr
   calc
     _ = ∑ ν, ∑ α, (∑ μ, G⁻¹ ν μ * G μ α) * dx ν α := by
       simp only [mul_sum, sum_mul]
@@ -414,7 +415,7 @@ lemma je_dlow_matrix (G : Matrix (Fin 4) (Fin 4) ℝ)
   ext m n
   simp only [Einstein1915.Nov4.dlow, Matrix.of_apply, Matrix.neg_apply,
     Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-  congr 1
+  arith_congr
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => by ring
 
@@ -535,7 +536,7 @@ lemma je_PG_matrix (G : Matrix (Fin 4) (Fin 4) ℝ)
   refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
   simp only [Matrix.trace, Matrix.mul_apply, Matrix.of_apply, Matrix.diag_apply,
     mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
-  congr 1
+  arith_congr
   rw [Finset.sum_comm]
 
 lemma je_trace_contract_lin (A : Matrix (Fin 4) (Fin 4) ℝ)
@@ -966,7 +967,7 @@ lemma ja_Wdiv_eq_of_eventuallyEq
   unfold Wdiv
   refine sum_congr rfl fun τ _ => sum_congr rfl fun μ _ => sum_congr rfl fun ν _ => ?_
   rw [heq.self_of_nhds]
-  congr 1
+  arith_congr
   exact Einstein1915.Nov4.pd_eq_of_eventuallyEq
     (heq.mono fun z hz => congrArg (fun G => G μ ν) hz) τ
 
@@ -1137,7 +1138,7 @@ lemma jc_tensor_deriv (ξ : Fin 4 → Pt → ℝ) (G : Matrix (Fin 4) (Fin 4) �
     Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   simp only [dG11, dxF, Matrix.of_apply, Finset.sum_add_distrib]
   rw [add_comm]
-  congr 1
+  arith_congr
   apply Finset.sum_congr rfl
   intro a _
   rw [hs a ν, mul_comm]
@@ -1176,7 +1177,7 @@ lemma jc_jet_symm (Gu : Pt → Matrix (Fin 4) (Fin 4) ℝ) (x : Pt)
     (hs : ∀ z a b, Gu z a b = Gu z b a) (c a b : Fin 4) :
     jetU Gu x c a b = jetU Gu x c b a := by
   unfold jetU
-  congr 1
+  arith_congr
   funext z
   exact hs z a b
 

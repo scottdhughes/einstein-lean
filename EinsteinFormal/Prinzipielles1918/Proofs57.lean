@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Prinzipielles1918.Statements57
 import EinsteinFormal.Kosmologie1917.Proofs50
 import EinsteinFormal.Grundlage1916.Proofs28
@@ -174,7 +175,7 @@ private lemma st_gup {R c : ℝ} (hR : 0 < R) (hc : 0 < c) (x : Pt) (μ ν : Fin
       Matrix.diagonal ![-(fSt R c x)⁻¹, -(fSt R c x)⁻¹, -(fSt R c x)⁻¹, (c ^ 2)⁻¹] := by
     apply Matrix.inv_eq_right_inv
     rw [gSt, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1
+    arith_congr
     funext i
     fin_cases i <;> simp [(st_f_pos hR c x).ne', hc.ne']
   rw [Einstein1916.Grundlage.gup_apply, hi]

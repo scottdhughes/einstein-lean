@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs37
 import EinsteinFormal.Grundlage1916.Statements38
 import EinsteinFormal.Nov1915.Proofs11
@@ -115,7 +116,7 @@ theorem e4_eq : e4 = (Pi.single 3 1 : Pt) := by
 theorem flat_mul_flat (y : Pt) : flatMetric y * flatMetric y = 1 := by
   simp only [flatMetric, Matrix.diagonal_mul_diagonal]
   rw [← Matrix.diagonal_one]
-  congr 1
+  arith_congr
   funext i; fin_cases i <;> simp
 
 theorem gfam_factor (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (ε : ℝ) (y : Pt) :

@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Statements28b
 import EinsteinFormal.Grundlage1916.Proofs29
 import EinsteinFormal.Core.PaperBridge
@@ -1610,7 +1611,7 @@ private lemma preserve_parallel_axis {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U 
         pd (pd (fun w => v w μ) j) k z - ∑ ρ, (pd (chr23 g μ j ρ) k z * v z ρ + chr23 g μ j ρ z * pd (fun w => v w ρ) k z) := by
       rw [pd_sub hpvj_d hsum_d,
         pd_sum Finset.univ (fun ρ w => chr23 g μ j ρ w * v w ρ) k z (fun ρ _ => (hchr_d μ j ρ).fun_mul (hv_d ρ))]
-      congr 1; refine Finset.sum_congr rfl fun ρ _ => pd_mul (hchr_d μ j ρ) (hv_d ρ)
+      arith_congr; refine Finset.sum_congr rfl fun ρ _ => pd_mul (hchr_d μ j ρ) (hv_d ρ)
     have hcomm : pd (pd (fun w => v w μ) j) k z = pd (pd (fun w => v w μ) k) j z :=
       pd_comm_of_contDiffOn_two hQ_open (hv μ) hz j k
     have hev_k : pd (fun w => v w μ) k =ᶠ[𝓝 z] (fun w => ∑ ρ, chr23 g μ k ρ w * v w ρ) := by
@@ -2029,7 +2030,7 @@ private lemma poincare_ball {y₀ : Pt} {δ : ℝ} (hδ : 0 < δ) {A : Pt → Ve
           rw [Finset.sum_eq_single σ (fun μ _ hμ => by simp [Pi.single_eq_of_ne hμ]) (by simp)]
           simp [Pi.single_eq_same]
         rw [hsum2, Finset.mul_sum]
-        congr 1
+        arith_congr
         refine Finset.sum_congr rfl fun μ _ => ?_
         have hpd_eq : fderiv ℝ (fun w => A w μ) (radSeg y₀ t z) (Pi.single σ 1) =
             pd (fun w => A w σ) μ (radSeg y₀ t z) := hclosed _ hw μ σ

@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Gravitationswellen1918.Proofs39
 import EinsteinFormal.Gravitationswellen1918.Statements40
 
@@ -178,7 +179,7 @@ theorem energy157_ii {γ : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt}
     have hU : y ∈ interior {z | (gamFam γ ε z).det ≠ 0} := mem_interior_iff_mem_nhds.mpr hnhds
     rw [pd_inv isOpen_interior hU hM (fun z hz => interior_subset hz) ϱ σ μ]
     simp only [pd_gamFam, hFdef, mul_neg, Finset.mul_sum]
-    congr 1
+    arith_congr
     exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
   exact ((hasDerivAt_mul_self hF).congr_of_eventuallyEq hev).congr_deriv hF0
 
@@ -292,7 +293,7 @@ theorem eq12 : Eq12 := by
       simp [deSitter, Matrix.diagonal_apply, Fin.sum_univ_four]
       linear_combination ((a : ℂ) - 1) * (dt : ℂ) ^ 2 * Complex.I_sq
     rw [key, Complex.ofReal_eq_zero, neg_eq_zero]
-  · congr 1
+  · arith_congr
     have h1 : (1 + a) ≠ 0 := by linarith
     rw [div_eq_div_iff (pow_ne_zero 2 hdt) h1]
     linear_combination hrel
@@ -990,7 +991,7 @@ theorem energy_rhs_order2 {γ : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt}
           * (ε⁻¹ * (Real.sqrt ((gamFam γ ε y).det) * (ε * T ϱ σ y))) := by
     funext ε
     rw [mul_div_assoc, Finset.sum_div]
-    congr 1
+    arith_congr
     refine Finset.sum_congr rfl fun ϱ _ => ?_
     rw [Finset.sum_div]
     exact Finset.sum_congr rfl fun σ _ => by ring

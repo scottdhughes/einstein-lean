@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs33
 import EinsteinFormal.Grundlage1916.Statements34
 
@@ -192,7 +193,7 @@ theorem dgT_eq (hU : IsOpen U) (hy : y ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, g z 
   have e2 : dgT g T σ y = -∑ α, ∑ β, pd (fun z => g z α β) σ y
       * ∑ μ, ∑ ν, gup (g y) μ α * gup (g y) ν β * Tlow g T μ ν y := by
     simp only [dgT, hgu, neg_mul, Finset.sum_neg_distrib, Finset.sum_mul, Finset.mul_sum]
-    congr 1
+    arith_congr
     sum4_ring
   simp only [e2, inner]
 
@@ -203,7 +204,7 @@ theorem half_dgT (hU : IsOpen U) (hy : y ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, g 
     (hT : ∀ α β, Tup g T α β y = Tup g T β α y) (σ : Fin 4) : 1 / 2 * dgT g T σ y = -rhs57a g T σ y := by
   have hr : -rhs57a g T σ y = -∑ β, ∑ l, br g σ β l y * Tup g T β l y := by
     simp only [rhs57a, Gam45, chr23, Tup, neg_neg, neg_mul, Finset.sum_neg_distrib, Finset.sum_mul, Finset.mul_sum]
-    congr 1
+    arith_congr
     sum3_ring
   have e' : ∑ β, ∑ l, pd (fun w => g w σ l) β y * Tup g T β l y
       = ∑ β, ∑ l, pd (fun w => g w σ β) l y * Tup g T β l y := by
@@ -413,7 +414,7 @@ theorem gW_inv (z : Pt) :
   refine Matrix.inv_eq_right_inv ?_
   simp only [gW]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp [← Real.exp_add]
 

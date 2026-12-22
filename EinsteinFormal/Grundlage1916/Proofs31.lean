@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs30
 import EinsteinFormal.Grundlage1916.Statements31
 
@@ -815,7 +816,7 @@ theorem pd_sqz_comp (κ μ : Fin 4) : pd (fun y => sqz y κ) μ = fun y => jacS 
 theorem eta4_inv : (eta4 : Matrix (Fin 4) (Fin 4) ℝ)⁻¹ = eta4 := by
   refine Matrix.inv_eq_right_inv ?_
   rw [eta4, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp
+  arith_congr; funext i; fin_cases i <;> simp
 
 theorem g3_inv_eq (J : Matrix (Fin 4) (Fin 4) ℝ) : (g3 J)⁻¹ = J⁻¹ * eta4 * J⁻¹ᵀ := by
   rw [g3_eq, Matrix.mul_inv_rev, Matrix.mul_inv_rev, eta4_inv, Matrix.transpose_nonsing_inv, Matrix.mul_assoc]
@@ -1430,7 +1431,7 @@ theorem eq48_needs_symm_coefficients (G : Matrix (Fin 4) (Fin 4) ℝ) (D : Fin 4
   have hCs : ∀ μ ν, C μ ν = C ν μ := fun μ ν => by
     simp only [hC]
     rw [Finset.sum_comm]
-    congr 1
+    arith_congr
     exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => mul_comm _ _
   refine ⟨C + Kanti, fun σ μ ν => ΓJ G D μ ν σ + (if σ = 0 then Kanti μ ν else 0), fun h => ?_, fun h => ?_,
     ?_, ?_, fun H E hH hE => ?_⟩

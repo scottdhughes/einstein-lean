@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Kosmologie1917.Statements59b
 import EinsteinFormal.Kosmologie1917.Proofs59
 
@@ -828,7 +829,7 @@ theorem eqMean_side : Tendsto (fun r : ℝ => r ^ ((3 : ℝ) / 4) / r) atTop (�
   have hr0 : (0 : ℝ) < r := hr
   show r ^ (-(1 / 4 : ℝ)) = r ^ ((3 : ℝ) / 4) / r
   rw [← Real.rpow_sub_one hr0.ne']
-  congr 1
+  arith_congr
   norm_num
 
 /-! ## The statement -/
@@ -982,7 +983,7 @@ theorem eqMean_wide_layer :
     have hbpos : 0 < r ^ ((19 : ℝ) / 20) := Real.rpow_pos_of_pos hr0 _
     have e : r ^ (-(1 / 20 : ℝ)) = r ^ ((9 : ℝ) / 10) / r ^ ((19 : ℝ) / 20) := by
       rw [← Real.rpow_sub hr0]
-      congr 1
+      arith_congr
       norm_num
     show _ / (2 * r ^ ((19 : ℝ) / 20)) ≤ 256 * r ^ (-(1 / 20 : ℝ))
     rw [e, div_le_iff₀ (by positivity)]
@@ -1024,7 +1025,7 @@ theorem eqMean_wide_ball :
     have hL := wide_layer_bounds r hr
     have e : r ^ (-(1 / 20 : ℝ)) = r ^ ((9 : ℝ) / 10) / r ^ ((19 : ℝ) / 20) := by
       rw [← Real.rpow_sub hr0]
-      congr 1
+      arith_congr
       norm_num
     have hb0 : 0 < r ^ ((19 : ℝ) / 20) := Real.rpow_pos_of_pos hr0 _
     have hb20 : (r ^ ((19 : ℝ) / 20)) ^ 20 = r ^ 19 := by

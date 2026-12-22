@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Kosmologie1917.Statements48
 import EinsteinFormal.Grundlage1916.Proofs38
 
@@ -458,7 +459,7 @@ theorem ds5_gIso (A B : Pt → ℝ) (y : Pt) (dx : Fin 4 → ℝ) :
 theorem P4_gIso (A B : Pt → ℝ) (m : ℝ) (y : Pt) (u : Fin 4 → ℝ) (μ : Fin 4) :
     P4 (gIso A B) m y u μ = m * Real.sqrt (A y ^ 3 * B y) * (![-A y, -A y, -A y, B y] μ * u μ) := by
   rw [P4, sqrtg_gIso]
-  congr 1
+  arith_congr
   simp [gIso, Matrix.diagonal_apply]
 
 theorem uIso_zero (a b : ℝ) : uIso a b 0 = ![0, 0, 0, 1 / Real.sqrt b] := by

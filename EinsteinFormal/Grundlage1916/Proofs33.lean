@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs32
 import EinsteinFormal.Grundlage1916.Statements33
 
@@ -318,7 +319,7 @@ theorem G0_split {x : Pt} (hx : x ∈ U) (μ α σ : Fin 4) :
       = fun z => -(1 / 2) * ((F808_1 g μ α σ z + F808_2 g μ α σ z) + F808_3 g μ α σ z) := by
     rw [G0_eq]; funext z
     simp only [F808_1, F808_2, F808_3, ← Finset.sum_add_distrib]
-    congr 1
+    arith_congr
     exact Finset.sum_congr rfl fun β _ => Finset.sum_congr rfl fun l _ => by ring
   rw [e, pd2_cmul, pd2_add_on hU (fun y hy => (F808_1_2 hU hC3 hdet hy μ α σ).add (F808_2_2 hU hC3 hdet hy μ α σ))
     (fun y hy => F808_3_2 hU hC3 hdet hy μ α σ) hx,
@@ -353,7 +354,7 @@ theorem eq54_at {x : Pt} (hx : x ∈ U) (μ : Fin 4) :
     intro α σ
     rw [pd2_congr_on hU (h := fun z => -pd (fun z => gup (g z) σ α) μ z) (fun y hy => F808_2_eq hU hC3 hs hdet hy μ α σ)
       hx, pd2_neg]
-    congr 1
+    arith_congr
     show pd (pd2 (fun z => gup (g z) σ α) μ α) σ x = _
     rw [pd3_cyc hU (fun y hy => gup3 hU hC3 hdet hy σ α) hx,
       pd3_congr_on hU (h := fun z => gup (g z) α σ) (fun y hy => gup_symm_on hs hy σ α) hx]
@@ -490,7 +491,7 @@ theorem second_iv_at {x : Pt} (hx : x ∈ U) (μ : Fin 4) :
     rw [pd2_congr_on hU (h := fun z => -2 * ∑ β, pd (fun w => gup (g w) α β) β z)
       (fun y hy => Ho2_eq hU hC3 hs hdet hy α) hx, pd2_cmul,
       pd2_sum_on hU (fun β y hy => contDiffAt_pd2' (gup3 hU hC3 hdet hy α β) β) hx]
-    congr 1
+    arith_congr
     exact Finset.sum_congr rfl fun β _ => pd3_swap12 hU (fun y hy => gup3 hU hC3 hdet hy α β) hx β α μ
   simp only [h, ← Finset.mul_sum]
   ring
@@ -576,7 +577,7 @@ theorem gE_inv (z : Pt) : (gE z)⁻¹ = Matrix.diagonal ![-1, -1, -1, Real.exp (
   refine Matrix.inv_eq_right_inv ?_
   simp only [gE]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp [← Real.exp_add]
 
@@ -644,7 +645,7 @@ theorem lhs55_gE (z : Pt) : ∑ α, ∑ σ, pd2 (P52a gE σ 3 α) α σ z = -(1 
   have hdet : ∀ y ∈ (Set.univ : Set Pt), (gE y).det ≠ 0 := fun y _ => by
     rw [gE_det]; exact neg_ne_zero.mpr (Real.exp_pos _).ne'
   rw [lhs55_general isOpen_univ hC3 (fun y _ => gE_symm y) hdet (Set.mem_univ z) 3]
-  congr 1
+  arith_congr
   simp only [Kp_gE, Fin.sum_univ_four]
   simp only [show ((0 : Fin 4) = 3) = False by decide, show ((1 : Fin 4) = 3) = False by decide,
     show ((2 : Fin 4) = 3) = False by decide, ite_false, ite_true, pd2_zero, pd2_expm, zero_add]
@@ -783,7 +784,7 @@ theorem gR_inv (z : Pt) : (gR z)⁻¹ = Matrix.diagonal ![-Real.exp (-z 0), -Rea
   refine Matrix.inv_eq_right_inv ?_
   simp only [gR]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp [← Real.exp_add]
 

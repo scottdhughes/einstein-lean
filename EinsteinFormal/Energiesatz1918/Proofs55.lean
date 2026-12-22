@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Energiesatz1918.Statements55
 import EinsteinFormal.Energiesatz1918.Proofs53
 import EinsteinFormal.Energiesatz1918.Proofs54
@@ -159,7 +160,7 @@ private lemma l2_pd_gLin (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
   apply Finset.sum_congr rfl
   intro a _
   rw [pd_const_mul (hd₁ a), pd_sum (fun d => (hd a d).const_mul (A⁻¹ d ν))]
-  congr 1
+  arith_congr
   apply Finset.sum_congr rfl
   intro d _
   rw [pd_const_mul (hd a d), l2_pd_affine A hA b (fun z => g z a d) c x]
@@ -186,7 +187,7 @@ private lemma l2_br_gLin (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
     rw [l2_pd_gLin A hA b g x hg]
     apply Finset.sum_congr rfl
     intro a _
-    congr 1
+    arith_congr
     exact l2_swap _ _ _
   have h₂ : pd (fun z => gLin A b g z ν α) μ x =
       ∑ a, A⁻¹ a μ * ∑ d, A⁻¹ d ν * ∑ k, A⁻¹ k α *
@@ -197,7 +198,7 @@ private lemma l2_br_gLin (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
           pd (fun z => g z d k) a (A⁻¹ *ᵥ (x - b)) := by
         apply Finset.sum_congr rfl
         intro d _
-        congr 1
+        arith_congr
         exact l2_swap _ _ _
       _ = _ := l2_swap _ _ _
   unfold br
@@ -222,7 +223,7 @@ private lemma l2_pd_sum₂ (u v : Fin 4 → ℝ) (F : Fin 4 → Fin 4 → Pt →
   apply Finset.sum_congr rfl
   intro a _
   rw [pd_const_mul (hd a), pd_sum (fun d => (hF a d).const_mul (v d))]
-  congr 1
+  arith_congr
   apply Finset.sum_congr rfl
   intro d _
   exact pd_const_mul (hF a d) _ _
@@ -241,13 +242,13 @@ private lemma l2_gfd_gLin (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
   rw [pd_const_mul (DifferentiableAt.fun_sum (fun a _ =>
     (DifferentiableAt.fun_sum (fun d _ => (hd a d).const_mul (A ν d))).const_mul (A μ a)))]
   rw [l2_pd_sum₂ _ _ _ x hd σ]
-  congr 1
+  arith_congr
   apply Finset.sum_congr rfl
   intro a _
-  congr 1
+  arith_congr
   apply Finset.sum_congr rfl
   intro d _
-  congr 1
+  arith_congr
   exact l2_pd_affine A hA b (fun z => gf g z a d) σ x
 
 private lemma l2_chr_gLin (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
@@ -459,7 +460,7 @@ private lemma l2_pair_sums (u v : Fin 4 → ℝ)
   rw [l2_exchange]
   apply Finset.sum_congr rfl
   intro l _
-  congr 1
+  arith_congr
   exact l2_exchange _ _
 
 private lemma l2_dG_gfd (κ : ℝ) (A : Matrix (Fin 4) (Fin 4) ℝ) (hA : A.det ≠ 0)
@@ -772,7 +773,7 @@ theorem ulin_conserved (Λ : Matrix (Fin 4) (Fin 4) ℝ) (b : Pt) (U : Fin 4 →
     unfold ULin
     rw [pd_cmul, Einstein1915.Nov4.pd_sum (fun α =>
       DifferentiableAt.fun_sum fun β _ => (hd α β).const_mul _)]
-    congr 1
+    arith_congr
     apply Finset.sum_congr rfl
     intro α _
     rw [Einstein1915.Nov4.pd_sum (fun β => (hd α β).const_mul _)]

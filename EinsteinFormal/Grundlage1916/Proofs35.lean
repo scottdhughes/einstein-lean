@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs34
 import EinsteinFormal.Grundlage1916.Statements35
 
@@ -207,7 +208,7 @@ theorem rhs57a_Tfl (σ : Fin 4) :
   have e : ∀ α, ∑ β, Gam45 g σ β α x * Tfl g p ρ u β α x
       = -(Gam45 g σ α α x * p x) + ρ x * ∑ β, Gam45 g σ β α x * ulow g u α x * u β x := fun α => by
     simp only [Tfl, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    congr 1
+    arith_congr
     · rw [Finset.sum_eq_single α (fun b _ hb => by simp [hb]) (by simp)]
       simp
     · exact Finset.sum_congr rfl fun β _ => by ring
@@ -468,7 +469,7 @@ theorem gF_inv (z : Pt) :
   refine Matrix.inv_eq_right_inv ?_
   simp only [gF]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp [← Real.exp_add]
 

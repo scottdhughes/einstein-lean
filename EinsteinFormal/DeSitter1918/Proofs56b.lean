@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.DeSitter1918.Proofs56
 
 /-!
@@ -136,7 +137,7 @@ private lemma pullG_gHyp_of_completion_R (R c : ℝ) (Φ : Pt → Pt) (x : Pt)
     pullG (gHyp R) Φ x = gDS R c x := by
   ext μ ν
   rw [pullG_gHyp_formula, hn, hn, hs, ← hm μ ν]
-  congr 1
+  arith_congr
   apply (div_eq_iff (pow_ne_zero 2 hq)).2
   ring
 

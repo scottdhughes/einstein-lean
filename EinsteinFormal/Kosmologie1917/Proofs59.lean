@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Kosmologie1917.Statements59
 import EinsteinFormal.Kosmologie1917.Proofs48
 
@@ -101,7 +102,7 @@ theorem shH_hasDerivAt (r : ℝ) : HasDerivAt shH (r ^ 2 * (3 + r ^ 2) / (1 + r 
   have h := (hasDerivAt_pow 3 r).div ((hasDerivAt_pow 2 r).const_add 1) h2
   convert h using 1
   · rfl
-  · congr 1
+  · arith_congr
     ring
 
 theorem shH_eq (r : ℝ) : shH r = r - r / (1 + r ^ 2) := by

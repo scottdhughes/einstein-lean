@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Energiesatz1918.Statements54
 import EinsteinFormal.Energiesatz1918.Proofs53
 import EinsteinFormal.Nov1915.Proofs8
@@ -437,7 +438,7 @@ private lemma cube_root_limit (α ρ : ℝ) (hρ : 0 < ρ) :
   refine (show Tendsto (fun L : ℝ => Real.sqrt (1 - 2 * α / (L * ρ + α)))
     atTop (𝓝 1) by simpa only [Real.sqrt_one] using hr.sqrt).congr' ?_
   filter_upwards [hg.eventually (eventually_gt_atTop (0 : ℝ))] with L hL
-  congr 1
+  arith_congr
   field_simp [hL.ne']
   ring
 

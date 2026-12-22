@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Hamilton1916.Statements51c
 import EinsteinFormal.Hamilton1916.Proofs51b
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
@@ -206,7 +207,7 @@ private lemma hasDerivAt_L_line {m : ℕ} {L : (Fin m → ℝ) → (Fin 4 → Fi
       ∑ i, dLq L aε bε i * u i + ∑ α, ∑ i, dLdq L aε bε i α * v α i := by
     conv_lhs => rw [hdecomp']
     rw [map_add, map_sum, map_sum]
-    congr 1
+    arith_congr
     · refine Finset.sum_congr rfl fun i _ => ?_
       rw [map_smul, smul_eq_mul, mul_comm]
       have hdi : fderiv ℝ (Function.uncurry L) (aε, bε) (Pi.single i 1, 0) = dLq L aε bε i := by
@@ -562,7 +563,7 @@ private lemma continuousAt_dFg_GsG (κ lam : ℝ)
   have hfn : (fun ε : ℝ => F (p + ε • ((fun i j => symE μ ν i j), (0 : Fin 4 → Fin 4 → Fin 4 → ℝ)))) =
       fun ε : ℝ => GsG κ lam (Matrix.of p.1 + ε • symE μ ν) p.2 := by
     funext ε; dsimp only [F]
-    congr 1
+    arith_congr
     ext i j; simp
   rw [hfn] at hc
   exact hc.deriv.symm
@@ -586,7 +587,7 @@ private lemma continuousAt_dFd_GsG (κ lam : ℝ)
   have hfn : (fun ε : ℝ => F (p + ε • ((0 : Fin 4 → Fin 4 → ℝ), symE3 α μ ν))) =
       fun ε : ℝ => GsG κ lam (Matrix.of p.1) (p.2 + ε • symE3 α μ ν) := by
     funext ε; dsimp only [F]
-    congr 1
+    arith_congr
     ext i j; simp
   rw [hfn] at hc
   exact hc.deriv.symm
@@ -834,7 +835,7 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
             ((gupd g x + ε • jetU h x) + (u - ε) • jetU h x)) =
             fun u : ℝ => GsG κ lam (gup (g x) + u • h x) (gupd g x + u • jetU h x) := by
           funext u
-          congr 1
+          arith_congr
           · ext i j; simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]; ring
           · funext c i j; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
         rw [hfn, mul_one] at hcomp
@@ -1070,7 +1071,7 @@ theorem eqHamiltonIntegralGstar : EqHamiltonIntegralGstar := by
       have hcomb : ∫ z, (m μ₀ ν₀ z - E7 κ lam g μ₀ ν₀ z) * φ z =
           (∫ z, ∑ μ, ∑ ν, m μ ν z * h z μ ν) - ∫ z, ∑ μ, ∑ ν, E7 κ lam g μ ν z * h z μ ν := by
         rw [← integral_sub hm_int hE7_int]
-        congr 1; funext z
+        arith_congr; funext z
         by_cases hzU : z ∈ U
         · have hsub : (∑ μ, ∑ ν, m μ ν z * h z μ ν) - ∑ μ, ∑ ν, E7 κ lam g μ ν z * h z μ ν =
               (∑ μ, ∑ ν, (m μ ν z - E7 κ lam g μ ν z) * symE μ₀ ν₀ μ ν) * φ z := by

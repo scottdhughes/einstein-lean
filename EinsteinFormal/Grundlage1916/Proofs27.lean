@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs26
 import EinsteinFormal.Grundlage1916.Statements27
 
@@ -99,7 +100,7 @@ theorem hasFDerivAt_det {F : E → Matrix (Fin 4) (Fin 4) ℝ} {x : E}
     have hu : detCMM (Function.update (Φ x) i
         ((ContinuousLinearMap.pi fun j => fderiv ℝ (fun z => F z i j) x) v)) =
         ((F x).updateRow i (fun j => fderiv ℝ (fun z => F z i j) x v)).det := by
-      rw [detCMM_apply]; congr 1
+      rw [detCMM_apply]; arith_congr
     rw [hu, det_updateRow_adj]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [smul_eq_mul, mul_comm]
@@ -275,7 +276,7 @@ theorem dgup (hg : ∀ μ ν, DifferentiableAt ℝ (fun z => g z μ ν) y) (hd :
       = -∑ c, ∑ d, gup (g y) c ν * gup (g y) μ d * fderiv ℝ (fun z => g z c d) y v := by
   rw [gup_fun, fderiv_inv_apply hg hd v ν μ]
   simp only [gup_apply]
-  congr 1
+  arith_congr
   exact sum_congr rfl fun c _ => sum_congr rfl fun d _ => by ring
 
 /-- (28), first member. -/
@@ -293,7 +294,7 @@ theorem g_dgup_row (hg : ∀ μ ν, DifferentiableAt ℝ (fun z => g z μ ν) y)
     (μ ν : Fin 4) : ∑ σ, g y μ σ * fderiv ℝ (fun z => gup (g z) ν σ) y v
       = -∑ σ, gup (g y) ν σ * fderiv ℝ (fun z => g z μ σ) y v := by
   simp only [dgup hg hd, mul_neg, sum_neg_distrib]
-  congr 1
+  arith_congr
   calc ∑ σ, g y μ σ * ∑ c, ∑ d, gup (g y) c σ * gup (g y) ν d * fderiv ℝ (fun z => g z c d) y v
       = ∑ c, ∑ d, (∑ σ, g y μ σ * gup (g y) c σ) * (gup (g y) ν d * fderiv ℝ (fun z => g z c d) y v) := by
         simp only [mul_sum, sum_mul]
@@ -357,7 +358,7 @@ theorem eq28 : Eq28 := by
         rw [mul_sum]; exact sum_congr rfl fun μ _ => by rw [mul_sum]; exact sum_congr rfl fun ν _ => by ring
     _ = -((g y).det * ∑ μ, ∑ ν, g y μ ν * fderiv ℝ (fun z => gup (g z) μ ν) y v) := by rw [h]; ring
     _ = -∑ μ, ∑ ν, g y μ ν * (g y).det * fderiv ℝ (fun z => gup (g z) μ ν) y v := by
-        rw [mul_sum]; congr 1
+        rw [mul_sum]; arith_congr
         exact sum_congr rfl fun μ _ => by rw [mul_sum]; exact sum_congr rfl fun ν _ => by ring
 
 theorem eqDeltaTrace : EqDeltaTrace := by
@@ -414,7 +415,7 @@ theorem dgup_symm (hU : IsOpen U) (hy : y ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, g
     fderiv ℝ (fun z => gup (g z) μ ν) y v
       = -∑ α, ∑ β, gup (g y) μ α * gup (g y) ν β * fderiv ℝ (fun z => g z α β) y v := by
   rw [dgup hg hd v, sum_comm]
-  congr 1
+  arith_congr
   refine sum_congr rfl fun α _ => sum_congr rfl fun β _ => ?_
   rw [gup_symm (g y) (hs y hy) β ν, fderiv_symm hU hy hs β α v]; ring
 
@@ -460,7 +461,7 @@ theorem eq34 : Eq34 := by
     dgup_symm hU hy hs hg hd (Pi.single σ 1) μ ν
   rw [h]
   simp only [eq33 g U y hU hy hs, mul_add, sum_add_distrib, chr23, mul_sum]
-  congr 1; congr 1
+  arith_congr; arith_congr
   · exact sum_congr rfl fun α _ => sum_congr rfl fun β _ => by ring
   · rw [sum_comm]; exact sum_congr rfl fun β _ => sum_congr rfl fun α _ => by ring
 
@@ -508,7 +509,7 @@ theorem det_dField0 : (dField 0).det = -1 := by
 theorem gup_dField0 : gup (dField 0) = diagonal ![-1, -1, -1, 1] := by
   have h : dField 0 * diagonal ![-1, -1, -1, 1] = 1 := by
     rw [dField, diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; ext i; fin_cases i <;> simp
+    arith_congr; ext i; fin_cases i <;> simp
   rw [gup_eq, inv_eq_right_inv h, diagonal_transpose]
 
 theorem eq34Printed : Eq34Printed := by
@@ -559,7 +560,7 @@ theorem eqDivCancel : EqDivCancel := by
       pd_mul (diff_sqrtg hg hneg) (hB ν) ν
     show _ = (sqrtg g y)⁻¹ * ∑ ν, pd (fun z => sqrtg g z * ∑ μ, gup (g z) μ ν * A z μ) ν y
     rw [sum_congr rfl fun ν _ => hp ν, sum_add_distrib, mul_add, mul_sum, mul_sum]
-    congr 1
+    arith_congr
     · exact sum_congr rfl fun ν _ => by rw [← mul_assoc, inv_mul_cancel₀ hsp, one_mul]
     · refine sum_congr rfl fun α _ => ?_
       rw [sum_mul, mul_sum]
@@ -705,7 +706,7 @@ theorem eq35 : Eq35 := by
     rw [sum_comm]
     simp only [← mul_assoc, ← sum_mul, gup_g _ hz, sum_delta]
   simp only [div35]
-  congr 1
+  arith_congr
   exact sum_congr rfl fun ν _ => pd_eq_of_eventuallyEq (by
     filter_upwards [hev] with z hz
     rw [hB z hz ν]) ν
@@ -759,14 +760,14 @@ theorem eq38 : Eq38 := by
     simp only [h34, hup]
     simp only [hGk, hKk]
     simp only [neg_add, mul_neg, neg_mul, sum_neg_distrib, mul_add, add_mul, sum_add_distrib, mul_sum, sum_mul]
-    congr 1 <;> congr 1 <;> sum3_ring
+    arith_congr <;> arith_congr <;> sum3_ring
   have r2 : ∑ μ, ∑ ν, gup (g y) ν β * pd (fun z => gup (g z) μ α) σ y * A y μ ν
       = -(∑ κ, chr23 g σ κ α y * up2 (g y) (A y) κ β
         + ∑ μ, ∑ ν, gup (g y) μ α * gup (g y) ν β * ∑ τ, chr23 g σ μ τ y * A y τ ν) := by
     simp only [h34, hup]
     simp only [hGk, hKk]
     simp only [neg_add, mul_neg, neg_mul, sum_neg_distrib, mul_add, add_mul, sum_add_distrib, mul_sum, sum_mul]
-    congr 1 <;> congr 1 <;> sum3_ring
+    arith_congr <;> arith_congr <;> sum3_ring
   simp only [ext38, ext2, ← hpd] at e0 ⊢
   simp only [mul_sub, sum_sub_distrib]
   linarith
@@ -790,7 +791,7 @@ theorem eq39 : Eq39 := by
     simp only [h34]
     simp only [hGk, hKk]
     simp only [neg_add, mul_neg, sum_neg_distrib, mul_add, sum_add_distrib, mul_sum]
-    congr 1 <;> congr 1 <;> sum2_ring
+    arith_congr <;> arith_congr <;> sum2_ring
   have r0 : ∑ ν, gup (g y) ν α * ∑ τ, chr23 g σ μ τ y * A y τ ν
       = ∑ τ, chr23 g σ μ τ y * ∑ ν, gup (g y) ν α * A y τ ν := by
     simp only [mul_sum]; rw [sum_comm]
@@ -822,7 +823,7 @@ theorem eq40 : Eq40 := by
     pd_mul (diff_sqrtg hg hneg) (hA α β) β
   rw [eqContract38_left, h0, add_zero, sum_congr rfl fun β _ => hp β, sum_add_distrib, mul_add, mul_sum,
     mul_sum]
-  congr 1
+  arith_congr
   · exact sum_congr rfl fun β _ => by rw [← mul_assoc, inv_mul_cancel₀ hsp, one_mul]
   · rw [sum_comm]
     refine sum_congr rfl fun κ _ => ?_
@@ -850,7 +851,7 @@ theorem eq41 : Eq41 := by
 
 theorem eq41Bracket : Eq41Bracket := by
   intro g y M hsy μ
-  congr 1
+  arith_congr
   refine sum_congr rfl fun σ _ => ?_
   simp only [chr23, sum_mul, mul_sum]
   rw [sum_comm]
@@ -1224,12 +1225,16 @@ theorem g'_det_ne {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ} (hg' : ∀ z, g' (e
   rw [hg' y, det_cov2]
   exact mul_ne_zero (pow_ne_zero 2 (det_inv_ne _ (det_jac_ne e he he' y))) hd
 
+set_option maxHeartbeats 1000000 in
 theorem g'_det_neg {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ}
     (hg' : ∀ z, g' (e z) = Matrix.of (cov2 (jac e z) (g z))) {y : Pt} (hneg : (g y).det < 0) :
     (g' (e y)).det < 0 := by
-  rw [hg' y, det_cov2]
-  have h := pow_ne_zero 2 (det_inv_ne _ (det_jac_ne e he he' y))
-  exact mul_neg_of_pos_of_neg (lt_of_le_of_ne (sq_nonneg _) (Ne.symm h)) hneg
+  have h : (jac e y)⁻¹.det ≠ 0 := det_inv_ne _ (det_jac_ne e he he' y)
+  have hc : (g' (e y)).det = (jac e y)⁻¹.det ^ 2 * (g y).det := (congrArg Matrix.det (hg' y)).trans (det_cov2 _ _)
+  rw [hc]
+  generalize (jac e y)⁻¹.det = a at h
+  generalize (g y).det = b at hneg
+  exact mul_neg_of_pos_of_neg (even_two.pow_pos h) hneg
 
 theorem gup_g' {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ} (hg' : ∀ z, g' (e z) = Matrix.of (cov2 (jac e z) (g z)))
     (y : Pt) : gup (g' (e y)) = jac e y * gup (g y) * (jac e y)ᵀ := by
@@ -1298,6 +1303,7 @@ theorem flat_det (z : Pt) : (flatMetric z).det ≠ 0 := by
 
 /-! ### The laws of § 11 -/
 
+set_option maxHeartbeats 1000000 in
 theorem eqRotTensor : EqRotTensor := by
   intro e A A' y he he' hA' hA σ τ
   let g' : Pt → Matrix (Fin 4) (Fin 4) ℝ := fun w => Matrix.of (cov2 (jac e (e.symm w)) (flatMetric (e.symm w)))
@@ -1314,7 +1320,8 @@ theorem eqRotTensor : EqRotTensor := by
   refine ⟨?_, ?_⟩
   · rw [← r1, h26, h26]
     simp only [cov2, r0, mul_sub, sum_sub_distrib]
-    congr 1
+    arith_congr
+    refine congrArg Neg.neg ?_
     rw [sum_comm]
     exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by ring
   · simp only [rot36, of_apply]; ring
@@ -1568,7 +1575,7 @@ theorem eq29a_needs_sign : ¬ ∀ (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (U : S
   have hs : sqrtg g 0 = 0 := by
     rw [sqrtg, hg0, det_one]; exact Real.sqrt_eq_zero'.mpr (by norm_num)
   rw [hs, _root_.inv_zero, zero_mul] at this
-  simp [chr23, hg0, gup_apply, br, hpd, Fin.sum_univ_four, one_apply] at this
+  simp [chr23, hg0, gup_apply, br, hpd, Fin.sum_univ_four, Matrix.one_apply] at this
 
 /-- For `Eq37Antisym`: antisymmetry of A at y alone is not enough. For A₁₁ = x₂ (the other components 0), A = 0 at the
 origin, while B₁₁₂ = ∂A₁₁/∂x₂ = 1 there; an antisymmetric array of rank 3 vanishes where two of its indices agree. -/

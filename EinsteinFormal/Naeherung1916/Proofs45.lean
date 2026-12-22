@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Naeherung1916.Statements45
 import EinsteinFormal.Gravitationswellen1918.Proofs40
 import EinsteinFormal.Gravitationswellen1918.Proofs44
@@ -297,7 +298,7 @@ theorem pdlog_chr_pos {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {x : Pt}
 theorem R1N_eq {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {x : Pt} (hs : ∀ᶠ z in 𝓝 x, ∀ a b, g z a b = g z b a)
     (μ ν : Fin 4) : R1N g μ ν x = R13a g μ ν x := by
   simp only [R1N, R13a]
-  congr 1
+  arith_congr
   exact sum_congr rfl fun α _ => sum_congr rfl fun β _ => by rw [chr_symm_of_ev hs ν β α]
 
 theorem S1N_eq {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {x : Pt} (hg : ∀ μ ν, ContDiffAt ℝ 2 (fun z => g z μ ν) x)
@@ -597,7 +598,7 @@ theorem eq14 : Eq14 := by
     · rintro ⟨rfl, rfl⟩
       simp [deSitter, printed14]
   · rw [hdS]
-    congr 1
+    arith_congr
     field_simp
     ring
   · rw [hdS]
@@ -656,7 +657,7 @@ theorem inv_gR (ε : ℝ) : ∀ᶠ z in 𝓝 (0 : Pt),
   rw [gamFam_hR45]
   apply Matrix.inv_eq_left_inv
   rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1
+  arith_congr
   ext i
   fin_cases i <;> simp [inv_mul_cancel₀ h0]
 

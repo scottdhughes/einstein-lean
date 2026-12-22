@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.DeSitter1918.Statements56
 import EinsteinFormal.Kosmologie1917.Proofs50
 
@@ -47,7 +48,7 @@ private lemma gup_gDS {R c : ℝ} {x : Pt} (hx : (gDS R c x).det ≠ 0) (μ ν :
         (c ^ 2 * Real.cos (x 0 / R) ^ 2)⁻¹] := by
     apply Matrix.inv_eq_right_inv
     rw [gDS, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1
+    arith_congr
     funext i
     have hn : ∀ j, ![-1, -(R ^ 2 * Real.sin (x 0 / R) ^ 2),
         -(R ^ 2 * Real.sin (x 0 / R) ^ 2 * Real.sin (x 1) ^ 2),
@@ -987,7 +988,7 @@ lemma pullG_gHyp {R : ℝ} (hR : R ≠ 0) (c : ℝ) (x : Pt)
   ext μ ν
   rw [pullG_gHyp_formula, jac_PhiHyp_normal hR, jac_PhiHyp_normal hR, hs]
   rw [← jac_PhiHyp_metric hR]
-  congr 1
+  arith_congr
   apply (div_eq_iff (pow_ne_zero 2 hq)).2
   ring
 

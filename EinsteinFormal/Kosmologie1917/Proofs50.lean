@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Kosmologie1917.Statements50
 import EinsteinFormal.Kosmologie1917.Proofs49
 import EinsteinFormal.Grundlage1916.Proofs38
@@ -483,7 +484,7 @@ theorem eqCons151 : EqCons151 := by
     have hlowT : ∀ y μ ν, Tlow g Tt μ ν y = Tlow g (mixF g C) μ ν y + lam / κ * g y μ ν := by
       intro y μ ν
       simp only [Tlow, hTt, mul_add, Finset.sum_add_distrib]
-      congr 1
+      arith_congr
       simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       ring
     have hlow : ∀ y ∈ U, ∀ μ ν, Tlow g (mixF g C) μ ν y = lowM (g y) (C y) μ ν := by
@@ -496,7 +497,7 @@ theorem eqCons151 : EqCons151 := by
     have hlaue : ∀ y ∈ U, laue Tt y = scalM (g y) (C y) + 4 * (lam / κ) := by
       intro y hy
       simp only [laue, hTt, Finset.sum_add_distrib, mixF, scalM]
-      congr 1
+      arith_congr
       · refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => ?_
         rw [hs y hy β α]; ring
       · simp
@@ -795,7 +796,7 @@ theorem gDust_inv {z : Pt} (hz : z 3 ≠ 0) :
   refine Matrix.inv_eq_right_inv ?_
   simp only [gDust]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   have : z 3 ^ 4 ≠ 0 := pow_ne_zero 4 hz
   fin_cases i <;> simp [this]

@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs35
 import EinsteinFormal.Grundlage1916.Statements36
 
@@ -75,7 +76,7 @@ theorem up62_flat {g F : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt} (hg : g y =
     up62 g F y μ ν = (![-1, -1, -1, 1] : Fin 4 → ℝ) μ * (![-1, -1, -1, 1] : Fin 4 → ℝ) ν * F y μ ν := by
   have hinv : gup (g y) = Matrix.diagonal ![-1, -1, -1, 1] := by
     have h : Matrix.diagonal (![-1, -1, -1, 1] : Fin 4 → ℝ) * Matrix.diagonal ![-1, -1, -1, 1] = 1 := by
-      rw [diagonal_mul_diagonal, ← diagonal_one]; congr 1; ext i; fin_cases i <;> norm_num
+      rw [diagonal_mul_diagonal, ← diagonal_one]; arith_congr; ext i; fin_cases i <;> norm_num
     rw [gup_eq, hg, inv_eq_right_inv h, diagonal_transpose]
   simp only [up62, up2, Matrix.of_apply, hinv, diagonal_apply]
   simp [Finset.sum_ite_eq]
@@ -573,7 +574,7 @@ theorem kap_divT36 (hU : IsOpen U) (hx : x ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, 
   have hdivT : divT (T66 g F) σ x
       = -∑ ν, pd (fun z => ∑ α, F z σ α * up62 g F z ν α) ν x + 1 / 4 * pd (ff g F) σ x := by
     simp only [divT, e, sum_add_distrib, sum_neg_distrib]
-    congr 1
+    arith_congr
     simp [delta]
   rw [row1_36 hg hd hF σ, hS, hdivT, sum_congr rfl fun ν _ => hD1 ν, sum_neg_distrib]
   ring
@@ -587,7 +588,7 @@ theorem t66_eq36 (hU : IsOpen U) (hx : x ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, g 
   have hA : ∑ τ, ∑ μ, ∑ ν, gup (g x) τ μ * pd (fun z => g z μ ν) σ x * (-∑ α, F x τ α * up62 g F x ν α)
       = -∑ μ, ∑ τ, ∑ ν, ∑ ρ, up62 g F x μ τ * F x μ ν * gup (g x) ν ρ * pd (fun z => g z ρ τ) σ x := by
     simp only [mul_neg, sum_neg_distrib, mul_sum]
-    congr 1
+    arith_congr
     conv_lhs => rw [sum4_dcab36]
     refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => sum_congr rfl fun d _ => ?_
     rw [hFx c a, hFu b a]; ring
@@ -658,7 +659,7 @@ theorem dgT_eq36 (hU : IsOpen U) (hx : x ∈ U) (hs : ∀ z ∈ U, ∀ μ ν, g 
   have key : ∀ μ, ∑ ν, gdu g σ x μ ν * Tlow g T μ ν x
       = -∑ ρ, ∑ τ, gup (g x) μ ρ * pd (fun z => g z ρ τ) σ x * T τ μ x := fun μ => by
     simp only [hP, Tlow, neg_mul, sum_neg_distrib, sum_mul, mul_sum]
-    congr 1
+    arith_congr
     rw [sum_move4]
     have h : ∀ α ρ τ, ∑ ν, gup (g x) μ ρ * gup (g x) ν τ * pd (fun z => g z ρ τ) σ x * (g x α ν * T α μ x)
         = gup (g x) μ ρ * pd (fun z => g z ρ τ) σ x * T α μ x * ∑ ν, g x α ν * gup (g x) ν τ :=
@@ -692,7 +693,7 @@ theorem Tup_symm36 (hsx : ∀ μ ν, g x μ ν = g x ν μ) (α β : Fin 4) :
       rw [← sum_neg_distrib]
       refine sum_congr rfl fun s _ => ?_
       simp only [up62, up2, Matrix.of_apply, mul_neg, mul_sum]
-      congr 1
+      arith_congr
       exact sum_congr rfl fun c _ => sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
     rw [h1, h2, h3]
   have hQ : ∑ s, ∑ c, ∑ p, ∑ q, gup (g x) s β * F x s c * gup (g x) α p * gup (g x) c q * F x p q
@@ -800,7 +801,7 @@ theorem pd_dField2 (a b c : Fin 4) (x : Pt) :
 theorem gup_dField2_0 : gup (dField2 0) = diagonal ![-1, -1, -1, 1] := by
   have h : dField2 0 * diagonal ![-1, -1, -1, 1] = 1 := by
     rw [dField2, diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; ext i; fin_cases i <;> simp
+    arith_congr; ext i; fin_cases i <;> simp
   rw [gup_eq, inv_eq_right_inv h, diagonal_transpose]
 
 /-- On the row of p. 815: no assignment of free and summed indices repairs the printed ∂g_{στ}/∂x_σ. For `dField2` and

@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Energiesatz1918.Statements53
 import EinsteinFormal.Energiesatz1918.Statements53b
 import EinsteinFormal.Nov1915.Proofs
@@ -292,7 +293,7 @@ theorem gTr_eq_mul (y : Pt) : gTr ε b g y = diagonal ε * g (affI ε b y) * dia
   ext μ ν; simp [gTr, diagonal_mul, mul_diagonal]; ring
 
 theorem diag_sq : diagonal ε * diagonal ε = 1 := by
-  rw [diagonal_mul_diagonal, ← diagonal_one]; congr 1; funext μ; exact sv_sq hε μ
+  rw [diagonal_mul_diagonal, ← diagonal_one]; arith_congr; funext μ; exact sv_sq hε μ
 
 theorem det_gTr (y : Pt) : (gTr ε b g y).det = (g (affI ε b y)).det := by
   rw [gTr_eq_mul, det_mul, det_mul]
@@ -511,7 +512,7 @@ theorem jsig_aff {ε b : Fin 4 → ℝ} (hε : SignVec ε) (hinv : Function.Invo
     · intro h; exact hmap h
   simp only [Jsig, JN, Ucx_gTr hε, hpt, h3, one_mul]
   rw [integral_const_mul]
-  congr 1
+  arith_congr
   conv_lhs => rw [← hpre]
   exact (mp_aff3 hε b).setIntegral_preimage_emb (me_aff3 hε hinv) (fun ξ => Ucx κ lam g T 3 σ (pt3 ξ t)) boxPol
 
@@ -1306,7 +1307,7 @@ theorem divS_nach {κ lam ρ₀ R : ℝ} (hR : 0 < R) (hκ : 0 < κ) (hl : lam /
     (hr : ρ₀ / 2 = 1 / (R ^ 2 * κ)) (x : Pt) (ν σ : Fin 4) :
     ∑ α, pd (fun z => S23 κ (gNach R) α ν σ z) α x = -U16 κ lam ρ₀ (gNach R) uRest ν σ x := by
   have e : ∀ α, pd (fun z => S23 κ (gNach R) α ν σ z) α x = pd (Snach κ R α ν σ) α x := fun α => by
-    congr 1; funext z; exact S23_nach hR hκ.ne' z α ν σ
+    arith_congr; funext z; exact S23_nach hR hκ.ne' z α ν σ
   simp only [e]
   have e2 : ∀ α, pd (Snach κ R α ν σ) α x = 1 / (4 * R ^ 2 * κ) * ((dl α ν - dl α 3 * dl ν 3)
       * pd (fun z => xs z σ / wN R z ^ 2) α x + (dl α σ + 2 * (dl α 3 * dl σ 3))

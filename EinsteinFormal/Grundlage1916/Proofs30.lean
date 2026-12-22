@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs29
 import EinsteinFormal.Grundlage1916.Statements30
 import EinsteinFormal.Nov1915.Proofs4
@@ -53,7 +54,7 @@ namespace Einstein1916.Grundlage
 theorem row47_eq_R44 (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (μ ν : Fin 4) :
     row47 g y μ ν = R44 g y μ ν := by
   simp only [row47, R44, Gam45, pd_neg, neg_mul_neg, Finset.sum_neg_distrib]
-  congr 1
+  arith_congr
   exact Finset.sum_comm
 
 /-! ## Constant fields -/
@@ -191,7 +192,7 @@ theorem eqBSymm : EqBSymm := by
     pd_eq_of_eventuallyEq (Filter.eventually_of_mem (hU.mem_nhds hy) fun z hz => chr23_symm hU hz hs μ ν α) α
   have hR : R44 g y μ ν = R44 g y ν μ := by
     simp only [R44, hpd]
-    congr 1
+    arith_congr
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => mul_comm _ _
   have hS : S44 g y μ ν = S44 g y ν μ := by
@@ -247,7 +248,7 @@ theorem dsG_inv (z : Pt) : (dsG z)⁻¹ =
   refine Matrix.inv_eq_right_inv ?_
   simp only [dsG]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1; funext i
+  arith_congr; funext i
   fin_cases i <;> simp [← Real.exp_add]
 
 theorem hasFDerivAt_exp2 (w : Pt) : HasFDerivAt (fun z : Pt => Real.exp (2 * z 3))
@@ -327,7 +328,7 @@ theorem eqFootnoteLam : EqFootnoteLam := by
     have hB := eq44Tensor g g' e y he he' hg' hC hs hd
     simp only [Blam, trB_law hJ (hg' y) hB, hB, hg' y, of_apply, cov2]
     simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    congr 1
+    arith_congr
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.sum_mul]
@@ -363,7 +364,7 @@ theorem eqCosmoTerm : EqCosmoTerm := by
   · have hB := eq44Tensor g g' e y he he' hg' hC hs hd μ ν
     rw [hB, hg' y]
     simp only [of_apply, cov2, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    congr 1
+    arith_congr
     exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
   · rw [B44_flat]; simpa [flatMetric] using hc
   · have h33 := h 3 3

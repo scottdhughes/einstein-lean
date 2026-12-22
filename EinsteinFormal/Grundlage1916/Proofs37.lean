@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs36
 import EinsteinFormal.Grundlage1916.Statements37
 import EinsteinFormal.Nov1915.Proofs8
@@ -111,7 +112,7 @@ noncomputable def GF (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (μ ν τ : Fin 4) 
 theorem Gam45_gfam (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (ε : ℝ) (μ ν τ : Fin 4) (y : Pt) :
     Gam45 (gfam h ε) μ ν τ y = ε * GF h μ ν τ y ε := by
   simp only [Gam45, chr23, br_gfam, GF, mul_neg, Finset.mul_sum]
-  congr 1; exact Finset.sum_congr rfl fun α _ => by ring
+  arith_congr; exact Finset.sum_congr rfl fun α _ => by ring
 
 theorem contAt_GF (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (μ ν τ : Fin 4) (y : Pt) :
     ContinuousAt (GF h μ ν τ y) 0 := by
@@ -277,7 +278,7 @@ theorem eqComp816 : EqComp816 := by
     · rw [slowU_one]; simpa using hpos
     · rw [quad_flat, h0, h1, h2] at hq
       have h3' : u 3 = Real.sqrt (1 + (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2)) := by
-        rw [← Real.sqrt_sq h3.le]; congr 1; linarith
+        rw [← Real.sqrt_sq h3.le]; arith_congr; linarith
       rw [slowU_one]; funext i; fin_cases i <;> simp [h0, h1, h2, h3']
     · unfold vSpeed
       rw [slowU_one]; simp only [Matrix.cons_val]
@@ -412,7 +413,7 @@ theorem row47_gfam (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (μ ν : Fin
   unfold row47
   simp only [Gam45_gfam]
   rw [mul_add, Finset.mul_sum]
-  congr 1
+  arith_congr
   · exact Finset.sum_congr rfl fun α _ => pd_cmul ε _ α y
   · rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun α _ => ?_

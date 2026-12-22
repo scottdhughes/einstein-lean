@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Kosmologie1917.Statements49
 import EinsteinFormal.Kosmologie1917.Proofs48
 import EinsteinFormal.Grundlage1916.Proofs38
@@ -362,7 +363,7 @@ theorem eq7 : Eq7 := by
     apply Matrix.inv_eq_right_inv
     rw [Matrix.diagonal_mul_diagonal]
     rw [← Matrix.diagonal_one]
-    congr 1
+    arith_congr
     funext i
     fin_cases i <;> simp [hs]
   refine ⟨?_, fun i j => ?_, fun i => ⟨?_, ?_⟩⟩
@@ -380,7 +381,7 @@ theorem eq8 : Eq8 := by
   have hinv : (Matrix.diagonal ![1, 1, 1, -1] : Matrix (Fin 4) (Fin 4) ℝ)⁻¹ = Matrix.diagonal ![1, 1, 1, -1] := by
     apply Matrix.inv_eq_right_inv
     rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1
+    arith_congr
     funext i
     fin_cases i <;> simp
   constructor
@@ -522,7 +523,7 @@ theorem eq11 : Eq11 := by
         = fun t => (if i = j then (1 : ℝ) else 0) + t * t * (w i * w j / (R ^ 2 - t ^ 2 * rho2 w)) := by
       funext t
       simp only [gam11, rho2, Pi.smul_apply, smul_eq_mul]
-      congr 1
+      arith_congr
       have : (t * w 0) ^ 2 + (t * w 1) ^ 2 + (t * w 2) ^ 2 = t ^ 2 * (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2) := by ring
       rw [this]
       ring

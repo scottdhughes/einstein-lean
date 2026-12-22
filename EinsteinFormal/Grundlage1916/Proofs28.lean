@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs27
 import EinsteinFormal.Grundlage1916.Statements28
 
@@ -101,7 +102,7 @@ theorem pd_ext1 {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {A : Pt → Fin 4 → �
   rw [hF, pd_sub (differentiableAt_pd (hA μ) σ)
       (DifferentiableAt.fun_sum fun ρ _ => (hC μ σ ρ).fun_mul (hA1 ρ)),
     pd_sum (F := fun ρ z => chr23 g μ σ ρ z * A z ρ) (fun ρ => (hC μ σ ρ).fun_mul (hA1 ρ))]
-  congr 1
+  arith_congr
   exact sum_congr rfl fun ρ _ => pd_mul (hC μ σ ρ) (hA1 ρ) τ
 
 theorem eqAmst : EqAmst := by
@@ -145,7 +146,7 @@ theorem eqQuotientB : EqQuotientB := by
   obtain ⟨κ, rfl⟩ : ∃ κ, i' = ![κ] := ⟨i' 0, by funext k; fin_cases k; rfl⟩
   have hrow : cov1 J (J κ) = fun ρ => if κ = ρ then 1 else 0 := by
     funext ρ
-    rw [cov1, ← one_apply, ← mul_nonsing_inv J (isUnit_iff_ne_zero.mpr hJ), mul_apply]
+    rw [cov1, ← Matrix.one_apply, ← mul_nonsing_inv J (isUnit_iff_ne_zero.mpr hJ), mul_apply]
     exact sum_congr rfl fun ν _ => mul_comm _ _
   have hA := congrFun (h (J κ)) i
   simp only [hrow, sum_delta'] at hA
@@ -178,7 +179,7 @@ theorem eqAmstTensor : EqAmstTensor := by
   rw [h1, h1, covN3, covN3, covN3]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.tail_cons, mul_sub, sum_sub_distrib]
-  congr 1
+  arith_congr
   sum3_ring
 
 /-- The print's route to the law of B at one vector: the field A_ϱ = Σ_σ (∂x′_σ/∂x_ϱ) a′_σ, whose law is the constant
@@ -225,7 +226,7 @@ theorem riem_vec_law {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ} {e : Pt ≃ Pt} 
     simp only [hAy]
   rw [← h42', (eqAmstTensor g g' e (fun z => b ᵥ* jac e z) (fun _ => b) y he2 he2' hg' hAlaw hg hs hd hAC
     μ σ τ).2]
-  congr 1
+  arith_congr
   funext i
   exact h42 (i 0) (i 1) (i 2)
 
@@ -253,7 +254,7 @@ theorem jac_dil2 (z : Pt) : jac dil2 z = (2 : ℝ) • (1 : Matrix (Fin 4) (Fin 
   have hf : (fun x : Pt => dil2 x σ) = fun x => 2 * x σ := rfl
   simp only [jac, of_apply]
   rw [hf, pd_const_mul (differentiableAt_apply σ z), pd_coord']
-  simp [one_apply]
+  simp [Matrix.one_apply]
 
 theorem inv_two_smul : ((2 : ℝ) • (1 : Matrix (Fin 4) (Fin 4) ℝ))⁻¹ = (2 : ℝ)⁻¹ • 1 :=
   Matrix.inv_eq_left_inv (by rw [smul_mul_smul_comm, Matrix.one_mul]; norm_num)
@@ -282,7 +283,7 @@ theorem eqFlatNecessary : EqFlatNecessary := by
     norm_num at this
   · rw [← dil2.apply_symm_apply w, hg', jac_dil2]
     ext σ τ
-    simp only [of_apply, cov2, inv_two_smul, Matrix.smul_apply, one_apply, smul_eq_mul]
+    simp only [of_apply, cov2, inv_two_smul, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
     simp
     norm_num
 
@@ -324,7 +325,7 @@ theorem contract31 (J : Matrix (Fin 4) (Fin 4) ℝ) (hJ : J.det ≠ 0) (T : Fin 
     ∑ ρ, ∑ p, ∑ q, ∑ r, ∑ s, J⁻¹ p μ * J⁻¹ q ν * J⁻¹ r ρ * J ρ s * T s p q r
       = ∑ p, ∑ q, J⁻¹ p μ * J⁻¹ q ν * ∑ r, T r p q r := by
   have hδ : ∀ r s, ∑ ρ, J⁻¹ r ρ * J ρ s = if r = s then 1 else 0 := fun r s => by
-    rw [← mul_apply, nonsing_inv_mul J (isUnit_iff_ne_zero.mpr hJ), one_apply]
+    rw [← mul_apply, nonsing_inv_mul J (isUnit_iff_ne_zero.mpr hJ), Matrix.one_apply]
   conv_lhs => rw [sum_comm]
   refine sum_congr rfl fun p _ => ?_
   conv_lhs => rw [sum_comm]
@@ -464,7 +465,7 @@ noncomputable def expG : Pt → Matrix (Fin 4) (Fin 4) ℝ := fun z => Matrix.di
 theorem expG_inv (z : Pt) : (expG z)⁻¹ = Matrix.diagonal ![Real.exp (-z 0), 1, 1, 1] := by
   apply Matrix.inv_eq_left_inv
   rw [expG, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp [← Real.exp_add]
 

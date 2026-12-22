@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Grundlage1916.Proofs28
 import EinsteinFormal.Grundlage1916.Statements29
 import EinsteinFormal.Nov1915.Defs9
@@ -401,7 +402,7 @@ theorem fnField_inv (z : Pt) : (fnField z)⁻¹ = Matrix.diagonal ![-1, -(1 + z 
   refine Matrix.inv_eq_right_inv ?_
   simp only [fnField]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1
+  arith_congr
   funext i
   fin_cases i <;> simp
   rw [show -z 0 ^ 2 + -1 = -(1 + z 0 ^ 2) by ring, neg_mul, neg_neg, mul_inv_cancel₀ hpos]
@@ -541,7 +542,7 @@ theorem jac_phiNR (y w : Pt) (M : Matrix (Fin 4) (Fin 4) ℝ) (hD : ∀ μ ν σ
     pd_add (f := fun z : Pt => ∑ σ, M κ σ * (z σ - y σ))
       (h := fun z : Pt => ∑ σ, ∑ τ, QNR M D κ σ τ / 2 * (z σ - y σ) * (z τ - y τ)) (by fun_prop) (by fun_prop),
     pd_const', pd_linShift, pd_quad, zero_add, JNR]
-  congr 1
+  arith_congr
   refine Finset.sum_congr rfl fun τ _ => ?_
   rw [QNR_symm M hD κ τ ρ]; ring
 
@@ -679,7 +680,7 @@ theorem eqDeviation_needs_pos : ¬ ∀ (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (
     refine Matrix.inv_eq_right_inv ?_
     simp only [negG]
     rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; fin_cases i <;> simp
+    arith_congr; funext i; fin_cases i <;> simp
   have hΓ : Gam45 negG 0 0 0 0 = -1 / 2 := by
     simp only [Gam45, chr23, gup_apply, hinv, br, pd_negG]
     simp [negG, diagonal_apply]
@@ -742,7 +743,7 @@ theorem flat_inv0 : (flatMetric 0)⁻¹ = flatMetric 0 := by
   refine Matrix.inv_eq_right_inv ?_
   simp only [flatMetric]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp
+  arith_congr; funext i; fin_cases i <;> simp
 
 theorem chr23_antiG (μ ν τ : Fin 4) :
     chr23 antiG μ ν τ 0 = -(1 / 2) * ∑ α, flatMetric 0 α τ * eps3 μ ν α := by
@@ -762,7 +763,7 @@ theorem eqDeviation_needs_local_symm : ¬ ∀ (g : Pt → Matrix (Fin 4) (Fin 4)
     rw [Gam45, chr23_antiG]; ring
   have hX : ∀ τ μ ν, Gam45 antiG μ ν τ 0 = -Gam45 antiG ν μ τ 0 := fun τ μ ν => by
     rw [hG, hG, ← mul_neg, ← Finset.sum_neg_distrib]
-    congr 1
+    arith_congr
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [eps3_anti ν μ α]; ring
   have hs : ∀ μ ν, antiG 0 μ ν = antiG 0 ν μ := fun μ ν => by rw [antiG_zero]; exact flat_symm 0 μ ν
@@ -799,7 +800,7 @@ theorem ffG_inv (z : Pt) (hz : 1 + 2 * z 0 ≠ 0) :
   refine Matrix.inv_eq_right_inv ?_
   simp only [ffG]
   rw [diagonal_mul_diagonal, ← diagonal_one]
-  congr 1; funext i
+  arith_congr; funext i
   fin_cases i <;> simp
   rw [show -(2 * z 0) + -1 = -(1 + 2 * z 0) by ring, neg_mul, neg_neg, mul_inv_cancel₀ hz]
 

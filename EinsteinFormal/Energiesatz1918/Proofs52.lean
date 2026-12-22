@@ -1,3 +1,4 @@
+import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Energiesatz1918.Statements52
 import EinsteinFormal.Nov1915.Proofs3
 import EinsteinFormal.Nov1915.Proofs8
@@ -1097,7 +1098,7 @@ theorem U16_33_pt3 {κ lam ρ₀ R : ℝ} (hR : R ≠ 0) (hκ : κ ≠ 0) (ξ : 
     U16 κ lam ρ₀ (gNach R) uRest 3 3 (pt3 ξ t)
       = ((ρ₀ + lam / κ) + (-1 / (4 * κ * R ^ 4)) * qξ ξ) / wq R (qξ ξ) ^ 3 := by
   rw [U16_nach hR hκ, wN_pt3]
-  congr 1
+  arith_congr
   simp only [NN, dl, if_true, xs_pt3_3, qN_pt3]
   ring
 
@@ -1152,7 +1153,7 @@ theorem eqBall459 : EqBall459 := by
   have hf : ∀ ξ, U16 κ lam ρ₀ (gNach R) uRest 3 3 (pt3 ξ t) = Gball κ R (qξ ξ) := by
     intro ξ
     rw [U16_33_pt3 hR' hκ' ξ t, hlam, hρ₀, Gball]
-    congr 1
+    arith_congr
     ring
   have hball : ∀ r : ℝ, 0 < r → JN (ball3 r) (U16 κ lam ρ₀ (gNach R) uRest 3 3) t
       = 64 * Real.pi * R ^ 2 * r ^ 3 / (κ * (4 * R ^ 2 + r ^ 2) ^ 2) := by
@@ -1444,7 +1445,7 @@ theorem trace_compat (G Gi : Matrix (Fin 4) (Fin 4) ℝ) (γ : Fin 4 → Fin 4 �
   calc ∑ ρ, ∑ τ, Gi ρ τ * ∑ κ, (γ α κ ρ * G κ τ + γ α κ τ * G ρ κ)
       = ∑ ρ, ∑ κ, γ α κ ρ * (∑ τ, Gi ρ τ * G κ τ) + ∑ τ, ∑ κ, γ α κ τ * (∑ ρ, Gi ρ τ * G ρ κ) := by
         simp only [Finset.mul_sum, Finset.sum_add_distrib, mul_add]
-        congr 1
+        arith_congr
         · refine Finset.sum_congr rfl fun ρ _ => ?_
           rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun κ _ => Finset.sum_congr rfl fun τ _ => by ring
