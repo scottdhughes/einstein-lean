@@ -988,7 +988,7 @@ theorem transition_deriv_zero (x : ℝ) (hx : x ∉ Set.Icc (0 : ℝ) 1) :
     simp
   · have h' : 1 < x := by simp only [Set.mem_Icc, not_and_or, not_le] at hx; rcases hx with hx | hx <;> linarith
     have he : Real.smoothTransition =ᶠ[𝓝 x] (fun _ => 1) := by
-      filter_upwards [isOpen_Ioi.mem_nhds h'] with y hy
+      filter_upwards [lt_mem_nhds h'] with y hy
       exact Real.smoothTransition.one_of_one_le hy.le
     rw [he.deriv_eq]
     simp
@@ -1033,6 +1033,7 @@ theorem pd_affine_scalar (n : Pt) (q : ℝ) (j : Fin 4) (x : Pt) :
   rw [pd, he, fderiv_add_const, L.fderiv]
   simp [L, Pi.single_apply, eq_comm]
 
+set_option maxHeartbeats 1000000 in
 theorem pd_transition_affine (n : Pt) (q : ℝ) (j : Fin 4) (x : Pt) :
     pd (fun z => Real.smoothTransition ((∑ a, n a * z a) + q)) j x =
       deriv Real.smoothTransition ((∑ a, n a * x a) + q) * n j := by

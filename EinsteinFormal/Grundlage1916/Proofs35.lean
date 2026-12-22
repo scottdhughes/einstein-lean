@@ -712,9 +712,10 @@ theorem euler_needs_diff_p : ¬ ∀ (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (p �
   have hpdp : pd (fun z : Pt => |z 0|) 3 0 = 0 := by
     simp [pd, fderiv_zero_of_not_differentiableAt abs0_not_diff]
   have hq : pd (fun z : Pt => (1 + z 3) * (1 + z 3)) 3 0 = 2 := by
-    rw [pd_comp3 (F := fun s => (1 + s) * (1 + s)) (((hasDerivAt_id _).const_add 1).mul
-      ((hasDerivAt_id _).const_add 1))]
-    norm_num
+    have h2 : HasDerivAt (fun s : ℝ => (1 + s) * (1 + s)) 2 ((0 : Pt) 3) :=
+      (((hasDerivAt_id' _).const_add 1).fun_mul ((hasDerivAt_id' _).const_add 1)).congr_deriv (by
+        rw [Pi.zero_apply]; norm_num)
+    rw [pd_comp3 (F := fun s => (1 + s) * (1 + s)) h2, if_pos rfl]
   have hdiv : divT (Tfl flatMetric (fun z => |z 0|) (fun _ => 1) uLin) 3 0 = 0 := by
     simp only [divT, Fin.sum_univ_four]
     rw [Tfl_abs 0 (by decide), Tfl_abs 1 (by decide), Tfl_abs 2 (by decide), hpd3]

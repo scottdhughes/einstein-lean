@@ -50,7 +50,7 @@ private lemma duBois_reymond_nonneg {f : Pt → ℝ} {U : Set Pt} (hU : IsOpen U
   have hmemU : U ∈ 𝓝 x₀ := hU.mem_nhds hx₀
   have hmemf : {x | f x₀ / 2 < f x} ∈ 𝓝 x₀ := by
     have hcont : ContinuousAt f x₀ := (hf x₀ hx₀).continuousAt hmemU
-    exact hcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds (half_lt_self hpos))
+    exact hcont.preimage_mem_nhds (lt_mem_nhds (half_lt_self hpos))
   obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hmemU hmemf)
   let b : ContDiffBump x₀ := ⟨r / 4, r / 2, by linarith, by linarith⟩
   have hball_sub : Metric.closedBall x₀ (r / 2) ⊆ Metric.ball x₀ r :=
@@ -267,7 +267,7 @@ private lemma hasDerivAt_actionDiffQ {m : ℕ} {L : (Fin m → ℝ) → (Fin 4 �
         (q p.2 + p.1 • η p.2, jetQ q p.2 + p.1 • jetQ η p.2)) :=
       ((hq.continuous.comp continuous_snd).add (continuous_fst.smul (hη.continuous.comp continuous_snd))).prodMk
         ((hq_jet.continuous.comp continuous_snd).add (continuous_fst.smul (hη_jet.continuous.comp continuous_snd)))
-    refine (continuous_finsetSum Finset.univ fun i _ => ?_).add
+    refine Continuous.fun_add (continuous_finsetSum Finset.univ fun i _ => ?_)
       (continuous_finsetSum Finset.univ fun α _ => continuous_finsetSum Finset.univ fun i _ => ?_)
     · exact ((contDiff_dLq hL i).continuous.comp harg).mul
         ((continuous_apply i).comp (hη.continuous.comp continuous_snd))
@@ -621,6 +621,8 @@ private lemma gup_gupd_continuousAt {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U :
   · exact continuousAt_pi.mpr fun c => continuousAt_pi.mpr fun μ => continuousAt_pi.mpr fun ν =>
       (jg_pd_contDiffAt (hG μ ν) (k := 1) (by norm_num) c).continuousAt
 
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 1000000 in
 private lemma exists_neg_det_margin {g h : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
     (hf : Fld 2 g U) (hh : ∀ μ ν, Continuous (fun z => h z μ ν))
     (hhc : HasCompactSupport h) (hhsU : tsupport h ⊆ U) :
@@ -641,9 +643,9 @@ private lemma exists_neg_det_margin {g h : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U
       have h12 : ContinuousAt (fun p : ℝ × Pt => gup (g p.2) μ ν + p.1 * h p.2 μ ν) (0, x) :=
         h1.fun_add h2
       simpa only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] using h12
-    simp only [Matrix.det_apply']
-    exact continuousAt_sum fun σ _ =>
-      continuousAt_const.mul (continuousAt_prod fun i _ => harg (σ i) i)
+    have hM : ContinuousAt (fun p : ℝ × Pt => gup (g p.2) + p.1 • h p.2) (0, x) :=
+      continuousAt_pi.mpr fun μ => continuousAt_pi.mpr fun ν => harg μ ν
+    exact (Continuous.matrix_det continuous_id).continuousAt.comp hM
   have hloc : ∀ x ∈ K, ∃ (δx : ℝ) (Vx : Set Pt), 0 < δx ∧ IsOpen Vx ∧ x ∈ Vx ∧ Vx ⊆ U ∧
       ∀ ε ∈ Metric.ball (0 : ℝ) δx, ∀ y ∈ Vx, (gup (g y) + ε • h y).det < 0 := by
     intro x hx
@@ -675,6 +677,8 @@ private lemma exists_neg_det_margin {g h : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U
       exact subset_empty_iff.mp hs
     exact ⟨1, ∅, zero_lt_one, isOpen_empty, by simp [hKe], empty_subset U, fun _ _ _ hy => hy.elim⟩
 
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 4000000 in
 private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
     (hκ : κ ≠ 0) (hf : Fld 2 g U)
     (hh : ∀ μ ν, ContDiff ℝ 2 (fun z => h z μ ν))
@@ -693,6 +697,8 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
   let jp : ℝ × Pt → JetSpace := fun p =>
     ((fun i j => (gup (g p.2) + p.1 • h p.2) i j), gupd g p.2 + p.1 • jetU h p.2)
   let jp0 : Pt → JetSpace := fun z => ((fun i j => gup (g z) i j), gupd g z)
+  have hjp : ∀ ε x, Matrix.of (jp (ε, x)).1 = gup (g x) + ε • h x := fun _ _ => Matrix.ext fun _ _ => rfl
+  have hjp0 : ∀ x, Matrix.of (jp0 x).1 = gup (g x) := fun _ => Matrix.ext fun _ _ => rfl
   let F : ℝ → Pt → ℝ := fun ε x =>
     GsG κ lam (gup (g x) + ε • h x) (gupd g x + ε • jetU h x) - GsG κ lam (gup (g x)) (gupd g x)
   let F' : ℝ → Pt → ℝ := fun ε x =>
@@ -738,8 +744,9 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
     by_cases hxW : x ∈ W
     · have hxU : x ∈ U := hWU hxW
       let jpε : Pt → JetSpace := fun z => jp (ε, z)
-      have hneg1 : (Matrix.of (jpε x).1).det < 0 := hW_neg ε hε x hxW
-      have hneg0 : (Matrix.of (jp0 x).1).det < 0 := jg_det_gup_neg (hf.2.2.2 x hxU)
+      have hneg1 : (Matrix.of (jpε x).1).det < 0 := by
+        rw [show Matrix.of (jpε x).1 = _ from hjp ε x]; exact hW_neg ε hε x hxW
+      have hneg0 : (Matrix.of (jp0 x).1).det < 0 := by rw [hjp0]; exact jg_det_gup_neg (hf.2.2.2 x hxU)
       have harg1 : ContinuousAt jpε x :=
         show ContinuousAt (jp ∘ fun z : Pt => (ε, z)) x from
           (hjp_contAt ε x hxU).comp (continuousAt_const.prodMk continuousAt_id)
@@ -762,7 +769,8 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
     have hε_ball : ε ∈ Metric.ball (0 : ℝ) δ₀ := by
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
       exact ⟨by linarith [hε.1, hδ₁_def, hδ₀], by linarith [hε.2, hδ₁_def, hδ₀]⟩
-    have hneg : (Matrix.of (jp (ε, x)).1).det < 0 := hW_neg ε hε_ball x hxW
+    have hneg : (Matrix.of (jp (ε, x)).1).det < 0 := by
+      rw [hjp]; exact hW_neg ε hε_ball x hxW
     have harg := hjp_contAt ε x hxU
     refine ContinuousAt.continuousWithinAt ?_
     refine (continuousAt_sum fun μ _ => continuousAt_sum fun ν _ => ?_).add
@@ -852,7 +860,7 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
       rw [continuous_iff_continuousAt]
       intro x
       by_cases hxU : x ∈ U
-      · have hneg : (Matrix.of (jp0 x).1).det < 0 := jg_det_gup_neg (hf.2.2.2 x hxU)
+      · have hneg : (Matrix.of (jp0 x).1).det < 0 := by rw [hjp0]; exact jg_det_gup_neg (hf.2.2.2 x hxU)
         exact (show ContinuousAt ((fun p : JetSpace => dFg (GsG κ lam) (Matrix.of p.1) p.2 μ ν) ∘ jp0) x from
           (continuousAt_dFg_GsG κ lam hneg μ ν).comp (hjp0_contAt x hxU)).mul
           (hh_cont μ ν).continuousAt
@@ -866,7 +874,7 @@ private lemma hasDerivAt_actionDiffGstar {κ lam : ℝ} {g h : Pt → Matrix (Fi
       rw [continuous_iff_continuousAt]
       intro x
       by_cases hxU : x ∈ U
-      · have hneg : (Matrix.of (jp0 x).1).det < 0 := jg_det_gup_neg (hf.2.2.2 x hxU)
+      · have hneg : (Matrix.of (jp0 x).1).det < 0 := by rw [hjp0]; exact jg_det_gup_neg (hf.2.2.2 x hxU)
         exact (show ContinuousAt ((fun p : JetSpace => dFd (GsG κ lam) (Matrix.of p.1) p.2 μ ν c) ∘ jp0) x from
           (continuousAt_dFd_GsG κ lam hneg μ ν c).comp (hjp0_contAt x hxU)).mul
           ((continuous_apply ν).comp ((continuous_apply μ).comp ((continuous_apply c).comp hjet_cont))).continuousAt

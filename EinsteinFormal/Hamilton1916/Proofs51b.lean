@@ -1078,6 +1078,7 @@ lemma jk_t20a_pol {z : Pt} (hz : z ∈ boxP) (ν σ : Fin 4) :
   simpa [t1, Einstein1918.Energiesatz.GstarL] using
     (t2_pol (κ := 1) (R := 1) (by norm_num) one_ne_zero hz σ ν)
 
+set_option maxHeartbeats 1000000 in
 lemma jk_div_t20a_pol {x : Pt} (hx : x ∈ boxP) :
     (∑ ν, pd (t20a 1 0 (gPol 1) ν 0) ν x) =
       -(2 * Real.sin (x 0) * Real.cos (x 0) * Real.sin (x 1)) := by
