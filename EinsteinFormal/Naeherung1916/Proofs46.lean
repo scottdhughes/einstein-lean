@@ -365,7 +365,7 @@ theorem eqCurrent693 : EqCurrent693 := by
     simp only [key]
     have : ∑ σ, cw μ * cw σ * S / (4 * (κ : ℂ)) * cw σ * ((deriv (fun s => deriv f s ^ 2) (y 0 - y 3) : ℝ) : ℂ)
         = cw μ * S / (4 * (κ : ℂ)) * ((deriv (fun s => deriv f s ^ 2) (y 0 - y 3) : ℝ) : ℂ) * ∑ σ, cw σ ^ 2 := by
-      rw [Finset.mul_sum]; congr 1; funext σ; ring
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun σ _ => by ring
     rw [this, sum_cw_sq, mul_zero]
   · simp only [t9x, t11x]
     ring

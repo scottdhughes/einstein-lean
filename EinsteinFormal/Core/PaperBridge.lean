@@ -65,7 +65,7 @@ theorem covDerivCovec_eq_ext1 {g : MetricField 4} {x : Point 4}
     covDerivCovec g A x μ ν = Einstein1916.Grundlage.ext1 g A x μ ν := by
   unfold covDerivCovec Einstein1916.Grundlage.ext1
   simp only [Matrix.of_apply, pderiv_eq_nov4]
-  congr 1
+  refine congrArg₂ (· - ·) rfl ?_
   refine Finset.sum_congr rfl fun τ _ => by rw [christoffel2_eq_chr23 hsym]
 
 theorem covDerivTensor2_eq_ext2 {g : MetricField 4} {x : Point 4}
@@ -73,9 +73,8 @@ theorem covDerivTensor2_eq_ext2 {g : MetricField 4} {x : Point 4}
     covDerivTensor2 g A x μ ν σ = Einstein1916.Grundlage.ext2 g A x μ ν σ := by
   unfold covDerivTensor2 Einstein1916.Grundlage.ext2
   rw [pderiv_eq_nov4]
-  congr 1
-  · congr 1
-    refine Finset.sum_congr rfl fun τ _ => by rw [christoffel2_eq_chr23 hsym]
+  refine congrArg₂ (· - ·) (congrArg₂ (· - ·) rfl ?_) ?_
+  · refine Finset.sum_congr rfl fun τ _ => by rw [christoffel2_eq_chr23 hsym]
   · refine Finset.sum_congr rfl fun τ _ => by rw [christoffel2_eq_chr23 hsym]
 
 theorem riemann_eq_B43 {g : MetricField 4} {x : Point 4}

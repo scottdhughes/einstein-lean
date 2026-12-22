@@ -333,19 +333,16 @@ theorem integral_w_divT {T : Fin 4 → Fin 4 → Pt → ℂ} {a : ℝ} (hT : iso
       = fun x => w x * pdc (T μ 0) 0 (pt3 x t) + w x * pdc (T μ 1) 1 (pt3 x t)
           + w x * pdc (T μ 2) 2 (pt3 x t) + (-Complex.I) * (w x * pdc (T μ 3) 3 (pt3 x t)) := by
     funext x; simp only [divT, Fin.sum_univ_four, pdx]; simp; ring
-  rw [hsplit, integral_add, integral_add, integral_add, integral_const_mul,
+  have i0 := integrable_w_pdc (isoSys_one hT μ 0) hwc (hz 0) 0 t
+  have i1 := integrable_w_pdc (isoSys_one hT μ 1) hwc (hz 1) 1 t
+  have i2 := integrable_w_pdc (isoSys_one hT μ 2) hwc (hz 2) 2 t
+  have i3 := (integrable_w_pdc (isoSys_one hT μ 3) hwc (hz 3) 3 t).const_mul (-Complex.I)
+  rw [hsplit, integral_add ((i0.fun_add i1).fun_add i2) i3, integral_add (i0.fun_add i1) i2, integral_add i0 i1,
+    integral_const_mul,
     integral_mul_pdc (isoSys_one hT μ 0) hw (hz 0) t 0 0 rfl,
     integral_mul_pdc (isoSys_one hT μ 1) hw (hz 1) t 1 1 rfl,
     integral_mul_pdc (isoSys_one hT μ 2) hw (hz 2) t 2 2 rfl]
-  · ring
-  all_goals first
-    | exact integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t
-    | exact (integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t).const_mul _
-    | exact ((integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t).add
-        (integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t))
-    | exact (((integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t).add
-        (integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t)).add
-        (integrable_w_pdc (isoSys_one hT μ _) hwc (hz _) _ t))
+  ring
 
 /-- d/dx₄ ∫ w F dV = −i ∫ w ∂F/∂t dV. -/
 theorem dx4_wint {F : Pt → ℂ} {w : Sp → ℂ} {a : ℝ} (hF : ContDiff ℝ 1 F) (hw : Continuous w)

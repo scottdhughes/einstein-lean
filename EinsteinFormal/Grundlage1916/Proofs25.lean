@@ -195,6 +195,7 @@ theorem continuousOn_pd {f : Pt → ℝ} {U : Set Pt} (hU : IsOpen U) (hf : Cont
     ContinuousOn (fun y => pd f σ y) U :=
   (hf.continuousOn_fderiv_of_isOpen hU le_rfl).clm_apply continuousOn_const
 
+set_option maxHeartbeats 1000000 in
 theorem hasDerivAt_len_family {X : ℝ → ℝ → Pt} (U : Set Pt) (l1 l2 : ℝ) (hU : IsOpen U)
     (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y => g y μ ν) U)
     (hX : ContDiff ℝ 2 (fun p : ℝ × ℝ => X p.1 p.2)) (hl : l1 ≤ l2)
@@ -230,17 +231,18 @@ theorem hasDerivAt_len_family {X : ℝ → ℝ → Pt} (U : Set Pt) (l1 l2 : ℝ
   set O := W ∩ wq ⁻¹' Ioi 0 with hO
   have hOo : IsOpen O := hwqc.isOpen_inter_preimage hWo isOpen_Ioi
   have hOW : O ⊆ W := inter_subset_left
+  have hs1 : ∀ μ ν, ContinuousOn (fun p => ∑ σ, Xe p σ * pd (fun y => g y μ ν) σ (Φ p)) W := fun μ ν =>
+    continuousOn_finsetSum _ fun σ _ => (hXei σ).continuousOn.mul (hpdc μ ν σ)
   have hEc : ContinuousOn E O := by
-    apply ContinuousOn.div
-    · refine continuousOn_finsetSum _ fun μ _ => continuousOn_finsetSum _ fun ν _ => ?_
-      refine ((((continuousOn_finsetSum _ fun σ _ => (hXei σ).continuousOn.mul (hpdc μ ν σ)).mul
+    have hnum : ContinuousOn (fun p => ∑ μ, ∑ ν, ((∑ σ, Xe p σ * pd (fun y => g y μ ν) σ (Φ p)) * V p μ * V p ν
+        + g (Φ p) μ ν * DV p μ * V p ν + g (Φ p) μ ν * V p μ * DV p ν)) O := by
+      refine continuousOn_finsetSum _ fun μ _ => continuousOn_finsetSum _ fun ν _ => ?_
+      refine ((((hs1 μ ν).mul
         (hVi μ).continuousOn).mul (hVi ν).continuousOn).add
         (((hgc μ ν).mul (hDVi μ).continuousOn).mul (hVi ν).continuousOn)).add
         (((hgc μ ν).mul (hVi μ).continuousOn).mul (hDVi ν).continuousOn) |>.mono hOW
-    · exact (continuousOn_const.mul (hwqc.sqrt)).mono hOW
-    · intro p hp
-      have : 0 < Real.sqrt (wq p) := Real.sqrt_pos.mpr hp.2
-      positivity
+    have hden : ContinuousOn (fun p => 2 * Real.sqrt (wq p)) O := (continuousOn_const.mul (hwqc.sqrt)).mono hOW
+    exact hnum.div hden fun p hp => (mul_pos two_pos (Real.sqrt_pos.mpr hp.2)).ne'
   have hfun : ∀ ε l, dsdl g (X ε) l = Real.sqrt (wq (ε, l)) := by
     intro ε l; simp only [dsdl, wsq, fam_deriv_lam hX]; rfl
   have hpt : ∀ ε l, (ε, l) ∈ O → HasDerivAt (fun ε => dsdl g (X ε) l) (E (ε, l)) ε := by
@@ -327,8 +329,10 @@ theorem wsq_C1 (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y 
   exact ((gx_C1 hx hg σ τ).mul (dx_C1 hx σ).contDiffOn).mul (dx_C1 hx τ).contDiffOn
 
 theorem good_open (hU : IsOpen U) (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y => g y μ ν) U) :
-    IsOpen (good g x U) :=
-  (wsq_C1 hx hg).continuousOn.isOpen_inter_preimage (hU.preimage hx.continuous) isOpen_Ioi
+    IsOpen (good g x U) := by
+  have h := (wsq_C1 hx hg).continuousOn.isOpen_inter_preimage (hU.preimage hx.continuous) (isOpen_Ioi (a := (0 : ℝ)))
+  have he : good g x U = x ⁻¹' U ∩ (fun l => wsq g x l) ⁻¹' Ioi 0 := Set.ext fun _ => Iff.rfl
+  rw [he]; exact h
 
 theorem dsdl_C1 (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y => g y μ ν) U) :
     ContDiffOn ℝ 1 (fun l => dsdl g x l) (good g x U) :=
@@ -341,15 +345,17 @@ theorem pmom_C1 (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y
   refine ContDiffOn.div ?_ (dsdl_C1 hx hg) fun l hl => (dsdl_pos hl).ne'
   exact ContDiffOn.sum fun μ _ => ((gx_C1 hx hg μ σ).mono inter_subset_left).mul (dx_C1 hx μ).contDiffOn
 
+set_option maxHeartbeats 1000000 in
 theorem qterm_cont (hU : IsOpen U) (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y => g y μ ν) U)
     (σ : Fin 4) :
     ContinuousOn (fun l => 1 / (2 * dsdl g x l)
       * ∑ μ, ∑ ν, pd (fun y => g y μ ν) σ (x l) * deriv x l μ * deriv x l ν) (good g x U) := by
-  apply ContinuousOn.mul
+  apply ContinuousOn.fun_mul
   · refine continuousOn_const.div (continuousOn_const.mul (dsdl_C1 hx hg).continuousOn) fun l hl => ?_
-    have := dsdl_pos hl; positivity
-  · refine continuousOn_finsetSum _ fun μ _ => continuousOn_finsetSum _ fun ν _ => ?_
-    refine (((continuousOn_pd hU (hg μ ν) σ).comp hx.continuous.continuousOn fun _ hl => hl.1).mul
+    exact (mul_pos two_pos (dsdl_pos hl)).ne'
+  · refine continuousOn_finsetSum _ fun μ _ => ?_
+    refine continuousOn_finsetSum _ fun ν _ => ?_
+    refine (((continuousOn_pd hU (hg μ ν) σ).comp hx.continuous.continuousOn fun l (hl : l ∈ good g x U) => hl.1).mul
       (dx_C1 hx μ).continuous.continuousOn).mul (dx_C1 hx ν).continuous.continuousOn
 
 theorem kappa_cont (hU : IsOpen U) (hx : ContDiff ℝ 2 x) (hg : ∀ μ ν, ContDiffOn ℝ 1 (fun y => g y μ ν) U)

@@ -48,7 +48,7 @@ theorem pd2_inv_j {x : Pt} (hx : x ∈ U) (c d α β : Fin 4) :
   rw [pd2, pd_eq_of_eventuallyEq hev, pd_neg,
     pd_sum2 (fun ρ σ => ((hI α ρ).fun_mul (hP ρ σ)).fun_mul (hI σ β))]
   simp only [jddH]
-  congr 1
+  refine congrArg Neg.neg ?_
   refine sum_congr rfl fun ρ _ => sum_congr rfl fun σ _ => ?_
   rw [pd_mul ((hI α ρ).fun_mul (hP ρ σ)) (hI σ β), pd_mul (hI α ρ) (hP ρ σ),
     pd_inv_j hU hC2 hdet hx d α ρ, pd_inv_j hU hC2 hdet hx d σ β]
@@ -66,7 +66,7 @@ theorem L16a_j {x : Pt} (hx : x ∈ U) (μ ν : Fin 4) :
     show pd (fun y => -∑ β, (g y)⁻¹ α β * br g μ ν β y) α x = _
     rw [pd_neg, pd_sum (F := fun β y => (g y)⁻¹ α β * br g μ ν β y)
       (fun β => (hI α β).fun_mul (differentiableAt_br hC μ ν β))]
-    congr 1
+    refine congrArg Neg.neg ?_
     refine sum_congr rfl fun β _ => ?_
     rw [pd_mul (hI α β) (differentiableAt_br hC μ ν β), pd_br hC, pd_inv_j hU hC2 hdet hx]
     simp only [jbr, jdbr, jE, jD, br]
@@ -181,6 +181,7 @@ theorem alg16b (η : Matrix (Fin 4) (Fin 4) ℝ) (E : Fin 4 → Fin 4 → Fin 4 
     simp only [jdbr, Fin.sum_univ_four]; ring
   rw [key, hT ν μ, hT μ ν, hT3]; ring
 
+set_option maxHeartbeats 1000000 in
 theorem eq22a_first : Eq22a_first := by
   intro η H₁ D₁ E₁
   have hΓΓ : HasDerivAt (fun s : ℝ => ∑ σ, ∑ τ, ∑ α, ∑ β, (η + s • H₁) σ τ
@@ -205,6 +206,7 @@ theorem eq22a_first : Eq22a_first := by
   rw [sub_zero] at this
   exact this
 
+set_option maxHeartbeats 1000000 in
 theorem eq16b_786 : Eq16b_786 := by
   intro η H₁ D₁ E₁ hη hdet hE
   refine ⟨fun c α => ?_, fun hc μ ν => ?_, fun h1 μ ν κ T => ?_⟩
@@ -257,8 +259,8 @@ theorem eqRot : EqRot := by
     ext μ a
     fin_cases μ <;> simp only [Nov11.jac, Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
       Fin.isValue]
-    · rw [pd_of_hasFDerivAt r0]; fin_cases a <;> simp
-    · rw [pd_of_hasFDerivAt r1]; fin_cases a <;> simp
+    · rw [pd_of_hasFDerivAt r0]; fin_cases a <;> simp <;> rfl
+    · rw [pd_of_hasFDerivAt r1]; fin_cases a <;> simp <;> rfl
     · rw [pd_of_hasFDerivAt r2]; fin_cases a <;> simp
     · rw [pd_of_hasFDerivAt r3]; fin_cases a <;> simp
   rw [hJ, Matrix.det_succ_row_zero]
@@ -279,8 +281,8 @@ theorem eqShift : EqShift := by
     ext μ a
     fin_cases μ <;> simp only [Nov11.jac, Matrix.of_apply, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
       Fin.isValue]
-    · rw [pd_of_hasFDerivAt r0]; fin_cases a <;> simp
-    · rw [pd_of_hasFDerivAt r1]; fin_cases a <;> simp
+    · rw [pd_of_hasFDerivAt r0]; fin_cases a <;> simp <;> rfl
+    · rw [pd_of_hasFDerivAt r1]; fin_cases a <;> simp <;> rfl
     · rw [pd_of_hasFDerivAt r2]; fin_cases a <;> simp
     · rw [pd_of_hasFDerivAt r3]; fin_cases a <;> simp
   rw [hJ, Matrix.det_succ_row_zero]

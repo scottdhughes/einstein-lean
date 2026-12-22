@@ -413,8 +413,8 @@ private lemma ricci_gFLRW_00 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   rw [hp.1, hp.2.2.2.2.2.2.1, hp.2.2.2.2.2.2.2.1,
-      hz 0 0 0 0 (fun _ => rfl), hz 0 0 1 1 (fun _ => rfl),
-      hz 0 0 2 2 (fun _ => rfl), hz 0 3 3 0 (fun _ => rfl)]
+      hz 0 0 0 0 (fun _ => by simp [chrFLRW]), hz 0 0 1 1 (fun _ => by simp [chrFLRW]),
+      hz 0 0 2 2 (fun _ => by simp [chrFLRW]), hz 0 3 3 0 (fun _ => by simp [chrFLRW])]
   simp only [chrFLRW]
   field_simp [hR0, hs0]
   rw [hcos0]; ring
@@ -435,8 +435,8 @@ private lemma ricci_gFLRW_11 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   rw [hp.2.1, hp.2.2.2.1, hp.2.2.2.2.2.2.2.2.1,
-      hz 1 1 1 1 (fun _ => rfl), hz 1 1 2 2 (fun _ => rfl),
-      hz 1 0 0 1 (fun _ => rfl), hz 1 3 3 1 (fun _ => rfl)]
+      hz 1 1 1 1 (fun _ => by simp [chrFLRW]), hz 1 1 2 2 (fun _ => by simp [chrFLRW]),
+      hz 1 0 0 1 (fun _ => by simp [chrFLRW]), hz 1 3 3 1 (fun _ => by simp [chrFLRW])]
   simp only [chrFLRW]
   field_simp [hR0, hs0, hs1]
   rw [hcos0, hcos1]; ring
@@ -458,8 +458,8 @@ private lemma ricci_gFLRW_22 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   rw [hp.2.2.1, hp.2.2.2.2.1, hp.2.2.2.2.2.1,
-      hz 2 2 2 2 (fun _ => rfl), hz 2 0 0 2 (fun _ => rfl),
-      hz 2 1 1 2 (fun _ => rfl), hz 2 3 3 2 (fun _ => rfl)]
+      hz 2 2 2 2 (fun _ => by simp [chrFLRW]), hz 2 0 0 2 (fun _ => by simp [chrFLRW]),
+      hz 2 1 1 2 (fun _ => by simp [chrFLRW]), hz 2 3 3 2 (fun _ => by simp [chrFLRW])]
   simp only [chrFLRW]
   field_simp [hR0, hs0, hs1]
   rw [hcos0, hcos1]; ring
@@ -475,8 +475,8 @@ private lemma ricci_gFLRW_33 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   rw [hp.2.2.2.2.2.2.2.2.2.1, hp.2.2.2.2.2.2.2.2.2.2.1, hp.2.2.2.2.2.2.2.2.2.2.2,
-      hz 3 3 0 0 (fun _ => rfl), hz 3 3 1 1 (fun _ => rfl),
-      hz 3 3 2 2 (fun _ => rfl), hz 3 3 3 3 (fun _ => rfl)]
+      hz 3 3 0 0 (fun _ => by simp [chrFLRW]), hz 3 3 1 1 (fun _ => by simp [chrFLRW]),
+      hz 3 3 2 2 (fun _ => by simp [chrFLRW]), hz 3 3 3 3 (fun _ => by simp [chrFLRW])]
   simp only [chrFLRW]
   field_simp [hR0]
   ring
@@ -492,14 +492,14 @@ private lemma ricci_gFLRW_offdiag_0 (R : ℝ → ℝ) (x : Point 4)
   simp only [Fin.sum_univ_four, hchr]
   obtain rfl | rfl | rfl | rfl : ν = 0 ∨ ν = 1 ∨ ν = 2 ∨ ν = 3 := by fin_cases ν <;> decide
   · exact absurd rfl hne
-  · rw [hz 0 1 0 0 (fun _ => rfl), hz 0 1 1 1 (fun _ => rfl), hz 0 1 2 2 (fun _ => rfl), hz 0 1 3 3 (fun _ => rfl),
-        hz 0 0 0 1 (fun _ => rfl), hz 0 2 2 1 (fun _ => rfl), hz 0 3 3 1 (fun _ => rfl)]
+  · rw [hz 0 1 0 0 (fun _ => by simp [chrFLRW]), hz 0 1 1 1 (fun _ => by simp [chrFLRW]), hz 0 1 2 2 (fun _ => by simp [chrFLRW]), hz 0 1 3 3 (fun _ => by simp [chrFLRW]),
+        hz 0 0 0 1 (fun _ => by simp [chrFLRW]), hz 0 2 2 1 (fun _ => by simp [chrFLRW]), hz 0 3 3 1 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
-  · rw [hz 0 2 0 0 (fun _ => rfl), hz 0 2 1 1 (fun _ => rfl), hz 0 2 2 2 (fun _ => rfl), hz 0 2 3 3 (fun _ => rfl),
-        hz 0 0 0 2 (fun _ => rfl), hz 0 1 1 2 (fun _ => rfl), hz 0 3 3 2 (fun _ => rfl)]
+  · rw [hz 0 2 0 0 (fun _ => by simp [chrFLRW]), hz 0 2 1 1 (fun _ => by simp [chrFLRW]), hz 0 2 2 2 (fun _ => by simp [chrFLRW]), hz 0 2 3 3 (fun _ => by simp [chrFLRW]),
+        hz 0 0 0 2 (fun _ => by simp [chrFLRW]), hz 0 1 1 2 (fun _ => by simp [chrFLRW]), hz 0 3 3 2 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
-  · rw [hz 0 3 0 0 (fun _ => rfl), hz 0 3 1 1 (fun _ => rfl), hz 0 3 2 2 (fun _ => rfl), hz 0 3 3 3 (fun _ => rfl),
-        hz 0 0 0 3 (fun _ => rfl), hz 0 1 1 3 (fun _ => rfl), hz 0 2 2 3 (fun _ => rfl)]
+  · rw [hz 0 3 0 0 (fun _ => by simp [chrFLRW]), hz 0 3 1 1 (fun _ => by simp [chrFLRW]), hz 0 3 2 2 (fun _ => by simp [chrFLRW]), hz 0 3 3 3 (fun _ => by simp [chrFLRW]),
+        hz 0 0 0 3 (fun _ => by simp [chrFLRW]), hz 0 1 1 3 (fun _ => by simp [chrFLRW]), hz 0 2 2 3 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
 
 private lemma ricci_gFLRW_offdiag_1 (R : ℝ → ℝ) (x : Point 4)
@@ -512,15 +512,15 @@ private lemma ricci_gFLRW_offdiag_1 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   obtain rfl | rfl | rfl | rfl : ν = 0 ∨ ν = 1 ∨ ν = 2 ∨ ν = 3 := by fin_cases ν <;> decide
-  · rw [hz 1 0 0 0 (fun _ => rfl), hz 1 0 1 1 (fun _ => rfl), hz 1 0 2 2 (fun _ => rfl), hz 1 0 3 3 (fun _ => rfl),
-        hz 1 1 1 0 (fun _ => rfl), hz 1 2 2 0 (fun _ => rfl), hz 1 3 3 0 (fun _ => rfl)]
+  · rw [hz 1 0 0 0 (fun _ => by simp [chrFLRW]), hz 1 0 1 1 (fun _ => by simp [chrFLRW]), hz 1 0 2 2 (fun _ => by simp [chrFLRW]), hz 1 0 3 3 (fun _ => by simp [chrFLRW]),
+        hz 1 1 1 0 (fun _ => by simp [chrFLRW]), hz 1 2 2 0 (fun _ => by simp [chrFLRW]), hz 1 3 3 0 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
   · exact absurd rfl hne
-  · rw [hz 1 2 0 0 (fun _ => rfl), hz 1 2 1 1 (fun _ => rfl), hz 1 2 2 2 (fun _ => rfl), hz 1 2 3 3 (fun _ => rfl),
-        hz 1 0 0 2 (fun _ => rfl), hz 1 1 1 2 (fun _ => rfl), hz 1 3 3 2 (fun _ => rfl)]
+  · rw [hz 1 2 0 0 (fun _ => by simp [chrFLRW]), hz 1 2 1 1 (fun _ => by simp [chrFLRW]), hz 1 2 2 2 (fun _ => by simp [chrFLRW]), hz 1 2 3 3 (fun _ => by simp [chrFLRW]),
+        hz 1 0 0 2 (fun _ => by simp [chrFLRW]), hz 1 1 1 2 (fun _ => by simp [chrFLRW]), hz 1 3 3 2 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
-  · rw [hz 1 3 0 0 (fun _ => rfl), hz 1 3 1 1 (fun _ => rfl), hz 1 3 2 2 (fun _ => rfl), hz 1 3 3 3 (fun _ => rfl),
-        hz 1 0 0 3 (fun _ => rfl), hz 1 1 1 3 (fun _ => rfl), hz 1 2 2 3 (fun _ => rfl)]
+  · rw [hz 1 3 0 0 (fun _ => by simp [chrFLRW]), hz 1 3 1 1 (fun _ => by simp [chrFLRW]), hz 1 3 2 2 (fun _ => by simp [chrFLRW]), hz 1 3 3 3 (fun _ => by simp [chrFLRW]),
+        hz 1 0 0 3 (fun _ => by simp [chrFLRW]), hz 1 1 1 3 (fun _ => by simp [chrFLRW]), hz 1 2 2 3 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
 
 private lemma ricci_gFLRW_offdiag_2 (R : ℝ → ℝ) (x : Point 4)
@@ -533,15 +533,15 @@ private lemma ricci_gFLRW_offdiag_2 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   obtain rfl | rfl | rfl | rfl : ν = 0 ∨ ν = 1 ∨ ν = 2 ∨ ν = 3 := by fin_cases ν <;> decide
-  · rw [hz 2 0 0 0 (fun _ => rfl), hz 2 0 1 1 (fun _ => rfl), hz 2 0 2 2 (fun _ => rfl), hz 2 0 3 3 (fun _ => rfl),
-        hz 2 1 1 0 (fun _ => rfl), hz 2 2 2 0 (fun _ => rfl), hz 2 3 3 0 (fun _ => rfl)]
+  · rw [hz 2 0 0 0 (fun _ => by simp [chrFLRW]), hz 2 0 1 1 (fun _ => by simp [chrFLRW]), hz 2 0 2 2 (fun _ => by simp [chrFLRW]), hz 2 0 3 3 (fun _ => by simp [chrFLRW]),
+        hz 2 1 1 0 (fun _ => by simp [chrFLRW]), hz 2 2 2 0 (fun _ => by simp [chrFLRW]), hz 2 3 3 0 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
-  · rw [hz 2 1 0 0 (fun _ => rfl), hz 2 1 1 1 (fun _ => rfl), hz 2 1 2 2 (fun _ => rfl), hz 2 1 3 3 (fun _ => rfl),
-        hz 2 0 0 1 (fun _ => rfl), hz 2 2 2 1 (fun _ => rfl), hz 2 3 3 1 (fun _ => rfl)]
+  · rw [hz 2 1 0 0 (fun _ => by simp [chrFLRW]), hz 2 1 1 1 (fun _ => by simp [chrFLRW]), hz 2 1 2 2 (fun _ => by simp [chrFLRW]), hz 2 1 3 3 (fun _ => by simp [chrFLRW]),
+        hz 2 0 0 1 (fun _ => by simp [chrFLRW]), hz 2 2 2 1 (fun _ => by simp [chrFLRW]), hz 2 3 3 1 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
   · exact absurd rfl hne
-  · rw [hz 2 3 0 0 (fun _ => rfl), hz 2 3 1 1 (fun _ => rfl), hz 2 3 2 2 (fun _ => rfl), hz 2 3 3 3 (fun _ => rfl),
-        hz 2 0 0 3 (fun _ => rfl), hz 2 1 1 3 (fun _ => rfl), hz 2 2 2 3 (fun _ => rfl)]
+  · rw [hz 2 3 0 0 (fun _ => by simp [chrFLRW]), hz 2 3 1 1 (fun _ => by simp [chrFLRW]), hz 2 3 2 2 (fun _ => by simp [chrFLRW]), hz 2 3 3 3 (fun _ => by simp [chrFLRW]),
+        hz 2 0 0 3 (fun _ => by simp [chrFLRW]), hz 2 1 1 3 (fun _ => by simp [chrFLRW]), hz 2 2 2 3 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
 
 private lemma ricci_gFLRW_offdiag_3 (R : ℝ → ℝ) (x : Point 4)
@@ -554,14 +554,14 @@ private lemma ricci_gFLRW_offdiag_3 (R : ℝ → ℝ) (x : Point 4)
   unfold ricci riemann
   simp only [Fin.sum_univ_four, hchr]
   obtain rfl | rfl | rfl | rfl : ν = 0 ∨ ν = 1 ∨ ν = 2 ∨ ν = 3 := by fin_cases ν <;> decide
-  · rw [hz 3 0 0 0 (fun _ => rfl), hz 3 0 1 1 (fun _ => rfl), hz 3 0 2 2 (fun _ => rfl), hz 3 0 3 3 (fun _ => rfl),
-        hz 3 1 1 0 (fun _ => rfl), hz 3 2 2 0 (fun _ => rfl), hz 3 3 3 0 (fun _ => rfl)]
+  · rw [hz 3 0 0 0 (fun _ => by simp [chrFLRW]), hz 3 0 1 1 (fun _ => by simp [chrFLRW]), hz 3 0 2 2 (fun _ => by simp [chrFLRW]), hz 3 0 3 3 (fun _ => by simp [chrFLRW]),
+        hz 3 1 1 0 (fun _ => by simp [chrFLRW]), hz 3 2 2 0 (fun _ => by simp [chrFLRW]), hz 3 3 3 0 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
-  · rw [hz 3 1 0 0 (fun _ => rfl), hz 3 1 1 1 (fun _ => rfl), hz 3 1 2 2 (fun _ => rfl), hz 3 1 3 3 (fun _ => rfl),
-        hz 3 0 0 1 (fun _ => rfl), hz 3 2 2 1 (fun _ => rfl), hz 3 3 3 1 (fun _ => rfl)]
+  · rw [hz 3 1 0 0 (fun _ => by simp [chrFLRW]), hz 3 1 1 1 (fun _ => by simp [chrFLRW]), hz 3 1 2 2 (fun _ => by simp [chrFLRW]), hz 3 1 3 3 (fun _ => by simp [chrFLRW]),
+        hz 3 0 0 1 (fun _ => by simp [chrFLRW]), hz 3 2 2 1 (fun _ => by simp [chrFLRW]), hz 3 3 3 1 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, zero_add, neg_zero, sub_zero]; ring
-  · rw [hz 3 2 0 0 (fun _ => rfl), hz 3 2 1 1 (fun _ => rfl), hz 3 2 2 2 (fun _ => rfl), hz 3 2 3 3 (fun _ => rfl),
-        hz 3 0 0 2 (fun _ => rfl), hz 3 1 1 2 (fun _ => rfl), hz 3 3 3 2 (fun _ => rfl)]
+  · rw [hz 3 2 0 0 (fun _ => by simp [chrFLRW]), hz 3 2 1 1 (fun _ => by simp [chrFLRW]), hz 3 2 2 2 (fun _ => by simp [chrFLRW]), hz 3 2 3 3 (fun _ => by simp [chrFLRW]),
+        hz 3 0 0 2 (fun _ => by simp [chrFLRW]), hz 3 1 1 2 (fun _ => by simp [chrFLRW]), hz 3 3 3 2 (fun _ => by simp [chrFLRW])]
     simp only [chrFLRW, mul_zero, zero_mul, add_zero, neg_zero, sub_zero]
   · exact absurd rfl hne
 

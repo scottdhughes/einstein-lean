@@ -316,7 +316,7 @@ theorem eq16 : Eq16 := by
         * ((deriv (fun s => deriv f s ^ 2) (y 0 - y 3) : ℝ) : ℂ)
         = cw μ * Kq α / (4 * (κ : ℂ)) * ((deriv (fun s => deriv f s ^ 2) (y 0 - y 3) : ℝ) : ℂ)
           * ∑ σ, cw σ ^ 2 := by
-      rw [Finset.mul_sum]; congr 1; funext σ; ring
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun σ _ => by ring
     rw [this, sum_cw_sq, mul_zero]
   · have h := t41_wave 1 one_ne_zero (aProper 1 0) (aProper_symm 1 0) (aProper_15 1 0) id y differentiableAt_id
     rw [h, deriv_id]
