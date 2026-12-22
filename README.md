@@ -239,7 +239,8 @@ string-import controls (`docs/MULTI_KERNEL_AUDIT.json`); `KernelCheck` is a seco
 independent kernel. The external checkers are not distributed with this repository: `nanoda-check` (a wrapper that
 exports the declarations and runs the [nanoda](https://github.com/ammkrn/nanoda_lib) kernel on them),
 [`con-leche`](https://github.com/leanprover/con-leche), and a Wolfram Engine with the `LeanLink` paclet and a runner
-script, given by `--leanlink-root` and `--wolfram-local`. `--skip-external` runs the part that needs only Lean.
+script, given by `--leanlink-root` and `--wolfram-local`. `LeanLink` must be built for the Lean version of this
+repository: a build for another version, even `v4.37.0`, cannot read its files. `--skip-external` runs the part that needs only Lean.
 
 These checks show that each statement is proved. They do not show that a statement says what its docstring or this
 README says; for the fifteen papers that was the comparison with the prints, for nine of the eighteen further works it
