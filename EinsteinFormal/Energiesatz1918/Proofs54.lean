@@ -343,10 +343,8 @@ private lemma cube_inner_integral (s : ℝ) :
     (∫ w in (-1 : ℝ)..1, 1 / Real.sqrt (1 + s ^ 2 + w ^ 2) ^ 3) =
       2 / ((1 + s ^ 2) * Real.sqrt (2 + s ^ 2)) := by
   have hc : Continuous (fun w : ℝ => 1 / Real.sqrt (1 + s ^ 2 + w ^ 2) ^ 3) := by
-    apply continuous_const.div
-    · fun_prop
-    · intro w
-      positivity
+    have h0 : ∀ w : ℝ, Real.sqrt (1 + s ^ 2 + w ^ 2) ^ 3 ≠ 0 := fun w => by positivity
+    fun_prop (disch := assumption)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun w _ => cube_inner_deriv s w) (hc.intervalIntegrable (-1) 1)]
   norm_num only [one_pow, neg_one_sq]
@@ -357,10 +355,8 @@ private lemma cube_outer_integral :
     (∫ s in (-1 : ℝ)..1, 2 / ((1 + s ^ 2) * Real.sqrt (2 + s ^ 2))) =
       2 * Real.pi / 3 := by
   have hc : Continuous (fun s : ℝ => 2 / ((1 + s ^ 2) * Real.sqrt (2 + s ^ 2))) := by
-    apply continuous_const.div
-    · fun_prop
-    · intro s
-      positivity
+    have h0 : ∀ s : ℝ, (1 + s ^ 2) * Real.sqrt (2 + s ^ 2) ≠ 0 := fun s => by positivity
+    fun_prop (disch := assumption)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun s _ => cube_outer_deriv s) (hc.intervalIntegrable (-1) 1)]
   simp only [one_pow, neg_one_sq, show (2 : ℝ) + 1 = 3 by norm_num,
@@ -385,10 +381,8 @@ private lemma cube_square_integral :
     (Set.Icc (fun _ : Fin 2 => (-1 : ℝ)) (fun _ => 1))
   rw [hs] at he
   have hc : Continuous (fun p : ℝ × ℝ => 1 / Real.sqrt (1 + p.1 ^ 2 + p.2 ^ 2) ^ 3) := by
-    apply continuous_const.div
-    · fun_prop
-    · intro p
-      positivity
+    have h0 : ∀ p : ℝ × ℝ, Real.sqrt (1 + p.1 ^ 2 + p.2 ^ 2) ^ 3 ≠ 0 := fun p => by positivity
+    fun_prop (disch := assumption)
   calc
     _ = ∫ p in Set.Icc (-1 : ℝ) 1 ×ˢ Set.Icc (-1 : ℝ) 1,
         1 / Real.sqrt (1 + p.1 ^ 2 + p.2 ^ 2) ^ 3 := he.symm
@@ -459,17 +453,9 @@ private lemma cube_square_tendsto (α : ℝ) (hα : 0 < α) :
         (1 / Real.sqrt (1 + x 0 ^ 2 + x 1 ^ 2) ^ 3) *
           Real.sqrt ((L * Real.sqrt (1 + x 0 ^ 2 + x 1 ^ 2) - α) /
             (L * Real.sqrt (1 + x 0 ^ 2 + x 1 ^ 2) + α))) := by
-      apply Continuous.mul
-      · apply continuous_const.div
-        · fun_prop
-        · intro x
-          positivity
-      · apply Continuous.sqrt
-        apply Continuous.div
-        · fun_prop
-        · fun_prop
-        · intro x
-          positivity
+      have h0 : ∀ x : Fin 2 → ℝ, Real.sqrt (1 + x 0 ^ 2 + x 1 ^ 2) ^ 3 ≠ 0 := fun x => by positivity
+      have h1 : ∀ x : Fin 2 → ℝ, L * Real.sqrt (1 + x 0 ^ 2 + x 1 ^ 2) + α ≠ 0 := fun x => by positivity
+      fun_prop (disch := assumption)
     exact hc.aestronglyMeasurable
   · filter_upwards [eventually_gt_atTop (0 : ℝ)] with L hL
     apply Filter.Eventually.of_forall
@@ -597,8 +583,8 @@ private theorem S23_mass_fields (κ α : ℝ) (hκ : κ ≠ 0) (hα : 0 < α)
     simp only [xs, ite_true, mul_zero, zero_div]
   have hsgn : ∀ z ∈ U, -(1 + α / rad3 z) < 0 ∧ 0 < 1 - α / rad3 z := by
     intro z hz
-    have hzpos := lt_trans hα hz
-    have hdiv := (div_lt_one hzpos).2 hz
+    have hzpos : 0 < rad3 z := lt_trans hα hz
+    have hdiv : α / rad3 z < 1 := (div_lt_one hzpos).2 hz
     have hdivpos := div_pos hα hzpos
     constructor <;> linarith
   have hA : 0 < 1 + α / rad3 x := by positivity

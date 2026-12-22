@@ -226,11 +226,11 @@ theorem div52a_eq {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hU : IsO
     rw [pd_sub (hA α) ((hB α).const_mul _), pd_cmul,
       pd_sum (F := fun β z => gup (g z) σ β * Gam45 g μ β α z) (fun β => hd σ β μ α),
       pd_sum (F := fun l z => ∑ β, gup (g z) l β * Gam45 g l β α z) (fun l => hB1 α l)]
-    congr 2
+    refine congrArg₂ (· - ·) rfl (congrArg₂ (· * ·) rfl ?_)
     exact Finset.sum_congr rfl fun l _ =>
       pd_sum (F := fun β z => gup (g z) l β * Gam45 g l β α z) (fun β => hd l β l α) α
   simp only [div52a, e, Finset.sum_sub_distrib, div51, ← Finset.mul_sum]
-  congr 2
+  refine congrArg₂ (· - ·) rfl (congrArg₂ (· * ·) rfl ?_)
   rw [Finset.sum_comm]
 
 theorem eq52a : Eq52a := by

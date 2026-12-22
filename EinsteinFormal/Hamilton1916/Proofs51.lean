@@ -820,6 +820,7 @@ lemma je_GsG_lin (κ lam : ℝ) (G A : Matrix (Fin 4) (Fin 4) ℝ)
   simp only [GsG, je_sG_lin, je_PG_lin G A D hA]
   field_simp
 
+set_option maxHeartbeats 1000000 in
 lemma je_S14_zero (κ lam : ℝ) (G : Matrix (Fin 4) (Fin 4) ℝ)
     (D : Fin 4 → Fin 4 → Fin 4 → ℝ) (hκ : κ ≠ 0) (hG : G.det < 0)
     (hGs : ∀ μ ν, G μ ν = G ν μ) (hD : ∀ c μ ν, D c μ ν = D c ν μ) :
@@ -840,9 +841,10 @@ lemma je_S14_zero (κ lam : ℝ) (G : Matrix (Fin 4) (Fin 4) ℝ)
       (fun ε => ((1 + ε • M) * G * (1 + ε • M)ᵀ, Dlin (1 + ε • M) D))
       hG hH hE hγ (by simp [je_Dlin_one])
     have ha : HasDerivAt (fun ε : ℝ => |(1 + ε • M : Matrix (Fin 4) (Fin 4) ℝ).det|) M.trace 0 := by
-      simpa only [Function.comp_apply, one_mul] using!
-        (hasDerivAt_abs_pos (by simp : 0 < (1 + (0 : ℝ) • M).det)).comp 0 (je_det_line M)
-    have hw := hd.mul ha
+      refine (je_det_line M).congr_of_eventuallyEq ?_
+      filter_upwards [(je_det_line M).continuousAt.eventually
+        (lt_mem_nhds (by simp : (0 : ℝ) < (1 + (0 : ℝ) • M).det))] with ε hε using abs_of_pos hε
+    have hw := hd.fun_mul ha
     have he : (fun ε : ℝ => GsG κ lam ((1 + ε • M) * G * (1 + ε • M)ᵀ)
         (Dlin (1 + ε • M) D) * |(1 + ε • M).det|) =ᶠ[𝓝 0] (fun _ => GsG κ lam G D) := by
       have hedet : ∀ᶠ ε in 𝓝 (0 : ℝ), (1 + ε • M : Matrix (Fin 4) (Fin 4) ℝ).det ≠ 0 :=
