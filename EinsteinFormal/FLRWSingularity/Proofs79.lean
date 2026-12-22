@@ -307,6 +307,28 @@ theorem initialSingularity : InitialSingularity := by
       Fin.sum_univ_four]
     fin_cases σ <;> simp [rwChr]
 
+theorem pastIncompleteness : PastIncompleteness := by
+  intro κ k a ρ p tb t₀ hκ h hρ ha x₀ hx ht
+  obtain ⟨-, -, -, hage, -, hK⟩ := initialSingularity κ k a ρ p tb t₀ hκ h hρ ha x₀ hx ht
+  have hev : ∀ᶠ s in 𝓝[<] (t₀ - tb), s ∈ Ico 0 (t₀ - tb) := Ico_mem_nhdsLT (sub_pos.2 h.lt)
+  refine ⟨hage, ?_, ?_⟩
+  · rintro ⟨δ, hδ, hcont, hlt⟩
+    have h1 : Tendsto (fun s => δ s 3) (𝓝[<] (t₀ - tb)) (𝓝 (δ (t₀ - tb) 3)) :=
+      ((continuous_apply 3).continuousAt.comp hcont).tendsto.mono_left nhdsWithin_le_nhds
+    have h2 : Tendsto (fun s => δ s 3) (𝓝[<] (t₀ - tb)) (𝓝 tb) := by
+      have h3 : Tendsto (fun s : ℝ => t₀ - s) (𝓝[<] (t₀ - tb)) (𝓝 (t₀ - (t₀ - tb))) :=
+        ((continuous_const.sub continuous_id).tendsto _).mono_left nhdsWithin_le_nhds
+      rw [sub_sub_cancel] at h3
+      refine h3.congr' ?_
+      filter_upwards [hev] with s hs
+      rw [hδ s hs]; simp [comoving, ht]
+    exact hlt.ne (tendsto_nhds_unique h2 h1)
+  · intro X _ δ K hKδ hcont hKc
+    have h1 : Tendsto (fun s => K (δ s)) (𝓝[<] (t₀ - tb)) (𝓝 (K (δ (t₀ - tb)))) :=
+      (ContinuousAt.comp (f := δ) (g := K) hKc hcont).tendsto.mono_left nhdsWithin_le_nhds
+    refine not_tendsto_nhds_of_tendsto_atTop (hK.congr' ?_) _ h1
+    filter_upwards [hev] with s hs using (hKδ s hs).symm
+
 /-! ## 6. Examples and controls -/
 
 /-- The two Friedmann equations give the full field equations. -/
@@ -397,9 +419,13 @@ theorem milneControl : MilneControl := by
     tendsto_id.mono_left nhdsWithin_le_nhds, fun x hx => ?_⟩
   · have := eqRWCurvaturePullbacks.2.2.2.2 κ (x 3) hm.1.ne'
     exact einstein_of contDiffAt_id hx this.1 this.2
-  · rw [kretschmann_gRW (-1) id x contDiffAt_id hx.1 (rwChart_of hx)]
-    have : deriv (id : ℝ → ℝ) = fun _ => 1 := by funext s; simp
-    simp [this]
+  · have hd : deriv (id : ℝ → ℝ) = fun _ => 1 := by funext s; simp
+    constructor
+    · intro i j l m
+      rw [riemann_gRW_eq (-1) id x contDiffAt_id hx.1 (rwChart_of hx)]
+      simp [rwRiem, hd]
+    · rw [kretschmann_gRW (-1) id x contDiffAt_id hx.1 (rwChart_of hx)]
+      simp [hd]
 
 theorem deSitterControl : DeSitterControl := by
   intro κ tb t₀ hκ _

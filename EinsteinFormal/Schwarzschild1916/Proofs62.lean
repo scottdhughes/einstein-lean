@@ -111,14 +111,14 @@ private lemma pderiv_eq_of_eventuallyEq2 {f g : Point 4 → ℝ} {c : Fin 4} {x 
 
 private lemma isOpen_schwIntChart (Rc Ra : ℝ) : IsOpen {x : Point 4 | schwIntChart Rc Ra x} := by
   have h1 : IsOpen {x : Point 4 | 0 < Rc} := isOpen_const
-  have h2 : IsOpen {x : Point 4 | 0 < x 0} := isOpen_Ioi.preimage (continuous_apply 0)
-  have h3 : IsOpen {x : Point 4 | x 0 < Rc} := isOpen_Iio.preimage (continuous_apply 0)
+  have h2 : IsOpen {x : Point 4 | 0 < x 0} := isOpen_lt continuous_const (continuous_apply 0)
+  have h3 : IsOpen {x : Point 4 | x 0 < Rc} := isOpen_lt (continuous_apply 0) continuous_const
   have h4 : IsOpen {x : Point 4 | 0 < Ra} := isOpen_const
   have h5 : IsOpen {x : Point 4 | Ra < Rc} := isOpen_const
   have hBcont : Continuous (fun x : Point 4 => schwIntB Rc Ra (x 0)) := by
     unfold schwIntB schwIntS
     fun_prop
-  have h6 : IsOpen {x : Point 4 | 0 < schwIntB Rc Ra (x 0)} := isOpen_Ioi.preimage hBcont
+  have h6 : IsOpen {x : Point 4 | 0 < schwIntB Rc Ra (x 0)} := isOpen_lt continuous_const hBcont
   have h7 : IsOpen {x : Point 4 | Real.sin (x 1) ≠ 0} :=
     isOpen_ne_fun (Real.continuous_sin.comp (continuous_apply 1)) continuous_const
   exact h1.inter (h2.inter (h3.inter (h4.inter (h5.inter (h6.inter h7)))))

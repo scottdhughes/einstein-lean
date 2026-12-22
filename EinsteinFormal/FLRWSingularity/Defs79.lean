@@ -9,7 +9,7 @@ A modern statement; it is not taken from a historical paper. Conventions are tho
 
 * `ExpandingUniverse κ k a ρ p tb t₀`: on the half-open interval `(tb, t₀]` the scale factor is `C²` and positive,
   the full Einstein equations (`Λ = 0`) hold with a perfect fluid, and `ρ + 3p ≥ 0`; at `t₀` the universe expands.
-  Nothing is assumed about `a`, `ρ`, `p` at `tb` or before it.
+  Nothing is assumed about `a`, `ρ`, `p` at `tb` or before it. (`ContDiffAt` at `t₀` refers to a neighbourhood of `t₀`.)
 * `IsGeodesicAt g γ s`: the geodesic equation of `g` for the curve `γ` at parameter `s`.
 * `PastCurve k a tb t₀ q γ S`: a curve on `0 ≤ s < S` that stays in the spacetime region `tb < t ≤ t₀`, runs into
   the past, and has `g(γ', γ') = q` (`q = 1`: timelike, `s` is proper time; `q = 0`: null).
@@ -22,7 +22,7 @@ open Set
 open EinsteinFormal.Core
 open Einstein1935.FLRW
 
-/-- A universe `gRW k a` filled with a perfect fluid, regular on `(tb, t₀]` and expanding at `t₀`. -/
+/-- A universe `gRW k a` filled with a perfect fluid with `ρ + 3p ≥ 0`, regular on `(tb, t₀]`, expanding at `t₀`. -/
 structure ExpandingUniverse (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ) : Prop where
   lt : tb < t₀
   smooth : ∀ t ∈ Ioc tb t₀, ContDiffAt ℝ 2 a t

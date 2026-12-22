@@ -1139,8 +1139,8 @@ lemma starW_le_rpow_four_fifths (n : ℕ) : starW n ≤ (starR n) ^ ((4 : ℝ) /
   have hpos2 : 0 ≤ (starR n) ^ ((4 : ℝ) / 5) := Real.rpow_nonneg (starR_pos n).le _
   have heq : starW n = (starR n) ^ ((4 : ℝ) / 5) := by
     have h := h5.trans hpow.symm
-    have hinj := (StrictMonoOn.injOn (f := fun t : ℝ => t ^ 5)
-      (fun a ha b hb hab => pow_lt_pow_left₀ hab ha (by norm_num)))
+    have hinj := (StrictMonoOn.injOn (f := fun t : ℝ => t ^ 5) (s := Set.Ici 0)
+      (fun a ha b _ hab => pow_lt_pow_left₀ hab (Set.mem_Ici.1 ha) (by norm_num)))
     exact hinj hpos1 hpos2 h
   exact le_of_eq heq
 

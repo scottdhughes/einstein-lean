@@ -119,6 +119,7 @@ theorem eq8 : Eq8 := by
   field_simp
   ring
 
+set_option maxHeartbeats 1000000 in
 theorem eq9 : Eq9 := by
   intro U g hU hC1 hs hdet A hA x hx hsymA σ
   have hG : ∀ i j, DifferentiableAt ℝ (fun y => g y i j) x :=

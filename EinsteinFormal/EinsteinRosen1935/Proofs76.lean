@@ -160,6 +160,7 @@ private lemma pderiv_gER_11 (α : ℝ) (c : Fin 4) (x : Point 4) :
     convert (hinner.pow 2).neg using 1; ring
   rw [hfn, pderiv_coord4 _ 0 c x hd.differentiableAt, hd.deriv]
 
+set_option maxHeartbeats 1000000 in
 private lemma pderiv_gER_22 (α : ℝ) (c : Fin 4) (x : Point 4) :
     pderiv (fun z => gER α z 2 2) c x =
       if c = 0 then -(4 * x 0 * (x 0 ^ 2 + α) * Real.sin (x 1) ^ 2)
@@ -443,6 +444,7 @@ theorem eqEinsteinRosenVacuumAndThroat : EqEinsteinRosenVacuumAndThroat := by
 
 /-! ## 4. Global Kruskal–Szekeres map and the light-cone lemma (setting of Fuller–Wheeler non-traversability) -/
 
+set_option maxHeartbeats 1000000 in
 private lemma abs_sinh_lt_cosh (t : ℝ) : |Real.sinh t| < Real.cosh t := by
   have hc : 0 < Real.cosh t := Real.cosh_pos t
   have hsq : |Real.sinh t| ^ 2 < Real.cosh t ^ 2 := by
@@ -450,6 +452,7 @@ private lemma abs_sinh_lt_cosh (t : ℝ) : |Real.sinh t| < Real.cosh t := by
     linarith [Real.cosh_sq_sub_sinh_sq t]
   nlinarith [abs_nonneg (Real.sinh t)]
 
+set_option maxHeartbeats 1000000 in
 theorem eqEinsteinRosenKruskalNonTraversable : EqEinsteinRosenKruskalNonTraversable := by
   refine ⟨?_, ?_⟩
   · intro α x hα

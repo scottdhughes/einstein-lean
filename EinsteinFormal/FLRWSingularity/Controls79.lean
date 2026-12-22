@@ -21,7 +21,7 @@ theorem drop_density : ¬ ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ
   obtain ⟨hc, hK⟩ := H 1 (-1) id _ _ 0 1 one_pos h1 h2 _ hx (by simp)
   have hev : ∀ᶠ s in 𝓝[<] ((1:ℝ) - 0), s ∈ Ico (0:ℝ) (1 - 0) := Ico_mem_nhdsLT (by norm_num)
   obtain ⟨s, hs, h⟩ := (hev.and (hK.eventually_ge_atTop 1)).exists
-  rw [h3 _ (hc.chart s hs)] at h
+  rw [(h3 _ (hc.chart s hs)).2] at h
   exact absurd h (by norm_num)
 /-- `FiniteAge` without `ρ + 3p ≥ 0` is false (de Sitter). -/
 theorem drop_energy : ¬ ∀ (κ : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → tb < t₀ →

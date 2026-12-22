@@ -46,6 +46,7 @@ theorem eqRayleighJeansDiverge : EqRayleighJeansDiverge := by
 
 /-! ## 2. §§ 3–6: Wien radiation entropy, volume law, and light-quantum equivalence -/
 
+set_option maxHeartbeats 1000000 in
 theorem eqWienEntropyVolume : EqWienEntropyVolume := by
   have hvol : ∀ α β ν E v v₀ : ℝ, 0 < α → 0 < β → 0 < ν → 0 < E → 0 < v → 0 < v₀ →
       wienTotalEntropy α β ν E v - wienTotalEntropy α β ν E v₀ =

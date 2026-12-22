@@ -147,6 +147,7 @@ theorem eqSmarrAndChristodoulouRuffini : EqSmarrAndChristodoulouRuffini := by
 
 /-! ## 3. Differential of the Christodoulou–Ruffini mass formula (exact multivariate `HasFDerivAt`) -/
 
+set_option maxHeartbeats 1000000 in
 theorem eqFirstLawBlackHoleMechanics : EqFirstLawBlackHoleMechanics := by
   intro M a Q hM hsub
   have hpi := Real.pi_pos

@@ -203,7 +203,7 @@ private lemma christoffel2_gTOV_eventuallyEq (A B : ℝ → ℝ) (x : Point 4)
   have h2 : ∀ᶠ z in 𝓝 x, ContDiffAt ℝ 2 B (z 0) :=
     (continuous_apply 0).continuousAt.eventually (hB2.eventually (by simp))
   have h3 : ∀ᶠ z in 𝓝 x, 0 < z 0 :=
-    (isOpen_Ioi.preimage (continuous_apply 0)).mem_nhds hch.1
+    (isOpen_lt continuous_const (continuous_apply 0)).mem_nhds hch.1
   have h4 : ∀ᶠ z in 𝓝 x, 0 < A (z 0) :=
     (hA2.continuousAt.comp (x := x) (continuous_apply 0).continuousAt).eventually (isOpen_Ioi.mem_nhds hch.2.1)
   have h5 : ∀ᶠ z in 𝓝 x, 0 < B (z 0) :=
@@ -884,7 +884,7 @@ theorem eqBuchdahlCompactnessBound : EqBuchdahlCompactnessBound := by
         hf1.hasDerivAt.mul hζ'1.hasDerivAt
       convert hnum.div (hasDerivAt_id' (x 0)) hr.ne' using 1; ring
     have htm_eq : (fun r => tovMass A r / r ^ 3) =ᶠ[𝓝 (x 0)] fun r => (1 - f r ^ 2) / (2 * r ^ 2) := by
-      filter_upwards [isOpen_Ioi.mem_nhds hr] with r hrp
+      filter_upwards [lt_mem_nhds hr] with r hrp
       have hrp0 : r ≠ 0 := ne_of_gt hrp
       unfold tovMass A
       rw [inv_inv]

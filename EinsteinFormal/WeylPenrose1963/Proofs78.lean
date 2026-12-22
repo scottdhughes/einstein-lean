@@ -951,16 +951,17 @@ theorem eqWeylFLRWFlatAndSchwarzschildTidal : EqWeylFLRWFlatAndSchwarzschildTida
 
 /-! ## 4. Penrose (1963/1965) conformal pullback of Minkowski space on the open diamond in Einstein's cylinder -/
 
+private lemma penroseOmega_eq (T χ : ℝ) : penroseOmega T χ = Real.cos T + Real.cos χ := by
+  unfold penroseOmega
+  rw [Real.two_mul_cos_mul_cos, show (T + χ) / 2 - (T - χ) / 2 = χ by ring,
+    show (T + χ) / 2 + (T - χ) / 2 = T by ring, add_comm]
+
 theorem eqPenroseConformalCompactification : EqPenroseConformalCompactification := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro T χ
-    unfold penroseOmega
-    rw [Real.two_mul_cos_mul_cos, add_comm]
-    congr 1 <;> ring
+  · exact penroseOmega_eq
   · intro y hdiam
     rcases hdiam with ⟨hχ_pos, hsum_lt⟩
-    have hOm_eq : penroseOmega (y 3) (y 0) = Real.cos (y 3) + Real.cos (y 0) := by
-      unfold penroseOmega; rw [Real.two_mul_cos_mul_cos, add_comm]; congr 1 <;> ring
+    have hOm_eq : penroseOmega (y 3) (y 0) = Real.cos (y 3) + Real.cos (y 0) := penroseOmega_eq _ _
     have hpi_half : (-(Real.pi / 2) < (y 3 + y 0) / 2 ∧ (y 3 + y 0) / 2 < Real.pi / 2) ∧
         (-(Real.pi / 2) < (y 3 - y 0) / 2 ∧ (y 3 - y 0) / 2 < Real.pi / 2) := by
       have hab : |y 3| < Real.pi - y 0 := by linarith
@@ -1047,8 +1048,7 @@ theorem eqPenroseConformalCompactification : EqPenroseConformalCompactification 
       (try rw [hr_id, hOm_sq_inv]) <;>
       (try unfold penroseOmega at *; field_simp [hcPlus_ne, hcMinus_ne, hOm_ne]; ring)
   · intro χ θ φ hχ0 hχpi
-    have hOm_eq : ∀ T : ℝ, penroseOmega T χ = Real.cos T + Real.cos χ := by
-      intro T; unfold penroseOmega; rw [Real.two_mul_cos_mul_cos, add_comm]; congr 1 <;> ring
+    have hOm_eq : ∀ T : ℝ, penroseOmega T χ = Real.cos T + Real.cos χ := fun T => penroseOmega_eq T χ
     have hzero : penroseOmega (Real.pi - χ) χ = 0 := by
       rw [hOm_eq, Real.cos_pi_sub]; ring
     have hfn : (fun s : ℝ => penroseOmega s χ) = fun s => Real.cos s + Real.cos χ := funext hOm_eq

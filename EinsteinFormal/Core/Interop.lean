@@ -323,19 +323,19 @@ private lemma pderiv_add' {n : ℕ} {f h : Point n → ℝ} {c : Fin n} {x : Poi
     (hf : DifferentiableAt ℝ f x) (hh : DifferentiableAt ℝ h x) :
     pderiv (fun z => f z + h z) c x = pderiv f c x + pderiv h c x := by
   simp only [pderiv, show (fun z => f z + h z) = f + h from rfl, fderiv_add hf hh,
-    ContinuousLinearMap.add_apply]
+    _root_.add_apply]
 
 private lemma pderiv_sub' {n : ℕ} {f h : Point n → ℝ} {c : Fin n} {x : Point n}
     (hf : DifferentiableAt ℝ f x) (hh : DifferentiableAt ℝ h x) :
     pderiv (fun z => f z - h z) c x = pderiv f c x - pderiv h c x := by
   simp only [pderiv, show (fun z => f z - h z) = f - h from rfl, fderiv_sub hf hh,
-    ContinuousLinearMap.sub_apply]
+    _root_.sub_apply]
 
 private lemma pderiv_mul' {n : ℕ} {f h : Point n → ℝ} {c : Fin n} {x : Point n}
     (hf : DifferentiableAt ℝ f x) (hh : DifferentiableAt ℝ h x) :
     pderiv (fun z => f z * h z) c x = pderiv f c x * h x + f x * pderiv h c x := by
   have hd := (hf.hasFDerivAt.fun_mul hh.hasFDerivAt).fderiv
-  simp only [pderiv, hd, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [pderiv, hd, _root_.add_apply, _root_.smul_apply, smul_eq_mul]
   ring
 
 private lemma pderiv_sum' {n : ℕ} {ι : Type*} (s : Finset ι) (F : ι → Point n → ℝ)
@@ -343,7 +343,7 @@ private lemma pderiv_sum' {n : ℕ} {ι : Type*} (s : Finset ι) (F : ι → Poi
     pderiv (fun z => ∑ i ∈ s, F i z) c x = ∑ i ∈ s, pderiv (F i) c x := by
   have hfd : HasFDerivAt (fun z => ∑ i ∈ s, F i z) (∑ i ∈ s, fderiv ℝ (F i) x) x :=
     HasFDerivAt.fun_sum fun i hi => (hF i hi).hasFDerivAt
-  simp only [pderiv, hfd.fderiv, ContinuousLinearMap.sum_apply]
+  simp only [pderiv, hfd.fderiv, _root_.sum_apply]
 
 theorem pderiv2_comm {n : ℕ} {f : Point n → ℝ} {x : Point n}
     (hf : ContDiffAt ℝ 2 f x) (a b : Fin n) :

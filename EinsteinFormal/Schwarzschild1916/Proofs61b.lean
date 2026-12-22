@@ -65,7 +65,7 @@ private lemma pderiv_eq_of_eventuallyEq61b {f g : Point 4 → ℝ} {c : Fin 4} {
   unfold pderiv; rw [h.fderiv_eq]
 
 private lemma isOpen_efChart : IsOpen {y : Point 4 | efChart y} := by
-  have h1 : IsOpen {y : Point 4 | 0 < y 0} := isOpen_Ioi.preimage (continuous_apply 0)
+  have h1 : IsOpen {y : Point 4 | 0 < y 0} := isOpen_lt continuous_const (continuous_apply 0)
   have h2 : IsOpen {y : Point 4 | Real.sin (y 1) ≠ 0} :=
     isOpen_ne_fun (Real.continuous_sin.comp (continuous_apply 1)) continuous_const
   exact h1.inter h2
@@ -588,6 +588,7 @@ private lemma hasDerivAt_kruskalA (α r : ℝ) (hα : 0 < α) (hgt : α < r) :
   field_simp [hα.ne']
   ring
 
+set_option maxHeartbeats 1000000 in
 private lemma hasDerivAt_kruskalB (α r : ℝ) (hα : 0 < α) (_hr : 0 < r) (hlt : r < α) :
     HasDerivAt (fun u : ℝ => Real.sqrt (1 - u / α) * Real.exp (u / (2 * α)))
       (-(r * Real.exp (r / (2 * α)) / (2 * α ^ 2 * Real.sqrt (1 - r / α)))) r := by
@@ -630,6 +631,7 @@ private lemma hasDerivAt_kruskalB (α r : ℝ) (hα : 0 < α) (_hr : 0 < r) (hlt
   field_simp [hα.ne']
   ring
 
+set_option maxHeartbeats 1000000 in
 theorem eqKruskalSzekeres : EqKruskalSzekeres := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro α hα
@@ -697,7 +699,7 @@ theorem eqKruskalSzekeres : EqKruskalSzekeres := by
     have hs_pos : 0 < Real.sqrt (x 0 / α - 1) := Real.sqrt_pos.mpr hpos
     have hsq : Real.sqrt (x 0 / α - 1) ^ 2 = x 0 / α - 1 := Real.sq_sqrt hpos.le
     have hexp_sq : Real.exp (x 0 / (2 * α)) ^ 2 = Real.exp (x 0 / α) := by
-      rw [sq, ← Real.exp_add]; congr 1; ring
+      rw [sq, ← Real.exp_add, show x 0 / (2 * α) + x 0 / (2 * α) = x 0 / α by ring]
     have hexp_cancel : Real.exp (-(x 0 / α)) * Real.exp (x 0 / α) = 1 := by
       rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
     have hcs : Real.cosh (x 3 / (2 * α)) ^ 2 = 1 + Real.sinh (x 3 / (2 * α)) ^ 2 := by
@@ -716,16 +718,14 @@ theorem eqKruskalSzekeres : EqKruskalSzekeres := by
           (Real.sinh (x 3 / (2 * α)) / (2 * α)) (x 3) := by
         have h1 : HasDerivAt (fun t : ℝ => Real.cosh (t / (2 * α)))
             (Real.sinh (x 3 / (2 * α)) * (1 / (2 * α))) (x 3) := by
-          simpa only [Function.comp_def] using
-            (Real.hasDerivAt_cosh (x 3 / (2 * α))).comp (x 3) ((hasDerivAt_id' (x 3)).div_const (2 * α))
-        convert h1 using 1; ring
+          exact ((hasDerivAt_id' (x 3)).div_const (2 * α)).cosh
+        exact h1.congr_deriv (by ring)
       have hdS : HasDerivAt (fun t : ℝ => Real.sinh (t / (2 * α)))
           (Real.cosh (x 3 / (2 * α)) / (2 * α)) (x 3) := by
         have h1 : HasDerivAt (fun t : ℝ => Real.sinh (t / (2 * α)))
             (Real.cosh (x 3 / (2 * α)) * (1 / (2 * α))) (x 3) := by
-          simpa only [Function.comp_def] using
-            (Real.hasDerivAt_sinh (x 3 / (2 * α))).comp (x 3) ((hasDerivAt_id' (x 3)).div_const (2 * α))
-        convert h1 using 1; ring
+          exact ((hasDerivAt_id' (x 3)).div_const (2 * α)).sinh
+        exact h1.congr_deriv (by ring)
       obtain rfl | rfl | rfl | rfl : a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 := by fin_cases a <;> decide
       · have hfn : (fun z => kruskalMapI α z 0) =
             fun z => (fun w : Point 4 => Real.sqrt (w 0 / α - 1) * Real.exp (w 0 / (2 * α))) z *
@@ -789,7 +789,7 @@ theorem eqKruskalSzekeres : EqKruskalSzekeres := by
     have hs_pos : 0 < Real.sqrt (1 - x 0 / α) := Real.sqrt_pos.mpr hpos
     have hsq : Real.sqrt (1 - x 0 / α) ^ 2 = 1 - x 0 / α := Real.sq_sqrt hpos.le
     have hexp_sq : Real.exp (x 0 / (2 * α)) ^ 2 = Real.exp (x 0 / α) := by
-      rw [sq, ← Real.exp_add]; congr 1; ring
+      rw [sq, ← Real.exp_add, show x 0 / (2 * α) + x 0 / (2 * α) = x 0 / α by ring]
     have hexp_cancel : Real.exp (-(x 0 / α)) * Real.exp (x 0 / α) = 1 := by
       rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
     have hcs : Real.cosh (x 3 / (2 * α)) ^ 2 = 1 + Real.sinh (x 3 / (2 * α)) ^ 2 := by
@@ -809,16 +809,14 @@ theorem eqKruskalSzekeres : EqKruskalSzekeres := by
           (Real.sinh (x 3 / (2 * α)) / (2 * α)) (x 3) := by
         have h1 : HasDerivAt (fun t : ℝ => Real.cosh (t / (2 * α)))
             (Real.sinh (x 3 / (2 * α)) * (1 / (2 * α))) (x 3) := by
-          simpa only [Function.comp_def] using
-            (Real.hasDerivAt_cosh (x 3 / (2 * α))).comp (x 3) ((hasDerivAt_id' (x 3)).div_const (2 * α))
-        convert h1 using 1; ring
+          exact ((hasDerivAt_id' (x 3)).div_const (2 * α)).cosh
+        exact h1.congr_deriv (by ring)
       have hdS : HasDerivAt (fun t : ℝ => Real.sinh (t / (2 * α)))
           (Real.cosh (x 3 / (2 * α)) / (2 * α)) (x 3) := by
         have h1 : HasDerivAt (fun t : ℝ => Real.sinh (t / (2 * α)))
             (Real.cosh (x 3 / (2 * α)) * (1 / (2 * α))) (x 3) := by
-          simpa only [Function.comp_def] using
-            (Real.hasDerivAt_sinh (x 3 / (2 * α))).comp (x 3) ((hasDerivAt_id' (x 3)).div_const (2 * α))
-        convert h1 using 1; ring
+          exact ((hasDerivAt_id' (x 3)).div_const (2 * α)).sinh
+        exact h1.congr_deriv (by ring)
       obtain rfl | rfl | rfl | rfl : a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 := by fin_cases a <;> decide
       · have hfn : (fun z => kruskalMapII α z 0) =
             fun z => (fun w : Point 4 => Real.sqrt (1 - w 0 / α) * Real.exp (w 0 / (2 * α))) z *

@@ -7,16 +7,21 @@ A modern statement; it is not taken from a historical paper. Each statement is a
 `Proofs79`.
 
 * `FiniteAge`: the regular past of an expanding universe with `ρ + 3p ≥ 0` is no longer than `1/H₀ = a(t₀)/a'(t₀)`.
-* `PastTimelikeBound`: neither is the proper time along any past-directed timelike curve, accelerated or not.
-* `PastNullBound`: the affine length of every past-directed null geodesic is finite.
+* `PastTimelikeBound`: neither is the proper time along any past-directed timelike curve in the chart, accelerated or
+  not.
+* `PastNullBound`: the affine length of every past-directed null geodesic segment in the chart has a bound fixed by its
+  initial data.
 * `InitialSingularity`: if moreover `ρ(t₀) > 0` and `a → 0` at `tb`, then through every present event the comoving
   timelike geodesic reaches unbounded density and unbounded `R_{abcd} R^{abcd}` within proper time `1/H₀`.
-* `BlowUpAlong`: the same divergence along every curve on which `t → tb`.
+* `PastIncompleteness`: this geodesic, of proper time at most `1/H₀`, has no continuation: neither to an event of the
+  universe itself, nor in any larger space on which the scalar `R_{abcd} R^{abcd}` is still continuous.
+* `BlowUpAlong`: the same divergence along every `PastCurve` on which `t → tb`.
 * `RadiationUniverse` (every `k`), `DustUniverse` (`k = 0`): both satisfy all hypotheses of `InitialSingularity`.
-* `MilneControl`: with `ρ = 0` the first three statements still apply, and the curvature is zero.
+* `MilneControl`: with `ρ = 0` the first three statements still apply, and the Riemann tensor is zero.
 * `DeSitterControl`: without `ρ + 3p ≥ 0` the regular past can be arbitrarily long.
 
-`a → 0` is a hypothesis: the regular past could also end while `a` stays positive, with `a''` unbounded.
+`a → 0` is a hypothesis: the regular past could also end while `a` stays positive, with `a''` unbounded. For
+the two families of examples it is proved. Incompleteness is stated for the comoving geodesics only.
 -/
 
 namespace EinsteinFormal.FLRWSingularity
@@ -60,6 +65,19 @@ def InitialSingularity : Prop :=
       Tendsto (fun s => ρ (comoving x₀ s 3)) (𝓝[<] (t₀ - tb)) atTop ∧
       Tendsto (fun s => kretschmann (gRW k a) (comoving x₀ s)) (𝓝[<] (t₀ - tb)) atTop
 
+/-- `S = t₀ − tb`. The second clause: `X` is any space containing the universe, `δ` the image of the geodesic in it,
+and `K` a function that agrees along it with `R_{abcd} R^{abcd}`. -/
+def PastIncompleteness : Prop :=
+  ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
+    0 < ρ t₀ → Tendsto a (𝓝[>] tb) (𝓝 0) →
+    ∀ x₀ : Point 4, rwLorentzianChart k a x₀ → x₀ 3 = t₀ →
+      t₀ - tb ≤ a t₀ / deriv a t₀ ∧
+      (¬ ∃ δ : ℝ → Point 4, (∀ s ∈ Ico 0 (t₀ - tb), δ s = comoving x₀ s) ∧
+        ContinuousAt δ (t₀ - tb) ∧ tb < δ (t₀ - tb) 3) ∧
+      (∀ (X : Type) [TopologicalSpace X] (δ : ℝ → X) (K : X → ℝ),
+        (∀ s ∈ Ico 0 (t₀ - tb), K (δ s) = kretschmann (gRW k a) (comoving x₀ s)) →
+        ContinuousAt δ (t₀ - tb) → ¬ ContinuousAt K (δ (t₀ - tb)))
+
 /-- `a = √(2t − k t²)`, `κρ = 3/a⁴`, `p = ρ/3`, at any time while it expands (`k t₀ < 1`). -/
 def RadiationUniverse : Prop :=
   ∀ (κ k t₀ : ℝ), 0 < κ → 0 < t₀ → k * t₀ < 1 →
@@ -78,7 +96,8 @@ def DustUniverse : Prop :=
 def MilneControl : Prop :=
   ∀ (κ t₀ : ℝ), 0 < κ → 0 < t₀ →
     ExpandingUniverse κ (-1) id (fun _ => 0) (fun _ => 0) 0 t₀ ∧ Tendsto id (𝓝[>] (0 : ℝ)) (𝓝 0) ∧
-    ∀ x : Point 4, rwLorentzianChart (-1) id x → kretschmann (gRW (-1) id) x = 0
+    ∀ x : Point 4, rwLorentzianChart (-1) id x →
+      (∀ i j l m : Fin 4, riemann (gRW (-1) id) x i j l m = 0) ∧ kretschmann (gRW (-1) id) x = 0
 
 /-- `k = 0`, `a = eᵗ`, `κρ = 3 = −κp`: `ρ + 3p ≥ 0` cannot be dropped from `FiniteAge`. -/
 def DeSitterControl : Prop :=

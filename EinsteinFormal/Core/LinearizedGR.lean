@@ -477,6 +477,7 @@ theorem linEinstein_harmonic (γ : MetricField 4) (x : Point 4)
 
 /-! ## Harmonic gauge shift under a linearized diffeomorphism -/
 
+set_option maxHeartbeats 1000000 in
 /-- Shifting `γ ↦ γ + gaugePert ξ` shifts the de Donder divergence by `□ ξ_μ`:
 `lorentzDiv (traceRev (γ + gaugePert ξ)) μ = lorentzDiv (traceRev γ) μ + □ ξ_μ`.
 Thus enforcing harmonic gauge reduces to solving the 4D wave equation `□ ξ_μ = −lorentzDiv (traceRev γ) μ`. -/
