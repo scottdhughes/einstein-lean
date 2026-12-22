@@ -552,16 +552,24 @@ theorem lhs2_gamFam (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (μ ν : F
   simp only [lhs2, hp, chr_gamFam, Fin.sum_univ_four]
   ring
 
+set_option maxHeartbeats 1000000 in
 theorem hasDerivAt_lhs2 (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (hC : ∀ a b, ContDiffAt ℝ 2 (fun z => γ z a b) y)
     (μ ν : Fin 4) : HasDerivAt (fun ε => lhs2 (gamFam γ ε) μ ν y)
       (-(∑ α, pd (fun z => CF γ μ ν α z 0) α y) + ∑ α, pd (fun z => CF γ μ α α z 0) ν y) 0 := by
   have hc : ContinuousAt (fun ε => -(∑ α, pd (fun z => CF γ μ ν α z ε) α y) + ∑ α, pd (fun z => CF γ μ α α z ε) ν y
-      + ε * (∑ α, ∑ β, CF γ μ α β y ε * CF γ ν β α y ε - ∑ α, ∑ β, CF γ μ ν α y ε * CF γ α β β y ε)) 0 :=
-    (((contAt_sum _ fun α => contAt_pdCF γ y hC μ ν α α).neg).add
-      (contAt_sum _ fun α => contAt_pdCF γ y hC μ α α ν)).add
-      (continuousAt_id.mul ((contAt_sum _ fun α => contAt_sum _ fun β =>
-        (contAt_CF γ μ α β y).mul (contAt_CF γ ν β α y)).sub
-        (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_CF γ μ ν α y).mul (contAt_CF γ α β β y))))
+      + ε * (∑ α, ∑ β, CF γ μ α β y ε * CF γ ν β α y ε - ∑ α, ∑ β, CF γ μ ν α y ε * CF γ α β β y ε)) 0 := by
+    have hq : ∀ a b c d e f, ContinuousAt (fun ε => CF γ a b c y ε * CF γ d e f y ε) 0 := fun a b c d e f =>
+      (contAt_CF γ a b c y).fun_mul (contAt_CF γ d e f y)
+    have h1 : ContinuousAt (fun ε => ∑ α, pd (fun z => CF γ μ ν α z ε) α y) 0 :=
+      contAt_sum _ fun α => contAt_pdCF γ y hC μ ν α α
+    have h2 : ContinuousAt (fun ε => ∑ α, pd (fun z => CF γ μ α α z ε) ν y) 0 :=
+      contAt_sum _ fun α => contAt_pdCF γ y hC μ α α ν
+    have h3 : ContinuousAt (fun ε => ∑ α, ∑ β, CF γ μ α β y ε * CF γ ν β α y ε) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => hq μ α β ν β α
+    have h4 : ContinuousAt (fun ε => ∑ α, ∑ β, CF γ μ ν α y ε * CF γ α β β y ε) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => hq μ ν α α β β
+    have h5 : ContinuousAt (fun ε : ℝ => ε) 0 := continuousAt_id
+    exact (h1.fun_neg.fun_add h2).fun_add (h5.fun_mul (h3.fun_sub h4))
   have := hasDerivAt_of_eq_mul (fun ε => lhs2_gamFam γ y μ ν ε) hc
   simpa using this
 
@@ -581,6 +589,7 @@ theorem pd_br (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (hC : ∀ a b, C
   rw [e, pd_cmul, pd_sub h1 (hd μ ν α), pd_add (hd μ α ν) (hd ν α μ)]
   rfl
 
+set_option maxHeartbeats 1000000 in
 theorem hasDerivAt_rhs2 (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (κ : ℝ) (T : Fin 4 → Fin 4 → Pt → ℝ)
     (μ ν : Fin 4) : HasDerivAt (fun ε => rhs2 (gamFam γ ε) κ (fun a b z => ε * T a b z) μ ν y)
       (-(1 / 2) * rhs2a κ T μ ν y) 0 := by
@@ -589,9 +598,12 @@ theorem hasDerivAt_rhs2 (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (κ : 
     intro ε; simp only [rhs2, scalarT, Fin.sum_univ_four]; ring
   have hg : ContinuousAt (fun ε => gamFam γ ε y μ ν) 0 := by simp only [gamFam_apply]; fun_prop
   have hc : ContinuousAt
-      (fun ε => -κ * (T μ ν y - 1 / 2 * gamFam γ ε y μ ν * ∑ α, ∑ β, (gamFam γ ε y)⁻¹ α β * T α β y)) 0 :=
-    continuousAt_const.mul (continuousAt_const.sub ((continuousAt_const.mul hg).mul
-      (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_inv_gamFam γ y α β).mul continuousAt_const)))
+      (fun ε => -κ * (T μ ν y - 1 / 2 * gamFam γ ε y μ ν * ∑ α, ∑ β, (gamFam γ ε y)⁻¹ α β * T α β y)) 0 := by
+    have h1 : ∀ α β, ContinuousAt (fun ε => (gamFam γ ε y)⁻¹ α β * T α β y) 0 := fun α β =>
+      (contAt_inv_gamFam γ y α β).fun_mul continuousAt_const
+    have h2 : ContinuousAt (fun ε => ∑ α, ∑ β, (gamFam γ ε y)⁻¹ α β * T α β y) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => h1 α β
+    exact continuousAt_const.fun_mul (continuousAt_const.fun_sub ((continuousAt_const.fun_mul hg).fun_mul h2))
   convert hasDerivAt_of_eq_mul e hc using 1
   simp only [inv_gamFam0, gamFam_apply, rhs2a, delta, of_apply, Fin.sum_univ_four]
   fin_cases μ <;> fin_cases ν <;> simp <;> ring
@@ -688,17 +700,25 @@ theorem lhs2_gfam (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (μ ν : Fin
   simp only [lhs2, hp, chr_gfam, Fin.sum_univ_four]
   ring
 
+set_option maxHeartbeats 1000000 in
 theorem hasDerivAt_lhs2R (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt)
     (hC : ∀ a b, ContDiffAt ℝ 2 (fun z => γ z a b) y) (μ ν : Fin 4) :
     HasDerivAt (fun ε => lhs2 (gfam γ ε) μ ν y)
       (-(∑ α, pd (fun z => CFR γ μ ν α z 0) α y) + ∑ α, pd (fun z => CFR γ μ α α z 0) ν y) 0 := by
   have hc : ContinuousAt (fun ε => -(∑ α, pd (fun z => CFR γ μ ν α z ε) α y) + ∑ α, pd (fun z => CFR γ μ α α z ε) ν y
-      + ε * (∑ α, ∑ β, CFR γ μ α β y ε * CFR γ ν β α y ε - ∑ α, ∑ β, CFR γ μ ν α y ε * CFR γ α β β y ε)) 0 :=
-    (((contAt_sum _ fun α => contAt_pdCFR γ y hC μ ν α α).neg).add
-      (contAt_sum _ fun α => contAt_pdCFR γ y hC μ α α ν)).add
-      (continuousAt_id.mul ((contAt_sum _ fun α => contAt_sum _ fun β =>
-        (contAt_CFR γ μ α β y).mul (contAt_CFR γ ν β α y)).sub
-        (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_CFR γ μ ν α y).mul (contAt_CFR γ α β β y))))
+      + ε * (∑ α, ∑ β, CFR γ μ α β y ε * CFR γ ν β α y ε - ∑ α, ∑ β, CFR γ μ ν α y ε * CFR γ α β β y ε)) 0 := by
+    have hq : ∀ a b c d e f, ContinuousAt (fun ε => CFR γ a b c y ε * CFR γ d e f y ε) 0 := fun a b c d e f =>
+      (contAt_CFR γ a b c y).fun_mul (contAt_CFR γ d e f y)
+    have h1 : ContinuousAt (fun ε => ∑ α, pd (fun z => CFR γ μ ν α z ε) α y) 0 :=
+      contAt_sum _ fun α => contAt_pdCFR γ y hC μ ν α α
+    have h2 : ContinuousAt (fun ε => ∑ α, pd (fun z => CFR γ μ α α z ε) ν y) 0 :=
+      contAt_sum _ fun α => contAt_pdCFR γ y hC μ α α ν
+    have h3 : ContinuousAt (fun ε => ∑ α, ∑ β, CFR γ μ α β y ε * CFR γ ν β α y ε) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => hq μ α β ν β α
+    have h4 : ContinuousAt (fun ε => ∑ α, ∑ β, CFR γ μ ν α y ε * CFR γ α β β y ε) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => hq μ ν α α β β
+    have h5 : ContinuousAt (fun ε : ℝ => ε) 0 := continuousAt_id
+    exact (h1.fun_neg.fun_add h2).fun_add (h5.fun_mul (h3.fun_sub h4))
   have := hasDerivAt_of_eq_mul (fun ε => lhs2_gfam γ y μ ν ε) hc
   simpa using this
 
@@ -707,6 +727,7 @@ theorem pd_CFR0 (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (μ ν σ c : Fin 4) (y
   have e : (fun z => CFR γ μ ν σ z 0) = fun z => -sgn4 σ * br γ μ ν σ z := funext fun z => CFR_zero γ μ ν σ z
   rw [e, pd_cmul]
 
+set_option maxHeartbeats 1000000 in
 theorem hasDerivAt_rhs2R (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (κ : ℝ) (T : Fin 4 → Fin 4 → Pt → ℝ)
     (μ ν : Fin 4) : HasDerivAt (fun ε => rhs2 (gfam γ ε) κ (fun a b z => ε * T a b z) μ ν y)
       (-(1 / 2) * rhs2aR κ T μ ν y) 0 := by
@@ -715,9 +736,12 @@ theorem hasDerivAt_rhs2R (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (κ :
     intro ε; simp only [rhs2, scalarT, Fin.sum_univ_four]; ring
   have hg : ContinuousAt (fun ε => gfam γ ε y μ ν) 0 := by simp only [gfam_apply]; fun_prop
   have hc : ContinuousAt
-      (fun ε => -κ * (T μ ν y - 1 / 2 * gfam γ ε y μ ν * ∑ α, ∑ β, (gfam γ ε y)⁻¹ α β * T α β y)) 0 :=
-    continuousAt_const.mul (continuousAt_const.sub ((continuousAt_const.mul hg).mul
-      (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_inv_gfam γ y α β).mul continuousAt_const)))
+      (fun ε => -κ * (T μ ν y - 1 / 2 * gfam γ ε y μ ν * ∑ α, ∑ β, (gfam γ ε y)⁻¹ α β * T α β y)) 0 := by
+    have h1 : ∀ α β, ContinuousAt (fun ε => (gfam γ ε y)⁻¹ α β * T α β y) 0 := fun α β =>
+      (contAt_inv_gfam γ y α β).fun_mul continuousAt_const
+    have h2 : ContinuousAt (fun ε => ∑ α, ∑ β, (gfam γ ε y)⁻¹ α β * T α β y) 0 :=
+      contAt_sum _ fun α => contAt_sum _ fun β => h1 α β
+    exact continuousAt_const.fun_mul (continuousAt_const.fun_sub ((continuousAt_const.fun_mul hg).fun_mul h2))
   convert hasDerivAt_of_eq_mul e hc using 1
   simp only [gfam_zero, flat_inv, rhs2aR, Fin.sum_univ_four]
   fin_cases μ <;> fin_cases ν <;> simp [flat_apply] <;> ring

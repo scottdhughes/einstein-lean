@@ -166,7 +166,7 @@ theorem shTp_continuousOn : ContinuousOn shTp (Set.Ici 1) := by
 
 theorem shH_continuous : Continuous shH := by
   show Continuous fun r : ℝ => r ^ 3 / (1 + r ^ 2)
-  exact (continuous_pow 3).div (continuous_const.add (continuous_pow 2)) (fun r => by positivity)
+  exact (continuous_pow 3).div (continuous_const.add (continuous_pow 2)) (fun r => (by positivity : (1 + r ^ 2 : ℝ) ≠ 0))
 
 theorem shellRho_continuousOn : ContinuousOn shellRho (Set.Ici 0) := by
   have h1 : ContinuousOn (fun r : ℝ => shTp (1 + shH r)) (Set.Ici 0) :=
@@ -187,7 +187,7 @@ theorem shellN_continuousOn : ContinuousOn shellN (Set.Ioi (-(1 / 2))) :=
   fun r hr => (shellN_hasDerivAt r hr).continuousAt.continuousWithinAt
 
 theorem shellG_continuousOn : ContinuousOn (fun s : ℝ => shellN s / s ^ 2) (Set.Ioi 0) :=
-  (shellN_continuousOn.mono (fun s (hs : (0 : ℝ) < s) => (by show -(1 / 2) < s; linarith))).div
+  (shellN_continuousOn.mono (Set.Ioi_subset_Ioi (show (-(1 / 2) : ℝ) ≤ 0 by norm_num))).div
     (continuous_pow 2).continuousOn (fun s (hs : (0 : ℝ) < s) => pow_ne_zero 2 hs.ne')
 
 /-! ## The potential and its two derivatives -/
@@ -199,7 +199,7 @@ theorem shellPot_hasDerivAt (K r : ℝ) (hr : 0 < r) :
     (shellG_continuousOn.mono hsub).intervalIntegrable
   have hmeas := ContinuousOn.stronglyMeasurableAtFilter (μ := volume) isOpen_Ioi shellG_continuousOn r hr
   have hcont : ContinuousAt (fun s : ℝ => shellN s / s ^ 2) r :=
-    shellG_continuousOn.continuousAt (isOpen_Ioi.mem_nhds hr)
+    shellG_continuousOn.continuousAt (Ioi_mem_nhds hr)
   exact (intervalIntegral.integral_hasDerivAt_right hint hmeas hcont).const_mul (4 * Real.pi * K)
 
 theorem shellG_hasDerivAt (r : ℝ) (hr : 0 < r) :
@@ -214,7 +214,7 @@ theorem eqShells_poisson (K : ℝ) (x : Pt) (hx : rr x ≠ 0) :
     lap3 (fun z => shellPot K (rr z)) x = 4 * Real.pi * K * shellRho (rr x) := by
   have hr : 0 < rr x := lt_of_le_of_ne (Real.sqrt_nonneg _ : 0 ≤ rr x) (Ne.symm hx)
   have h1 : ∀ᶠ s in 𝓝 (rr x), HasDerivAt (shellPot K) (4 * Real.pi * K * (shellN s / s ^ 2)) s :=
-    Filter.eventually_of_mem (isOpen_Ioi.mem_nhds hr) (fun s hs => shellPot_hasDerivAt K s hs)
+    Filter.eventually_of_mem (Ioi_mem_nhds hr) (fun s hs => shellPot_hasDerivAt K s hs)
   have h2 := (shellG_hasDerivAt (rr x) hr).const_mul (4 * Real.pi * K)
   rw [lap3_radial_of (shellPot K) (fun s => 4 * Real.pi * K * (shellN s / s ^ 2)) _ x hx h1 h2]
   field_simp
@@ -230,7 +230,7 @@ theorem eqShells_contDiff (K : ℝ) : ContDiffOn ℝ 2 (shellPot K) (Set.Ioi 0) 
   have hcg' : ContinuousOn (fun r : ℝ =>
       4 * Real.pi * K * ((shellRho r * r ^ 2 * r ^ 2 - shellN r * (2 * r)) / (r ^ 2) ^ 2)) (Set.Ioi 0) := by
     have hρ := shellRho_continuousOn.mono Set.Ioi_subset_Ici_self
-    have hN := shellN_continuousOn.mono (fun s (hs : (0 : ℝ) < s) => (by show -(1 / 2) < s; linarith))
+    have hN := shellN_continuousOn.mono (Set.Ioi_subset_Ioi (show (-(1 / 2) : ℝ) ≤ 0 by norm_num))
     exact continuousOn_const.mul
       ((((hρ.mul (continuous_pow 2).continuousOn).mul (continuous_pow 2).continuousOn).sub
         (hN.mul (continuous_const.mul continuous_id).continuousOn)).div
@@ -318,7 +318,7 @@ theorem shellG_integrableOn : IntegrableOn (fun s : ℝ => shellN s / s ^ 2) (Se
   have hb : IntegrableOn (fun s : ℝ => 10 * s ^ ((1 / 2 : ℝ) - 2)) (Set.Ioi 1) :=
     (integrableOn_Ioi_rpow_of_lt (by norm_num) one_pos).const_mul 10
   refine Integrable.mono' hb ((shellG_continuousOn.mono
-    (fun s (hs : (1 : ℝ) < s) => (by show (0 : ℝ) < s; linarith))).aestronglyMeasurable measurableSet_Ioi) ?_
+    (Set.Ioi_subset_Ioi (show (0 : ℝ) ≤ 1 by norm_num))).aestronglyMeasurable measurableSet_Ioi) ?_
   refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun s hs => ?_)
   have hs1 : (1 : ℝ) < s := hs
   have hs0 : 0 < s := by linarith

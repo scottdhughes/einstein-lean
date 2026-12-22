@@ -588,6 +588,7 @@ theorem eq2 : Eq2 := by
     · rintro rfl μ ν
       exact sub_self _
 
+set_option maxHeartbeats 1000000 in
 /-- p. 271's g, its zeros, g₄₄ and the radial integral. -/
 theorem eqDet271 : EqDet271 := by
   have hdet (R c : ℝ) (x : Pt) : (gDS R c x).det
@@ -643,6 +644,11 @@ theorem eqDet271 : EqDet271 := by
     simp only [ptDS, Matrix.cons_val_zero, Matrix.cons_val_one]
     simp only [neg_eq_zero, mul_eq_zero, pow_eq_zero_iff (by decide : 2 ≠ 0),
       pow_eq_zero_iff (by decide : 4 ≠ 0), hR.ne', hc, hsinr, hcosr, hsinψ, false_or]
+    generalize (r = 0) = P₁
+    generalize (r = Real.pi * R / 2) = P₂
+    generalize (ψ = 0) = P₃
+    generalize (ψ = Real.pi) = P₄
+    clear * -
     tauto
   · intro R c ψ θ t hR
     have htop : (Real.pi * R / 2) / R = Real.pi / 2 := by
