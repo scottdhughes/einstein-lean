@@ -394,6 +394,7 @@ theorem lower_up {y : Pt} (hd : (g y).det ≠ 0) (hsy : ∀ μ ν, g y μ ν = g
 
 end Seven
 
+set_option maxHeartbeats 1000000 in
 theorem eq7_7a : Eq7_7a := by
   intro U g hU hC1 hs hdet1 T hTs hTd x hx
   have hdet : ∀ y ∈ U, (g y).det ≠ 0 := fun y hy => by rw [hdet1 y hy]; norm_num
@@ -439,7 +440,7 @@ theorem eq7_7a : Eq7_7a := by
         = ∑ s, ∑ μ, g x σ μ * pd (up g T ![μ] s) s x
           + ∑ μ, g x σ μ * ∑ s, ∑ τ, chr g s τ μ x * up g T ![τ] s x := by
       simp only [div5_up, hC, add_zero, mul_add, Finset.sum_add_distrib]
-      congr 1
+      refine congrArg₂ (· + ·) ?_ rfl
       simp only [Finset.mul_sum]
       exact Finset.sum_comm
     rw [hsplit, hB]
@@ -798,6 +799,7 @@ theorem T2a_d {y : Pt} (hy : y ∈ U) (κ : ℝ) (a b : Fin 4) : DifferentiableA
 
 /-! ### Where √−g = 1: R_im of (6) is G_im -/
 
+set_option maxHeartbeats 1000000 in
 theorem L16a_eq (h1 : ∀ y ∈ U, (g y).det = -1) {y : Pt} (hy : y ∈ U) (i m : Fin 4) :
     L16a g i m y = ricci g i m y := by
   have hneg : ∀ z ∈ U, (g z).det < 0 := fun z hz => by rw [h1 z hz]; norm_num
@@ -819,7 +821,7 @@ theorem L16a_eq (h1 : ∀ y ∈ U, (g y).det = -1) {y : Pt} (hy : y ∈ U) (i m 
   have hRL : L16a g i m y = R13a g i m y := by
     have hpd : ∀ α, pd (Γ g i m α) α y = -pd (chr g i m α) α y := fun α => pd_neg (chr g i m α) α
     simp only [L16a, R13a, hpd, Γ, Finset.sum_neg_distrib]
-    congr 1
+    refine congrArg₂ (· + ·) rfl ?_
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun ρ _ => by
       rw [chr_symm hU hs hy m ρ l]

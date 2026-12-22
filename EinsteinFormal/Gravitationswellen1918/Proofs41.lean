@@ -282,6 +282,7 @@ theorem aProper_symm (a b : ℂ) : (aProper a b)ᵀ = aProper a b := by
 theorem aProper_15 (a b : ℂ) (μ : Fin 4) : aProper a b μ 0 + Complex.I * aProper a b μ 3 = 0 := by
   fin_cases μ <;> simp [aProper]
 
+set_option maxHeartbeats 1000000 in
 theorem eq16 : Eq16 := by
   refine ⟨fun κ hκ α hs h15 f y => ⟨fun hf => ⟨t41_wave κ hκ α hs h15 f y hf, fun μ σ => ?_, ?_⟩, fun hf μ => ?_⟩,
     fun y => ?_⟩
@@ -467,7 +468,11 @@ theorem jac19_gram (l : Fin 4 → ℂ) (p : ℂ) :
     -((jac19 l p)ᵀ * jac19 l p) = -1 + p • gam161 l - (p ^ 2 * ∑ ν, l ν ^ 2) • Matrix.vecMulVec cw cw := by
   ext μ ν
   fin_cases μ <;> fin_cases ν <;>
-    simp [jac19, gam161, delta, cw, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    simp only [Matrix.neg_apply, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply,
+      Matrix.one_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four, jac19, gam161,
+      delta, cw, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, if_true, if_false,
+      Matrix.cons_val, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Complex.ofReal_one,
+      Complex.ofReal_zero] <;>
     (ring_nf; try simp only [Complex.I_sq]; try ring)
 
 theorem gam161_smul (e : ℂ) (l : Fin 4 → ℂ) : gam161 (e • l) = e • gam161 l := by

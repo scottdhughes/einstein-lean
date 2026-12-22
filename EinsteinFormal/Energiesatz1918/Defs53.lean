@@ -63,7 +63,7 @@ def IntLaw (U : Fin 4 → Fin 4 → Pt → ℝ) (Ω : Set (Fin 3 → ℝ)) (I : 
   Law1 U Ω I σ ∧ (∀ t ∈ I, Rand U Ω σ t) ∧ RegJ U Ω I σ
 
 /-- The open coordinate region of (8), p. 453: ϑ₁ and ϑ₂ between 0 and π, ϑ₃ between 0 and 2π. -/
-def boxPol : Set (Fin 3 → ℝ) := Set.univ.pi fun i => Set.Ioo 0 (![Real.pi, Real.pi, 2 * Real.pi] i)
+noncomputable def boxPol : Set (Fin 3 → ℝ) := Set.univ.pi fun i => Set.Ioo 0 (![Real.pi, Real.pi, 2 * Real.pi] i)
 
 /-- ε is a vector of signs. -/
 def SignVec (ε : Fin 4 → ℝ) : Prop := ∀ μ, ε μ = 1 ∨ ε μ = -1

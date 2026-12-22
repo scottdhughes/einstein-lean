@@ -197,6 +197,8 @@ private lemma continuousOn_secHemi {R : ℝ} (p : S3 R) :
   exact mem_nhds_iff.mpr ⟨uHemi R p ∩ (secHemi R p) ⁻¹' V,
     fun z hz => hVs hz.2, hW_open, ⟨hq, hqV⟩⟩
 
+private lemma continuous_S3_val {R : ℝ} : Continuous (fun x : S3 R => x.1) := continuous_subtype_val
+
 /-- Connected lift uniqueness for the 2-sheeted covering `S3 R → RP3 R`. -/
 private lemma lift_eq_of_preconnected {α : Type*} [TopologicalSpace α] {R : ℝ} (hR : 0 < R)
     {A : Set α} (hA : IsPreconnected A) {L₁ L₂ : α → S3 R}
@@ -205,10 +207,11 @@ private lemma lift_eq_of_preconnected {α : Type*} [TopologicalSpace α] {R : �
     {x₀ : α} (hx₀ : x₀ ∈ A) (heq₀ : L₁ x₀ = L₂ x₀) :
     ∀ x ∈ A, L₁ x = L₂ x := by
   let g : α → ℝ := fun x => dot4 (L₁ x).1 (L₂ x).1
-  have hg_cont : ContinuousOn g A :=
-    continuous_dot4_pair.comp_continuousOn
-      ((continuous_subtype_val.comp_continuousOn hL₁).prodMk
-        (continuous_subtype_val.comp_continuousOn hL₂))
+  have h1 : ContinuousOn (fun x => (L₁ x).1) A := continuous_S3_val.comp_continuousOn hL₁
+  have h2 : ContinuousOn (fun x => (L₂ x).1) A := continuous_S3_val.comp_continuousOn hL₂
+  have hg_cont : ContinuousOn g A := by
+    have h3 := continuous_dot4_pair.comp_continuousOn (h1.prodMk h2)
+    exact h3
   have hg_vals : ∀ x ∈ A, (L₁ x = L₂ x ∧ g x = R ^ 2) ∨ (L₁ x = antipodal R (L₂ x) ∧ g x = -(R ^ 2)) := by
     intro x hx
     rcases Quotient.exact (hproj x hx) with h | h

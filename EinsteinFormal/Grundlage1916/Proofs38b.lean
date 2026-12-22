@@ -95,6 +95,7 @@ private lemma hasDerivAt_rr_line {x : Pt} (hx : rr x ≠ 0) (c : Fin 4) :
     fin_cases c <;> simp <;> ring
   rwa [hval] at hsq
 
+set_option maxHeartbeats 1000000 in
 private lemma pd_spherical {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) (s : ℝ) {z : Pt} (hz : rr z ≠ 0)
     (c : Fin 4) :
     pd (fun w => f (w 3 + s * rr w) / rr w) c z =
@@ -149,6 +150,7 @@ private lemma pd_spherical {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) (s : ℝ) {
     field_simp [hz]
     ring
 
+set_option maxHeartbeats 1000000 in
 theorem eqSphericalWave : EqSphericalWave := by
   intro f s x hs hf hx
   have hs2 : s ^ 2 = 1 := by rcases hs with rfl | rfl <;> norm_num
@@ -675,8 +677,8 @@ private lemma integral_radial_ball3_eq {R : ℝ} (hR : 0 < R) {ψ Ψ : ℝ → �
             congr 1; ring
           rw [hd, smul_eq_mul, mul_div_assoc]
         · rw [indicator_of_notMem (mt hball_iff.mp hρa), smul_zero,
-              indicator_of_notMem (fun h => hρa h.1.2)]
-      · rw [indicator_of_notMem ht, indicator_of_notMem (fun h => ht ⟨h.1.1, h.2⟩)]
+              indicator_of_notMem (fun h : (ρ, θ) ∈ Ioc 0 a ×ˢ Ioo (-Real.pi) Real.pi => hρa h.1.2)]
+      · rw [indicator_of_notMem ht, indicator_of_notMem (fun h : (ρ, θ) ∈ Ioc 0 a ×ˢ Ioo (-Real.pi) Real.pi => ht ⟨h.1.1, h.2⟩)]
     rw [hcongr, Measure.volume_eq_prod]
     have hmul : (∫ p : ℝ × ℝ in Ioc (0 : ℝ) a ×ˢ Ioo (-Real.pi) Real.pi,
         p.1 * ψ (Real.sqrt (p.1 ^ 2 + (z - r) ^ 2)) / Real.sqrt (p.1 ^ 2 + (z - r) ^ 2) ∂volume.prod volume)
@@ -753,14 +755,14 @@ private lemma integral_radial_ball3_eq {R : ℝ} (hR : 0 < R) {ψ Ψ : ℝ → �
     simp only [mem_insert_iff, mem_singleton_iff, not_or] at hne_end
     rcases lt_or_gt_of_ne hne_end.1 with hlt1 | hgt1
     · apply hz
-      rw [indicator_of_notMem (fun h => not_lt.mpr hlt1.le h.1)]
+      rw [indicator_of_notMem (fun h : z ∈ Ioo (-R) R => not_lt.mpr hlt1.le h.1)]
       exact hinner_out z (by rw [abs_of_neg (by linarith)]; linarith)
     · rcases lt_or_gt_of_ne hne_end.2 with hlt2 | hgt2
       · apply hz
         rw [indicator_of_mem (show z ∈ Ioo (-R) R from ⟨hgt1, hlt2⟩)]
         exact hinner_in z ⟨hgt1, hlt2⟩
       · apply hz
-        rw [indicator_of_notMem (fun h => not_lt.mpr hgt2.le h.2)]
+        rw [indicator_of_notMem (fun h : z ∈ Ioo (-R) R => not_lt.mpr hgt2.le h.2)]
         exact hinner_out z (by rw [abs_of_pos (by linarith)]; linarith)
   rw [integral_congr_ae hae_z, integral_indicator measurableSet_Ioo,
       ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le (by linarith),
@@ -1129,6 +1131,7 @@ private lemma dalembert_add {u v : Pt → ℝ} {x : Pt}
   rw [hpd2 0, hpd2 1, hpd2 2, hpd2 3]
   ring
 
+set_option maxHeartbeats 1000000 in
 theorem eqRetardedBallPot : EqRetardedBallPot := by
   intro C R g G H K hR hg hG hH hK
   have hcontG : Continuous G := continuous_iff_continuousAt.mpr fun u => (hG u).continuousAt
@@ -1220,7 +1223,7 @@ theorem eqRetardedBallPot : EqRetardedBallPot := by
   · intro x hrpos hx
     have hrne : rr x ≠ 0 := hrpos.ne'
     have hopen : IsOpen {z : Pt | 0 < rr z ∧ rr z < R} :=
-      (isOpen_lt continuous_const continuous_rr).inter (isOpen_lt continuous_rr continuous_const)
+      (isOpen_lt continuous_const continuous_rr).and (isOpen_lt continuous_rr continuous_const)
     let fminus : ℝ → ℝ := fun u => -(1 / 2) * (R * H (u - R) + K (u - R))
     let fplus : ℝ → ℝ := fun u => (1 / 2) * (R * H (u - R) + K (u - R))
     have hfminus : ContDiff ℝ 2 fminus :=

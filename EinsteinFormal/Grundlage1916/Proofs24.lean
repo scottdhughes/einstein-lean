@@ -182,7 +182,7 @@ theorem eq787GupDef : Eq787GupDef := by
 theorem eq16 : Eq16 := by
   intro g hg μ ν
   simp only [gup_apply]
-  rw [← mul_apply, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hg), delta_eq_one]
+  rw [← Matrix.mul_apply, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hg), delta_eq_one]
 
 theorem eq16UnsignedMinor : Eq16UnsignedMinor := by
   refine ⟨!![0, 1, 0, 0; 1, 0, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1], ?_, ?_, 0, 0, ?_⟩
@@ -236,9 +236,9 @@ theorem eq787MixedFundamental : Eq787MixedFundamental := by
   refine ⟨fun σ τ => ?_, fun g σ τ => ?_⟩
   · rw [mixed2_eq', delta_eq_one, Matrix.mul_one, ← transpose_mul, mul_nonsing_inv J hu, transpose_one]
   · have e : (Matrix.of fun μ ν => ∑ ρ, g μ ρ * gup g ν ρ) = g * g⁻¹ := by
-      ext μ ν; simp only [of_apply, gup_apply, mul_apply]
+      ext μ ν; simp only [of_apply, gup_apply, Matrix.mul_apply]
     have e2 : ∑ ρ, cov2 J g σ ρ * gup (cov2 J g) τ ρ = ((J⁻¹ᵀ * g * J⁻¹) * (J⁻¹ᵀ * g * J⁻¹)⁻¹) σ τ := by
-      rw [mul_apply]; simp only [gup_apply, cov2_eq']
+      rw [Matrix.mul_apply]; simp only [gup_apply, cov2_eq']
     rw [e, mixed2_eq', e2, inv_cov2 J g hJ]
     simp only [Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ hu]
 
@@ -246,7 +246,7 @@ theorem eq787MixedFundamental : Eq787MixedFundamental := by
 
 theorem prod_gup (g : Matrix (Fin 4) (Fin 4) ℝ) :
     (Matrix.of fun μ ν => ∑ α, g μ α * gup g α ν) = g * gup g := by
-  ext μ ν; simp only [of_apply, mul_apply]
+  ext μ ν; simp only [of_apply, Matrix.mul_apply]
 
 theorem eq17 : Eq17 := by
   have hdet : ∀ g : Matrix (Fin 4) (Fin 4) ℝ, g.det ≠ 0 → g.det * (gup g).det = 1 := by
@@ -256,12 +256,12 @@ theorem eq17 : Eq17 := by
     fun g hg => by rw [prod_gup, det_mul, hdet g hg], hdet⟩
   have : ∀ α, gup g α ν = g⁻¹ α ν := fun α => by rw [gup_apply, inv_symm g hg]
   simp only [this]
-  rw [← mul_apply, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hd), delta_eq_one]
+  rw [← Matrix.mul_apply, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hd), delta_eq_one]
 
 theorem eq788MiddleStepControl : Eq788MiddleStepControl := by
   have hM : (!![1, 1, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1] : Matrix (Fin 4) (Fin 4) ℝ) *
       !![1, -1, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1] = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> norm_num [mul_apply, Fin.sum_univ_four]
+    ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_four]
   have hinv := inv_eq_right_inv hM
   refine ⟨!![1, 1, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 1], ?_, 0, 0, ?_⟩
   · have h := congrArg det hM
@@ -390,7 +390,7 @@ theorem eq790GupComplement : Eq790GupComplement := by
     rw [← eq16 g hg α ν, Finset.mul_sum]
     exact sum_congr rfl fun β _ => by ring
   have h2 : ∀ μ ν, ∑ α, gup g μ α * delta α ν = gup g μ ν := by
-    intro μ ν; rw [delta_eq_one, ← mul_apply, Matrix.mul_one]
+    intro μ ν; rw [delta_eq_one, ← Matrix.mul_apply, Matrix.mul_one]
   refine ⟨h1, h2, fun μ ν => ?_⟩
   show ∑ α, ∑ β, gup g μ α * gup g ν β * g α β = gup g μ ν
   rw [h1, h2]
@@ -401,7 +401,7 @@ theorem eq790GupComplement : Eq790GupComplement := by
 g ≠ 0; no symmetry. -/
 theorem trace_gup_g (g : Matrix (Fin 4) (Fin 4) ℝ) (hg : g.det ≠ 0) : inner2 (gup g) g = 4 := by
   have : inner2 (gup g) g = ∑ ν, (g⁻¹ * g) ν ν := by
-    simp only [inner2, gup_apply, mul_apply]; rw [Finset.sum_comm]
+    simp only [inner2, gup_apply, Matrix.mul_apply]; rw [Finset.sum_comm]
   rw [this, nonsing_inv_mul g (isUnit_iff_ne_zero.mpr hg)]
   simp
 
@@ -556,13 +556,16 @@ theorem eq18_bochner_totalizes :
   · rw [h, setIntegral_const, Measure.real, hv]; simp
   · rw [h, ENNReal.ofReal_one, setLIntegral_const, hv, one_mul]
 
+set_option maxRecDepth 4000 in
 /-- With the orientation kept, det J > 0, the print's signed factor is right: √g′ = det(∂x/∂x′) √g and √−g′ =
 det(∂x/∂x′) √−g. -/
 theorem sqrt_cov2_oriented (J g : Matrix (Fin 4) (Fin 4) ℝ) (hJ : 0 < J.det) :
     Real.sqrt (Matrix.of (cov2 J g)).det = J⁻¹.det * Real.sqrt g.det ∧
     Real.sqrt (-(Matrix.of (cov2 J g)).det) = J⁻¹.det * Real.sqrt (-g.det) := by
   have hpos : 0 < J⁻¹.det := by rw [det_nonsing_inv, Ring.inverse_eq_inv']; exact inv_pos.mpr hJ
-  rw [← abs_of_pos hpos]
-  exact sqrt_cov2 J g
+  have h := sqrt_cov2 J g
+  have habs : |J⁻¹.det| = J⁻¹.det := abs_of_nonneg (a := J⁻¹.det) hpos.le
+  rw [habs] at h
+  exact h
 
 end Einstein1916.Grundlage

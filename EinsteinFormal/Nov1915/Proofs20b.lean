@@ -337,6 +337,7 @@ private lemma Adm.Xglob_eq_Xe_on_Icc {A B α α₁ α₂ : ℝ} (h : Adm A B α 
     unfold Xglob
     rw [hmod, hsub, h.Xe_bot, h.Xe_top]
 
+set_option maxHeartbeats 1000000 in
 private lemma Adm.Xglob_hasDerivAt {A B α α₁ α₂ : ℝ} (h : Adm A B α α₁ α₂) (φ : ℝ) :
     HasDerivAt (Xglob A B α α₁ α₂) (Xglob' A B α α₁ α₂ φ) φ := by
   have hL : 0 < ang A B α α₁ α₂ := h.ang_pos
