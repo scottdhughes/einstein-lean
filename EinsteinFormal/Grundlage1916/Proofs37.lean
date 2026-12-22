@@ -442,14 +442,24 @@ theorem contAt_pdGF (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (hC : ∀ a
     hU.fderiv contDiffAt_const (by norm_num)
   exact hD.continuousAt.clm_apply continuousAt_const
 
+theorem contAt_GFGF (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (μ ν : Fin 4) :
+    ContinuousAt (fun ε : ℝ => ε * ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) 0 := by
+  have h1 : ∀ α β, ContinuousAt (fun ε : ℝ => GF h μ β α y ε * GF h ν α β y ε) 0 := fun α β =>
+    (contAt_GF h μ β α y).fun_mul (contAt_GF h ν α β y)
+  have h2 : ContinuousAt (fun ε : ℝ => ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) 0 :=
+    contAt_sum _ fun α => contAt_sum _ fun β => h1 α β
+  have h3 : ContinuousAt (fun ε : ℝ => ε) 0 := continuousAt_id
+  exact h3.fun_mul h2
+
 theorem hasDerivAt_row47 (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt)
     (hC : ∀ a b, ContDiffAt ℝ 2 (fun z => h z a b) y)
     (μ ν : Fin 4) :
     HasDerivAt (fun ε => row47 (gfam h ε) y μ ν) (∑ α, pd (fun z => GF h μ ν α z 0) α y) 0 := by
   have hc : ContinuousAt (fun ε => ∑ α, pd (fun z => GF h μ ν α z ε) α y
-      + ε * ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) 0 :=
-    (contAt_sum _ fun α => contAt_pdGF h y hC μ ν α).add (continuousAt_id.mul
-      (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_GF h μ β α y).mul (contAt_GF h ν α β y)))
+      + ε * ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) 0 := by
+    have h1 : ContinuousAt (fun ε => ∑ α, pd (fun z => GF h μ ν α z ε) α y) 0 :=
+      contAt_sum _ fun α => contAt_pdGF h y hC μ ν α
+    exact h1.fun_add (contAt_GFGF h y μ ν)
   have := hasDerivAt_of_eq_mul (fun ε => row47_gfam h y μ ν ε) hc
   simpa using this
 
@@ -469,9 +479,7 @@ theorem eqBr818 : EqBr818 := by
         = ε * (ε * ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) := by
       intro ε; simp only [Gam45_gfam, Finset.mul_sum]
       exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => by ring
-    have hc : ContinuousAt (fun ε => ε * ∑ α, ∑ β, GF h μ β α y ε * GF h ν α β y ε) 0 :=
-      continuousAt_id.mul (contAt_sum _ fun α => contAt_sum _ fun β => (contAt_GF h μ β α y).mul (contAt_GF h ν α β y))
-    have := hasDerivAt_of_eq_mul e hc
+    have := hasDerivAt_of_eq_mul e (contAt_GFGF h y μ ν)
     simpa using this
 
 /-- For h static, [44, α] of h is −½ ∂h_44/∂x_α. -/
