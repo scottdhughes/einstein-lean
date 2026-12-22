@@ -915,7 +915,8 @@ theorem prime3_diff {G : Pt → Matrix (Fin 4) (Fin 4) ℝ} {y : Pt}
     (hG : ∀ a b, DifferentiableAt ℝ (fun z => G z a b) y) (a b : Fin 4) :
     DifferentiableAt ℝ (fun z => prime3 G z a b) y := by
   simp only [prime3, of_apply]
-  exact (hG a b).sub ((differentiableAt_const _).mul (DifferentiableAt.fun_sum fun α _ => hG α α))
+  have h1 : DifferentiableAt ℝ (fun z => ∑ α, G z α α) y := DifferentiableAt.fun_sum fun α _ => hG α α
+  exact (hG a b).fun_sub (h1.const_mul _)
 
 /-- For flat space and x = x′ + εξ(x′) with ξ = `xiNT`, the exact γ of the new system (g′ = −1 + γ) has t of (9)
 equal to ε² times t of (9) for the first-order part `gshift 0 ξ`, plus ε³ c₃ + ε⁴ c₄ with c₃, c₄ independent of ε:

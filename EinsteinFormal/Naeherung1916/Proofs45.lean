@@ -365,10 +365,15 @@ theorem hasDerivAt_S13b (γ : Pt → Matrix (Fin 4) (Fin 4) ℝ) (y : Pt) (hC : 
     (μ ν : Fin 4) : HasDerivAt (fun ε => S13b (gamFam γ ε) μ ν y)
       (-(1 / 2) * pd2 (fun z => ∑ α, γ z α α) μ ν y) 0 := by
   have hc : ContinuousAt (fun ε => ∑ l, pd (fun z => CF γ μ l l z ε) ν y
-      - ε * ∑ l, ∑ ρ, CF γ μ ν ρ y ε * CF γ ρ l l y ε) 0 :=
-    (contAt_sum _ fun l => contAt_pdCF γ y hC μ l l ν).sub
-      (continuousAt_id.mul (contAt_sum _ fun l => contAt_sum _ fun ρ =>
-        (contAt_CF γ μ ν ρ y).mul (contAt_CF γ ρ l l y)))
+      - ε * ∑ l, ∑ ρ, CF γ μ ν ρ y ε * CF γ ρ l l y ε) 0 := by
+    have hq : ∀ l ρ, ContinuousAt (fun ε => CF γ μ ν ρ y ε * CF γ ρ l l y ε) 0 := fun l ρ =>
+      (contAt_CF γ μ ν ρ y).fun_mul (contAt_CF γ ρ l l y)
+    have h1 : ContinuousAt (fun ε => ∑ l, pd (fun z => CF γ μ l l z ε) ν y) 0 :=
+      contAt_sum _ fun l => contAt_pdCF γ y hC μ l l ν
+    have h2 : ContinuousAt (fun ε => ∑ l, ∑ ρ, CF γ μ ν ρ y ε * CF γ ρ l l y ε) 0 :=
+      contAt_sum _ fun l => contAt_sum _ fun ρ => hq l ρ
+    have h3 : ContinuousAt (fun ε : ℝ => ε) 0 := continuousAt_id
+    exact h1.fun_sub (h3.fun_mul h2)
   have h := hasDerivAt_of_eq_mul (S13b_gamFam γ y μ ν) hc
   convert h using 1
   have ht : pd2 (fun z => ∑ α, γ z α α) μ ν y = ∑ α, pd2 (fun z => γ z α α) μ ν y := pd2_trp hC μ ν
