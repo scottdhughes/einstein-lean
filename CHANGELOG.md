@@ -28,6 +28,24 @@ docstring and in the scope section of the [README](README.md).
 | `v2.0.8` | 696 | The 29 statements of the eight directories compared for `v2.0.6` compared with the printed pages a second time; 27 docstrings corrected, in most of them because a clause called unprinted is in print. No Lean statement or proof changed. The benchmark files are exported again as `v2.0.8`. See below. |
 | `v2.1.0` | 700 | `EPR1935` leg `69c` and `Hawking1974` leg `71b` (four statements); `scripts/verify_kernels.py`, `ComparatorChallenges/`, `formalization.yaml` (`v0.4`), `bridges/InteropAndCHSHBridge.lean`, and `--proving-strategy decompose` / `--referee-mode balanced` in `scripts/eval_llm.py`. See below. |
 | `v2.1.1` | 700 | The four statements of `v2.1.0` compared with the prints; their docstrings corrected, and the description of the kernel checks. No Lean statement or proof changed. The benchmark files are exported again as `v2.1.1`. See below. |
+| `v2.2.0` | 700 + 10 | `FLRWSingularity` leg `79`, a modern supplement of ten statements on the initial singularity of Robertson–Walker universes, counted separately from the 700; Lean and Mathlib `v4.37.1`. No earlier statement changed. The benchmark files are exported again as `v2.2.0`. See below. |
+
+## `v2.2.0`
+
+- `FLRWSingularity` leg `79` (new, namespace `EinsteinFormal.FLRWSingularity`): `FiniteAge`, `PastTimelikeBound`,
+  `PastNullBound`, `BlowUpAlong`, `InitialSingularity`, `PastIncompleteness`, `RadiationUniverse`, `DustUniverse`,
+  `MilneControl`, `DeSitterControl`. The scale factor is `C²` after the initial time only, and the spatial curvature is
+  arbitrary. The statements come from no historical paper: they are indexed in `STATEMENTS.md` and checked like the
+  others, but are not among the 700 statements, the benchmark targets or the entries of the web explorer. The
+  [README](README.md) says what they state and what they do not.
+- Lean and Mathlib `v4.35.0` → `v4.37.1`. Proofs were changed where the new version needed it. No earlier statement or
+  theorem changed its type; some definitions of leg `53` are now marked `noncomputable`. `Core/ArithCongr` is a small tactic
+  used in these proofs.
+- `scripts/lean_audit.py` and `scripts/verify_kernels.py` also check the supplement (710 statements, 719 theorems).
+  `docs/MULTI_KERNEL_AUDIT.json` is from a new run; its field `corpus_theorems_total` is now `theorems_total`, next to
+  `supplement_theorems`.
+- Benchmark: the same 709 targets, 147 findings and 88 passages. In the proving file only line numbers and
+  proof lengths differ. The baselines were measured again.
 
 ## `v2.1.1`
 

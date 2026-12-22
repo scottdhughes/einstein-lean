@@ -930,4 +930,21 @@ Namespace `Einstein1975.HawkingRadiation`, 3 statements.
 | 73 | `EqBogoliubovThermalRatio` | `eqBogoliubovThermalRatio` (Proofs73.lean) | Statements73.lean | The defined continued mode (lower-half-plane rule built into `hawkingModeAnalyticCont`) with squared modulus `e^{2π ω / κ}`, and, from a supplied normalization and a … |
 | 73 | `EqHawkingPlanckSpectrumAndEvaporation` | `eqHawkingPlanckSpectrumAndEvaporation` (Proofs73.lean) | Statements73.lean | Exact equivalence between Bogoliubov occupation and the Planck spectrum at `T_H = ℏ κ / (2 π k_B)`, Wien and Rayleigh–Jeans asymptotics, inverse-square Stefan–Boltzmann … |
 
+## Initial singularity of Robertson–Walker universes (modern supplement)
+
+Namespace `EinsteinFormal.FLRWSingularity`, 10 statements.
+
+| Leg | Statement | Theorem | File | Docstring (start) |
+|---|---|---|---|---|
+| 79 | `FiniteAge` | `finiteAge` (Proofs79.lean) | Statements79.lean | The regular past is no longer than `1/H₀`: `t₀ − tb ≤ a(t₀)/a'(t₀)`. |
+| 79 | `PastTimelikeBound` | `pastTimelikeBound` (Proofs79.lean) | Statements79.lean | The proper time `S` along any past-directed timelike curve in the chart, accelerated or not, is at most `1/H₀`. |
+| 79 | `PastNullBound` | `pastNullBound` (Proofs79.lean) | Statements79.lean | The bound is `(t₀ − tb)·a(t₀)/(a·\|dt/ds\|)`, the last factor taken at the start of the geodesic. |
+| 79 | `BlowUpAlong` | `blowUpAlong` (Proofs79.lean) | Statements79.lean | `ρ` and `R_{abcd} R^{abcd}` tend to `+∞` along every `PastCurve` on which `t → tb`, if `ρ(t₀) > 0` and `a → 0`. |
+| 79 | `InitialSingularity` | `initialSingularity` (Proofs79.lean) | Statements79.lean | Through every event at `t₀` the comoving timelike geodesic reaches unbounded `ρ` and unbounded `R_{abcd} R^{abcd}` within proper time `1/H₀`, if `ρ(t₀) > 0` and `a → 0` … |
+| 79 | `PastIncompleteness` | `pastIncompleteness` (Proofs79.lean) | Statements79.lean | `S = t₀ − tb`. The curve is a past-directed timelike geodesic on `0 ≤ s &lt; S`, `s` its proper time, and `S ≤ 1/H₀`. It has no end point in the region `t > tb`; this … |
+| 79 | `RadiationUniverse` | `radiationUniverse` (Proofs79.lean) | Statements79.lean | `a = √(2t − k t²)`, `κρ = 3/a⁴`, `p = ρ/3`, at any time while it expands (`k t₀ &lt; 1`). |
+| 79 | `DustUniverse` | `dustUniverse` (Proofs79.lean) | Statements79.lean | Einstein–de Sitter: `a = t^{2/3}`, `κρ = 4/(3t²)`, `p = 0`. |
+| 79 | `MilneControl` | `milneControl` (Proofs79.lean) | Statements79.lean | `k = −1`, `a = t`, empty: `ρ(t₀) > 0` cannot be dropped from `InitialSingularity`. |
+| 79 | `DeSitterControl` | `deSitterControl` (Proofs79.lean) | Statements79.lean | `k = 0`, `a = eᵗ`, `κρ = 3 = −κp`: `ρ + 3p ≥ 0` cannot be dropped from `FiniteAge`. |
+
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

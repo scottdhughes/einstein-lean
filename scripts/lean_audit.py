@@ -79,6 +79,12 @@ PAPERS = {
     "Einstein1975.HawkingRadiation":
         "Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations",
 }
+# Modern statements that belong to no historical paper: {namespace: (directory, title)}. They are checked like the
+# others and indexed in STATEMENTS.md, but are not counted among the 700 statements and are not benchmark targets.
+SUPPLEMENT = {
+    "EinsteinFormal.FLRWSingularity":
+        ("FLRWSingularity", "Initial singularity of Robertson–Walker universes (modern supplement)"),
+}
 TRAEGHEIT = ("EinsteinFormal/Traegheit1905.lean", ["energy_ratio_section8", "two_complexes", "balance_difference",
              "kinetic_difference", "second_order", "second_order_isBigO", "coeff_eq_zero_of_isBigO", "mass_decrease",
              "traegheit"])
@@ -97,9 +103,9 @@ def leg_of(fname):
     return int(m.group(1) or 1)
 
 
-def lean_files(pattern):
-    """[(directory, file)] over DIRS for the Lean files matching the pattern, in leg order."""
-    out = [(d, f) for d in DIRS for f in os.listdir(d) if re.match(pattern, f)]
+def lean_files(pattern, dirs=None):
+    """[(directory, file)] over DIRS (or the given ones) for the Lean files matching the pattern, in leg order."""
+    out = [(d, f) for d in (DIRS if dirs is None else dirs) for f in os.listdir(d) if re.match(pattern, f)]
     return sorted(out, key=lambda df: (leg_of(df[1]), df[1]))
 
 
@@ -113,10 +119,14 @@ def read(path):
         return fh.read()
 
 
-def statements():
+def supplement_dirs():
+    return [os.path.join(ROOT, "EinsteinFormal", d) for d, _ in SUPPLEMENT.values()]
+
+
+def statements(dirs=None):
     """[(leg, namespace, Prop, docstring, file)] from Statements*.lean, in file order."""
     out = []
-    for d, f in lean_files(r"Statements\d*[a-z]?\.lean$"):
+    for d, f in lean_files(r"Statements\d*[a-z]?\.lean$", dirs):
         text = read(os.path.join(d, f))
         ns = namespace(text)
         for m in re.finditer(r"(?:/--((?:(?!-/).)*)-/\s*)?^def (\w+) : Prop", text, re.S | re.M):
@@ -124,10 +134,10 @@ def statements():
     return out
 
 
-def proofs(stmts):
+def proofs(stmts, dirs=None):
     """{(namespace, Prop): (theorem, file)}; checks one theorem per statement."""
     found = {}
-    for d, f in lean_files(r"Proofs\d*[a-z]?\.lean$"):
+    for d, f in lean_files(r"Proofs\d*[a-z]?\.lean$", dirs):
         text = read(os.path.join(d, f))
         ns = namespace(text)
         for m in re.finditer(r"^theorem (\w+) : (\w+) :=", text, re.M):
@@ -139,6 +149,9 @@ def proofs(stmts):
             fail(f"{ns}.{prop} ({f}): {len(hits)} proving theorems")
         else:
             result[(ns, prop)] = hits[0]
+    if dirs is not None:
+        print(f"supplement: {len(stmts)}, each proved by exactly one theorem: {len(result) == len(stmts)}")
+        return result
     text = read(os.path.join(ROOT, TRAEGHEIT[0]))
     for name in TRAEGHEIT[1]:
         if not re.search(rf"^(?:theorem|lemma) {re.escape(name)}(?![\w'])", text, re.M):
@@ -174,7 +187,7 @@ def index_text(stmts, thm):
              "column is only the start of the docstring: where it opens with a quotation of the print, the docstring",
              "may go on to correct that passage (see [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md)).",
              ""]
-    for ns, paper in PAPERS.items():
+    for ns, paper in list(PAPERS.items()) + [(ns, title) for ns, (_, title) in SUPPLEMENT.items()]:
         rows = [s for s in stmts if s[1] == ns]
         if not rows:
             continue
@@ -232,6 +245,8 @@ def main():
     a = ap.parse_args()
     stmts = statements()
     thm = proofs(stmts)
+    sup = statements(supplement_dirs())
+    stmts, thm = stmts + sup, {**thm, **proofs(sup, supplement_dirs())}
     idx = index_text(stmts, thm)
     if a.write_index:
         with open(INDEX, "w", encoding="utf-8") as fh:

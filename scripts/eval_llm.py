@@ -77,7 +77,7 @@ from run_baselines import select_stratified_proving_slice  # noqa: E402
 
 PROVING_SYSTEM_PROMPT = (
     "You are a Lean 4 + Mathlib formal verification expert working on historical theoretical physics "
-    "(EinsteinBench, Lean v4.35.0, Mathlib v4.35.0). "
+    "(EinsteinBench, Lean v4.37.1, Mathlib v4.37.1). "
     "Return ONLY valid Lean 4 code. Do not use `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, "
     "`implemented_by`, or `extern`, and NEVER import any `Proofs*` module or root `EinsteinFormal`. "
     "Respond using either:\n"
@@ -88,7 +88,7 @@ PROVING_SYSTEM_PROMPT = (
 
 DECOMPOSE_STAGE1_SYSTEM_PROMPT = (
     "You are a Lean 4 + Mathlib formal verification architect working on historical theoretical physics "
-    "(EinsteinBench, Lean v4.35.0, Mathlib v4.35.0). "
+    "(EinsteinBench, Lean v4.37.1, Mathlib v4.37.1). "
     "In Stage 1, decompose the target statement into 1 to 4 self-contained, proved `private lemma` helper "
     "lemmas (e.g. algebraic identities, derivative steps, or matrix/sum reductions) that make the final theorem "
     "short and modular. Open the target namespace (`open <Namespace>`) if referencing unqualified definitions. "

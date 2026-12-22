@@ -248,7 +248,7 @@ with zero definition holes (`definition_names = []`, so every `Prop` statement a
 by the challenge must match `solution_module = "EinsteinFormal"` definitionally) under
 `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`.
 
-Note: Upstream `leanprover/comparator` is deprecated on Lean `v4.35.0` in favor of `lake comparator`, and
+Note: Upstream `leanprover/comparator` is deprecated on Lean `v4.37.1` in favor of `lake comparator`, and
 `lakefile.toml` omits `ComparatorChallenges` by default so the tracked library has zero `sorry` tokens.
 Challenge stub `.lean` files are generated on demand rather than committed. The configurations are not run by the
 repository's continuous integration:
@@ -275,7 +275,7 @@ python3 scripts/verify_kernels.py --leanlink-root DIR --wolfram-local FILE
 (Gates 3–5 need `nanoda-check`, `con-leche` and a Wolfram Engine with the `LeanLink` paclet and a runner script, which
 are not distributed with this repository; `--skip-external` runs Gates 1–2, which need only Lean.)
 
-which checks all 709 corpus theorems across `Lean 4.35.0` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
+which checks the 709 corpus theorems and the 10 of the modern supplement `FLRWSingularity` across `Lean 4.37.1` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
 Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml `con-leche --verified` (plus schema-valid
 ill-typed NDJSON kernel mutants), and replays 8 theorems across 6 modules through Lean's own kernel in Wolfram
 `LeanLink` (`KernelCheck`, not an independent kernel) with positive and bad-proof string-import controls, together
@@ -296,7 +296,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
         '  name: "Einstein in Lean 4 (EinsteinFormal & EinsteinBench)"',
         "  description: "
         + _yaml_quote(
-            f"Proof-isolated Lean 4.35.0 / Mathlib formalization of 15 papers by Albert Einstein (1905-1918) "
+            f"Proof-isolated Lean 4.37.1 / Mathlib formalization of 15 papers by Albert Einstein (1905-1918) "
             f"and selected results from 18 further foundational works in relativity, cosmology, black-hole mechanics, "
             f"and quantum correlations (1905-1975): {total_props} Prop statements + 9 E = mc^2 theorems ({total_results} "
             f"proving targets), zero sorry, zero custom axioms, paired with a 147-item source-print discrepancy "
@@ -339,7 +339,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             "related_formalizations:",
             "  - id: https://github.com/leanprover-community/mathlib4",
             '    relationship: "builds-on"',
-            '    note: "Pinned at Mathlib v4.35.0 (Lean 4.35.0)."',
+            '    note: "Pinned at Mathlib v4.37.1 (Lean 4.37.1)."',
             "",
             "  - id: https://github.com/leanprover/lean4",
             '    relationship: "builds-on"',
@@ -357,7 +357,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             '    - method: "agent"',
             '      models: ["claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5-high", "gemini"]',
             '      framework: "Claude Code & Antigravity"',
-            '      tool_setup: "Lean 4.35.0, Mathlib v4.35.0, Wolfram Engine 15.0 / python-flint CAS cross-checks, scripts/lean_audit.py, and scripts/verify_kernels.py (Lean 4, nanoda_bin 0.4.31, con-leche --verified, Wolfram LeanLink)."',
+            '      tool_setup: "Lean 4.37.1, Mathlib v4.37.1, Wolfram Engine 15.0 / python-flint CAS cross-checks, scripts/lean_audit.py, and scripts/verify_kernels.py (Lean 4, nanoda_bin 0.4.31, con-leche --verified, Wolfram LeanLink)."',
             "  notes: "
             + _yaml_quote(
                 "Strict statement/proof file isolation (`Defs*.lean` -> `Statements*.lean` -> `Proofs*.lean`) "
@@ -411,8 +411,8 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             + _yaml_quote(
                 "Audited via scripts/lean_audit.py --lean (1-to-1 Prop/theorem pairing and Axioms.lean), "
                 "bridges/InteropAndCHSHBridge.lean (zero-Proofs external statement bridges into Mathlib and pure-R "
-                "formulas), and scripts/verify_kernels.py (100% module reachability from EinsteinFormal.lean; all 709 "
-                "theorems checked in Lean 4.35.0 CoreM, Rust nanoda_bin 0.4.31, and Rocq-extracted OCaml "
+                "formulas), and scripts/verify_kernels.py (100% module reachability from EinsteinFormal.lean; the 709 "
+                "theorems and the 10 of the modern supplement FLRWSingularity checked in Lean 4.37.1 CoreM, Rust nanoda_bin 0.4.31, and Rocq-extracted OCaml "
                 "con-leche --verified with schema-valid ill-typed NDJSON mutants; plus 8 theorems across 6 modules "
                 "replayed through Lean's kernel in Wolfram LeanLink KernelCheck with positive and bad-proof string-import controls)."
             ),

@@ -14,15 +14,15 @@ Gates:
      - Verifies `bridges/InteropAndCHSHBridge.lean` imports zero `Proofs*` modules, typechecks cleanly,
        and uses only standard Lean axioms (`{propext, Classical.choice, Quot.sound}`) via `CoreM`.
      - Verifies `ComparatorChallenges/` and `formalization.yaml` (v0.4) match the live corpus.
-  2. Lean 4.35.0 Kernel Type-Pairing & Axiom Audit:
-     - Verifies in `CoreM` that each of the 700 `Prop` statements matches its theorem's elaborated
-       `ConstantInfo.type` (`levelParams = []`) plus all 9 `Traegheit1905` theorems (709 total), that
-       all 709 use only `{propext, Classical.choice, Quot.sound}`, and runs `scripts/Axioms.lean`.
+  2. Lean 4.37.1 Kernel Type-Pairing & Axiom Audit:
+     - Verifies in `CoreM` that each of the 710 `Prop` statements (700 of the corpus, 10 of the supplement) matches its theorem's elaborated
+       `ConstantInfo.type` (`levelParams = []`) plus all 9 `Traegheit1905` theorems (719 total), that
+       all 719 use only `{propext, Classical.choice, Quot.sound}`, and runs `scripts/Axioms.lean`.
   3. Rust `nanoda-check` Independent Typechecker + Negative Controls:
-     - Exports and checks all 709 corpus theorems and their full transitive Mathlib closure, plus a
+     - Exports and checks all 719 theorems and their full transitive Mathlib closure, plus a
        `--expect-fail` missing-declaration control and a schema-valid ill-typed NDJSON kernel mutant.
   4. Rocq-Extracted OCaml `con-leche --verified` Kernel + Negative Controls:
-     - Verifies the exported `v4.35.0` NDJSON declaration stream (checking all 709 target `thm` records
+     - Verifies the exported `v4.37.1` NDJSON declaration stream (checking all 719 target `thm` records
        are present) in the verified Rocq-extracted kernel and confirms rejection of both a malformed
        NDJSON stream and the schema-valid ill-typed NDJSON kernel mutant.
   5. Wolfram `LeanLink` (`KernelCheck`, a replay through Lean's own kernel, not an independent kernel)
@@ -302,11 +302,15 @@ def collect_corpus_theorems() -> Tuple[List[Tuple[str, str]], List[str], List[st
     """Return `(prop_thm_pairs, traegheit_thms, ordered_all_thms, theorem_to_module_map)`."""
     stmts = lean_audit.statements()
     thms_map = lean_audit.proofs(stmts)
+    sup_dirs = lean_audit.supplement_dirs()
+    sup = lean_audit.statements(sup_dirs)
+    thms_map.update(lean_audit.proofs(sup, sup_dirs))
+    stmts = stmts + sup
     if lean_audit.failures:
         raise RuntimeError(f"lean_audit reported failures: {lean_audit.failures}")
 
     dir_by_pfile: Dict[str, str] = {}
-    for d, f in lean_audit.lean_files(r"Proofs\d*[a-z]?\.lean$"):
+    for d, f in lean_audit.lean_files(r"Proofs\d*[a-z]?\.lean$", lean_audit.DIRS + sup_dirs):
         dir_by_pfile[f] = os.path.basename(d)
 
     prop_thm_pairs: List[Tuple[str, str]] = []
@@ -573,7 +577,7 @@ def run_gate2_lean_kernel(
     prop_thm_pairs: List[Tuple[str, str]],
     tr_thms: List[str],
 ) -> Dict:
-    print("=== [Gate 2] Lean 4.35.0 Kernel Type-Pairing & Axiom Audit ===", flush=True)
+    print("=== [Gate 2] Lean 4.37.1 Kernel Type-Pairing & Axiom Audit ===", flush=True)
     t0 = time.monotonic()
     pair_literals = ", ".join(f'("{p}", "{t}")' for p, t in prop_thm_pairs)
     tr_literals = ", ".join(f'"{t}"' for t in tr_thms)
@@ -635,7 +639,7 @@ open Lean in
     elapsed = round(time.monotonic() - t0, 2)
     n_checked = len(prop_thm_pairs) + len(tr_thms)
     print(
-        f"  [PASS] Lean 4.35.0 verified all {n_checked} theorems ({len(prop_thm_pairs)} Prop types matched) & "
+        f"  [PASS] Lean 4.37.1 verified all {n_checked} theorems ({len(prop_thm_pairs)} Prop types matched) & "
         f"{m.group(1)} environment constants ({elapsed}s).",
         flush=True,
     )
@@ -840,7 +844,7 @@ badEnv = Quiet[LeanImportString["theorem mutant_false : (1 : Nat) = 2 := rfl"]];
 WriteString["stdout", "  MutantRejected=", ToString[Head[badEnv] =!= LeanEnvironment], "\\n"];
 If[Head[badEnv] === LeanEnvironment, Exit[1]];
 """
-        # EinsteinFormal pins Lean v4.35.0; load the local v4.35.0 LeanLink paclet + shared-stack adapter directly.
+        # EinsteinFormal pins Lean v4.37.1; load the local v4.37.1 LeanLink paclet + shared-stack adapter directly.
         wls_path.write_text(
             f"""llRoot = {json.dumps(leanlink_root)};
 Get[FileNameJoin[{{llRoot, "bootstrap.wl"}}]];
@@ -958,7 +962,7 @@ def main() -> int:
             leanlink_root = os.path.expanduser(args.leanlink_root or "")
             if not wolfram_local or not leanlink_root or not os.path.exists(wolfram_local) or not os.path.exists(os.path.join(leanlink_root, "upstream", "LeanLink")):
                 print(
-                    "FAIL: Wolfram LeanLink (v4.35.0) not found. Pass --leanlink-root / --wolfram-local (or set "
+                    "FAIL: Wolfram LeanLink (v4.37.1) not found. Pass --leanlink-root / --wolfram-local (or set "
                     "LEANLINK_ROOT / WOLFRAM_LOCAL), or --skip-leanlink to run Gates 1-4.",
                     file=sys.stderr,
                 )
@@ -974,8 +978,9 @@ def main() -> int:
         g2 = run_gate2_lean_kernel(lake_bin, prop_thm_pairs, tr_thms)
 
         report: Dict = {
-            "lean_toolchain": "leanprover/lean4:v4.35.0",
-            "corpus_theorems_total": len(all_thms),
+            "lean_toolchain": "leanprover/lean4:v4.37.1",
+            "theorems_total": len(all_thms),
+            "supplement_theorems": sum(t.startswith(tuple(ns + "." for ns in lean_audit.SUPPLEMENT)) for t in all_thms),
             "allowed_axioms": sorted(ALLOWED_AXIOMS),
             "gate1_reachability_hygiene_bridge": g1,
             "gate2_lean_kernel": g2,

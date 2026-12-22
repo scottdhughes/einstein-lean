@@ -28,6 +28,10 @@ with no clause table. Four further statements were added to two of those directo
 compared with the print. Each directory name and each `Einstein<year>` namespace is a label for where a statement is filed, not a claim
 about who wrote the result. The second table below says for each of these works what is stated and what is not.
 
+**One modern supplement.** `FLRWSingularity` has ten more statements, on the initial singularity of
+Robertson–Walker universes. They come from no historical paper and are not counted among the 700; see
+[below](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes).
+
 Approximations are stated as derivatives or with explicit error bounds. For some misprints and argument slips a
 statement or theorem also shows the printed form false at an explicit witness.
 
@@ -86,6 +90,25 @@ written into the definition or the statement and is not derived.
 The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstein1963.Kerr`);
 [`STATEMENTS.md`](STATEMENTS.md) lists them. The release in which each directory was added is in
 [`CHANGELOG.md`](CHANGELOG.md).
+
+### Modern supplement: the initial singularity of Robertson–Walker universes
+
+`FLRWSingularity` (leg `79`, namespace `EinsteinFormal.FLRWSingularity`, 10 statements) is a modern statement about the
+metric of `FLRW1935`, for every spatial curvature `k`. The scale factor is assumed `C²` and positive only after the
+initial time `tb`, so matter and radiation universes, whose expansion rate is unbounded there, are included. For an
+expanding universe that satisfies the field equations with `ρ + 3p ≥ 0`:
+
+- the past is no longer than `1/H₀`, and neither is the proper time along any past-directed timelike curve in the chart;
+  the affine length of past-directed null geodesics in the chart is bounded by their initial data;
+- if also `ρ(t₀) > 0` and `a → 0` at `tb`, the density and `R_{abcd} R^{abcd}` are unbounded along every such curve on
+  which `t → tb`, and the comoving timelike geodesics are incomplete to the past: they have proper time at most `1/H₀`
+  and no end point, in any larger space, at which `R_{abcd} R^{abcd}` is still continuous;
+- a radiation universe for every `k` and the flat dust universe satisfy all the hypotheses; the empty Milne universe and
+  the de Sitter universe show that `ρ(t₀) > 0` and `ρ + 3p ≥ 0` cannot be dropped.
+
+What is not stated: `a → 0` is a hypothesis, proved for the two examples only; the statements hold in one coordinate
+chart; incompleteness is stated for the comoving geodesics only; and whether the spacetime can be extended in some other
+way is left open. This is not the Hawking or the Penrose singularity theorem.
 
 **Citations in these directories.** For `v2.0.1` the titles, page numbers, section numbers and equation numbers that
 the docstrings cite were checked against page images of the following prints, and the wrong ones were corrected
@@ -160,16 +183,16 @@ marks a further file of the same leg. To read a result, open the statement in th
 the `Proofs` file with the same number. [`STATEMENTS.md`](STATEMENTS.md) lists every statement with its theorem, file
 and the start of its docstring.
 
-`EinsteinFormal/Core/` holds five modules used by the later directories: coordinate curvature
+`EinsteinFormal/Core/` holds six modules, five of them used by the later directories: coordinate curvature
 (`CoordinateGR`), linearized gravity (`LinearizedGR`), a bridge to the definitions of the fifteen papers
 (`PaperBridge`), a bridge to Mathlib's manifolds (`ManifoldBridge`), and conversions between index orders and
-signature conventions, with the behaviour of curvature under a change of coordinates (`Interop`). The library has
-no dependency other than Mathlib.
+signature conventions, with the behaviour of curvature under a change of coordinates (`Interop`); the sixth, `ArithCongr`, is a small
+tactic used in proofs. The library has no dependency other than Mathlib.
 
 ## Building and checking
 
-Toolchain: Lean `v4.35.0` (`lean-toolchain`) and Mathlib `v4.35.0` (commit
-`56a005855ea17e0b0958f73ec801ae140b0a1679`, pinned in `lake-manifest.json`). With
+Toolchain: Lean `v4.37.1` (`lean-toolchain`) and Mathlib `v4.37.1` (commit
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`, pinned in `lake-manifest.json`). With
 [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
@@ -180,7 +203,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 700 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 710 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -188,7 +211,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks all 709 theorems through Lean `v4.35.0` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 709 theorems and the 10 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -263,7 +286,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.1.1`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.2.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 709 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

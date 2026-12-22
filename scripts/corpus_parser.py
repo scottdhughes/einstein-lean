@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.1.1"
+RELEASE_VERSION = "2.2.0"
 
 PAPERS_META = [
     {
@@ -495,6 +495,8 @@ DIRS = [
     "ADM1959",
     "WeylPenrose1963",
 ]
+
+SUPPLEMENT_DIRS = ["FLRWSingularity"]
 
 CORE_FILES = [
     {
@@ -1072,6 +1074,13 @@ def load_corpus(root: str = ROOT) -> dict:
     core_loc = sum(m["loc"] for m in core_modules)
     core_files = len(core_modules)
     core_decls = sum(len(m["declarations"]) for m in core_modules)
+    # Library files outside the papers and the listed Core modules: the modern supplement and the proof tactic.
+    other = [os.path.join(root, "EinsteinFormal", "Core", "ArithCongr.lean")]
+    for d in SUPPLEMENT_DIRS:
+        dpath = os.path.join(root, "EinsteinFormal", d)
+        other += [os.path.join(dpath, f) for f in sorted(os.listdir(dpath)) if f.endswith(".lean")]
+    other_files = len(other)
+    other_loc = sum(len(_read(f).splitlines()) for f in other)
 
     return {
         "version": RELEASE_VERSION,
@@ -1085,10 +1094,10 @@ def load_corpus(root: str = ROOT) -> dict:
             "deviations": dev_count,
             "total_findings": len(findings),
             "refutation_witnesses": sum(1 for f in findings if f["has_refutation_witness"]),
-            "lean_files": totals["lean_files"] + core_files,
-            "subdir_lean_files": totals["subdir_lean_files"] + core_files,
-            "total_loc": totals["total_loc"] + core_loc,
-            "subdir_loc": totals["subdir_loc"] + core_loc,
+            "lean_files": totals["lean_files"] + core_files + other_files,
+            "subdir_lean_files": totals["subdir_lean_files"] + core_files + other_files,
+            "total_loc": totals["total_loc"] + core_loc + other_loc,
+            "subdir_loc": totals["subdir_loc"] + core_loc + other_loc,
             "core_files": core_files,
             "core_loc": core_loc,
             "core_declarations": core_decls,

@@ -6,7 +6,7 @@ with zero definition holes (`definition_names = []`, so every `Prop` statement a
 by the challenge must match `solution_module = "EinsteinFormal"` definitionally) under
 `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]`.
 
-Note: Upstream `leanprover/comparator` is deprecated on Lean `v4.35.0` in favor of `lake comparator`, and
+Note: Upstream `leanprover/comparator` is deprecated on Lean `v4.37.1` in favor of `lake comparator`, and
 `lakefile.toml` omits `ComparatorChallenges` by default so the tracked library has zero `sorry` tokens.
 Challenge stub `.lean` files are generated on demand rather than committed. The configurations are not run by the
 repository's continuous integration:
@@ -33,7 +33,7 @@ python3 scripts/verify_kernels.py --leanlink-root DIR --wolfram-local FILE
 (Gates 3–5 need `nanoda-check`, `con-leche` and a Wolfram Engine with the `LeanLink` paclet and a runner script, which
 are not distributed with this repository; `--skip-external` runs Gates 1–2, which need only Lean.)
 
-which checks all 709 corpus theorems across `Lean 4.35.0` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
+which checks the 709 corpus theorems and the 10 of the modern supplement `FLRWSingularity` across `Lean 4.37.1` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
 Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml `con-leche --verified` (plus schema-valid
 ill-typed NDJSON kernel mutants), and replays 8 theorems across 6 modules through Lean's own kernel in Wolfram
 `LeanLink` (`KernelCheck`, not an independent kernel) with positive and bad-proof string-import controls, together

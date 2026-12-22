@@ -34,10 +34,12 @@ open EinsteinFormal.Core
 open Einstein1916.Schwarzschild (kretschmann)
 open Einstein1935.FLRW
 
+/-- The regular past is no longer than `1/H₀`: `t₀ − tb ≤ a(t₀)/a'(t₀)`. -/
 def FiniteAge : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
     t₀ - tb ≤ a t₀ / deriv a t₀
 
+/-- The proper time `S` along any past-directed timelike curve in the chart, accelerated or not, is at most `1/H₀`. -/
 def PastTimelikeBound : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
     ∀ (γ : ℝ → Point 4) (S : ℝ), PastCurve k a tb t₀ 1 γ S → S ≤ a t₀ / deriv a t₀
@@ -49,6 +51,7 @@ def PastNullBound : Prop :=
       (∀ s ∈ Ico 0 S, IsGeodesicAt (gRW k a) γ s) →
       S ≤ (t₀ - tb) * a t₀ / (a (γ 0 3) * -deriv (fun u => γ u 3) 0)
 
+/-- `ρ` and `R_{abcd} R^{abcd}` tend to `+∞` along every `PastCurve` on which `t → tb`, if `ρ(t₀) > 0` and `a → 0`. -/
 def BlowUpAlong : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
     0 < ρ t₀ → Tendsto a (𝓝[>] tb) (𝓝 0) →
@@ -57,6 +60,8 @@ def BlowUpAlong : Prop :=
       Tendsto (fun s => ρ (γ s 3)) (𝓝[<] S) atTop ∧
       Tendsto (fun s => kretschmann (gRW k a) (γ s)) (𝓝[<] S) atTop
 
+/-- Through every event at `t₀` the comoving timelike geodesic reaches unbounded `ρ` and unbounded `R_{abcd} R^{abcd}`
+within proper time `1/H₀`, if `ρ(t₀) > 0` and `a → 0` at `tb`. -/
 def InitialSingularity : Prop :=
   ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
     0 < ρ t₀ → Tendsto a (𝓝[>] tb) (𝓝 0) →
