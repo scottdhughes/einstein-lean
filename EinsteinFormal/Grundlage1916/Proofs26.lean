@@ -221,11 +221,11 @@ theorem chr_jet (J K G : Matrix (Fin 4) (Fin 4) ℝ) (hKJ : K * J = 1) (hG : G.d
         ring
     _ = ∑ μ, ∑ ν, ∑ ρ, K μ a * K ν b * B μ ν ρ * q ρ + ∑ μ, H μ a b * ∑ ν, G μ ν * q ν := by
         simp only [hKq, Finset.mul_sum]
-        congr 1
+        refine congrArg₂ (· + ·) rfl ?_
         exact sum_congr rfl fun μ _ => sum_congr rfl fun ν _ => by ring
     _ = _ := by
         simp only [hGq]
-        congr 1
+        refine congrArg₂ (· + ·) ?_ rfl
         refine sum_congr rfl fun μ _ => sum_congr rfl fun ν _ => ?_
         rw [Finset.mul_sum]
         simp only [← hgq, Finset.mul_sum, Finset.sum_mul]
@@ -327,6 +327,7 @@ theorem grad_law {φ φ' : Pt → ℝ} (hφ' : ∀ z, φ' (e z) = φ z) {y : Pt}
   rw [grad, pd_scalar he' hφ' hφ, cov1, ← jac_symm e he he' y]
   rfl
 
+set_option maxHeartbeats 1000000 in
 theorem A25_law {g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ} (hg' : ∀ z, g' (e z) = Matrix.of (cov2 (jac e z) (g z)))
     {φ φ' : Pt → ℝ} (hφ' : ∀ z, φ' (e z) = φ z) {y : Pt} (hφ : ContDiffAt ℝ 2 φ y)
     (hg : ∀ μ ν, DifferentiableAt ℝ (fun z => g z μ ν) y) (hs : ∀ μ ν, g y μ ν = g y ν μ)
@@ -706,7 +707,7 @@ theorem eqSpecialCases : EqSpecialCases := by
   refine ⟨extN_two, extN_one, fun g A U y hU hy hs => ?_, fun g φ y σ => ?_⟩
   · ext μ ν
     simp only [ext1b, ext1, of_apply]
-    congr 1
+    refine congrArg₂ (· - ·) rfl ?_
     exact sum_congr rfl fun τ _ => by rw [chr23_symm hU hy hs ν μ τ]
   · simp [extN, grad]
 
@@ -752,9 +753,8 @@ theorem eq27Linear : Eq27Linear := by
       Finset.sum_comm (f := fun τ k => chr23 g σ ν τ y * F k y μ τ)]
   · simp only [ext2, Matrix.smul_apply, smul_eq_mul]
     rw [Einstein1915.Nov4.pd_const_mul (hA μ ν) c σ, mul_sub, mul_sub, Finset.mul_sum, Finset.mul_sum]
-    congr 1
-    · congr 1
-      exact sum_congr rfl fun τ _ => by ring
+    refine congrArg₂ (· - ·) (congrArg₂ (· - ·) rfl ?_) ?_
+    · exact sum_congr rfl fun τ _ => by ring
     · exact sum_congr rfl fun τ _ => by ring
 
 theorem chr23_flat (μ ν τ : Fin 4) (y : Pt) : chr23 flatMetric μ ν τ y = 0 := by
@@ -1025,9 +1025,9 @@ theorem quadratic_needs_pos : ¬ ∀ J G A A' : Matrix (Fin 4) (Fin 4) ℝ, J.de
     intro v hv
     exfalso
     have : quad (-1 : Matrix (Fin 4) (Fin 4) ℝ) v = -(v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2) := by
-      simp [quad, Fin.sum_univ_four, one_apply]; ring
+      simp [quad, Fin.sum_univ_four, Matrix.one_apply]; ring
     nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
-  have := h 1 (-1) 0 1 (by simp) (fun _ _ => rfl) (fun σ τ => by simp [one_apply, eq_comm]) htest 0 0
+  have := h 1 (-1) 0 1 (by simp) (fun _ _ => rfl) (fun σ τ => by simp [Matrix.one_apply, eq_comm]) htest 0 0
   simp [cov2] at this
 
 /-- Without det J ≠ 0: J = 0, G = 1, A = 0, A′ = 1 meet every test (both sides 0), and A′ ≠ the law (11) of A. -/
@@ -1036,11 +1036,11 @@ theorem quadratic_needs_det : ¬ ∀ J G A A' : Matrix (Fin 4) (Fin 4) ℝ, (∀
     ∀ σ τ, A' σ τ = cov2 J A σ τ := by
   intro h
   have hpos : ∃ v₀, 0 < quad (1 : Matrix (Fin 4) (Fin 4) ℝ) v₀ :=
-    ⟨Pi.single 0 1, by simp [quad, one_apply, Pi.single_apply]⟩
+    ⟨Pi.single 0 1, by simp [quad, Matrix.one_apply, Pi.single_apply]⟩
   have htest : ∀ v, quad (1 : Matrix (Fin 4) (Fin 4) ℝ) v = 1 →
       quad (1 : Matrix (Fin 4) (Fin 4) ℝ) (contra1 0 v) = quad 0 v := fun v _ => by
     simp [quad, contra1]
-  have := h 0 1 0 1 (fun _ _ => rfl) (fun σ τ => by simp [one_apply, eq_comm]) hpos htest 0 0
+  have := h 0 1 0 1 (fun _ _ => rfl) (fun σ τ => by simp [Matrix.one_apply, eq_comm]) hpos htest 0 0
   simp [cov2] at this
 
 /-- Without the symmetry of A′, or of A: S with S₁₂ = 1, S₂₁ = −1 (else 0) has S(v, v) = 0 for every v, so J = G = 1
@@ -1052,9 +1052,9 @@ theorem quadratic_needs_symm :
       (∀ v, quad G v = 1 → quad A' (contra1 J v) = quad A v) → ∀ σ τ, A' σ τ = cov2 J A σ τ) := by
   set S : Matrix (Fin 4) (Fin 4) ℝ := !![0, 1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] with hS
   have hqS : ∀ v, quad S v = 0 := fun v => by simp [quad, hS, Fin.sum_univ_four]; ring
-  have hc1 : ∀ v, contra1 1 v = v := fun v => by funext σ; simp [contra1, one_apply]
+  have hc1 : ∀ v, contra1 1 v = v := fun v => by funext σ; simp [contra1, Matrix.one_apply]
   have hpos : ∃ v₀, 0 < quad (1 : Matrix (Fin 4) (Fin 4) ℝ) v₀ :=
-    ⟨Pi.single 0 1, by simp [quad, one_apply, Pi.single_apply]⟩
+    ⟨Pi.single 0 1, by simp [quad, Matrix.one_apply, Pi.single_apply]⟩
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have htest : ∀ v, quad (1 : Matrix (Fin 4) (Fin 4) ℝ) v = 1 → quad S (contra1 1 v) = quad 0 v := fun v _ => by
       rw [hc1, hqS]; simp [quad]
@@ -1063,7 +1063,7 @@ theorem quadratic_needs_symm :
   · have htest : ∀ v, quad (1 : Matrix (Fin 4) (Fin 4) ℝ) v = 1 → quad 0 (contra1 1 v) = quad S v := fun v _ => by
       rw [hqS]; simp [quad]
     have := h 1 1 S 0 (by simp) (fun _ _ => rfl) hpos htest 0 1
-    simp [cov2, hS, one_apply] at this
+    simp [cov2, hS, Matrix.one_apply] at this
 
 /-- g^{μν} is 0 where det g = 0 (Lean's convention: the minors divided by 0). -/
 theorem gup_det_zero (M : Matrix (Fin 4) (Fin 4) ℝ) (hM : M.det = 0) : gup M = 0 := by
@@ -1124,7 +1124,7 @@ theorem bracket_orders_differ : ∃ g : Pt → Matrix (Fin 4) (Fin 4) ℝ, (∀ 
       simp [h']
   have hchr : ∀ μ ν τ, chr23 g μ ν τ 0 = br g μ ν τ 0 := by
     intro μ ν τ
-    simp [chr23, hg0, gup_apply, one_apply]
+    simp [chr23, hg0, gup_apply, Matrix.one_apply]
   have h010 : chr23 g 0 1 0 0 = -1 / 2 := by
     rw [hchr]; simp [br, hpd]; norm_num
   have h100 : chr23 g 1 0 0 0 = 0 := by
@@ -1138,7 +1138,7 @@ theorem bracket_orders_differ : ∃ g : Pt → Matrix (Fin 4) (Fin 4) ℝ, (∀ 
   have hA : ∀ μ ν, A25 g (fun z => z 0) 0 μ ν = -chr23 g μ ν 0 0 := by
     intro μ ν
     simp [A25, pd2, pd_coord_fun, pd_const', pd_coord']
-  refine ⟨g, fun μ ν => by rw [hg0]; simp [one_apply, eq_comm], by rw [hg0]; simp, fun μ ν => ?_,
+  refine ⟨g, fun μ ν => by rw [hg0]; simp [Matrix.one_apply, eq_comm], by rw [hg0]; simp, fun μ ν => ?_,
     by rw [hext, h010]; norm_num, by rw [hextb, h100]; norm_num, by rw [hA, h010]; norm_num,
     by rw [hA, h100]; norm_num⟩
   fin_cases μ <;> fin_cases ν <;> simp [hg] <;> fun_prop

@@ -756,6 +756,7 @@ theorem vint_comp_orth {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ : Qᵀ * Q = 1) (g :
     ∫ x : Sp, g (orthE Q x) = ∫ x : Sp, g x :=
   (oE Q hQ).measurePreserving.integral_comp (oE Q hQ).toHomeomorph.measurableEmbedding g
 
+set_option maxHeartbeats 1000000 in
 /-- ∫T′ dV = Λ (∫T dV) Λᵀ: turning the system turns the integrals of its components. -/
 theorem vint_turnT {T : Fin 4 → Fin 4 → Pt → ℂ} {a : ℝ} (hT : ∀ ϱ σ, Continuous (T ϱ σ))
     (hz : ∀ ϱ σ (x : Sp) (s : ℝ), a < ‖x‖ → T ϱ σ (pt3 x s) = 0) (μ ν : Fin 4) (t : ℝ) :

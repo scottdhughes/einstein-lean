@@ -998,14 +998,7 @@ theorem G16_cont (x : Pt) (μ ν : Fin 4) : ContinuousAt (G16 x μ ν) 0 := by
   have hH := inv_cont x
   unfold G16
   simp only [jdH, jΓ]
-  refine ContinuousAt.add (ContinuousAt.neg (tendsto_finsetSum _ fun a _ => tendsto_finsetSum _ fun b _ =>
-    ContinuousAt.add (ContinuousAt.mul (ContinuousAt.mul continuousAt_id (ContinuousAt.neg
-      (tendsto_finsetSum _ fun ρ _ => tendsto_finsetSum _ fun σ _ =>
-        ((hH a ρ).mul continuousAt_const).mul (hH σ b)))) continuousAt_const)
-      ((hH a b).mul continuousAt_const))) (ContinuousAt.mul continuousAt_id
-    (tendsto_finsetSum _ fun a _ => tendsto_finsetSum _ fun b _ =>
-      (ContinuousAt.neg (tendsto_finsetSum _ fun c _ => (hH a c).mul continuousAt_const)).mul
-      (ContinuousAt.neg (tendsto_finsetSum _ fun c _ => (hH b c).mul continuousAt_const))))
+  fun_prop
 
 theorem G16_zero {x : Pt} (hx : rr x ≠ 0) (μ ν : Fin 4) : G16 x μ ν 0 = 0 := by
   simp only [G16, g4b_zero, eta4_inv, zero_mul, zero_add]
@@ -1024,6 +1017,7 @@ theorem sum3_jdbr {x : Pt} (hx : rr x ≠ 0) (μ ν : Fin 4) :
   rw [this]
   linarith [h3]
 
+set_option maxHeartbeats 1000000 in
 theorem eq1_first : Eq1_first := by
   intro x hx μ ν
   have hr : 0 < rr x := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hx)
@@ -1040,8 +1034,7 @@ theorem eq1_first : Eq1_first := by
       (fun α => by
         simp only [Γ_g4b α hx, Finset.mul_sum]
         exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring)
-      (continuousAt_id.mul (tendsto_finsetSum _ fun a _ => tendsto_finsetSum _ fun b _ =>
-        (G_cont x μ b a).mul (G_cont x ν a b)))
+      (by have hG := G_cont x; fun_prop)
     simpa using this
   refine ⟨by rw [L16a_g4b (by simpa using hr) μ ν]; ring, hL, ?_, fun α => ?_⟩
   · have hfun : (fun α => ∑ a, pd (Γ (g4b α) μ ν a) a x)
