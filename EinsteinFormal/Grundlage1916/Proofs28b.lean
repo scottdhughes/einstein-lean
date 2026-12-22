@@ -515,6 +515,7 @@ local instance continuousAdd_clm2 (F : Type*) [NormedAddCommGroup F] [NormedSpac
     ContinuousAdd (Pt →L[ℝ] Pt →L[ℝ] F) :=
   ⟨(@uniformContinuous_add (Pt →L[ℝ] Pt →L[ℝ] F) _ _ ContinuousLinearMap.isUniformAddGroup).continuous⟩
 
+set_option maxHeartbeats 1000000 in
 private lemma neumann_step_H0_cont {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 < δ)
     {M : Pt → Mat4} (hM0 : ContinuousOn M (Metric.ball y₀ δ))
     {u : Pt → Vec4} (hu0 : ContinuousOn u (Metric.ball y₀ δ)) :
@@ -523,8 +524,8 @@ private lemma neumann_step_H0_cont {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 <
     fun p hp => axisSeg_mem_ball (k := k) hδ hp.1 hp.2
   have hseg_cont : ContinuousOn (fun p : Pt × ℝ => axisSeg y₀ k p.2 p.1) (Metric.ball y₀ δ ×ˢ Icc (0 : ℝ) 1) :=
     (continuous_axisSeg y₀ k).continuousOn
-  exact mulMVBilin.isBoundedBilinearMap.continuous.comp_continuousOn
-    ((hM0.comp hseg_cont hseg_maps).prodMk (hu0.comp hseg_cont hseg_maps))
+  exact (mulMVBilin.continuous.comp_continuousOn (hM0.comp hseg_cont hseg_maps)).clm_apply
+    (hu0.comp hseg_cont hseg_maps)
 
 private lemma neumann_step_H1_cont {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 < δ)
     {M : Pt → Mat4} {M' : Pt → Pt →L[ℝ] Mat4}
@@ -640,6 +641,7 @@ private lemma neumann_step_J_diff {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 < 
     fun z hz => hasFDerivAt_int01 hQ_open hH0_cont hH1_cont hH0_diff hz,
     fun z hz => hasFDerivAt_int01 hQ_open hH1_cont hH2_cont hH1_diff hz⟩
 
+set_option maxHeartbeats 1000000 in
 private lemma neumann_step_Tu_diff {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 < δ)
     {M : Pt → Mat4} {M' : Pt → Pt →L[ℝ] Mat4} {M'' : Pt → Pt →L[ℝ] Pt →L[ℝ] Mat4}
     (hM0 : ContinuousOn M (Metric.ball y₀ δ))
@@ -728,9 +730,8 @@ private lemma neumann_step_Tu_diff {y₀ : Pt} {k : Fin 4} {δ : ℝ} (hδ : 0 <
           · have : (fun s : ℝ => Function.update z k s i) = fun _ => z i :=
               funext fun s => Function.update_of_ne hi s z
             rw [this]; exact continuous_const
-        exact mulMVBilin.isBoundedBilinearMap.continuous.comp_continuousOn
-          ((hM0.comp hupd_cont.continuousOn hball_r).prodMk
-            (hu0.comp hupd_cont.continuousOn hball_r))
+        exact (mulMVBilin.continuous.comp_continuousOn (hM0.comp hupd_cont.continuousOn hball_r)).clm_apply
+          (hu0.comp hupd_cont.continuousOn hball_r)
       have hint : ∀ r ∈ Ioo (y₀ k - δ) (y₀ k + δ),
           IntervalIntegrable (fun s => mulMVBilin (M (Function.update z k s)) (u (Function.update z k s)))
             volume (y₀ k) r := by
@@ -1119,7 +1120,7 @@ private lemma integral_expTerm_01 (A C r : ℝ) (m : ℕ) :
   have hm1 : ((m : ℝ) + 1) ≠ 0 := by positivity
   field_simp
 
-set_option maxHeartbeats 600000 in
+set_option maxHeartbeats 4000000 in
 /-- Main smooth linear 1D ODE solver along coordinate axis `k`. -/
 private lemma exists_smooth_linear_ode_axis {y₀ : Pt} {k : Fin 4} {δ δ_big : ℝ}
     (hδ : 0 < δ) (hδlt : δ < δ_big)
@@ -2204,6 +2205,7 @@ private lemma covDeriv_inv_g_eq_zero {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U 
     ring
   linarith
 
+set_option maxHeartbeats 1000000 in
 theorem eqFlatSufficient : EqFlatSufficient := by
   intro g U y₀ hU hy₀ hg hsym hd hflat
   obtain ⟨δ, hδ, hQ_sub, A, hA_cd, hA_0, hA_pde⟩ := eqFlatParallelFrame g U y₀ hU hy₀ hg hsym hd hflat
@@ -2218,11 +2220,13 @@ theorem eqFlatSufficient : EqFlatSufficient := by
     rw [hA_pde z hz a μ σ, hA_pde z hz a σ μ]
     refine Finset.sum_congr rfl fun ρ _ => ?_
     rw [chr23_symm_on hU hsym (hQ_sub hz) μ σ ρ]
-  -- Define coordinate map e : Pt → Pt by radial Poincaré integration
-  let e : Pt → Pt := fun z a => ∫ t in (0 : ℝ)..1, ∑ μ, A (radSeg y₀ t z) a μ * (z μ - y₀ μ)
-  have he_comp_diff : ∀ a, ∀ z ∈ Q, HasFDerivAt (fun w => e w a)
+  -- The coordinate map e : Pt → Pt by radial Poincaré integration
+  obtain ⟨e, he_comp_diff⟩ : ∃ e : Pt → Pt, ∀ a, ∀ z ∈ Q, HasFDerivAt (fun w => e w a)
       (∑ μ, (A z a μ) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) μ) z :=
-    fun a => poincare_ball hδ (fun μ => hA_cd a μ) (hA_closed a)
+    ⟨fun z a => ∫ t in (0 : ℝ)..1, ∑ μ, A (radSeg y₀ t z) a μ * (z μ - y₀ μ),
+      fun a z hz => by
+        have h := poincare_ball hδ (fun μ => hA_cd a μ) (hA_closed a) z hz
+        exact h⟩
   let LinA : Pt → Pt →L[ℝ] Pt := fun z =>
     ContinuousLinearMap.pi fun a =>
       ∑ μ, (A z a μ) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) μ
@@ -2395,10 +2399,9 @@ theorem eqFlatSufficient : EqFlatSufficient := by
     rw [Finset.sum_eq_single a (fun μ _ hμ => by simp [Ne.symm hμ]) (by simp)]
     simp
   have hstrict : HasStrictFDerivAt e (ContinuousLinearEquiv.refl ℝ Pt : Pt →L[ℝ] Pt) y₀ := by
-    have h1 := he_at.hasStrictFDerivAt (by norm_num)
-    have h2 : fderiv ℝ e y₀ = (ContinuousLinearEquiv.refl ℝ Pt : Pt →L[ℝ] Pt) := by
-      rw [(he_diff y₀ (Metric.mem_ball_self hδ)).fderiv, hLin_y0]; rfl
-    rwa [h2] at h1
+    have h1 := he_at.hasStrictFDerivAt' (he_diff y₀ (Metric.mem_ball_self hδ)) (by norm_num)
+    rw [hLin_y0] at h1
+    exact h1
   let e_loc := hstrict.toOpenPartialHomeomorph e
   have hsymm_loc : ContDiffAt ℝ 2 e_loc.symm (e y₀) :=
     he_at.to_localInverse (f' := ContinuousLinearEquiv.refl ℝ Pt) hstrict.hasFDerivAt (by norm_num)

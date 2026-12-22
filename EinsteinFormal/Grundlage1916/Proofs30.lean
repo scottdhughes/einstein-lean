@@ -558,7 +558,7 @@ theorem jac_eU_inv (z : Pt) : (jac eU z)⁻¹ = eUinv z := by
   ring
 
 /-- e^{kx} as a power of e^x, for the algebra of `uG`. -/
-theorem exp_nat (n : ℕ) (x : ℝ) : Real.exp (n * x) = Real.exp x ^ n := Real.exp_nat_mul x n
+theorem exp_nat (n : ℕ) (x : ℝ) : Real.exp (n * x) = Real.exp x ^ n := Real.exp_natCast_mul n x
 
 theorem uG_law (z : Pt) : uG (eU z) = Matrix.of (cov2 (jac eU z) (dsG z)) := by
   rw [cov2_mat, jac_eU_inv]
