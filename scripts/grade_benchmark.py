@@ -628,7 +628,10 @@ def build_verifier_lean_file(item: dict, ok_marker: str, cand_path: str = "Bench
     lines.extend(
         [
             "  let mut newConsts : Std.HashMap Name ConstantInfo := {}",
-            "  for (c, ci) in fullEnv.constants.map₁.toList do",
+            # Every imported module but BenchCand is in baseEnv (checked above), so the new constants are BenchCand's own.
+            "  let some candIdx := fullEnv.header.moduleNames.idxOf? `BenchCand | throwError \"MISSING_CANDIDATE_MODULE\"",
+            "  for ci in fullEnv.header.moduleData[candIdx]!.constants do",
+            "    let c := ci.name",
             "    if !baseEnv.contains c then",
             "      if ci matches .axiomInfo _ then",
             '        throwError "FORBIDDEN_NEW_AXIOM: {c}"',
@@ -1142,8 +1145,43 @@ def run_self_test() -> None:
     )
 
 
+# (target, proof, should pass): one target of each kind with a correct proof, and a proof that Lean rejects.
+LEAN_SELF_TEST = [
+    (
+        "Einstein1916.Grundlage.Eq9Count",
+        "by dsimp only [Einstein1916.Grundlage.Eq9Count]; norm_num",
+        True,
+    ),
+    (
+        "Einstein1905.Traegheit.two_complexes",
+        "by simp only [lstar, lorentzFactor, Real.cos_add_pi]; ring",
+        True,
+    ),
+    ("Einstein1916.Grundlage.Eq9Count", "by trivial", False),
+]
+
+
+def run_lean_self_test(timeout: int) -> None:
+    """Grade known proofs through Lean, so that a grader that rejects every submission fails here."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    manifest = _load_manifest()
+    rows = {r["id"]: r for r in _load_jsonl(os.path.join(BENCH_DIR, manifest["tracks"]["proving"]["file"]))}
+
+    def one(case):
+        tid, proof, want = case
+        return tid, want, grade_proving_one(rows[tid], {"id": tid, "preamble": "", "proof": proof}, timeout)
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        results = list(ex.map(one, LEAN_SELF_TEST))
+    for tid, want, res in results:
+        assert res["passed"] == want, f"{tid}: expected passed={want}, got {res['reason']}"
+    print(f"grade_benchmark.py Lean self-test PASS ({len(results)} known submissions graded as expected)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Grade EinsteinBench submissions.")
+    ap.add_argument("--self-test-lean", action="store_true", help="Grade known correct and wrong proofs through Lean")
     ap.add_argument("--self-test", action="store_true", help="Run fast unit checks without invoking Lean")
     ap.add_argument("--track", choices=["proving", "referee", "blind_referee"], help="Benchmark track to grade")
     ap.add_argument("--submissions", help="Path to submissions JSONL file")
@@ -1156,8 +1194,12 @@ def main() -> None:
         run_self_test()
         return
 
+    if args.self_test_lean:
+        run_lean_self_test(args.timeout)
+        return
+
     if not args.track or not args.submissions:
-        ap.error("--track and --submissions are required unless --self-test is set")
+        ap.error("--track and --submissions are required unless --self-test or --self-test-lean is set")
 
     manifest = _load_manifest()
     if args.track == "referee":

@@ -844,12 +844,12 @@ badEnv = Quiet[LeanImportString["theorem mutant_false : (1 : Nat) = 2 := rfl"]];
 WriteString["stdout", "  MutantRejected=", ToString[Head[badEnv] =!= LeanEnvironment], "\\n"];
 If[Head[badEnv] === LeanEnvironment, Exit[1]];
 """
-        # EinsteinFormal pins Lean v4.37.1; load the local v4.37.1 LeanLink paclet + shared-stack adapter directly.
+        # EinsteinFormal pins Lean v4.37.1; load the given LeanLink by path (a registered paclet of a
+        # higher version would win over PacletDirectoryLoad) and its shared-stack adapter.
         wls_path.write_text(
             f"""llRoot = {json.dumps(leanlink_root)};
 Get[FileNameJoin[{{llRoot, "bootstrap.wl"}}]];
-PacletDirectoryLoad[FileNameJoin[{{llRoot, "upstream", "LeanLink"}}]];
-Needs["Wolfram`LeanLink`"];
+Get[FileNameJoin[{{llRoot, "upstream", "LeanLink", "Kernel", "LeanLink.wl"}}]];
 Get[FileNameJoin[{{llRoot, "shared-stack.wl"}}]];
 proj = {json.dumps(str(ROOT))};
 env = LeanImport["{mod_name}", "ProjectDir" -> proj, "Filter" -> "{ns_prefix}"];

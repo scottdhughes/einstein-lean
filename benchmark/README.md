@@ -138,6 +138,7 @@ python3 scripts/grade_benchmark.py --track blind_referee --submissions blind_pre
 
 ```sh
 python3 scripts/grade_benchmark.py --self-test
+python3 scripts/grade_benchmark.py --self-test-lean   # grades two correct proofs and a wrong one through Lean
 python3 scripts/eval_llm.py --self-test
 ```
 

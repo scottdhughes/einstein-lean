@@ -106,7 +106,7 @@
    "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
    "name": "Cli",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "v4.35.0",
+   "inputRev": "v4.37.0",
    "inherited": true,
    "configFile": "lakefile.toml"
   }

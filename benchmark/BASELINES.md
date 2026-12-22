@@ -1,12 +1,14 @@
-# EinsteinBench v2.1.1 — Reproducible Reference Baselines & Live LLM Evaluations
+# EinsteinBench v2.2.0 — Reproducible Reference Baselines & Live LLM Evaluations
 
-Archived in [`baselines_v2.1.1.json`](baselines_v2.1.1.json) (schema-validated via [`schema.json`](schema.json)).
+Archived in [`baselines_v2.2.0.json`](baselines_v2.2.0.json) (schema-validated via [`schema.json`](schema.json)).
 For `v2.1.0` (709 Track 1 targets, after adding `EPR1935` leg `69c` and `Hawking1974` leg `71b`), all three tracks were
 re-measured from scratch with
 `python3 -u scripts/run_baselines.py --per-bucket 16 --timeout 35 --workers 2 --out benchmark/baselines_v2.1.0.json`,
-and again for `v2.1.1` (`--out benchmark/baselines_v2.1.1.json`), which changed docstrings only: the pass counts and
-every Track 2 and Track 3 figure are the same, and the Track 1 latencies are `4.33 s` / `4.65 s` against `4.21 s` /
-`4.50 s`.
+again for `v2.1.1`, which changed docstrings only, and again for `v2.2.0` (`--out benchmark/baselines_v2.2.0.json`),
+which moved to Lean and Mathlib `v4.37.1` with the same 709 targets. The pass counts and every Track 2 and Track 3 figure
+are the same in all three. The Track 1 latencies were `4.21 s` / `4.50 s`, then `4.33 s` / `4.65 s`, and are now
+`4.18 s` / `5.44 s`; `v2.2.0` also changed how the grader looks up the submitted theorem (see
+[CHANGELOG](../CHANGELOG.md)), so its latencies are not comparable with the earlier ones.
 (In earlier point releases `v2.0.1` to `v2.0.8`, Track 1 numbers from `v2.0.0` had been carried over because only
 docstrings, comments and titles changed; Track 2 and Track 3 records remain identical to `v2.0.2`–`v2.0.8`.)
 
@@ -24,8 +26,8 @@ Evaluated through the isolated Lean 4 kernel + `Lean.collectAxioms` verifier (`t
 
 | Baseline | Strategy | Passed | Pass Rate | `short` | `medium` | `long` | `very_long` | Avg time / target |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `tactic_direct` | `by intros; first \| rfl \| norm_num \| ring \| linarith \| simp` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 4.33 s |
-| `tactic_unfold_aesop` | Unfold target `Prop`, `intros`, `rfl \| norm_num \| ring \| linarith \| nlinarith \| simp_all \| aesop` | 1 / 64 | 1.6% | 1 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 4.65 s |
+| `tactic_direct` | `by intros; first \| rfl \| norm_num \| ring \| linarith \| simp` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 4.18 s |
+| `tactic_unfold_aesop` | Unfold target `Prop`, `intros`, `rfl \| norm_num \| ring \| linarith \| nlinarith \| simp_all \| aesop` | 1 / 64 | 1.6% | 1 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 5.44 s |
 
 *Note on re-measuring Track 1 in `v2.1.0`:* Adding the four `long` statements (`69c` and `71b`) grew the sorted `long`
 bucket from 194 to 198 targets, which shifted the deterministic 16-target stratified stride in
@@ -81,8 +83,9 @@ These numbers were measured on the `v1.8.0` files and were not run again for lat
 since. From `v2.0.0` on, `scripts/eval_llm.py` adds the definitions of transitively imported modules to a Track 1
 prompt, so with the current script 35 of the 36 Track 1 prompts of the archived run differ from the archived ones.
 With the `v1.8.0` script on the `v2.0.2` and `v2.0.3` files, 29 differ (the paper title in all 29, the docstring in 23) and 7 are
-identical; on the `v2.0.4` files the same 29 differ, the docstring in 24, on the `v2.0.5` files in 25, and on the files of `v2.0.6` to `v2.1.1` in 28 (none of the 36 archived targets is in `69c` or `71b`). Of the 147 Track 2 prompts, whose builder is unchanged in default `standard` mode, 145 are identical (see
-[CHANGELOG](../CHANGELOG.md), `v2.0.1` to `v2.0.8`).
+identical; on the `v2.0.4` files the same 29 differ, the docstring in 24, on the `v2.0.5` files in 25, and on the files of `v2.0.6` to `v2.2.0` in 28 (none of the 36 archived targets is in `69c` or `71b`). Of the 147 Track 2 prompts, whose builder is unchanged in default `standard` mode, 145 are identical (see
+[CHANGELOG](../CHANGELOG.md), `v2.0.1` to `v2.0.8`). These counts compare the task text; the system prompt also names the
+Lean version, which is now `v4.37.1`.
 
 Archived in [`llm_eval_v1.8.0.json`](llm_eval_v1.8.0.json) (evaluated live on 2026-12-09–2026-12-10 via the Google
 Gemini API with `scripts/eval_llm.py`; `OPENAI_API_KEY` in the test environment returned HTTP 401 and
@@ -97,7 +100,7 @@ Lean 4 kernel + `Lean.collectAxioms`, zero `sorry`, zero `Proofs*` imports, zero
 | `gemini-3.8-flash` | Gemini | 77.6% | 0.766 | **94.6%** | **76.9%** | **0.821** | 0.651 | **0.844** | 0.747 | 4.85 s |
 | `gemini-3.1-pro-preview` | Gemini | **78.2%** | **0.771** | 92.5% | 76.2% | 0.812 | **0.667** | 0.833 | **0.773** | 9.63 s |
 
-Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.1.1` files) to 78.2% (`gemini-3.1-pro-preview`,
+Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.2.0` files) to 78.2% (`gemini-3.1-pro-preview`,
 macro-$F_1 = 0.771$), with binary erratum-versus-deviation discrimination reaching 94.6% (`gemini-3.8-flash`). Even at
 the Pro tier, 21.8% of historical findings remain misclassified—concentrated in distinguishing `ill_formed` index/syntax
 defects ($F_1 = 0.667$) from `false_as_printed` mathematical errors ($F_1 = 0.812$).

@@ -41,6 +41,11 @@ docstring and in the scope section of the [README](README.md).
 - Lean and Mathlib `v4.35.0` → `v4.37.1`. Proofs were changed where the new version needed it. No earlier statement or
   theorem changed its type; some definitions of leg `53` are now marked `noncomputable`. `Core/ArithCongr` is a small tactic
   used in these proofs.
+- `scripts/grade_benchmark.py`: the proof checker used a Lean function that `v4.37.1` no longer has and would have rejected
+  every correct proof. It now reads the constants of the submitted module directly. The new `--self-test-lean`, run in
+  continuous integration, grades two correct proofs and a wrong one through Lean.
+- `scripts/verify_kernels.py` loads the `LeanLink` it is given by path; a registered copy of a higher version could take its
+  place.
 - `scripts/lean_audit.py` and `scripts/verify_kernels.py` also check the supplement (710 statements, 719 theorems).
   `docs/MULTI_KERNEL_AUDIT.json` is from a new run; its field `corpus_theorems_total` is now `theorems_total`, next to
   `supplement_theorems`.

@@ -67,3 +67,6 @@ jobs:
 
       - name: Module reachability, source hygiene, external bridge and kernel type pairing (Gates 1-2)
         run: python3 scripts/verify_kernels.py --no-build --skip-external
+
+      - name: Grade known correct and wrong proofs through Lean
+        run: python3 scripts/grade_benchmark.py --self-test-lean --timeout 300
