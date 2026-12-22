@@ -493,7 +493,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated Einstein in Lean 4: fifteen papers (1905–1918) and selected later results</title>
-  <meta name="description" content="Explorer of 700 Lean 4 statements and 9 E=mc² theorems: the displayed equations of fifteen papers of Einstein (1905–1918), compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975), seventeen of which had their pre-v2.1 statements compared with the prints (plus four v2.1 statements added later)." />
+  <meta name="description" content="Fifteen of Einstein&#39;s relativity papers (1905–1918) equation by equation in Lean 4: 700 statements and 9 E=mc² theorems, compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975), seventeen of which had their pre-v2.1 statements compared with the prints (plus four v2.1 statements added later)." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -535,19 +535,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="meta-sep">/</span>
           <span>0 SORRY · STANDARD AXIOMS</span>
         </div>
-        <h1>Fifteen Papers of Einstein (1905–1918), Compared with the Prints,<br />and Selected Later Results</h1>
+        <h1>Einstein's Relativity Papers, 1905–1918,<br />Equation by Equation in Lean 4</h1>
         <p class="masthead-lead">
-          The displayed equations of fifteen papers of Albert Einstein (1905–1918) are stated in Lean 4 and proved,
-          and each statement was compared with the first print; the errata tab lists where a statement departs from
-          it. Eighteen further directories hold selected results, in modern notation, from two more of Einstein's 1905
-          papers and from later papers by Einstein and by other authors (to 1975). The statements of nine of them were
-          compared with the prints, and again in v2.0.7 (<code>docs/PRINT-COMPARISON.md</code>), those of eight more
-          in v2.0.6 and v2.0.8, the four added in v2.1.0 in v2.1.1 (the result is in their docstrings); those of Newman et al. (1965) were not. The
-          statements are often narrower than the theorem their directory is named after, and the
-          repository's README says for each what is stated and what is not. Ten further statements, a modern
-          supplement on the initial singularity of Robertson–Walker universes (<code>FLRWSingularity</code>), are in the
-          repository and are not listed here. Everything is proved with zero
-          <code>sorry</code>.
+          Fifteen of Einstein's papers on special and general relativity (1905–1918), worked through equation by equation in
+          Lean 4 and proved: nearly all their displayed equations, each statement compared with the paper as first printed.
+          Where the print is wrong, the corrected form is proved and the mistake is listed in the errata tab. Eighteen
+          further directories hold a smaller set of selected results from later works (to 1975), in modern notation and
+          often narrower than the theorem their directory is named after; the repository's README says for each what is
+          stated and what is not. Ten further statements, a modern supplement on the initial singularity of
+          Robertson–Walker universes (<code>FLRWSingularity</code>), are in the repository and are not listed here.
+          Everything is proved with zero <code>sorry</code>.
         </p>
         <div class="kpi-strip" id="kpi-grid"></div>
       </header>

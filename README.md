@@ -1,39 +1,51 @@
-# Foundational physics papers in Lean 4 (1905–1975)
+# Einstein's relativity papers, 1905–1918, in Lean 4
 
-Statements from thirty-three works of physics, stated in Lean 4 with Mathlib and proved. There are 700 `Prop`
-statements, each proved by exactly one theorem, and 9 indexed theorems of the *E = mc²* paper. The works fall into
-two groups, and the two groups were treated differently.
+Fifteen of Einstein's papers on special and general relativity, worked through equation by equation in Lean 4 with
+Mathlib: from *Zur Elektrodynamik bewegter Körper* and *E = mc²* (1905), through the four papers of November 1915 and *Die
+Grundlage der allgemeinen Relativitätstheorie* (1916), to gravitational waves and the energy of the closed universe (1918).
+A formula is stated as Einstein printed it, where the print is right, and proved. Where the print is wrong, the corrected
+form is proved, and the mistake is recorded: [102 errata and 45 deviations](docs/ERRATA-AND-DEVIATIONS.md), all but one of them in
+these papers.
 
-**Fifteen papers of Einstein, 1905–1918, compared with the first prints.** The displayed equations of these papers
-are stated (a few only in part or in a special case, as their docstrings say), and each statement was compared with
-the paper as first printed in *Annalen der Physik* and the Berlin *Sitzungsberichte*. Each statement's docstring names its passage, quotes the print where there is one (in German) and
-says what is stated: the formula as printed, the formula corrected where the print is wrong, or the formula under a
-hypothesis that the print leaves tacit. What of a passage is not formalized is named there or in the header of the
-file. Statements marked unprinted go beyond the print. Where the Lean statement departs from the print, the departure
-is listed in [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md). These papers have 620 of the 700
-statements: 602 from the comparison with the prints, and 18 added later (legs `20b`, `28b`, `29b`, `38b`, `51c`,
-`59c`, `59d`, `59e`) that go beyond the print, for example by replacing a closed form that an earlier leg took as an
-input with the integral it stands for.
+Three examples:
 
-**Eighteen further works, 1905–1975: selected results.** These directories hold 80
-statements of selected results from two more of Einstein's 1905 papers and from later papers by Einstein and by other
-authors. The statements are written in modern notation and in the conventions of this library. They are not the
-displayed equations of those papers, and several state results that are later than the paper their directory is
-named after. For nine of these works (44 statements) each statement was compared clause by clause with the printed
-papers, and the docstrings say, with page and display, what of it is printed and what is not;
-[`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) has the result. The 29 statements of eight more works were
-compared in the same way for `v2.0.6`, and again for `v2.0.8`; their docstrings say what is printed and what is not,
-with no clause table. Four further statements were added to two of those directories in `v2.1.0` (`EPR1935` leg `69c`,
-`Hawking1974` leg `71b`) and compared in the same way for `v2.1.1`. The three statements of `KerrNewman1965` were not
-compared with the print. Each directory name and each `Einstein<year>` namespace is a label for where a statement is filed, not a claim
-about who wrote the result. The second table below says for each of these works what is stated and what is not.
+- **Mercury (18 November 1915, p. 838).** Einstein's orbit equation (11) has an orbit with the given nearest and farthest
+  distances, and its perihelion advances per revolution by `3πα/(a(1 − e²))`, with an explicit bound on the error of that
+  approximation, when `α/(a(1 − e²)) ≤ 1/8` (`AdvanceOfOrbit`).
+- **Gravitational waves (1918, p. 164).** The printed formula (30) for the energy a system radiates has `ϰ/80π`. The
+  value that follows from the paper's own energy expression (9) is `ϰ/40π`, twice as much. Both are derived (`Eq30`).
+- **De Sitter's universe (1918, pp. 271–272).** Einstein held that the surface `r = πR/2` is a genuine singularity until the
+  contrary is proved. Another choice of coordinates is regular there
+  ([`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md)).
 
-**One modern supplement.** `FLRWSingularity` has ten more statements, on the initial singularity of
-Robertson–Walker universes. They come from no historical paper and are not counted among the 700; see
-[below](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes).
+## What is in the library
 
-Approximations are stated as derivatives or with explicit error bounds. For some misprints and argument slips a
-statement or theorem also shows the printed form false at an explicit witness.
+| Part | Size | What it is |
+|---|---|---|
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 620 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. Each statement was compared with the paper as first printed. |
+| [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 80 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 10 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 700. |
+| `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
+| [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
+
+Each of the 700 statements and each of the 10 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Lean's three standard axioms.
+
+**How to read a statement of the fifteen papers.** Its docstring names the page, quotes the German where there is a
+sentence to quote, and says what is stated: the formula as printed, the formula corrected, or the formula under a
+hypothesis that the print leaves tacit. Approximations are stated as derivatives or with explicit error bounds. Statements
+marked unprinted go beyond the print; so do the 18 statements added after the comparison (legs `20b`, `28b`, `29b`, `38b`,
+`51c`, `59c`, `59d`, `59e`).
+
+**What it is not.**
+
+- It is not every line of the fifteen papers. Nearly all the displayed equations are stated, a few only in part or in a
+  special case. Left out are, among others, the variational principles as integrals (their pointwise equations are
+  stated), some integrals, such as the retarded potential beyond its static case, and physical interpretation. The header of
+  each file lists what it omits.
+- It is not a general theory of relativity on manifolds. Nearly everything is computed in coordinates, at a point or in one
+  chart.
+- It does not show that the physics is true. Physical assumptions enter as hypotheses, as they do in the papers.
 
 ## The fifteen papers compared with the first prints
 
@@ -61,6 +73,12 @@ Albert Einstein* (Princeton University Press), cited by volume and document numb
 English translation supplement.
 
 ## The eighteen further works
+
+These are selected results from two more of Einstein's 1905 papers and from later papers by Einstein and by other authors.
+They are written in modern notation; they are not the displayed equations of those papers, and several are later than the
+paper their directory is named after. A directory name or an `Einstein<year>` namespace says where a statement is filed, not
+who wrote the result. The statements of seventeen of these works were compared with the prints
+([below](#comparison-of-the-further-works-with-the-prints)); the three of `KerrNewman1965` were not.
 
 Read each row as the whole claim. "Computed from the metric" means that the curvature is computed in Lean from the
 metric written in the definitions, through `EinsteinFormal/Core/`. "Supplied" means that a formula or a hypothesis is
@@ -109,6 +127,8 @@ expanding universe that satisfies the field equations with `ρ + 3p ≥ 0`:
 What is not stated: `a → 0` is a hypothesis, proved for the two examples only; the statements hold in one coordinate
 chart; incompleteness is stated for the comoving geodesics only; and whether the spacetime can be extended in some other
 way is left open. This is not the Hawking or the Penrose singularity theorem.
+
+### Comparison of the further works with the prints
 
 **Citations in these directories.** For `v2.0.1` the titles, page numbers, section numbers and equation numbers that
 the docstrings cite were checked against page images of the following prints, and the wrong ones were corrected

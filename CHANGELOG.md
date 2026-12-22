@@ -44,6 +44,8 @@ docstring and in the scope section of the [README](README.md).
 - `scripts/lean_audit.py` and `scripts/verify_kernels.py` also check the supplement (710 statements, 719 theorems).
   `docs/MULTI_KERNEL_AUDIT.json` is from a new run; its field `corpus_theorems_total` is now `theorems_total`, next to
   `supplement_theorems`.
+- The README, the explorer and `CITATION.cff` describe the library by its main part, the fifteen papers, and say that nearly
+  all, not all, of their displayed equations are stated.
 - Benchmark: the same 709 targets, 147 findings and 88 passages. In the proving file only line numbers and
   proof lengths differ. The baselines were measured again.
 
