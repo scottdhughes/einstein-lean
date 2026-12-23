@@ -20,8 +20,9 @@ Additions to leg 78 (Penrose 1963 and 1965, § 8). Each statement is a `Prop`, p
 leg 78. Penrose's `p`, `q` are `(T + χ)/2`, `(T − χ)/2`, and the `Ω = cos p cos q` there (p. 183) is half of
 `penroseOmega`.
 
-Not formalized here: the extension of the map to the axis `r = 0`, null geodesics that are not radial, the topology of the boundary, and that
-`I⁺`, `I⁻` and `I⁰` are the end points of the timelike and spacelike geodesics.
+Not formalized here: the extension of the map to the axis `r = 0`, null geodesics that
+are not radial, the topology of the boundary, and that `I⁺`, `I⁻` and `I⁰` are the end points of the timelike and
+spacelike geodesics.
 -/
 
 namespace Einstein1963.WeylPenrose
@@ -32,8 +33,8 @@ open EinsteinFormal.Core
 /-- `g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0` for every metric field at a point where it is symmetric and
 non-degenerate. Leg 78 states this with the added hypothesis `(ricci g x)ᵀ = ricci g x`, which is not needed.
 Printed, with no hypothesis on the Ricci tensor: `C^μ_{νμσ} = 0` (1965, p. 184), and in words in the letter (1963, p. 67).
-That the symmetry of `g` at the one point is enough is added here;
-the identities are algebraic and need no differentiability. -/
+That the symmetry of `g` at the one point is enough is added here; the identities are algebraic and need no
+differentiability. -/
 def EqWeylTraceFree : Prop :=
   ∀ (g : MetricField 4) (x : Point 4), (g x)ᵀ = g x → IsUnit (g x).det →
     (∀ σ μ : Fin 4, (∑ ρ : Fin 4, ∑ ν : Fin 4, invMetric g x ρ ν * weylLow g x ρ σ μ ν) = 0) ∧

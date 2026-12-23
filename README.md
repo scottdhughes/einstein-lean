@@ -173,7 +173,7 @@ monotonicity are not printed as stated. The clauses of `EPR1935` leg `69c` are i
 both legs also name the 2026 manuscripts whose setting the legs follow; no result of those manuscripts is formalized.
 
 For `v2.3.0` the six statements added in `WeylPenrose1963` leg `78b` were compared with Penrose 1963 and pp. 178–187 of
-Penrose 1965; the docstrings say which clauses are printed.
+Penrose 1965, not with Weyl 1918; the docstrings say which clauses are printed.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
