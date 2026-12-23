@@ -11,7 +11,7 @@ parametrized by proper time, null geodesics affinely.
 * `PastTimelikeBound`: neither is the proper time along any past-directed timelike curve in the chart, accelerated or
   not.
 * `PastNullBound`: the affine length of every past-directed null geodesic segment in the chart has a bound fixed by its
-  initial data.
+  initial data. Leg 79b has a sharper bound.
 * `InitialSingularity`: if moreover `ρ(t₀) > 0` and `a → 0` at `tb`, then through every present event the comoving
   timelike geodesic reaches unbounded density and unbounded `R_{abcd} R^{abcd}` within proper time `1/H₀`.
 * `PastIncompleteness`: this geodesic has proper time at most `1/H₀` and no continuation: it approaches `t = tb` as

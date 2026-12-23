@@ -28,9 +28,10 @@ Consequently, the trace-free 4D Weyl conformal curvature tensor is:
   (8·2)–(8·4), p. 179, with his `p, q = (T ± χ)/2` and his lengths divided by `√2`, from the
   open diamond `0 < χ, |T| + χ < π` inside Einstein's static cylinder to 4D Minkowski space (conformal
   pullback identity `Jᵀ gMink J = Ω⁻² gEinstein` on the open diamond, `Ω = cos T + cos χ`); boundary pieces
-  `ℐ±` (`T ± χ = ±π`), of which only `ℐ⁺` facts (`Ω = 0`, `∂_T Ω ≠ 0`) are stated, not nullness.
-* `minkToPenroseChi r t`, `minkToPenroseT r t`: Minkowski-to-cylinder coordinate formulas (no inverse property
-  is stated) tracking outgoing radial null rays
+  `ℐ±` (`T ± χ = ±π`), of which only `ℐ⁺` facts (`Ω = 0`, `∂_T Ω ≠ 0`) are stated in leg 78; leg 78b has
+  nullness and the facts on `ℐ⁻`.
+* `minkToPenroseChi r t`, `minkToPenroseT r t`: Minkowski-to-cylinder coordinate formulas (that they invert
+  the map is in leg 78b) tracking outgoing radial null rays
   `t = u + r → ∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`.
 -/
 
@@ -84,7 +85,7 @@ def penroseDiamond (y : Point 4) : Prop :=
 noncomputable def penroseOmega (T χ : ℝ) : ℝ :=
   2 * Real.cos ((T + χ) / 2) * Real.cos ((T - χ) / 2)
 
-/-- Penrose conformal map (bijectivity not stated) from the open diamond `(χ, θ, φ, T)` into spherical Minkowski
+/-- Penrose conformal map (one to one onto `r > 0`: leg 78b) from the open diamond `(χ, θ, φ, T)` into spherical Minkowski
 `(r, θ, φ, t)` via `t ± r = tan((T ± χ)/2)`: Penrose (1965), (8·4), p. 179, `w = tan p`, `t = tan q`,
 where his `w`, `t` are `t + r`, `t − r` here. -/
 noncomputable def penroseToMink (y : Point 4) : Point 4 :=

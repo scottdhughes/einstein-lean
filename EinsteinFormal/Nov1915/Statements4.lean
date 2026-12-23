@@ -14,7 +14,9 @@ symmetric; det g ≠ 0, or det g < 0 where √−g occurs. The coordinate choice
 
 Not formalized here: (1)–(4), which are (12)–(13b) and (15)–(16a) of the 4 November paper (`Eq12_13`
 and leg 2), with (1a) printing {il, ρ}{mρ, l} where (13a) has {il, ρ}{ρm, l} (the brackets are symmetric
-in their upper pair); (8)–(10) and (8b).
+in their upper pair); (8)–(10) and (8b), which are in leg 5; the covariance of (2) and (2a), the equivalence of (2a)
+with (6), and that the vacuum equations are unchanged (pp. 844–845), which are in leg 80c; that coordinates with
+√−g = 1 can always be chosen (p. 845).
 -/
 
 namespace Einstein1915.Nov25
@@ -45,7 +47,7 @@ def Eq6_T : Prop :=
           (∀ i m, L16a g i m x = -κ * (T i m x - 1 / 2 * g x i m * scal g T x)) →
           ∀ i m, T i m x = T6 g κ i m x
 
-/-- (7) and (7a), p. 844: "Wie stets nehmen wir an, daß die Divergenz des Energietensors der Materie
+/-- (7) and (7a), p. 845: "Wie stets nehmen wir an, daß die Divergenz des Energietensors der Materie
 im Sinne des allgemeinen Differentialkalkuls verschwinde (Impulsenergiesatz). Bei der Spezialisierung
 der Koordinatenwahl gemäß (3a) kommt dies darauf hinaus, daß die T_im die Bedingungen (7) oder (7a)
 erfüllen sollen."
@@ -69,7 +71,7 @@ def Eq7_7a : Prop :=
       ∧ ∀ σ : Fin 4, -(1 / 2) * ∑ μ, ∑ ν, pd (fun y => (g y)⁻¹ μ ν) σ x * T μ ν x
           = -∑ μ, ∑ ν, Γ g σ ν μ x * Tmix g T ν μ x
 
-/-- The relation before (8), p. 845: ½ Σ_im g_im ∂g^{im}/∂x_σ = −∂lg√−g/∂x_σ, which is 0 where (3a)
+/-- The relation before (8), p. 846: ½ Σ_im g_im ∂g^{im}/∂x_σ = −∂lg√−g/∂x_σ, which is 0 where (3a)
 holds on U. `lg` is the natural logarithm. -/
 def Eq845 : Prop :=
   ∀ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), IsOpen U →
@@ -83,7 +85,7 @@ def Eq845 : Prop :=
 
 /-- Not stated in the paper, but it is why (10) contains "gegenüber (9) keine neue Bedingung", "so daß
 über den Energietensor der Materie keine andere Voraussetzung gemacht werden muß als die, daß er dem
-Impulsenergiesatze entspricht" (pp. 845–846): in any coordinates, the T_im that (2a) assigns satisfies
+Impulsenergiesatze entspricht" (pp. 846–847): in any coordinates, the T_im that (2a) assigns satisfies
 the energy law identically. The divergence (5) of its T^{μν} vanishes at every point of U (the
 contracted Bianchi identity). -/
 def Div2a : Prop :=

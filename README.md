@@ -22,27 +22,29 @@ Three examples:
 
 | Part | Size | What it is |
 |---|---|---|
-| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 620 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. Each statement was compared with the paper as first printed. |
-| [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 80 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 10 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 700. |
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 629 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. Each statement was compared with the paper as first printed. |
+| [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 86 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 13 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 715. |
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 700 statements and each of the 10 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 715 statements and each of the 13 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring names the page, quotes the German where there is a
 sentence to quote, and says what is stated: the formula as printed, the formula corrected, or the formula under a
 hypothesis that the print leaves tacit. Approximations are stated as derivatives or with explicit error bounds. Statements
-marked unprinted go beyond the print; so do the 18 statements added after the comparison (legs `20b`, `28b`, `29b`, `38b`,
-`51c`, `59c`, `59d`, `59e`).
+marked unprinted go beyond the print; so do 18 statements added after the comparison (legs `20b`, `28b`, `29b`, `38b`,
+`51c`, `59c`, `59d`, `59e`). The nine added in `v2.3.0` (`Nov1915` legs `80`, `80b`, `80c`) state further claims of the
+papers of November 1915: the display (3) of 4 November, and what the papers say in words, mostly on the covariance of the
+field equations.
 
 **What it is not.**
 
 - It is not every line of the fifteen papers. Nearly all the displayed equations are stated, a few only in part or in a
   special case. Left out are, among others, the variational principles as integrals (their pointwise equations are
-  stated), some integrals, such as the retarded potential beyond its static case, and physical interpretation. The header of
-  each file lists what it omits.
+  stated), some integrals, such as the retarded potential beyond its static case, and physical interpretation. The headers
+  of the files name the main omissions; they do not list everything that a paper says only in words.
 - It is not a general theory of relativity on manifolds. Nearly everything is computed in coordinates, at a point or in one
   chart.
 - It does not show that the physics is true. Physical assumptions enter as hypotheses, as they do in the papers.
@@ -54,10 +56,10 @@ marked unprinted go beyond the print; so do the 18 statements added after the co
 | *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), 891–921 | `Elektrodynamik1905` | `Einstein1905.Elektrodynamik` | 70 |
 | *Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?*, Annalen der Physik 18 (1905), 639–641 | `Traegheit1905.lean` | `Einstein1905.Traegheit` | 9 indexed theorems |
 | *Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes*, Annalen der Physik 35 (1911), 898–908 † | `Schwerkraft1911` | `Einstein1911.Schwerkraft` | 15 |
-| *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 31 |
-| *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 6 |
+| *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 36 |
+| *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 7 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
-| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 14 |
+| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 17 |
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 263 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 14 |
@@ -98,7 +100,7 @@ written into the definition or the statement and is not derived.
 | Tolman 1939; Oppenheimer and Volkoff, *On Massive Neutron Cores*, Phys. Rev. 55 (1939), 374–381; Buchdahl 1959 | `TOV1939` | 4 | The Tolman–Oppenheimer–Volkoff equations derived from the field equations of a static spherically symmetric perfect fluid; Schwarzschild's interior solution satisfies them; `2M/R < 8/9` for functions `m`, `ζ` under the statement's hypotheses, among them Buchdahl's identity, `m/r³` non-increasing, `ζ` continuous on `[0, R]`, the matching at the surface and `ζ(0) > 0`. The two parts are not joined into a statement about every fluid star. |
 | Oppenheimer and Snyder, *On Continued Gravitational Contraction*, Phys. Rev. 56 (1939), 455–459 | `OppenheimerSnyder1939` | 3 | A closed dust interior in cycloid form (the paper itself treats the marginally bound case `f² = 1`, p. 457) satisfies the Friedmann identities; scalar identities at the boundary (mass, speed, one component of the extrinsic curvature, normalization); the surface reaches `r = 2M` in finite proper time, and `dt/dτ` diverges there. None of the three is printed in the paper, which matches the two sides by continuity (p. 458) and states the approach to `r = 2M` only as a limit (pp. 456, 459). No glued spacetime is built, and no event horizon or trapped surface is stated. |
 | Arnowitt, Deser and Misner, *Dynamical Structure and Definition of Energy in General Relativity*, Phys. Rev. 116 (1959), 1322–1330, and *The Dynamics of General Relativity* (1962) | `ADM1959` | 3 | The lapse and shift form of a metric with constant coefficients, its determinant and inverse; algebra of the extrinsic curvature and momentum, and `−2 G_nn` for a diagonal homogeneous metric; identities for Painlevé–Gullstrand and Robertson–Walker slices with supplied extrinsic curvature. No action, Hamiltonian, Poisson bracket, evolution equation or energy is stated. |
-| Weyl 1918; Penrose, *Asymptotic Properties of Fields and Space-Times*, Phys. Rev. Lett. 10 (1963), 66–68, and 1965 | `WeylPenrose1963` | 3 | The Weyl tensor: antisymmetry in its last two indices, vanishing traces, equality with the Riemann tensor in vacuum; it vanishes for the Robertson–Walker metric and has `C₀₃₀₃ = α/r³` for Schwarzschild. For Minkowski space the conformal pullback identity on the open diamond, `Ω = 0` with `∂_T Ω ≠ 0` on `T = π − χ` for `0 < χ < π`, and limits along outgoing rays. Not stated: that the map is a bijection, that the boundary is null, or anything about past null infinity. |
+| Weyl 1918; Penrose, *Asymptotic Properties of Fields and Space-Times*, Phys. Rev. Lett. 10 (1963), 66–68, and 1965 | `WeylPenrose1963` | 9 | The Weyl tensor: antisymmetry in its last two indices, vanishing traces, equality with the Riemann tensor in vacuum; it vanishes for the Robertson–Walker metric and has `C₀₃₀₃ = α/r³` for Schwarzschild. For Minkowski space the conformal pullback identity on the open diamond, `Ω = 0` with `∂_T Ω ≠ 0` on past and future null infinity, which are shown to be null; the coordinate map is one to one onto the points `r > 0`; outgoing and incoming radial rays end and begin on them, one for each point at fixed angles; the gradient of `Ω` vanishes at `I⁺`, `I⁻`, `I⁰`. Not stated: the axis `r = 0`, the topology of the boundary, and the other geodesics. |
 | Kerr, *Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics*, Phys. Rev. Lett. 11 (1963), 237–238; Boyer and Lindquist 1967 | `Kerr1963` | 4 | The Kerr metric in Boyer–Lindquist coordinates: determinant, inverse, the limits `a = 0` and `M = 0`, and the vacuum equations computed from the metric on the chart; the roots of `Δ` and bounds on the ergosurface; at `r₊` the vector `∂_t + Ω_H ∂_φ` is null; a timelike vector of negative Killing energy in the ergoregion. The Penrose process is not stated: the vector is not shown to be tangent to a geodesic, and the energy balance is arithmetic. |
 | Penrose, *Gravitational Collapse and Space-Time Singularities*, Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri 1955 | `Penrose1965` | 3 | The decomposition of `tr(B²)` for a real matrix; a comparison lemma for a real function with `θ′ ≤ −θ²/d`; the signs of the two supplied null expansions of round spheres in the Eddington–Finkelstein form. Penrose's singularity theorem is not stated: there is no incompleteness, energy condition or congruence in these statements. |
 | Newman, Couch, Chinnapared, Exton, Prakash and Torrence, *Metric of a Rotating, Charged Mass*, J. Math. Phys. 6 (1965), 918–919 | `KerrNewman1965` | 3 | The Kerr–Newman metric in Boyer–Lindquist coordinates with its limits; the field as the exterior derivative of the potential, with both Maxwell equations; the Einstein–Maxwell equations, with curvature and stress tensor computed from the metric and the field. |
@@ -111,13 +113,14 @@ The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstei
 
 ### Modern supplement: the initial singularity of Robertson–Walker universes
 
-`FLRWSingularity` (leg `79`, namespace `EinsteinFormal.FLRWSingularity`, 10 statements) is a modern statement about the
+`FLRWSingularity` (legs `79`, `79b`, namespace `EinsteinFormal.FLRWSingularity`, 13 statements) is a modern statement about the
 metric of `FLRW1935`, for every spatial curvature `k`. The scale factor is assumed `C²` and positive only after the
 initial time `tb`, so matter and radiation universes, whose expansion rate is unbounded there, are included. For an
 expanding universe that satisfies the field equations with `ρ + 3p ≥ 0`:
 
 - the past is no longer than `1/H₀`, and neither is the proper time along any past-directed timelike curve in the chart;
-  the affine length of past-directed null geodesics in the chart is bounded by their initial data;
+  the affine length of past-directed null geodesics in the chart is bounded by their initial data: with `τ` the time at which
+  the geodesic starts and `E = a(τ)·|dt/ds|` there, it is at most `a(τ)²/(2 a′(τ) E)`, and a universe with `a = t` attains this;
 - if also `ρ(t₀) > 0` and `a → 0` at `tb`, the density and `R_{abcd} R^{abcd}` are unbounded along every such curve on
   which `t → tb`, and the comoving timelike geodesics are incomplete to the past: they have proper time at most `1/H₀`
   and no end point, in any larger space, at which `R_{abcd} R^{abcd}` is still continuous;
@@ -168,6 +171,9 @@ are printed for `Q = 0` only, as the ceiling of `EqSmarrAndChristodoulouRuffini`
 expanded form is Smarr's (p. 71); the bounds with charge, the factorizations, the minimum over the area and the
 monotonicity are not printed as stated. The clauses of `EPR1935` leg `69c` are in none of the prints of that directory. The docstrings of
 both legs also name the 2026 manuscripts whose setting the legs follow; no result of those manuscripts is formalized.
+
+For `v2.3.0` the six statements added in `WeylPenrose1963` leg `78b` were compared with Penrose 1963 and pp. 178–187 of
+Penrose 1965; the docstrings say which clauses are printed.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
@@ -223,7 +229,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 710 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 728 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -231,7 +237,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 709 theorems and the 10 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 724 theorems and the 13 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -277,7 +283,7 @@ Slips in German words and equation numbering are not counted.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, statements compared for `v2.0.6` and `v2.0.8` (the four added in `v2.1.0` for `v2.1.1`), result in the docstrings | not listed | not listed |
+| Eight further works, statements compared for `v2.0.6` and `v2.0.8` (the four added in `v2.1.0` for `v2.1.1`; the six added in `v2.3.0` with it), result in the docstrings | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 
@@ -307,8 +313,8 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.2.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
-  the 709 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
+- **EinsteinBench (`v2.3.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+  the 724 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the
   prints. The directory also holds a schema, a grader that checks submitted proofs with Lean

@@ -4,7 +4,13 @@
   "theorem_names": [
     "Einstein1963.WeylPenrose.eqWeylTensorSymmetriesAndTraceFree",
     "Einstein1963.WeylPenrose.eqWeylFLRWFlatAndSchwarzschildTidal",
-    "Einstein1963.WeylPenrose.eqPenroseConformalCompactification"
+    "Einstein1963.WeylPenrose.eqPenroseConformalCompactification",
+    "Einstein1963.WeylPenrose.eqWeylTraceFree",
+    "Einstein1963.WeylPenrose.eqPenroseInverse",
+    "Einstein1963.WeylPenrose.eqPenroseScriNull",
+    "Einstein1963.WeylPenrose.eqPenroseRays",
+    "Einstein1963.WeylPenrose.eqPenroseScriMinus",
+    "Einstein1963.WeylPenrose.eqPenroseEdge"
   ],
   "definition_names": [],
   "permitted_axioms": [

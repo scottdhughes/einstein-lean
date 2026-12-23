@@ -9,6 +9,10 @@ on), so a proof cannot change what is stated.
 The hypotheses are those the paper takes for granted, on an open coordinate domain `U`: the g_μν
 are continuously differentiable (twice, where second derivatives occur), symmetric, and their
 determinant g is nonzero (negative in (6), where √−g occurs).
+
+Not formalized here: the tensor character of the expressions (p. 782 for determinant 1 and (16) are in leg 80, G_im for
+arbitrary substitutions in leg 80b); that all covariants formed from the g_μν and their derivatives come from the tensor
+(10), and that its contraction G_im is the only one (p. 781).
 -/
 
 namespace Einstein1915.Nov4

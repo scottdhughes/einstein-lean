@@ -16,6 +16,8 @@ This leg closes three mathematical gaps noted in `Statements9.lean` and `Stateme
 * `GlobalOrbitExists` (p. 838): under the hypotheses of `OrbitExists` and `Eq13`, the perihelion–aphelion orbit
   continues to a globally differentiable `2L`-periodic solution of (11) on all of ℝ, alternating strictly between
   aphelion and perihelion across every revolution n ∈ ℤ with cumulative advance n(2L − 2π) obeying the `Eq13` bounds.
+
+Not formalized here: that (7b) is the equation of motion of the field to the order considered (it is a hypothesis).
 -/
 
 namespace Einstein1915.Nov18

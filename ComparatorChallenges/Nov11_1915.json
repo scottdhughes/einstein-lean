@@ -7,7 +7,8 @@
     "Einstein1915.Nov11.eqDet1",
     "Einstein1915.Nov11.eq21a_const",
     "Einstein1915.Nov11.eqScalar",
-    "Einstein1915.Nov11.eqScalarLaw"
+    "Einstein1915.Nov11.eqScalarLaw",
+    "Einstein1915.Nov11.covG800"
   ],
   "definition_names": [],
   "permitted_axioms": [

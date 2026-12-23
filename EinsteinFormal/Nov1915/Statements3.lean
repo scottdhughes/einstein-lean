@@ -17,6 +17,10 @@ Where a later display has ∂𝔏/∂g^{μν}_α, the statements write Γ^α_μ�
 The field equations (16a) are `L16a g μ ν x = -κ * T μ ν x`, with T_μν covariant. Hypotheses on the
 metric are those of `Statements2`: components C¹ (C² where second derivatives occur, C³ for (22)),
 symmetric, determinant negative where √−g occurs and nonzero elsewhere.
+
+Also not formalized here: that t^λ_σ is a tensor for linear transformations only, and that (22a) fails after a
+transformation that is not permitted (p. 785). (20) from (16a) and (14) in one step, and the impossibility of √−g = 1
+(p. 785), are in leg 80.
 -/
 
 namespace Einstein1915.Nov4

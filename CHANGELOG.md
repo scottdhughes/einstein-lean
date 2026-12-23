@@ -29,6 +29,30 @@ docstring and in the scope section of the [README](README.md).
 | `v2.1.0` | 700 | `EPR1935` leg `69c` and `Hawking1974` leg `71b` (four statements); `scripts/verify_kernels.py`, `ComparatorChallenges/`, `formalization.yaml` (`v0.4`), `bridges/InteropAndCHSHBridge.lean`, and `--proving-strategy decompose` / `--referee-mode balanced` in `scripts/eval_llm.py`. See below. |
 | `v2.1.1` | 700 | The four statements of `v2.1.0` compared with the prints; their docstrings corrected, and the description of the kernel checks. No Lean statement or proof changed. The benchmark files are exported again as `v2.1.1`. See below. |
 | `v2.2.0` | 700 + 10 | `FLRWSingularity` leg `79`, a modern supplement of ten statements on the initial singularity of Robertson–Walker universes, counted separately from the 700; Lean and Mathlib `v4.37.1`. No earlier statement changed. The benchmark files are exported again as `v2.2.0`. See below. |
+| `v2.3.0` | 715 + 13 | `Nov1915` legs `80`, `80b`, `80c` (nine statements on further claims of the November 1915 papers, mostly on covariance); `WeylPenrose1963` leg `78b` (six); `FLRWSingularity` leg `79b` (three, in the supplement). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.3.0`. See below. |
+
+## `v2.3.0`
+
+- `Nov1915` leg `80` (4 November): `EqSqrt779` ((3), √−g′ = √−g for determinant 1), `Cov782` (R_im and S_im are tensors for
+  determinant 1), `Cov783` ((16) is covariant for determinant 1), `Cons784` (the conservation law (20) from (16a) and (14) in
+  one step), `Det785` (√−g = 1 is impossible where the scalar of the energy tensor is not zero).
+- `Nov1915` leg `80b` (11 November): `CovG800` (G_im is a tensor, and (16b) is covariant, for arbitrary substitutions).
+- `Nov1915` leg `80c` (25 November): `Cov845` (the right side of (2a) is a tensor, and (2a) is covariant), `Vac844` (the vacuum
+  equations are unchanged), `Eq2a_6` ((2a) and (6) are equivalent where √−g = 1).
+- `WeylPenrose1963` leg `78b`: `EqWeylTraceFree` (the traces of the Weyl tensor vanish without the hypothesis of leg `78` that
+  the Ricci tensor is symmetric), `EqPenroseInverse`, `EqPenroseScriNull`, `EqPenroseRays`, `EqPenroseScriMinus`,
+  `EqPenroseEdge`.
+- `FLRWSingularity` leg `79b`: `PastNullBoundSharp` (the affine length of a past-directed null geodesic is at most
+  `a(τ)²/(2 a′(τ) E)`), `PastNullBoundDeceleration` (the bound with a deceleration parameter), `CoastingSharp` (a universe
+  with `a = t` in which the first bound is attained).
+- The headers of the statement files of the November 1915 papers name claims in words that are not formalized and were not
+  mentioned before. The README said that the headers list everything that is left out; they do not, and it now says so.
+- Three docstrings of `Nov1915` leg `4` cited a page one too early: (7) and (7a) are on p. 845, the relation before (8) on
+  p. 846, and the sentence quoted at `Div2a` on pp. 846–847. The name `Eq845` is kept.
+- `lakefile.toml` still gave the version as `2.1.1`.
+- Some lemmas of `FLRWSingularity/Proofs79` are no longer private. No earlier statement, definition or theorem changed its type.
+- Benchmark: 724 targets (15 new), and the same 147 findings and 88 passages.
+  The baselines were measured again; the slice of Track 1 is a different one, and neither tactic script solves a target of it.
 
 ## `v2.2.0`
 

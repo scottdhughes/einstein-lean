@@ -32,7 +32,12 @@
     "Einstein1915.Nov4.eq22_786",
     "Einstein1915.Nov4.eq16b_786",
     "Einstein1915.Nov4.eqRot",
-    "Einstein1915.Nov4.eqShift"
+    "Einstein1915.Nov4.eqShift",
+    "Einstein1915.Nov4.eqSqrt779",
+    "Einstein1915.Nov4.cov782",
+    "Einstein1915.Nov4.cov783",
+    "Einstein1915.Nov4.cons784",
+    "Einstein1915.Nov4.det785"
   ],
   "definition_names": [],
   "permitted_axioms": [

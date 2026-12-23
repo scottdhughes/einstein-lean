@@ -19,9 +19,11 @@ pages of that paper were not compared.
   4D Minkowski spacetime into Einstein's 1917 static cylinder, the conformal pullback identity on the open diamond
   (`penroseOmega T χ = cos T + cos χ > 0` on `penroseDiamond`, exact Jacobian `penroseJac`,
   `Jᵀ gMink J = Ω⁻² gEinstein`), on `ℐ⁺` (`T = π − χ`) `Ω = 0, ∂_T Ω = −sin χ ≠ 0` and
-  `det(gEinstein) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`; nullness of `ℐ⁺` and `ℐ⁻` are not stated), and outgoing
+  `det(gEinstein) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`; nullness of `ℐ⁺` and `ℐ⁻` is in leg 78b), and outgoing
   null-ray limit
-  `t = u + r → ∞` equal to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)` (that this lies on `ℐ⁺` is not stated).
+  `t = u + r → ∞` equal to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)` (that this lies on `ℐ⁺` is in leg 78b).
+
+The trace identities without the hypothesis on the Ricci tensor, and that the coordinate map is one to one, are in leg 78b.
 -/
 
 namespace Einstein1963.WeylPenrose
@@ -74,10 +76,10 @@ def EqWeylFLRWFlatAndSchwarzschildTidal : Prop :=
 (1) `Ω(T, χ) = cos T + cos χ > 0` and `r = penroseToMink y 0 > 0` on `penroseDiamond y`;
 (2) `pderiv (penroseToMink · a) μ y = penroseJac y a μ` and exact conformal pullback
     `(penroseJac y)ᵀ * gMinkSpherical (penroseToMink y) * penroseJac y = Ω⁻² • gEinsteinCylinder y`;
-(3) boundary `ℐ⁺` (`T = π − χ`, `0 < χ < π`; its nullness is not stated): `Ω = 0`, `∂_T Ω = −sin χ ≠ 0`, and
+(3) boundary `ℐ⁺` (`T = π − χ`, `0 < χ < π`; its nullness is in leg 78b): `Ω = 0`, `∂_T Ω = −sin χ ≠ 0`, and
     `det(gEinsteinCylinder) = −sin⁴ χ sin² θ` (zero at `sin θ = 0`);
 (4) every outgoing radial null ray `t = u + r` tends as `r → +∞` to `(T_∞, χ_∞) = (π/2 + arctan u, π/2 − arctan u)`
-    (that this point lies on `ℐ⁺` is not stated).
+    (that this point lies on `ℐ⁺` is in leg 78b).
 In print: `r > 0`, as the conditions `w − t ≥ 0`, p. 179, and `p − q ≥ 0`, p. 180, of which it is the case off the axis;
 the pullback of (2), as `ds² = Ω² ds̃²` with (8·2)–(8·4), p. 179, where (8·3) is half of `gEinsteinCylinder`; `Ω = 0` on
 `ℐ⁺`, p. 180, one part of the boundary there; `∂_T Ω ≠ 0` on it, as `∇_μ Ω ≠ 0` on `ℐ` (1963, p. 66; 1965, condition 3,

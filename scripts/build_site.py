@@ -493,7 +493,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Annotated Einstein in Lean 4: fifteen papers (1905–1918) and selected later results</title>
-  <meta name="description" content="Fifteen of Einstein&#39;s relativity papers (1905–1918) equation by equation in Lean 4: 700 statements and 9 E=mc² theorems, compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975), seventeen of which had their pre-v2.1 statements compared with the prints (plus four v2.1 statements added later)." />
+  <meta name="description" content="Fifteen of Einstein&#39;s relativity papers (1905–1918) equation by equation in Lean 4: 715 statements and 9 E=mc² theorems, compared with the first prints (101 errata and 45 deviations, and one erratum in Einstein&#39;s 1922 remark), and selected results from eighteen further works (to 1975), seventeen of them compared with the prints as well." />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -506,12 +506,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="brand-mark">G<sub>μν</sub></span>
         <div class="brand-text">
           <div class="brand-title">Annotated Einstein</div>
-          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.2.0</div>
+          <div class="brand-sub" id="brand-sub">Lean 4 · 1905–1975 · v2.3.0</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Primary views">
         <button class="nav-tab active" data-tab="overview">Overview</button>
-        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">709</span></button>
+        <button class="nav-tab" data-tab="statements">Statements <span class="tab-count" id="count-statements">724</span></button>
         <button class="nav-tab" data-tab="errata">Errata <span class="tab-count" id="count-errata">147</span></button>
         <button class="nav-tab" data-tab="core">Core <span class="tab-count" id="count-core">5</span></button>
         <button class="nav-tab" data-tab="graph">Graph</button>
@@ -542,7 +542,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           Where the print is wrong, the corrected form is proved and the mistake is listed in the errata tab. Eighteen
           further directories hold a smaller set of selected results from later works (to 1975), in modern notation and
           often narrower than the theorem their directory is named after; the repository's README says for each what is
-          stated and what is not. Ten further statements, a modern supplement on the initial singularity of
+          stated and what is not. Thirteen further statements, a modern supplement on the initial singularity of
           Robertson–Walker universes (<code>FLRWSingularity</code>), are in the repository and are not listed here.
           Everything is proved with zero <code>sorry</code>.
         </p>
@@ -610,6 +610,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <option value="v1.9">Added in v1.9 (legs 76–78)</option>
           <option value="v2.0">Added in v2.0 (legs 59e/61c/69b/74b/75b/76b)</option>
           <option value="v2.1">Added in v2.1 (legs 69c &amp; 71b)</option>
+          <option value="v2.3">Added in v2.3 (legs 78b/80/80b/80c)</option>
         </select>
         <select id="stmt-sort" class="select-input">
           <option value="order">Chronological &amp; leg order</option>
@@ -724,8 +725,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.37.1</code> + Mathlib <code>v4.37.1</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 306 Lean library files (305 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 106,167 LOC)</li>
-            <li><strong>Multi-kernel &amp; bridge audit:</strong> <code>scripts/verify_kernels.py</code> checks 100% module reachability, external statement bridges (<code>bridges/InteropAndCHSHBridge.lean</code>), <code>ComparatorChallenges/</code> &amp; <code>formalization.yaml</code> (<code>v0.4</code>), verifies the 709 theorems and the 10 of the modern supplement <code>FLRWSingularity</code> (not listed on this page) across Lean <code>v4.37.1</code> (<code>CoreM</code> + <code>Axioms.lean</code>), Rust <code>nanoda-check</code>, and Rocq-extracted <code>con-leche --verified</code>, and replays 8 theorems across 6 modules through Lean's kernel in Wolfram <code>LeanLink</code></li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 317 Lean library files (316 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 107,410 LOC)</li>
+            <li><strong>Multi-kernel &amp; bridge audit:</strong> <code>scripts/verify_kernels.py</code> checks 100% module reachability, external statement bridges (<code>bridges/InteropAndCHSHBridge.lean</code>), <code>ComparatorChallenges/</code> &amp; <code>formalization.yaml</code> (<code>v0.4</code>), verifies the 724 theorems and the 13 of the modern supplement <code>FLRWSingularity</code> (not listed on this page) across Lean <code>v4.37.1</code> (<code>CoreM</code> + <code>Axioms.lean</code>), Rust <code>nanoda-check</code>, and Rocq-extracted <code>con-leche --verified</code>, and replays 8 theorems across 6 modules through Lean's kernel in Wolfram <code>LeanLink</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
             <li><strong>License:</strong> Apache License 2.0 (original prints not bundled)</li>
@@ -737,7 +738,7 @@ python3 scripts/lean_audit.py --lean</code></pre>
 
         <div class="card">
           <div class="card-kicker">BENCHMARK SUITE</div>
-          <h3>EinsteinBench (v2.2.0)</h3>
+          <h3>EinsteinBench (v2.3.0)</h3>
           <p>
             Three machine-checkable JSONL tracks exported directly from the corpus with an isolated Lean 4 verifier
             (<code>scripts/grade_benchmark.py</code>), Draft 2020-12 schema validation (<code>benchmark/schema.json</code>),
@@ -747,9 +748,9 @@ python3 scripts/lean_audit.py --lean</code></pre>
             diagnostics (see full leaderboard below):
           </p>
           <ul class="clean-list">
-            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.2.0.jsonl</code>):</strong> 709 targets (700 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
-            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.2.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.2.0</code> file.</li>
-            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.2.0.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
+            <li><strong>Track 1 — Physics Proving (<code>einstein_proving_v2.3.0.jsonl</code>):</strong> 724 targets (715 strictly isolated <code>Prop</code> statements + 9 <em>E = mc²</em> theorems) across 33 historical works (1905–1975).</li>
+            <li><strong>Track 2 — Formal Referee (<code>einstein_referee_v2.3.0.jsonl</code>):</strong> 147 findings (102 errata + 45 deviations); an archived run of <code>gemini-3.1-pro-preview</code> on the <code>v1.8.0</code> file reached 78.2% 4-class accuracy (0.771 macro-F₁) vs. 49.0% for the lexical rubric on the <code>v2.3.0</code> file.</li>
+            <li><strong>Track 3 — Blind Referee (<code>einstein_blind_referee_v2.3.0.jsonl</code>):</strong> 88 passages written for the benchmark as English paraphrases of 13 works (1905–1922), not quotations of the prints: 44 <code>correct_as_printed</code> controls + 44 defects across 4 verdict classes, using neutral declarative claims and opaque hash IDs.</li>
           </ul>
           <pre class="code-block"><code>python3 scripts/export_benchmark.py --check
 python3 scripts/grade_benchmark.py --self-test
@@ -2116,7 +2117,7 @@ APP_JS = r"""(function () {
   // Nine further works whose statements were compared with the prints, and again in v2.0.7 (docs/PRINT-COMPARISON.md).
   const STMT_COMPARED = new Set(["lichtquanten-1905", "brownsche-1905", "schwarzschild-1916", "reissner-nordstrom-1916",
     "friedmann-1922", "lemaitre-1927", "flrw-1935", "oppenheimer-snyder-1939", "hawking-1975"]);
-  // Eight more whose statements were compared with the prints in v2.0.6 and v2.0.8 (the four of v2.1.0 in v2.1.1); the result is in their docstrings.
+  // Eight more whose statements were compared with the prints in v2.0.6 and v2.0.8 (the four of v2.1.0 in v2.1.1, the six of v2.3.0 with it); the result is in their docstrings.
   const DOC_COMPARED = new Set(["epr-1935", "einstein-rosen-1935", "tov-1939", "adm-1959", "weyl-penrose-1963",
     "kerr-1963", "penrose-1965", "hawking-1974"]);
   const compareMark = (id) => (COMPARED.has(id) ? "0" : STMT_COMPARED.has(id) || DOC_COMPARED.has(id) ? "s/c" : "n/c");
@@ -2127,7 +2128,7 @@ APP_JS = r"""(function () {
       : "not compared with the print";
 
   function makeBibtex(s, p) {
-    const ver = state.data?.version || "2.2.0";
+    const ver = state.data?.version || "2.3.0";
     const key = `hughes2026einsteinlean_${s.id.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
     const url = `https://scottdhughes.github.io/einstein-lean/#statement/${encodeURIComponent(s.id)}`;
     return [
@@ -2268,7 +2269,7 @@ APP_JS = r"""(function () {
 
   function ghLink(repoUrl, file, line, endLine) {
     if (!file) return repoUrl;
-    const tag = `v${state.data?.version || "2.2.0"}`;
+    const tag = `v${state.data?.version || "2.3.0"}`;
     const anchor = line ? (endLine && endLine > line ? `#L${line}-L${endLine}` : `#L${line}`) : "";
     return `${repoUrl}/blob/${tag}/${file}${anchor}`;
   }
@@ -2500,6 +2501,7 @@ APP_JS = r"""(function () {
       if (flag === "v1.9" && !/Statements(76|77|78)\.lean$/.test(s.statement_file)) return false;
       if (flag === "v2.0" && !/Statements(59e|61c|69b|74b|75b|76b)\.lean$/.test(s.statement_file)) return false;
       if (flag === "v2.1" && !/Statements(69c|71b)\.lean$/.test(s.statement_file)) return false;
+      if (flag === "v2.3" && !/Statements(78b|80|80b|80c)\.lean$/.test(s.statement_file)) return false;
       if (ql) {
         const hay = `${s.statement} ${s.theorem} ${s.namespace} ${s.docstring} ${s.lean_code} ${s.statement_file}`.toLowerCase();
         if (!hay.includes(ql)) return false;
@@ -3679,17 +3681,17 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
     if verify:
         s = corpus["summary"]
         assert s["papers"] == 33, f"Expected 33 papers, got {s['papers']}"
-        assert s["prop_statements"] == 700, f"Expected 700 Prop statements, got {s['prop_statements']}"
+        assert s["prop_statements"] == 715, f"Expected 715 Prop statements, got {s['prop_statements']}"
         assert s["indexed_theorems"] == 9, f"Expected 9 Traegheit theorems, got {s['indexed_theorems']}"
         assert s["errata"] == 102, f"Expected 102 errata, got {s['errata']}"
         assert s["deviations"] == 45, f"Expected 45 deviations, got {s['deviations']}"
-        assert s["lean_files"] == 306, f"Expected 306 Lean files, got {s['lean_files']}"
-        assert s["subdir_lean_files"] == 305, f"Expected 305 subdir Lean files, got {s['subdir_lean_files']}"
+        assert s["lean_files"] == 317, f"Expected 317 Lean files, got {s['lean_files']}"
+        assert s["subdir_lean_files"] == 316, f"Expected 316 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert s["total_loc"] == 106167, f"Expected total LOC 106167, got {s['total_loc']}"
+        assert s["total_loc"] == 107410, f"Expected total LOC 107410, got {s['total_loc']}"
         assert f"{s['total_loc']:,} LOC" in INDEX_HTML, "INDEX_HTML hardcoded total_loc is out of sync"
-        assert sum(p["loc"] for p in corpus["papers"]) == 101116, "Expected paper LOC sum 101116"
+        assert sum(p["loc"] for p in corpus["papers"]) == 102029, "Expected paper LOC sum 102029"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}
@@ -3719,10 +3721,11 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
             "v1.9": sum(1 for x in corpus["statements"] if re.search(r"Statements(76|77|78)\.lean$", x["statement_file"])),
             "v2.0": sum(1 for x in corpus["statements"] if re.search(r"Statements(59e|61c|69b|74b|75b|76b)\.lean$", x["statement_file"])),
             "v2.1": sum(1 for x in corpus["statements"] if re.search(r"Statements(69c|71b)\.lean$", x["statement_file"])),
+            "v2.3": sum(1 for x in corpus["statements"] if re.search(r"Statements(78b|80|80b|80c)\.lean$", x["statement_file"])),
         }
         expected_rel = {
             "v1.1": 74, "v1.2": 2, "v1.3": 18, "v1.4": 25, "v1.5": 6,
-            "v1.6": 10, "v1.7": 9, "v1.8": 9, "v1.9": 9, "v2.0": 8, "v2.1": 4,
+            "v1.6": 10, "v1.7": 9, "v1.8": 9, "v1.9": 9, "v2.0": 8, "v2.1": 4, "v2.3": 15,
         }
         assert rel_counts == expected_rel, f"Release filter counts mismatch: {rel_counts} != {expected_rel}"
         assert len(corpus["benchmark"].get("baselines", {}).get("track3_blind_referee", {}).get("baselines", {})) >= 4, "Missing Track 3 baselines"

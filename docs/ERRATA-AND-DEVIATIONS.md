@@ -70,7 +70,7 @@ unprinted go beyond the print.
 | **The fifteen papers** | **101** | **45** |
 | Einstein's remark on Friedmann's paper (1922) | 1 | not compared |
 | Nine further works, statements compared in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md) | not listed | not listed |
-| Eight further works, statements compared for v2.0.6 and v2.0.8 (the four added in `v2.1.0` for `v2.1.1`), result in the docstrings | not listed | not listed |
+| Eight further works, statements compared for v2.0.6 and v2.0.8 (the four added in `v2.1.0` for `v2.1.1`; the six added in `v2.3.0` with it), result in the docstrings | not listed | not listed |
 | Newman et al. 1965 (`KerrNewman1965`) | not compared | not compared |
 | **Total** | **102** | **45** |
 
@@ -449,15 +449,16 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 620
+Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 629
 statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
-[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 620, 602 come from the comparison
-with the prints and 18 were added later and go beyond the print. Not stated: the physics the equations are meant to
+[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 629, 602 come from the comparison
+with the prints, 18 were added later and go beyond the print, and 9, added in `v2.3.0`, state further claims
+of the papers of November 1915, all but one of them made in words. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 80 statements of the eighteen further directories are outside this record; for 44 of them,
+Einstein's 1922 remark, the 86 statements of the eighteen further directories are outside this record; for 44 of them,
 in nine directories, the comparison with the prints is in
-[`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 33 more, in eight directories, it is in their docstrings (four of
-them added in `v2.1.0` and compared in `v2.1.1`), and the three statements of `KerrNewman1965` were not compared.
+[`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 39 more, in eight directories, it is in their docstrings (four of
+them added in `v2.1.0` and compared in `v2.1.1`, six added and compared in `v2.3.0`), and the three statements of `KerrNewman1965` were not compared.
 
 ## Changes since release v1.0
 

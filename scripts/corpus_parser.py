@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.2.0"
+RELEASE_VERSION = "2.3.0"
 
 PAPERS_META = [
     {
@@ -95,7 +95,7 @@ PAPERS_META = [
         "date_sort": "1915-11-04",
         "citation": "Sitzungsberichte 1915, 778–786 (4 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0",
+        "release": "v1.0 + v2.3",
         "errata_heading": "Zur allgemeinen Relativitätstheorie (4 November 1915)",
         "topic": "Field Equations",
     },
@@ -108,7 +108,7 @@ PAPERS_META = [
         "date_sort": "1915-11-11",
         "citation": "Sitzungsberichte 1915, 799–801 (11 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0",
+        "release": "v1.0 + v2.3",
         "errata_heading": "Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915)",
         "topic": "Field Equations",
     },
@@ -134,7 +134,7 @@ PAPERS_META = [
         "date_sort": "1915-11-25",
         "citation": "Sitzungsberichte 1915, 844–847 (25 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0",
+        "release": "v1.0 + v2.3",
         "errata_heading": "Die Feldgleichungen der Gravitation (25 November 1915)",
         "topic": "Field Equations",
     },
@@ -381,7 +381,7 @@ PAPERS_META = [
         "date_sort": "1963-01-15",
         "citation": "Weyl, Math. Z. 2 (1918), 384–411; Penrose, Phys. Rev. Lett. 10 (1963), 66–68; Proc. Roy. Soc. A 284 (1965), 159",
         "dir": "WeylPenrose1963",
-        "release": "v1.9",
+        "release": "v1.9 + v2.3",
         "errata_heading": "Asymptotic Properties of Fields and Space-Times (1963)",
         "topic": "Foundations of GR",
     },

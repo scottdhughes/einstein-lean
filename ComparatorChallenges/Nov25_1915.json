@@ -15,7 +15,10 @@
     "Einstein1915.Nov25.eq9_21",
     "Einstein1915.Nov25.eq10",
     "Einstein1915.Nov25.eq10_9",
-    "Einstein1915.Nov25.noOtherAssumption"
+    "Einstein1915.Nov25.noOtherAssumption",
+    "Einstein1915.Nov25.cov845",
+    "Einstein1915.Nov25.vac844",
+    "Einstein1915.Nov25.eq2a_6"
   ],
   "definition_names": [],
   "permitted_axioms": [

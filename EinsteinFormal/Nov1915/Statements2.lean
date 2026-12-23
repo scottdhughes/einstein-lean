@@ -13,6 +13,11 @@ Relativitätstheorie*, SB 1914, 1030–1085): (37), (40), (41a), (23a), (23b). T
 Hypotheses on the metric are those of the paper, on an open coordinate domain `U`: components C¹
 (C² where second derivatives occur), symmetric, determinant g negative where √−g occurs and nonzero
 elsewhere. Hypotheses on the other tensors are only what each identity needs.
+
+Not formalized here: (1) and (2), and the invariance of √−g dτ as a statement about volumes (p. 779; (3) is in leg 80);
+the tensors (4) and the vector character of (6) for determinant 1 (p. 780); that the remark on the divergence of a
+symmetric or antisymmetric tensor holds for arbitrary divergences (p. 781); what p. 783 says about §§ 10 and 11 of the
+paper of 1914; the energy law (14) as a law of physics (its force K_σ is not formalized).
 -/
 
 namespace Einstein1915.Nov4

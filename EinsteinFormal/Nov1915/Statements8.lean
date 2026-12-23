@@ -19,6 +19,10 @@ Not formalized here: the light deflection 2α/Δ ("durch eine einfache Rechnung"
 (7), (7a), (9), (7b) and their orders; the energy and area laws (8), (10) as consequences of the motion (they are
 premises of `EqBracket` and `Eq11`); the change of time variable to s√(1 − 2A) before (7c); the perihelion integral,
 (12), (13), (14) and the numbers of p. 839.
+
+Also not formalized here: that (1) and (3) do not determine the g_μν, and the assumption that their solutions go over
+into one another by transformations of determinant 1 (p. 832); the successive approximation to quantities of order n, and
+that the four properties 1 to 4 fix the coordinate system (p. 833).
 -/
 
 namespace Einstein1915.Nov18

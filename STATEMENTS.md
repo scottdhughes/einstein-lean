@@ -128,7 +128,7 @@ Namespace `Einstein1911.Schwerkraft`, 15 statements.
 
 ## Zur allgemeinen Relativitätstheorie (4 November 1915)
 
-Namespace `Einstein1915.Nov4`, 31 statements.
+Namespace `Einstein1915.Nov4`, 36 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -163,10 +163,15 @@ Namespace `Einstein1915.Nov4`, 31 statements.
 | 7 | `Eq16b_786` | `eq16b_786` (Proofs7.lean) | Statements7.lean | p. 786, (16b): "Dann nehmen die Feldgleichungen (16a) in erster Näherung die Form an ½ Σ_α ∂²g_μν/∂x_α² = κ T_μν". Along the ray from (η, 0, 0), η symmetric and … |
 | 7 | `EqRot` | `eqRot` (Proofs7.lean) | Statements7.lean | p. 786: the first substitution, a rotation about the z-axis through an angle τ that is an arbitrary function of t (differentiable, so that the substitution has a … |
 | 7 | `EqShift` | `eqShift` (Proofs7.lean) | Statements7.lean | p. 786: the second substitution, a translation by τ₁, τ₂, τ₃, arbitrary (differentiable) functions of t, is "von der Determinante 1". |
+| 80 | `EqSqrt779` | `eqSqrt779` (Proofs80.lean) | Statements80.lean | (3), p. 779: √−g' = √−g for a substitution of determinant 1. For any substitution the factor is \|det ∂x/∂x'\|, which is what makes √−g dτ an invariant ("Gleichung (17) … |
+| 80 | `Cov782` | `cov782` (Proofs80.lean) | Statements80.lean | p. 782: "Beschränkt man sich auf Transformationen von der Determinante 1, so ist nicht nur (G_im) ein Tensor, sondern es besitzen auch (R_im) und (S_im) … |
+| 80 | `Cov783` | `cov783` (Proofs80.lean) | Statements80.lean | p. 783, on (16), R_μν = −κ T_μν: "da wir bereits wissen, daß diese Gleichungen gegenüber beliebigen Transformationen von der Determinante 1 kovariant sind." The … |
+| 80 | `Cons784` | `cons784` (Proofs80.lean) | Statements80.lean | p. 784, "Aus den beiden letzten Gleichungen folgt" (20), from the field equations to the conservation law in one step: where (16a) and the energy law (14) with K_σ = 0 … |
+| 80 | `Det785` | `det785` (Proofs80.lean) | Statements80.lean | p. 785: "Aus Gleichung (21a) geht hervor, daß es unmöglich ist, das Koordinatensystem so zu wählen, daß √−g gleich 1 wird; denn der Skalar des Energietensors kann nicht … |
 
 ## Zur allgemeinen Relativitätstheorie, Nachtrag (11 November 1915)
 
-Namespace `Einstein1915.Nov11`, 6 statements.
+Namespace `Einstein1915.Nov11`, 7 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -176,6 +181,7 @@ Namespace `Einstein1915.Nov11`, 6 statements.
 | 6 | `Eq21a_const` | `eq21a_const` (Proofs6.lean) | Statements6.lean | p. 801, after (21a): "Aus dieser Gleichung sieht man, daß dort √−g nur dann konstant sein kann, wenn der Skalar des Energietensors verschwindet." Where √−g is constant … |
 | 6 | `EqScalar` | `eqScalar` (Proofs6.lean) | Statements6.lean | p. 801: "Bei unserer jetzigen Ableitung ist vermöge unserer willkürlich getroffenen Koordinatenwahl √−g = 1. Statt der Gleichung (21a) folgt daher jetzt aus unsern … |
 | 6 | `EqScalarLaw` | `eqScalarLaw` (Proofs6.lean) | Statements6.lean | Not printed; what makes (16b) with Σ T^μ_μ = 0 consistent with the energy law. Where √−g = 1 on U, g is C³ and (16b) holds on U: ∂(Σ_σ T^σ_σ)/∂x_μ = 2 Σ_λ ∂(T^λ_μ + … |
+| 80 | `CovG800` | `covG800` (Proofs80b.lean) | Statements80b.lean | p. 800: "In der früheren Mitteilung habe ich gezeigt (Gleichung (13)), daß G_im … ein kovarianter Tensor bezüglich beliebiger Substitutionen ist", and of (16b), G_μν = … |
 
 ## Erklärung der Perihelbewegung des Merkur (18 November 1915)
 
@@ -227,14 +233,14 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 14 statements.
+Namespace `Einstein1915.Nov25`, 17 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 4 | `Eq2a_T` | `eq2a_T` (Proofs4.lean) | Statements4.lean | (2a) with (5), p. 845: G_im = −κ(T_im − ½ g_im T), where T = Σ_ρσ g^{ρσ} T_ρσ. For κ ≠ 0 it determines T_im: `T2a` satisfies it at x, and every T_im that satisfies it at … |
 | 4 | `Eq6_T` | `eq6_T` (Proofs4.lean) | Statements4.lean | (6) with (5), p. 845: R_im = −κ(T_im − ½ g_im T), R_im the left side of (6). As for (2a): `T6` satisfies it at x, and every T_im that satisfies it at x is `T6` there. |
-| 4 | `Eq7_7a` | `eq7_7a` (Proofs4.lean) | Statements4.lean | (7) and (7a), p. 844: "Wie stets nehmen wir an, daß die Divergenz des Energietensors der Materie im Sinne des allgemeinen Differentialkalkuls verschwinde … |
-| 4 | `Eq845` | `eq845` (Proofs4.lean) | Statements4.lean | The relation before (8), p. 845: ½ Σ_im g_im ∂g^{im}/∂x_σ = −∂lg√−g/∂x_σ, which is 0 where (3a) holds on U. `lg` is the natural logarithm. |
+| 4 | `Eq7_7a` | `eq7_7a` (Proofs4.lean) | Statements4.lean | (7) and (7a), p. 845: "Wie stets nehmen wir an, daß die Divergenz des Energietensors der Materie im Sinne des allgemeinen Differentialkalkuls verschwinde … |
+| 4 | `Eq845` | `eq845` (Proofs4.lean) | Statements4.lean | The relation before (8), p. 846: ½ Σ_im g_im ∂g^{im}/∂x_σ = −∂lg√−g/∂x_σ, which is 0 where (3a) holds on U. `lg` is the natural logarithm. |
 | 4 | `Div2a` | `div2a` (Proofs4.lean) | Statements4.lean | Not stated in the paper, but it is why (10) contains "gegenüber (9) keine neue Bedingung", "so daß über den Energietensor der Materie keine andere Voraussetzung gemacht … |
 | 4 | `Eq7_of_6` | `eq7_of_6` (Proofs4.lean) | Statements4.lean | In the coordinates of (3a), the T_im that (6) assigns satisfies (7) identically, at every point of U and for every σ. |
 | 5 | `Eq8a` | `eq8a` (Proofs5.lean) | Statements5.lean | (8a), p. 846, with its footnote ("Über die Ableitung vgl. Sitzungsber. XLIV, 1915, S. 784/785"): the t^λ_σ of (8a) is the t^λ_σ of (20a) of 4 November (`t20a`), and κ … |
@@ -245,6 +251,9 @@ Namespace `Einstein1915.Nov25`, 14 statements.
 | 5 | `Eq10` | `eq10` (Proofs5.lean) | Statements5.lean | (10), p. 846: "Ferner leitet man an Stelle der Gleichung (22) a.a.O. auf dem dort angegebenen Wege mit Hilfe der Energiegleichung die Relationen ab". The way of (22) of … |
 | 5 | `Eq10_9` | `eq10_9` (Proofs5.lean) | Statements5.lean | After (10), p. 846: "Unser Zusatzglied bringt es mit sich, daß diese Gleichungen gegenüber (9) keine neue Bedingung enthalten": where (9) holds on U, (10) holds at every … |
 | 5 | `NoOtherAssumption` | `noOtherAssumption` (Proofs5.lean) | Statements5.lean | The rest of that sentence, pp. 846–847: "so daß über den Energietensor der Materie keine andere Voraussetzung gemacht werden muß als die, daß er dem Impulsenergiesatze … |
+| 80 | `Cov845` | `cov845` (Proofs80c.lean) | Statements80c.lean | pp. 844–845: the field equations "beliebigen Substitutionen der Raumzeitvariabeln gegenüber kovariant" (p. 844), and of (2a) "T ist der Skalar des Energietensors der … |
+| 80 | `Vac844` | `vac844` (Proofs80c.lean) | Statements80c.lean | p. 844: "Die Feldgleichungen für das Vakuum, auf welche ich die Erklärung der Perihelbewegung des Merkur gegründet habe, bleiben von dieser Modifikation unberührt." … |
+| 80 | `Eq2a_6` | `eq2a_6` (Proofs80c.lean) | Statements80c.lean | p. 845: "Spezialisieren wir wieder das Koordinatensystem in der gewohnten Weise, so erhalten wir an Stelle von (2a) die äquivalenten Gleichungen" (6) with (3a). Where … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 
@@ -869,13 +878,19 @@ Namespace `Einstein1959.ADM`, 3 statements.
 
 ## Asymptotic Properties of Fields and Space-Times (Penrose 1963), with Weyl's 1918 conformal curvature
 
-Namespace `Einstein1963.WeylPenrose`, 3 statements.
+Namespace `Einstein1963.WeylPenrose`, 9 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 78 | `EqWeylTensorSymmetriesAndTraceFree` | `eqWeylTensorSymmetriesAndTraceFree` (Proofs78.lean) | Statements78.lean | Skew-symmetry in the last index pair, exact trace-freeness (`g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0`) for every symmetric non-degenerate 4D metric with symmetric … |
 | 78 | `EqWeylFLRWFlatAndSchwarzschildTidal` | `eqWeylFLRWFlatAndSchwarzschildTidal` (Proofs78.lean) | Statements78.lean | The Weyl tensor of the two families. In print, in words: `C_{0303}`, which is here, up to sign, an eigenvalue of the Weyl tensor (`g₀₀ g₃₃ = −1`), as Penrose's (1965), … |
 | 78 | `EqPenroseConformalCompactification` | `eqPenroseConformalCompactification` (Proofs78.lean) | Statements78.lean | Penrose (1965, § 8) conformal compactification setting, 4D Minkowski space and Einstein's static cylinder (conformal pullback identity on the open diamond; no … |
+| 78 | `EqWeylTraceFree` | `eqWeylTraceFree` (Proofs78b.lean) | Statements78b.lean | `g^{ρν} C_{ρσμν} = 0` and `g^{ρμ} C_{ρσμν} = 0` for every metric field at a point where it is symmetric and non-degenerate. Leg 78 states this with the added hypothesis … |
+| 78 | `EqPenroseInverse` | `eqPenroseInverse` (Proofs78b.lean) | Statements78b.lean | `(χ, T) ↦ (r, t)` maps the open diamond one to one onto the points `r > 0`, with `minkToPenroseChi` and `minkToPenroseT` as its inverse. The print says that the region … |
+| 78 | `EqPenroseScriNull` | `eqPenroseScriNull` (Proofs78b.lean) | Statements78b.lean | `ℐ⁺`, `T = π − χ`, and `ℐ⁻`, `T = χ − π`, are null in the metric of the cylinder: the tangent direction `∂_χ − ∂_T` of `ℐ⁺` is orthogonal to every vector `w` tangent to … |
+| 78 | `EqPenroseRays` | `eqPenroseRays` (Proofs78b.lean) | Statements78b.lean | The end point `(T, χ) = (π/2 + arctan u, π/2 − arctan u)` that leg 78 gives for the outgoing radial ray `t − r = u` lies on `ℐ⁺`, and each `χ` in `(0, π)` belongs to … |
+| 78 | `EqPenroseScriMinus` | `eqPenroseScriMinus` (Proofs78b.lean) | Statements78b.lean | On `ℐ⁻`, `T = χ − π` with `0 &lt; χ &lt; π`: `Ω = 0` and `∂_T Ω = sin χ ≠ 0`. Printed, as for `ℐ⁺` in leg 78: `Ω = 0` (1965, p. 180) and `∇_μ Ω ≠ 0` on `ℐ` (1963, p. 66; … |
+| 78 | `EqPenroseEdge` | `eqPenroseEdge` (Proofs78b.lean) | Statements78b.lean | On the closed diamond `χ ≥ 0`, `\|T\| + χ ≤ π`, `Ω = 0` exactly where `\|T\| + χ = π`. At `I⁺`, `I⁻` and `I⁰`, `(T, χ) = (π, 0)`, `(−π, 0)` and `(0, π)`, `Ω` and its … |
 
 ## Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics (Kerr, Phys. Rev. Lett. 11, 1963), in Boyer–Lindquist 1967 coordinates
 
@@ -932,7 +947,7 @@ Namespace `Einstein1975.HawkingRadiation`, 3 statements.
 
 ## Initial singularity of Robertson–Walker universes (modern supplement)
 
-Namespace `EinsteinFormal.FLRWSingularity`, 10 statements.
+Namespace `EinsteinFormal.FLRWSingularity`, 13 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -946,5 +961,8 @@ Namespace `EinsteinFormal.FLRWSingularity`, 10 statements.
 | 79 | `DustUniverse` | `dustUniverse` (Proofs79.lean) | Statements79.lean | Einstein–de Sitter: `a = t^{2/3}`, `κρ = 4/(3t²)`, `p = 0`. |
 | 79 | `MilneControl` | `milneControl` (Proofs79.lean) | Statements79.lean | `k = −1`, `a = t`, empty: `ρ(t₀) > 0` cannot be dropped from `InitialSingularity`. |
 | 79 | `DeSitterControl` | `deSitterControl` (Proofs79.lean) | Statements79.lean | `k = 0`, `a = eᵗ`, `κρ = 3 = −κp`: `ρ + 3p ≥ 0` cannot be dropped from `FiniteAge`. |
+| 79 | `PastNullBoundSharp` | `pastNullBoundSharp` (Proofs79b.lean) | Statements79b.lean | With `τ = γ 0 3` and `E = a(τ)·\|dt/ds\|` at the start: `S ≤ (a(τ)(τ − tb) − ½ a'(τ)(τ − tb)²)/E ≤ a(τ)²/(2 a'(τ) E)`. |
+| 79 | `PastNullBoundDeceleration` | `pastNullBoundDeceleration` (Proofs79b.lean) | Statements79b.lean | If `q ≥ 0` and `q a'² ≤ −a a''` at the times the geodesic visits, then `S ≤ a(τ)²/((2 + q) a'(τ) E)`. |
+| 79 | `CoastingSharp` | `coastingSharp` (Proofs79b.lean) | Statements79b.lean | `k = 0`, `a = t`, `κρ = 3/t²`, `p = −ρ/3` (so `ρ + 3p = 0`), `tb = 0`, and the radial null geodesic `t = √(t₀² − 2es)`, `r = 1 + log(t₀/t)`, which starts at `t₀` with … |
 
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

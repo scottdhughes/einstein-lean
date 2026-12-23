@@ -20,7 +20,7 @@ open Einstein1935.FLRW
 
 /-! ## 1. From the field equations to the two Friedmann equations -/
 
-private lemma rwChart_of {k : ℝ} {a : ℝ → ℝ} {x : Point 4} (h : rwLorentzianChart k a x) : rwChart k x :=
+lemma rwChart_of {k : ℝ} {a : ℝ → ℝ} {x : Point 4} (h : rwLorentzianChart k a x) : rwChart k x :=
   ⟨h.2.1, h.2.2.1.ne', h.2.2.2⟩
 
 /-- Every time has an event in the chart. -/
@@ -53,7 +53,7 @@ private lemma ExpandingUniverse.deriv2_nonpos (h : ExpandingUniverse κ k a ρ p
 
 /-! ## 2. Concavity on the regular interval -/
 
-private lemma diff_deriv {f : ℝ → ℝ} {t : ℝ} (hf : ContDiffAt ℝ 2 f t) : DifferentiableAt ℝ (deriv f) t := by
+lemma diff_deriv {f : ℝ → ℝ} {t : ℝ} (hf : ContDiffAt ℝ 2 f t) : DifferentiableAt ℝ (deriv f) t := by
   have hfd : DifferentiableAt ℝ (fderiv ℝ f) t :=
     (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hclm : DifferentiableAt ℝ (fun s => fderiv ℝ f s 1) t :=
@@ -70,7 +70,7 @@ private lemma ExpandingUniverse.deriv_anti (h : ExpandingUniverse κ k a ρ p tb
   · exact fun t ht => (diff_deriv (h.smooth t (Ioo_subset_Ioc_self ht))).differentiableWithinAt
   · exact fun t ht => h.deriv2_nonpos hκ (Ioo_subset_Ioc_self ht)
 
-private lemma ExpandingUniverse.deriv_ge (h : ExpandingUniverse κ k a ρ p tb t₀) (hκ : 0 < κ) {t : ℝ}
+lemma ExpandingUniverse.deriv_ge (h : ExpandingUniverse κ k a ρ p tb t₀) (hκ : 0 < κ) {t : ℝ}
     (ht : t ∈ Ioc tb t₀) : deriv a t₀ ≤ deriv a t :=
   h.deriv_anti hκ ht (right_mem_Ioc.2 h.lt) ht.2
 
@@ -85,7 +85,7 @@ private lemma ExpandingUniverse.mono (h : ExpandingUniverse κ k a ρ p tb t₀)
   · exact fun t ht => h.expanding.le.trans (h.deriv_ge hκ (Ioo_subset_Ioc_self ht))
 
 /-- `a(t₀) − a(t) ≥ a'(t₀)(t₀ − t)`. -/
-private lemma ExpandingUniverse.tangent (h : ExpandingUniverse κ k a ρ p tb t₀) (hκ : 0 < κ) {t : ℝ}
+lemma ExpandingUniverse.tangent (h : ExpandingUniverse κ k a ρ p tb t₀) (hκ : 0 < κ) {t : ℝ}
     (ht : t ∈ Ioc tb t₀) : deriv a t₀ * (t₀ - t) ≤ a t₀ - a t := by
   have hsub : Icc t t₀ ⊆ Ioc tb t₀ := fun s hs => ⟨ht.1.trans_le hs.1, hs.2⟩
   refine (convex_Icc t t₀).mul_sub_le_image_sub_of_le_deriv
@@ -117,7 +117,7 @@ theorem finiteAge : FiniteAge := by
 private lemma hasDerivAt_comp {γ : ℝ → Point 4} {s : ℝ} (h : DifferentiableAt ℝ γ s) (i : Fin 4) :
     DifferentiableAt ℝ (fun u => γ u i) s := (differentiableAt_pi.1 h) i
 
-private lemma speedSq_gRW (γ : ℝ → Point 4) (s : ℝ) :
+lemma speedSq_gRW (γ : ℝ → Point 4) (s : ℝ) :
     speedSq (gRW k a) γ s = deriv (fun u => γ u 3) s ^ 2 -
       a (γ s 3) ^ 2 * (deriv (fun u => γ u 0) s ^ 2 / (1 - k * γ s 0 ^ 2) +
         γ s 0 ^ 2 * deriv (fun u => γ u 1) s ^ 2 +
@@ -160,7 +160,7 @@ theorem pastTimelikeBound : PastTimelikeBound := by
   nlinarith [hγ.past s hs]
 
 /-- `a · dt/ds` is constant along null geodesics. -/
-private lemma energy_const {S : ℝ} {γ : ℝ → Point 4} (h : ExpandingUniverse κ k a ρ p tb t₀)
+lemma energy_const {S : ℝ} {γ : ℝ → Point 4} (h : ExpandingUniverse κ k a ρ p tb t₀)
     (hγ : PastCurve k a tb t₀ 0 γ S) (hgeo : ∀ s ∈ Ico 0 S, IsGeodesicAt (gRW k a) γ s)
     {s : ℝ} (hs : s ∈ Ico 0 S) :
     HasDerivAt (fun u => a (γ u 3) * deriv (fun u => γ u 3) u) 0 s := by
@@ -332,7 +332,7 @@ theorem pastIncompleteness : PastIncompleteness := by
 /-! ## 6. Examples and controls -/
 
 /-- The two Friedmann equations give the full field equations. -/
-private lemma einstein_of {κ lam k : ℝ} {a ρ p : ℝ → ℝ} {x : Point 4} (h2 : ContDiffAt ℝ 2 a (x 3))
+lemma einstein_of {κ lam k : ℝ} {a ρ p : ℝ → ℝ} {x : Point 4} (h2 : ContDiffAt ℝ 2 a (x 3))
     (hx : rwLorentzianChart k a x) (e1 : RWEq1 κ lam k a ρ (x 3)) (e2 : RWEq2 κ lam k a p (x 3)) :
     rwFieldEq κ lam k a ρ p x :=
   ((eqRWEinsteinEquations.1 k κ lam a ρ p x h2 hx.1 (rwChart_of hx)).2.2).2 ⟨e1, e2⟩

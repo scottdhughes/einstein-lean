@@ -12,6 +12,9 @@ import EinsteinFormal.Nov1915.Proofs10
 import EinsteinFormal.Nov1915.Proofs11
 import EinsteinFormal.Nov1915.Proofs20
 import EinsteinFormal.Nov1915.Proofs20b
+import EinsteinFormal.Nov1915.Proofs80
+import EinsteinFormal.Nov1915.Proofs80b
+import EinsteinFormal.Nov1915.Proofs80c
 import EinsteinFormal.Grundlage1916.Proofs21
 import EinsteinFormal.Grundlage1916.Proofs22
 import EinsteinFormal.Grundlage1916.Proofs23
@@ -108,5 +111,7 @@ import EinsteinFormal.EinsteinRosen1935.Proofs76
 import EinsteinFormal.EinsteinRosen1935.Proofs76b
 import EinsteinFormal.ADM1959.Proofs77
 import EinsteinFormal.WeylPenrose1963.Proofs78
+import EinsteinFormal.WeylPenrose1963.Proofs78b
 import EinsteinFormal.FLRWSingularity.Proofs79
 import EinsteinFormal.FLRWSingularity.Controls79
+import EinsteinFormal.FLRWSingularity.Proofs79b
