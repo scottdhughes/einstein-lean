@@ -1,16 +1,16 @@
 {
   "lean_toolchain": "leanprover/lean4:v4.37.1",
-  "theorems_total": 719,
-  "supplement_theorems": 10,
+  "theorems_total": 737,
+  "supplement_theorems": 13,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "gate1_reachability_hygiene_bridge": {
-    "library_modules_total": 305,
+    "library_modules_total": 316,
     "library_modules_unreached": 0,
-    "hygiene_scanned_files": 307,
+    "hygiene_scanned_files": 318,
     "bridge_file": "bridges/InteropAndCHSHBridge.lean",
     "bridge_theorems": [
       "EinsteinFormal.Bridges.bridge_mathlib_tsirelson_and_classical_chsh",
@@ -20,35 +20,35 @@
     ]
   },
   "gate2_lean_kernel": {
-    "theorems_checked": 719,
-    "prop_types_matched": 710,
+    "theorems_checked": 737,
+    "prop_types_matched": 728,
     "traegheit_theorems_checked": 9,
-    "environment_constants_checked": 12041,
-    "axioms_summary": "axioms: 12041 constants checked, 0 dependencies outside propext, Classical.choice, Quot.sound",
-    "elapsed_s": 43.45
+    "environment_constants_checked": 12145,
+    "axioms_summary": "axioms: 12145 constants checked, 0 dependencies outside propext, Classical.choice, Quot.sound",
+    "elapsed_s": 104.95
   },
   "gate3_nanoda": {
-    "theorems_requested": 719,
-    "declarations_checked": 78691,
-    "export_ndjson_mb": 1948.69,
-    "summary": "Checked 78691 declarations with no errors\nnanoda-check PASS: accepted; 78691 declarations checked; 719 requested; leanprover/lean4:v4.37.1; lean4export v4.36.0-rc1; nanoda_bin 0.4.31",
+    "theorems_requested": 737,
+    "declarations_checked": 78793,
+    "export_ndjson_mb": 1951.62,
+    "summary": "Checked 78793 declarations with no errors\nnanoda-check PASS: accepted; 78793 declarations checked; 737 requested; leanprover/lean4:v4.37.1; lean4export v4.36.0-rc1; nanoda_bin 0.4.31",
     "missing_name_control_rejected": true,
     "ill_typed_mutant_rejected": true,
     "ill_typed_mutant_rc": 101,
-    "elapsed_s": 617.17
+    "elapsed_s": 1172.49
   },
   "gate4_con_leche": {
-    "stdout": "con-leche: accepted 76291 declarations (--verified)",
-    "declarations_accepted": 76291,
-    "target_theorems_present_in_ndjson": 719,
-    "total_thm_records_in_ndjson": 60309,
+    "stdout": "con-leche: accepted 76393 declarations (--verified)",
+    "declarations_accepted": 76393,
+    "target_theorems_present_in_ndjson": 737,
+    "total_thm_records_in_ndjson": 60388,
     "declaration_count_note": "nanoda counts inductive types, constructors, and recursors individually, whereas con-leche counts top-level NDJSON declaration records.",
-    "stats": "con-leche: stats: phases: parse 2.3s (index 0.0s), check 15.6s\ncon-leche: stats: check pool: 15.623s wall, 8 workers, 76291 records, busy 124.346s (99.4%); tail 0.144s after the last start, 8 busy then, 0.554s worker-time in it (47.9%)",
+    "stats": "con-leche: stats: phases: parse 3.7s (index 0.0s), check 24.2s\ncon-leche: stats: check pool: 24.259s wall, 8 workers, 76393 records, busy 193.183s (99.5%); tail 0.198s after the last start, 8 busy then, 0.760s worker-time in it (47.8%)",
     "corrupted_stream_rejected": true,
     "corrupted_stream_rc": 3,
     "ill_typed_mutant_rejected": true,
     "ill_typed_mutant_rc": 1,
-    "elapsed_s": 17.98
+    "elapsed_s": 28.09
   },
   "gate5_wolfram_leanlink": {
     "capstones_checked": 8,
@@ -66,6 +66,6 @@
     "string_import_positive_control": true,
     "elaborator_bad_proof_rejected": true,
     "stdout": "LL_Batch[1/6, EinsteinFormal.Traegheit1905]_Head=LeanEnvironment\n  KC[Einstein1905.Traegheit.traegheit]=Success\nLL_Batch[2/6, EinsteinFormal.Schwarzschild1916.Proofs61b]_Head=LeanEnvironment\n  KC[Einstein1916.Schwarzschild.eqKruskalSzekeres]=Success\nLL_Batch[3/6, EinsteinFormal.KerrNewman1965.Proofs72]_Head=LeanEnvironment\n  KC[Einstein1965.KerrNewman.eqKerrNewmanEinsteinMaxwell]=Success\nLL_Batch[4/6, EinsteinFormal.EPR1935.Proofs69b]_Head=LeanEnvironment\n  KC[Einstein1935.EPR.eqGeneralStarAlgebraTsirelson]=Success\nLL_Batch[5/6, EinsteinFormal.EPR1935.Proofs69c]_Head=LeanEnvironment\n  KC[Einstein1935.EPR.eqPlanarMeanWidthAndSharedBitTriangle]=Success\n  KC[Einstein1935.EPR.eqSquareCutObstructionAndHadamardCAT0]=Success\nLL_Batch[6/6, EinsteinFormal.Hawking1974.Proofs71b]_Head=LeanEnvironment\n  KC[Einstein1974.Hawking.eqKerrNewmanAreaSpinChargeIdentity]=Success\n  KC[Einstein1974.Hawking.eqKerrNewmanPenroseMonotonicityAndEMTailShift]=Success\n  GoodStringAccepted=True\n  MutantRejected=True",
-    "elapsed_s": 93.93
+    "elapsed_s": 89.0
   }
 }
