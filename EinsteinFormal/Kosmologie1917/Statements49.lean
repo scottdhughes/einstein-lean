@@ -30,20 +30,20 @@ Readings, stated once:
 * "das Verhalten von Maßstäben, Uhren und Lichtstrahlen" is read through ds²: a clock at rest, dx_i = 0; a rod at one
   time, dx₄ = 0; a light ray, ds² = 0 (`EqRods150`).
 
-Not formalized: the sentences of p. 148 on the metric character and on the approximation by uniform matter, "Wir gehen
-damit ähnlich vor wie etwa die Geodäten"; the premise "Es gibt ein Koordinatensystem, relativ zu welchem die Materie als
+Not formalized: that for a spatially closed world "hätte man überhaupt keine derartigen Grenzbedingungen nötig" (p.
+148); the sentences of p. 148 on the metric character and on the approximation by uniform matter, "Wir gehen damit
+ähnlich vor wie etwa die Geodäten"; the premise "Es gibt ein Koordinatensystem, relativ zu welchem die Materie als
 dauernd ruhend angesehen werden darf" (rest is built into `Eq6` by the velocity `uIso a b 0`); "so liegt die Hypothese
 nahe, daß ρ unabhängig vom Orte sei"; "Aus unserer Annahme über die Gleichmäßigkeit der Verteilung der das Feld
 erzeugenden Massen folgt, daß auch die Krümmung des gesuchten Meßraumes eine konstante sein muß" (the print gives no
-derivation); "Für diese Massenverteilung wird also das gesuchte geschlossene Kontinuum der x₁, x₂, x₃ bei konstantem x₄
-ein sphärischer Raum sein" as a global conclusion (local constant curvature and closedness do not single out the sphere:
-the identification of antipodal points keeps (11), `Eq11` (viii)); "deren metrische Eigenschaften mit denen des
-physikalischen Raumes bei gleichmäßiger Verteilung der Materie übereinstimmen sollen"; "offenbar" of p. 150 as an
+derivation); "Für diese Massenverteilung wird also das gesuchte geschlossene Kontinuum der x₁, x₂, x₃ bei konstantem
+x₄ ein sphärischer Raum sein" as a global conclusion (local constant curvature and closedness do not single out the
+sphere: the identification of antipodal points keeps (11), `Eq11` (viii)); "deren metrische Eigenschaften mit denen
+des physikalischen Raumes bei gleichmäßiger Verteilung der Materie übereinstimmen sollen"; "offenbar" of p. 150 as an
 argument; the empirical premise of p. 148 on the velocities of the stars; "für alle Größen" (p. 149) beyond the chosen
 components; "dreidimensionales Kontinuum" as a manifold (p. 149); "Der Skalar ρ … kann a priori eine Funktion der
 räumlichen Koordinaten sein" (p. 149); the full force of "vollständig bestimmt" (p. 150). Two wordings of the print:
-"Diese Punkte dieser Hyperfläche" (p. 149) for "Die Punkte"; "Linsenelement" (p. 150) for "Linienelement".
--/
+"Diese Punkte dieser Hyperfläche" (p. 149) for "Die Punkte"; "Linsenelement" (p. 150) for "Linienelement". -/
 
 namespace Einstein1917.Kosmologie
 

@@ -285,7 +285,7 @@ Namespace `Einstein1916.ReissnerNordstrom`, 3 statements.
 
 ## Die Grundlage der allgemeinen Relativitätstheorie (Annalen der Physik 49, 1916)
 
-Namespace `Einstein1916.Grundlage`, 263 statements.
+Namespace `Einstein1916.Grundlage`, 267 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -444,6 +444,8 @@ Namespace `Einstein1916.Grundlage`, 263 statements.
 | 28 | `EqCoordChoice` | `eqCoordChoice` (Proofs28.lean) | Statements28.lean | p. 801, "Bemerkung über die Koordinatenwahl. … daß die Koordinatenwahl mit Vorteil so getroffen werden kann, daß √−g = 1 wird. … Die ins Auge gefaßte Spezialisierung der … |
 | 28 | `EqFlatParallelFrame` | `eqFlatParallelFrame` (Proofs28b.lean) | Statements28b.lean | Auxiliary step for p. 801 fn. 1 (parallel coframe integrability): if a symmetric nondegenerate `C³` metric `g` on an open set `U ∋ y₀` satisfies `B43 g z ρ μ σ τ = 0` … |
 | 28 | `EqFlatSufficient` | `eqFlatSufficient` (Proofs28b.lean) | Statements28b.lean | Footnote 1, p. 801, "Die Mathematiker haben bewiesen, daß diese Bedingung auch eine hinreichende ist" (converse to `EqFlatNecessary`): if a symmetric nondegenerate `C³` … |
+| 28 | `EqRiemTensorRegion` | `eqRiemTensorRegion` (Proofs28c.lean) | Statements28c.lean | p. 800, "daß B^ϱ_{μστ} ein Tensor ist (Riemann-Christoffelscher Tensor)", for a change of coordinates x = φ(x′) given only on an open set V, with values in the open set … |
+| 28 | `EqFlatIff` | `eqFlatIff` (Proofs28c.lean) | Statements28c.lean | pp. 800–801 with footnote 1) of p. 801, the necessary and the sufficient condition as one equivalence, near each point: for g C³ and symmetric with det g ≠ 0 on an open … |
 | 29 | `EqStraightGeodesic` | `eqStraightGeodesic` (Proofs29.lean) | Statements29.lean | pp. 801–802, "Dies gilt auch nach der allgemeinen Relativitätstheorie für einen Teil des vierdimensionalen Raumes, in welchem das Koordinatensystem K₀ so wählbar und so … |
 | 29 | `Eq46K1` | `eq46K1` (Proofs29.lean) | Statements29.lean | p. 802, "Betrachten wir eben diese Bewegung von einem beliebig gewählten Koordinatensystem K₁ aus" and "Da nun die geodätische Linie unabhängig vom Bezugssystem … |
 | 29 | `Eq46` | `eq46` (Proofs29.lean) | Statements29.lean | (45), (46), p. 802, "Setzen wir Γ^τ_{μν} = −{μν, τ}, so lautet also die Gleichung der Punktbewegung inbezug auf K₁", with (22) of p. 792: for every g and every curve x, … |
@@ -466,6 +468,7 @@ Namespace `Einstein1916.Grundlage`, 263 statements.
 | 30 | `Eq47` | `eq47` (Proofs30.lean) | Statements30.lean | (47), p. 803, "Diese Gleichungen lauten mit Rücksicht auf (44) bei der von uns getroffenen Wahl für das Koordinatensystem für das materiefreie Feld ∂Γ^α_{μν}/∂x_α + … |
 | 30 | `EqFootnoteLam` | `eqFootnoteLam` (Proofs30.lean) | Statements30.lean | Footnote 1) of p. 804, "Eigentlich läßt sich dies nur von dem Tensor B_{μν} + λ g_{μν} (g^{αβ} B_{αβ}) behaupten, wobei λ eine Konstante ist. Setzt man jedoch diesen = … |
 | 30 | `EqCosmoTerm` | `eqCosmoTerm` (Proofs30.lean) | Statements30.lean | The counterexample of the literal reading of pp. 803–804, "Es muß darauf hingewiesen werden, daß der Wahl dieser Gleichungen ein Minimum von Willkür anhaftet. Denn es … |
+| 30 | `EqMassPoint803` | `eqMassPoint803` (Proofs30b.lean) | Statements30b.lean | p. 803, "Denn es ist klar, daß z. B. das von einem Massenpunkte in seiner Umgebung erzeugte Gravitationsfeld sicherlich durch keine Wahl des Koordinatensystems … |
 | 31 | `EqH47a` | `eqH47a` (Proofs31.lean) | Statements31.lean | (47a), p. 804, "H = g^{μν} Γ^α_{μβ} Γ^β_{να}", and "Zu diesem Zweck betrachten wir H als Funktion der g^{μν} und der g^{μν}\_σ": where g is C¹ and symmetric with g ≠ 0 on … |
 | 31 | `EqDeltaH804` | `eqDeltaH804` (Proofs31.lean) | Statements31.lean | The two rows for δH on p. 804, "Dann ist zunächst δH = Γ^α_{μβ} Γ^β_{να} δg^{μν} + 2g^{μν} Γ^α_{μβ} δΓ^β_{να} = −Γ^α_{μβ} Γ^β_{να} δg^{μν} + 2Γ^α_{μβ} δ(g^{μν} … |
 | 31 | `EqDeltaGGam` | `eqDeltaGGam` (Proofs31.lean) | Statements31.lean | p. 804, "Nun ist aber δ(g^{μν} Γ^β_{να}) = −½ δ[g^{μν} g^{βλ}(∂g_{νλ}/∂x_α + ∂g^{αλ}/∂x_ν − ∂g_{αν}/∂x_λ)]": with ∂g_{αλ}/∂x_ν in the middle (`rhs804`) the two sides are … |
@@ -552,6 +555,7 @@ Namespace `Einstein1916.Grundlage`, 263 statements.
 | 38 | `EqSphericalWave` | `eqSphericalWave` (Proofs38b.lean) | Statements38b.lean | Exact 3+1D homogeneous wave equation for outgoing (`s = -1`) and incoming (`s = 1`) spherical waves `u(x) = f(x₄ + s r) / r`: for every `C²` profile `f : ℝ → ℝ` and … |
 | 38 | `EqBallPotIntegral` | `eqBallPotIntegral` (Proofs38b.lean) | Statements38b.lean | pp. 818–820, (68a) and (70a), deriving `ballPot` from the genuine 3D Lebesgue Newtonian potential integral (Newton's Shell Theorem): for every `C ρ₀ R : ℝ` with … |
 | 38 | `EqRetardedBallPot` | `eqRetardedBallPot` (Proofs38b.lean) | Statements38b.lean | Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of radius `R > 0` (discharging the retarded-integral caveat … |
+| 81 | `EqDisc775` | `eqDisc775` (Proofs81.lean) | Statements81.lean | pp. 774–775, for a circle of radius R > 0 about the origin with (ωR)² &lt; 1: (i) a clock at rest in K′ on the circle has g₄₄ = 1 − (ωR)², one at the origin g₄₄ = 1, and … |
 
 ## Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)
 
@@ -741,7 +745,7 @@ Namespace `Einstein1918.DeSitter`, 4 statements.
 
 ## Der Energiesatz in der allgemeinen Relativitätstheorie (Sitzungsberichte 1918)
 
-Namespace `Einstein1918.Energiesatz`, 36 statements.
+Namespace `Einstein1918.Energiesatz`, 37 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -770,6 +774,7 @@ Namespace `Einstein1918.Energiesatz`, 36 statements.
 | 53 | `EqJet23` | `eqJet23` (Proofs53.lean) | Statements53b.lean | ∂𝔊*/∂g^{μν}\_α, the derivative in the bracket of (23), p. 458: (A) for ϰ ≠ 0, at every jet with g^{μν} symmetric, \|g^{μν}\| &lt; 0 and the g^{μν}\_α symmetric in μ, ν, … |
 | 53 | `Eq23` | `eq23` (Proofs53.lean) | Statements53b.lean | (23), p. 458, "Im ganzen Raume gilt exakt die Feldgleichung ∂/∂x_α (∂𝔊*/∂g^{μ4}\_α g^{μ4}) = −𝔘⁴₄", for the world of § 4 (the row of p. 457, λ/ϰ = ρ₀/2 = 1/(R²ϰ)), all … |
 | 53 | `EqFlux23` | `eqFlux23` (Proofs53.lean) | Statements53b.lean | Where J₄ of the chart (7) sits (not printed): on the open region of (8), S^{α4}\_4 = (F₁, F₂, 0, 0) with F₁ = 2R sin ϑ₁ cos ϑ₁ sin ϑ₂/ϰ and F₂ = R cos ϑ₂/ϰ, and 𝔘⁴₄ = … |
+| 53 | `EqNoChart452` | `eqNoChart452` (Proofs53c.lean) | Statements53c.lean | p. 452, "Aber es gibt kein Koordinatensystem, das sich überall regulär verhält", for the sphere of radius R > 0 in ℝ⁴: no map of the whole sphere to ℝ³ is continuous and … |
 | 54 | `Eq24` | `eq24` (Proofs54.lean) | Statements54.lean | (24), p. 458, "∫(𝔉₁ cos nx₁ + 𝔉₂ cos nx₂ + 𝔉₃ cos nx₃) dS + d/dx₄ ∫𝔉₄ dx₁dx₂dx₃ = −∫𝔘⁴₄ dx₁dx₂dx₃" (quoted with cos nx₃ in the third term, where the print has cos nx₂: … |
 | 54 | `Eq24pr` | `eq24pr` (Proofs54.lean) | Statements54.lean | (24) as printed, with "𝔉₃ cos nx₂" in the third term, is not the integral of (23): four C¹ functions 𝔉_α and a 𝔘⁴₄ with (23) everywhere for which the printed row fails … |
 | 54 | `Eq24b` | `eq24b` (Proofs54.lean) | Statements54.lean | p. 458, "muß dies auch beim zweiten Gliede der linken Seite der Fall sein; es muß also verschwinden, da das Integral sich nicht beständig in dem gleichen Sinne ändern … |

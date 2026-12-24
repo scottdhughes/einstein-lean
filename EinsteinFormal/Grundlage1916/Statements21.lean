@@ -21,11 +21,11 @@ Readings, stated once:
   array at a point, with no field of components over a region and no composition of two substitutions.
 
 Not formalized here: the physical claims of pp. 777–779 (local coordinates with a direct physical meaning, "ds² hat …
-einen von der Orientierung des lokalen Koordinatensystems unabhängigen … Wert", the g_στ as the gravitational
-field, the straight uniform motion under (4) and its curvilinear image under a substitution, which need the equation
-of motion of § 9 and § 13); the Bemerkung on the summation convention (notation); the general notion of "Tensor" of
-p. 780 beyond the two laws of § 5 (§ 6 is leg 22).
--/
+einen von der Orientierung des lokalen Koordinatensystems unabhängigen … Wert", the g_στ as the gravitational field,
+the straight uniform motion under (4) and its curvilinear image under a substitution, which need the equation of
+motion of § 9 and § 13); the Bemerkung on the summation convention (notation); the general notion of "Tensor" of p.
+780 beyond the two laws of § 5 (§ 6 is leg 22). §§ 1–3, before these pages, are not formalized except for the rotating
+system of pp. 774–775 (leg 81). -/
 
 namespace Einstein1916.Grundlage
 

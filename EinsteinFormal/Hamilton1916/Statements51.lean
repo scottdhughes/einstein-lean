@@ -12,7 +12,8 @@ before it (`Eq15`). The field-level statements ((16)–(22), footnote 2 of p. 11
 Faktor"); the λ-term is the 1918 *Energiesatz*'s. ∂𝔊*/∂g^{μν} and ∂𝔊*/∂g^{μν}_α are the derivatives along the symmetric
 directions (`dFg`, `dFd`, Defs51), the paper's convention.
 
-Not formalized here: (1), (1a), (4), (5) as a variational derivation ((3)'s content is `Eq2`'s second part); "so viele
+Not formalized here: that (5) or (8) "durch andere zu ersetzen wären" if ℌ or 𝔐 depended on higher derivatives of the
+q_(ϱ) (p. 1113); (1), (1a), (4), (5) as a variational derivation ((3)'s content is `Eq2`'s second part); "so viele
 Differentialgleichungen, wie zu bestimmende Funktionen g_μν und q_(σ) vorhanden sind"; "Aus diesen Voraussetzungen folgt
 die allgemeine Kovarianz der aus (1) gefolgerten Gleichungen (7) und (8)"; "Ferner folgt, daß G (bis auf einen
 konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere
@@ -35,15 +36,16 @@ open Einstein1915.Nov4 (Pt pd pd2)
 open Einstein1918.Energiesatz (sG PG GsG)
 
 /-- (2) and (3), p. 1112: "Wir wollen nun annehmen, daß 𝔥 in den g^{μν}_στ linear sei, und zwar derart, daß die
-Koeffizienten der q^{μν}_στ [q for g, as printed] nur von den g^{μν} abhängen. Dann kann man das Variationsprinzip (1) durch ein für uns
-bequemeres ersetzen. Durch geeignete partielle Integration erhält man nämlich ∫𝔥 dτ = ∫𝔥* dτ + F, (2) wobei F ein
-Integral über die Begrenzung des betrachteten Gebietes bedeutet, die Größe 𝔥* aber nur mehr von den g^{μν}, g^{μν}_σ,
-q_(ϱ), q_(ϱ)α, aber nicht mehr von den g^{μν}_στ abhängt. Aus (2) ergibt sich für solche Variationen, wie sie uns
-interessieren, δ{∫𝔥 dτ} = δ{∫𝔥* dτ}" (3). For the part of 𝔥 linear in the g^{μν}_στ, Σ a^{στ}_{μν}(g^{..}) g^{μν}_στ
-with a C¹ (the rest of 𝔥 is the same in 𝔥*): (A) at every point of a C² field of the g^{μν} it is `h1st` of the field's
-g^{μν}, g^{μν}_σ (a function of these only) plus the divergence of W^σ = Σ a^{στ}_{μν} g^{μν}_τ; (B) for every C²
-variation h of compact support inside a bounded measurable region Ω, ∫_Ω (𝔥 − 𝔥*) is integrable and the same for the
-field g^{μν} + εh as for g^{μν}, for every ε: so the ε-derivatives of ∫_Ω 𝔥 and ∫_Ω 𝔥* agree wherever one exists. -/
+Koeffizienten der q^{μν}_στ [q for g, as printed] nur von den g^{μν} abhängen. Dann kann man das Variationsprinzip (1)
+durch ein für uns bequemeres ersetzen. Durch geeignete partielle Integration erhält man nämlich ∫𝔥 dτ = ∫𝔥* dτ + F,
+(2) wobei F ein Integral über die Begrenzung des betrachteten Gebietes bedeutet, die Größe 𝔥* aber nur mehr von den
+g^{μν}, g^{μν}_σ, q_(ϱ), q_(ϱ)α, aber nicht mehr von den g^{μν}_στ abhängt. Aus (2) ergibt sich für solche
+Variationen, wie sie uns interessieren, δ{∫𝔥 dτ} = δ{∫𝔥* dτ}" (3). For the part of 𝔥 linear in the g^{μν}_στ, Σ
+a^{στ}_{μν}(g^{..}) g^{μν}_στ with a C¹ (the rest of 𝔥 is the same in 𝔥*): (A) at every point of a C² field of the
+g^{μν} it is `h1st` of the field's g^{μν}, g^{μν}_σ (a function of these only) plus the divergence of W^σ = Σ
+a^{στ}_{μν} g^{μν}_τ; (B) for every C² variation h of compact support inside a bounded measurable region Ω, ∫_Ω (𝔥 −
+𝔥*) is integrable and the same for the field g^{μν} + εh as for g^{μν}, for every ε: so the ε-derivatives of ∫_Ω 𝔥 and
+∫_Ω 𝔥* agree wherever one exists. -/
 def Eq2 : Prop :=
   (∀ (a : (Fin 4 → Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (Gu : Pt → Fin 4 → Fin 4 → ℝ) (x : Pt),
     ContDiff ℝ 1 a → ContDiff ℝ 2 Gu →

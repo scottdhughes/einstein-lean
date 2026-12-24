@@ -27,15 +27,15 @@ Readings, stated once:
   derivatives of the t_μσ.
 
 Not formalized here: "Aus den Gleichungen (6) und (9) folgt, daß sich Gravitationsfelder stets mit der Geschwindigkeit
-1, d. h. mit Lichtgeschwindigkeit, fortpflanzen" (the retarded integral (9); only the travel of the plane wave along the
-positive x-axis, `Eq15` (ii)); "welche durch den Energiestrom 𝔣_x = (1/i) t₄₁ gemessen wird" (t₄₁/i as the energy
+1, d. h. mit Lichtgeschwindigkeit, fortpflanzen" (the retarded integral (9); only the travel of the plane wave along
+the positive x-axis, `Eq15` (ii)); "welche durch den Energiestrom 𝔣_x = (1/i) t₄₁ gemessen wird" (t₄₁/i as the energy
 current, which p. 693's own sentence makes, the reading of p. 158 of 1918, not formalized in legs 40–41 either);
 "Longitudinalwelle", "Transversalwellen", "einem neuartigen Symmetriecharakter" and "drei wesentlich verschiedene
 Wellentypen" beyond the transformation laws of `EqTypes693`; the last display of p. 693, x₁ = R, x₂ = x₃ = 0, which
 belongs to § 3 (leg 47); the nonzero membership of the types d)–f) (the Props characterize the lines of arrays, v = 0
 included); the general plane field whose entries have different profiles; the constant profile, for which (4) imposes
-nothing (`const_wave_4_6_not16`).
--/
+nothing (`const_wave_4_6_not16`); that the choice of coordinates used here has "keine entsprechende im allgemeinen
+Falle" (p. 692). -/
 
 namespace Einstein1916.Naeherung
 

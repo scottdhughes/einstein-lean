@@ -16,7 +16,9 @@ This leg closes the Riemann flatness sufficiency gap documented in `Statements28
 * `EqFlatSufficient`: integrating the closed 1-forms `A^a_μ dx^μ` on a star-shaped cube and applying the inverse
   function theorem yields a `C²` local diffeomorphism `e : OpenPartialHomeomorph Pt Pt` around `y₀` whose transformed
   metric `cov2 (jac e z) (g z)` is identically constant (`g y₀`) on `e.source`.
--/
+
+The footnote names no region. The statement is local: constant g_{μν} near each point of `U`, with the values `g y₀`,
+and not one system of coordinates for all of `U`. Leg 28c joins it with the necessary condition. -/
 
 namespace Einstein1916.Grundlage
 

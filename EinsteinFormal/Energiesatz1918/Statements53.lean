@@ -34,23 +34,29 @@ The hypotheses of the integral law are one predicate, `IntLaw` (Defs53): (1) at 
 integral needs. For a C¹ complex vanishing outside a bounded region B (§ 2's systems) and a bounded I the last holds;
 that is a remark, not a declaration: `IntLaw` carries the conditions as hypotheses.
 
-Not formalized in this leg (where a leg is named, it states the item under its own hypotheses, or cases of it): (1) for
-every solution of the field equations, the premise of § 2 ("Der im folgenden gegebene Beweis beruht im wesentlichen nur
-darauf, daß die Gleichung (1) für jede beliebige Wahl der Koordinaten gilt"; leg 51's `Eq1918`, for ϰ ≠ 0 and C³ fields
-with (7) of the 1916 Hamilton paper; leg 52, for the two charts); (2) (leg 51); the unnumbered row of p. 449 and "deren
-linke Seite eine Divergenz im Sinne des absoluten Differentialkalküls ist" (the *Grundlage*'s (57a) times √−g, leg 34);
-the coordinates of § 2 ("alle Linienelemente (0, 0, 0, dx₄) zeitartig", the galilean region outside B), which enter only
-through `IntLaw` on a fixed Ω; "Bezüglich dieser Gruppe haben die 𝔘^ν_σ Tensorcharakter, und es läßt sich nach den
-Methoden der speziellen Relativitätstheorie dartun, daß (J_σ) ein Vierervektor ist" and (6) (general linear
-substitutions and a four-dimensional divergence theorem; leg 55's `EqLin`, `EqVec451`, `Eq6`); the empty B of pp.
-451–452 ("die verschiedensten Energieverteilungen …, die allerdings alle das Integral 0 liefern"; leg 54's
-`EqEmpty451`); "So kommen wir … dazu, einem Integral mehr Realitätswert zuzumessen als seinen Differentialen" (a
-judgement); § 3's prose on the quasi-spherical and quasi-elliptic worlds and its footnote 2 of p. 452 (judgements); "Wie
-oben, läßt sich auch hier beweisen, daß die J_σ für alle Koordinatensysteme den gleichen Wert haben, welche durch
-stetige Deformation aus dem zuerst benutzten zu gewinnen sind" as a path of charts (its exact form is footnote 2); the
-»Randbedingung« for the rotating transition of (10), (10a), which the print leaves open ("abgesehen vom Nachweis für die
-Erfüllung der »Randbedingung«", p. 455).
--/
+Not formalized in this leg (where a leg is named, it states the item under its own hypotheses, or cases of it): (1)
+for every solution of the field equations, the premise of § 2 ("Der im folgenden gegebene Beweis beruht im
+wesentlichen nur darauf, daß die Gleichung (1) für jede beliebige Wahl der Koordinaten gilt"; leg 51's `Eq1918`, for ϰ
+≠ 0 and C³ fields with (7) of the 1916 Hamilton paper; leg 52, for the two charts); (2) (leg 51); the unnumbered row
+of p. 449 and "deren linke Seite eine Divergenz im Sinne des absoluten Differentialkalküls ist" (the *Grundlage*'s
+(57a) times √−g, leg 34); the coordinates of § 2 ("alle Linienelemente (0, 0, 0, dx₄) zeitartig", the galilean region
+outside B), which enter only through `IntLaw` on a fixed Ω; "Bezüglich dieser Gruppe haben die 𝔘^ν_σ Tensorcharakter,
+und es läßt sich nach den Methoden der speziellen Relativitätstheorie dartun, daß (J_σ) ein Vierervektor ist" and (6)
+(general linear substitutions and a four-dimensional divergence theorem; leg 55's `EqLin`, `EqVec451`, `Eq6`); the
+empty B of pp. 451–452 ("die verschiedensten Energieverteilungen …, die allerdings alle das Integral 0 liefern"; leg
+54's `EqEmpty451`); "So kommen wir … dazu, einem Integral mehr Realitätswert zuzumessen als seinen Differentialen" (a
+judgement); § 3's prose on the quasi-spherical and quasi-elliptic worlds and its footnote 2 of p. 452 (judgements),
+except "Aber es gibt kein Koordinatensystem, das sich überall regulär verhält" (leg 53c, for the sphere) and that with
+the λ-term "kann ein materiefreier Teil der Welt sich nicht »galileisch« verhalten" (`Eq13a` of leg 50, its last
+clause); p. 448, that in special relativity the differential law is "jenen aus der Erfahrung abstrahierten
+Integralsätzen gleichwertig" (`Eq3` has one direction, under `IntLaw`); p. 449, that no integral equations correspond
+to the covariant divergence equation, with the examples of the planets and of the centre of gravity; p. 450, that the
+densities vanish outside B in general "nur dann" if the g_μν are constant there, that inside B "gibt es kein
+»Galileisches Koordinatensystem«", and that continuous joining is the only restriction inside B; "Wie oben, läßt sich
+auch hier beweisen, daß die J_σ für alle Koordinatensysteme den gleichen Wert haben, welche durch stetige Deformation
+aus dem zuerst benutzten zu gewinnen sind" as a path of charts (its exact form is footnote 2); the »Randbedingung« for
+the rotating transition of (10), (10a), which the print leaves open ("abgesehen vom Nachweis für die Erfüllung der
+»Randbedingung«", p. 455). -/
 
 namespace Einstein1918.Energiesatz
 
@@ -106,12 +112,12 @@ def EqLocal : Prop :=
     ∀ (u : Fin 4 → ℝ) (ρ₀ : ℝ), Tfr g'' u ρ₀ ν σ y = Tfr g u ρ₀ ν σ y
 
 /-- Footnote 2 of p. 453: "Exakt liefert hier die Überlegung des § 2 folgendes Ergebnis. Sind K und K′ zwei
-Koordinatensysteme, x₄ = konst. und x′₄ = konst. zwei zu diesen gehörige räumliche Schnitte, J_σ und J′_σ die zu diesen
-gehörigen Werte von J_σ, so sind J_σ und J′_σ stets einander gleich, wenn es zwischen K und K′ einen die »Randbedingung« wahrenden
-stetigen Übergang gibt." For fields g, g′ with matter densities T, T′ on the spatial domain Ω and a transition field g″
-with T″: if g″ = g near every point of the slice t₁ over Ω and T″ = T on it, g″ = g′ near every point of the slice t′₂
-and T″ = T′ on it, and the complex of g″ meets `IntLaw` on Ω × I″ (I″ open, preconnected, containing t₁ and t′₂), then
-J_σ = J′_σ. -/
+Koordinatensysteme, x₄ = konst. und x′₄ = konst. zwei zu diesen gehörige räumliche Schnitte, J_σ und J′_σ die zu
+diesen gehörigen Werte von J_σ, so sind J_σ und J′_σ stets einander gleich, wenn es zwischen K und K′ einen die
+»Randbedingung« wahrenden stetigen Übergang gibt." For fields g, g′ with matter densities T, T′ on the spatial domain
+Ω and a transition field g″ with T″: if g″ = g near every point of the slice t₁ over Ω and T″ = T on it, g″ = g′ near
+every point of the slice t′₂ and T″ = T′ on it, and the complex of g″ meets `IntLaw` on Ω × I″ (I″ open, preconnected,
+containing t₁ and t′₂), then J_σ = J′_σ. -/
 def EqFn453 : Prop :=
   ∀ (κ lam : ℝ) (g g' g'' : Pt → Matrix (Fin 4) (Fin 4) ℝ) (T T' T'' : Fin 4 → Fin 4 → Pt → ℝ)
     (Ω : Set (Fin 3 → ℝ)) (I'' : Set ℝ) (σ : Fin 4) (t₁ t₂' : ℝ),

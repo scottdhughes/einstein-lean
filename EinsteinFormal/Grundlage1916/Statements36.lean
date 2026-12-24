@@ -56,25 +56,26 @@ Readings, stated once:
   √−g of any positive value serves (`eq63_eq66_const_volume`), and for (66) the exact condition is F_{αβ} F^{αβ} g^{μν}
   ∂g_{μν}/∂x_σ = 0.
 
-Not formalized here: φ_ν "des Vierervektors des elektromagnetischen Potentials", F_{ϱσ} "des kovarianten Sechservektors
-des elektromagnetischen Feldes", F^{μν} "kontravarianten Sechservektor", J^μ "kontravarianten Vierervektor", ϰ_σ
-"kovarianter Vierervektor" as tensor characters (§§ 5–8, legs 21–24, and leg 27's `Eq37Tensor` for (37); the
-antisymmetry of F_{ϱσ}, F^{μν} and the left side of (60) is stated); "Dieses Gleichungssystem entspricht dem zweiten
-Gleichungssystem Maxwells" and "Das erste Maxwellsche System erhalten wir durch Verallgemeinerung der von Minkowski
-angegebenen Form" beyond (60b), (63a) and `EqMaxwell813` (the identification with Maxwell's systems as physics, and the
-history); "gegenüber beliebigen Substitutionen von der Determinante 1 … invariante" as a law of transformation (the
-transformation of (40) is leg 27's; the substitutions of determinant 1 keep √−g = 1, and those that keep it are the ones
-with |det| = 1, leg 24); "der elektrischen Vakuumstromdichte"; "dessen Komponenten gleich sind dem negativen Impuls bzw.
-der Energie, welche pro Zeit- und Volumeinheit auf das elektromagnetische Feld von den elektrischen Massen übertragen
-werden" and "Sind die elektrischen Massen frei … so wird der kovariante Vierervektor ϰ_σ verschwinden" (physics); "Es
-sind also die T_σ^ν die Energiekomponenten des elektromagnetischen Feldes" (the reading of (57), leg 34); the two
-paragraphs that close § 20 and part D, "Wir haben nun die allgemeinsten Gesetze abgeleitet, welchen das Gravitationsfeld
-und die Materie genügen, indem wir uns konsequent eines Koordinatensystems bedienten, für welches √−g = 1 wird …"
-(methodological; legs 33–36 state where √−g = 1 is used) and "Immerhin ist die Frage nicht ohne formales Interesse, ob …
-auch ohne Spezialisierung des Koordinatensystems Erhaltungssätze von der Gestalt der Gleichung (56) sowie
-Feldgleichungen der Gravitation von der Art der Gleichungen (52) bzw. (52a) gelten … Ich habe gefunden, daß beides in
-der Tat der Fall ist" (a claim stated without its derivation, "da doch etwas sachlich Neues dabei nicht herauskommt").
--/
+Not formalized here: φ_ν "des Vierervektors des elektromagnetischen Potentials", F_{ϱσ} "des kovarianten
+Sechservektors des elektromagnetischen Feldes", F^{μν} "kontravarianten Sechservektor", J^μ "kontravarianten
+Vierervektor", ϰ_σ "kovarianter Vierervektor" as tensor characters (§§ 5–8, legs 21–24, and leg 27's `Eq37Tensor` for
+(37); the antisymmetry of F_{ϱσ}, F^{μν} and the left side of (60) is stated); "Dieses Gleichungssystem entspricht dem
+zweiten Gleichungssystem Maxwells" and "Das erste Maxwellsche System erhalten wir durch Verallgemeinerung der von
+Minkowski angegebenen Form" beyond (60b), (63a) and `EqMaxwell813` (the identification with Maxwell's systems as
+physics, and the history); "gegenüber beliebigen Substitutionen von der Determinante 1 … invariante" as a law of
+transformation (the transformation of (40) is leg 27's; the substitutions of determinant 1 keep √−g = 1, and those
+that keep it are the ones with |det| = 1, leg 24); "der elektrischen Vakuumstromdichte"; "dessen Komponenten gleich
+sind dem negativen Impuls bzw. der Energie, welche pro Zeit- und Volumeinheit auf das elektromagnetische Feld von den
+elektrischen Massen übertragen werden" and "Sind die elektrischen Massen frei … so wird der kovariante Vierervektor
+ϰ_σ verschwinden" (physics); "Es sind also die T_σ^ν die Energiekomponenten des elektromagnetischen Feldes" (the
+reading of (57), leg 34); the two paragraphs that close § 20 and part D, "Wir haben nun die allgemeinsten Gesetze
+abgeleitet, welchen das Gravitationsfeld und die Materie genügen, indem wir uns konsequent eines Koordinatensystems
+bedienten, für welches √−g = 1 wird …" (methodological; legs 33–36 state where √−g = 1 is used) and "Immerhin ist die
+Frage nicht ohne formales Interesse, ob … auch ohne Spezialisierung des Koordinatensystems Erhaltungssätze von der
+Gestalt der Gleichung (56) sowie Feldgleichungen der Gravitation von der Art der Gleichungen (52) bzw. (52a) gelten …
+Ich habe gefunden, daß beides in der Tat der Fall ist" (a claim stated without its derivation, "da doch etwas sachlich
+Neues dabei nicht herauskommt"; such equations are (18) and (21) of the Hamilton paper of 1916, `Eq18` and `Eq21` of
+leg 51). -/
 
 namespace Einstein1916.Grundlage
 

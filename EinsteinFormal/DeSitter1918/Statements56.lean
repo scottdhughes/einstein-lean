@@ -22,16 +22,17 @@ Readings, stated once:
 * "die Fläche r = πR/2" in another chart is read through limits: as r increases to πR/2 at constant ψ, θ, t, the image
   of the point tends to a point of the chart.
 
-Not formalized: "im Endlichen" for an arbitrary curve (`EqDet271` (v) has the radial integral of p. 271); "Ferner ist
-die Stetigkeitsbedingung … nicht so aufzufassen" and "diese Einschränkung der Stetigkeitsforderung ergibt sich
-naturgemäß aus der allgemeinen Kovarianz der Gleichungen (1)"; de Sitter's world as a whole (`EqEcht` leaves out the
-points of the surface with ψ = π/2; `eqEcht_surface` covers them, with charts solved for another coordinate); "Bestände
-die De Sittersche Lösung überall zu Recht, so würde damit gezeigt sein, daß der durch die Einführung des »λ-Gliedes« von
-mir beabsichtigte Zweck nicht erreicht wäre" and the sentences after it on the purpose of the λ-term ("Es darf also kein
-g_μν-Feld, d. h. kein Raum — Zeit — Kontinuum, möglich sein ohne Materie, welche es erzeugt"); "dies könnte wohl durch
-einen Grenzübergang von räumlicher zu flächenhafter Verteilung der Materie nachgewiesen werden" (p. 272). Noted in the
-print: g on p. 271 without the factor c² that (2) gives (`EqDet271` (ii)).
--/
+Not formalized: that the field equations can hold "nur dann" under the condition of p. 270 (the condition is taken as
+the definition `Stetig`; its necessity is not stated); "im Endlichen" for an arbitrary curve (`EqDet271` (v) has the
+radial integral of p. 271); "Ferner ist die Stetigkeitsbedingung … nicht so aufzufassen" and "diese Einschränkung der
+Stetigkeitsforderung ergibt sich naturgemäß aus der allgemeinen Kovarianz der Gleichungen (1)"; de Sitter's world as a
+whole (`EqEcht` leaves out the points of the surface with ψ = π/2; `eqEcht_surface` covers them, with charts solved
+for another coordinate); "Bestände die De Sittersche Lösung überall zu Recht, so würde damit gezeigt sein, daß der
+durch die Einführung des »λ-Gliedes« von mir beabsichtigte Zweck nicht erreicht wäre" and the sentences after it on
+the purpose of the λ-term ("Es darf also kein g_μν-Feld, d. h. kein Raum — Zeit — Kontinuum, möglich sein ohne
+Materie, welche es erzeugt"); "dies könnte wohl durch einen Grenzübergang von räumlicher zu flächenhafter Verteilung
+der Materie nachgewiesen werden" (p. 272). Noted in the print: g on p. 271 without the factor c² that (2) gives
+(`EqDet271` (ii)). -/
 
 namespace Einstein1918.DeSitter
 

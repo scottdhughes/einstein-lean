@@ -36,8 +36,11 @@ Readings, stated once:
 * "vermöge der Resultate des § 7" is the step from the law of the contraction with every vector to the law of B, at
   one point, for a nonsingular J: `EqQuotientB`.
 
-Not formalized here: footnote 1) of p. 801, "Die Mathematiker haben bewiesen, daß diese Bedingung auch eine
-*hinreichende* ist" (a cited theorem); "In unserem Problem entspricht dies dem Falle, daß bei passender Wahl des
+Stated in other legs: footnote 1) of p. 801, "Die Mathematiker haben bewiesen, daß diese Bedingung auch eine
+*hinreichende* ist" (leg 28b, near a point); the tensor law of B^ϱ_{μστ} for changes of coordinates between open
+regions, and the necessary and the sufficient condition as one equivalence (leg 28c).
+
+Not formalized here: "In unserem Problem entspricht dies dem Falle, daß bei passender Wahl des
 Koordinatensystems in endlichen Gebieten die spezielle Relativitätstheorie gilt" (p. 801, physics); "Es ist schon in § 8
 im Anschluß an Gleichung (18a) bemerkt worden, daß die Koordinatenwahl mit Vorteil so getroffen werden kann, daß √−g = 1
 wird" (the existence of such coordinates, a remark of § 8); "Ein Blick auf die in den beiden letzten Paragraphen

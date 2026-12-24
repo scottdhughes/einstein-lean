@@ -52,16 +52,17 @@ Readings, stated once:
   fixed fields `ppG` and `dsG` take none.
 
 Not formalized here: "Wir unterscheiden im folgenden zwischen „Gravitationsfeld“ und „Materie“" and the rest of that
-paragraph (terminology); "Dabei verwenden wir wieder dieselbe Methode wie im vorigen Paragraphen" (a method); the field
-of a mass point and "es ist klar" (physics); "Deshalb liegt es nahe … zu verlangen" (a choice); the classification
-behind "ein Minimum von Willkür"; p. 804, "in erster Näherung das Newtonsche Attraktionsgesetz, in zweiter Näherung die
-Erklärung der von Leverrier entdeckten … Perihelbewegung des Merkur liefern" (§§ 21–22 of the paper, and the 18 November
-legs); "muß nach meiner Ansicht von der physikalischen Richtigkeit der Theorie überzeugen" (a judgement); "aus der
-Forderung der allgemeinen Relativität auf rein mathematischem Wege fließenden" (p. 804, a claim of derivability: no Prop
-states that general covariance alone yields the equations); changes of coordinates defined only on a region, and fields
-g regular and nondegenerate only near the region for the second part of `EqVanishRegion`, the last part of `EqTooStrong`
-and the tensor laws (every change of coordinates here is a bijection of the whole space, and the hypotheses are global).
--/
+paragraph (terminology); "Dabei verwenden wir wieder dieselbe Methode wie im vorigen Paragraphen" (a method); the
+field of a mass point (leg 30b, for Schwarzschild's exterior field) and "es ist klar"; "Deshalb liegt es nahe … zu
+verlangen" (a choice); the classification behind "ein Minimum von Willkür"; p. 804, "in erster Näherung das Newtonsche
+Attraktionsgesetz, in zweiter Näherung die Erklärung der von Leverrier entdeckten … Perihelbewegung des Merkur
+liefern" (§§ 21–22 of the paper, and the 18 November legs); "muß nach meiner Ansicht von der physikalischen
+Richtigkeit der Theorie überzeugen" (a judgement); "aus der Forderung der allgemeinen Relativität auf rein
+mathematischem Wege fließenden" (p. 804, a claim of derivability: no Prop states that general covariance alone yields
+the equations); changes of coordinates defined only on a region, and fields g regular and nondegenerate only near the
+region for the second part of `EqVanishRegion`, the last part of `EqTooStrong` and the tensor laws (every change of
+coordinates here is a bijection of the whole space, and the hypotheses are global; the tensor laws between open
+regions are `EqRiemTensorRegion` of leg 28c and `CovG800` of leg 80b). -/
 
 namespace Einstein1916.Grundlage
 

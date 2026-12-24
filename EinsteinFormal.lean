@@ -24,9 +24,11 @@ import EinsteinFormal.Grundlage1916.Proofs26
 import EinsteinFormal.Grundlage1916.Proofs27
 import EinsteinFormal.Grundlage1916.Proofs28
 import EinsteinFormal.Grundlage1916.Proofs28b
+import EinsteinFormal.Grundlage1916.Proofs28c
 import EinsteinFormal.Grundlage1916.Proofs29
 import EinsteinFormal.Grundlage1916.Proofs29b
 import EinsteinFormal.Grundlage1916.Proofs30
+import EinsteinFormal.Grundlage1916.Proofs30b
 import EinsteinFormal.Grundlage1916.Proofs31
 import EinsteinFormal.Grundlage1916.Proofs32
 import EinsteinFormal.Grundlage1916.Proofs33
@@ -36,6 +38,7 @@ import EinsteinFormal.Grundlage1916.Proofs36
 import EinsteinFormal.Grundlage1916.Proofs37
 import EinsteinFormal.Grundlage1916.Proofs38
 import EinsteinFormal.Grundlage1916.Proofs38b
+import EinsteinFormal.Grundlage1916.Proofs81
 import EinsteinFormal.Gravitationswellen1918.Proofs39
 import EinsteinFormal.Gravitationswellen1918.Proofs40
 import EinsteinFormal.Gravitationswellen1918.Proofs41
@@ -63,6 +66,7 @@ import EinsteinFormal.Elektrodynamik1905.Proofs18
 import EinsteinFormal.Elektrodynamik1905.Proofs19
 import EinsteinFormal.Energiesatz1918.Proofs52
 import EinsteinFormal.Energiesatz1918.Proofs53
+import EinsteinFormal.Energiesatz1918.Proofs53c
 import EinsteinFormal.Energiesatz1918.Proofs54
 import EinsteinFormal.Energiesatz1918.Proofs55
 import EinsteinFormal.DeSitter1918.Proofs56
