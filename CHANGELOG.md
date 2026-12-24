@@ -48,6 +48,8 @@ docstring and in the scope section of the [README](README.md).
 - No earlier statement, definition or theorem changed.
 - Benchmark: 729 targets (5 new), and the same 147 findings and 88 passages.
   The baselines were measured again; neither tactic script solves a target of the Track 1 slice.
+- Continuous integration: swap space and a time limit for the step that grades known proofs through Lean, which could run out
+  of memory on a hosted runner.
 
 ## `v2.3.0`
 
