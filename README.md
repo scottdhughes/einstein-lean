@@ -28,7 +28,7 @@ Three examples:
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 715 statements and each of the 13 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 720 statements and each of the 13 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring names the page, quotes the German where there is a
@@ -37,7 +37,8 @@ hypothesis that the print leaves tacit. Approximations are stated as derivatives
 marked unprinted go beyond the print; so do 18 statements added after the comparison (legs `20b`, `28b`, `29b`, `38b`,
 `51c`, `59c`, `59d`, `59e`). The nine added in `v2.3.0` (`Nov1915` legs `80`, `80b`, `80c`) state further claims of the
 papers of November 1915: the display (3) of 4 November, and what the papers say in words, mostly on the covariance of the
-field equations.
+field equations. Five more (`Grundlage1916` legs `28c`, `30b`, `81`; `Energiesatz1918` leg `53c`) state claims that
+two papers of 1916 and 1918 make in words.
 
 **What it is not.**
 
