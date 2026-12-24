@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.3.0"
+RELEASE_VERSION = "2.4.0"
 
 PAPERS_META = [
     {
@@ -173,7 +173,7 @@ PAPERS_META = [
         "date_sort": "1916-03-20",
         "citation": "Annalen der Physik 49 (1916), 769–822",
         "dir": "Grundlage1916",
-        "release": "v1.0–v1.4",
+        "release": "v1.0–v1.4 + v2.4",
         "errata_heading": "Die Grundlage der allgemeinen Relativitätstheorie (1916)",
         "topic": "Foundations of GR",
     },
@@ -264,7 +264,7 @@ PAPERS_META = [
         "date_sort": "1918-05-16",
         "citation": "Sitzungsberichte 1918, 448–459",
         "dir": "Energiesatz1918",
-        "release": "v1.1",
+        "release": "v1.1 + v2.4",
         "errata_heading": "Der Energiesatz in der allgemeinen Relativitätstheorie (1918)",
         "topic": "Variational & Energy",
     },

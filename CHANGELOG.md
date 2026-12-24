@@ -30,6 +30,24 @@ docstring and in the scope section of the [README](README.md).
 | `v2.1.1` | 700 | The four statements of `v2.1.0` compared with the prints; their docstrings corrected, and the description of the kernel checks. No Lean statement or proof changed. The benchmark files are exported again as `v2.1.1`. See below. |
 | `v2.2.0` | 700 + 10 | `FLRWSingularity` leg `79`, a modern supplement of ten statements on the initial singularity of Robertson–Walker universes, counted separately from the 700; Lean and Mathlib `v4.37.1`. No earlier statement changed. The benchmark files are exported again as `v2.2.0`. See below. |
 | `v2.3.0` | 715 + 13 | `Nov1915` legs `80`, `80b`, `80c` (nine statements on further claims of the November 1915 papers, mostly on covariance); `WeylPenrose1963` leg `78b` (six); `FLRWSingularity` leg `79b` (three, in the supplement). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.3.0`. See below. |
+| `v2.4.0` | 720 + 13 | `Grundlage1916` legs `28c`, `30b`, `81` (four statements) and `Energiesatz1918` leg `53c` (one) on claims that the papers of 1916 and 1918 make in words. File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.4.0`. See below. |
+
+## `v2.4.0`
+
+- `Grundlage1916` leg `28c` (pp. 800–801): `EqRiemTensorRegion` (B^ϱ_{μστ} is a tensor for changes of coordinates between
+  open regions), `EqFlatIff` (B^ϱ_{μστ} = 0 on an open set is necessary and sufficient for coordinates with constant g_{μν}
+  near each of its points).
+- `Grundlage1916` leg `30b` (p. 803): `EqMassPoint803` (no change of coordinates makes the g_{μν} of the exact Schwarzschild
+  field constant on a nonempty open set).
+- `Grundlage1916` leg `81` (pp. 774–775): `EqDisc775` (in a rotating system the measured circumference of a circle is more
+  than π times its diameter, and a clock on it runs slower than one at the centre).
+- `Energiesatz1918` leg `53c` (p. 452): `EqNoChart452` (the sphere in four dimensions has no system of coordinates that is
+  regular everywhere).
+- The headers of ten statement files of the papers of 1916–1918 name claims in words that are not formalized and were not
+  mentioned before, or point to the statement that covers a claim.
+- No earlier statement, definition or theorem changed.
+- Benchmark: 729 targets (5 new), and the same 147 findings and 88 passages.
+  The baselines were measured again; neither tactic script solves a target of the Track 1 slice.
 
 ## `v2.3.0`
 

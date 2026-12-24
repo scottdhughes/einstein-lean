@@ -1,24 +1,24 @@
-# EinsteinBench (v2.3.0)
+# EinsteinBench (v2.4.0)
 
 A three-track Lean 4 benchmark exported from the library in
 [`scottdhughes/einstein-lean`](https://github.com/scottdhughes/einstein-lean). In most theorem-proving benchmarks
 every problem statement is true. Here Track 1 asks for proofs, Track 2 asks whether a printed claim holds, and Track 3 asks whether the claim of a
 short English paraphrase holds (some paraphrases carry a planted defect).
 
-1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.3.0.jsonl`, 724 targets):**
-   Prove the 715 statements and nine theorems of the library in Lean 4 + Mathlib (`v4.37.1`): the displayed equations
+1. **Track 1 — Physics Theorem Proving (`einstein_proving_v2.4.0.jsonl`, 729 targets):**
+   Prove the 720 statements and nine theorems of the library in Lean 4 + Mathlib (`v4.37.1`): the displayed equations
    and prose claims of fifteen papers of Einstein (1905–1918), and the 86 statements of selected results in the
    eighteen further directories (1905–1975). The statements of those directories are often narrower than the theorem
    the directory is named after; the repository's [README](../README.md) lists what each of them states. The
    `docstring` field of a record describes the statement. Outside the fifteen papers it is not a quotation of a print;
    in nine of the further directories it cites the print by page and display, with brief quotations
    ([`docs/PRINT-COMPARISON.md`](../docs/PRINT-COMPARISON.md)), and in eight more the docstrings report the print comparison directly.
-2. **Track 2 — Formal Referee (`einstein_referee_v2.3.0.jsonl`, 147 findings):**
+2. **Track 2 — Formal Referee (`einstein_referee_v2.4.0.jsonl`, 147 findings):**
    Given a printed historical claim or equation from the first printings, classify whether it is
    false as printed (`false_as_printed`), syntactically ill-formed (`ill_formed`), missing a premise or convention
    (`needs_premise_or_convention`), or a notation/wording slip (`notation_or_wording`), and distinguish printed
    errata (`erratum`) from argument deviations (`deviation`).
-3. **Track 3 — Blind Referee (`einstein_blind_referee_v2.3.0.jsonl`, 88 passages):**
+3. **Track 3 — Blind Referee (`einstein_blind_referee_v2.4.0.jsonl`, 88 passages):**
    Track 2 has a defect in every item. Track 3 pairs **44 control passages** (`correct_as_printed`) with **44 passages
    that have a defect or need a premise** (**11** each across `false_as_printed`, `ill_formed`,
    `needs_premise_or_convention`, and `notation_or_wording`), with the same number of each from each of 13 works
@@ -33,7 +33,7 @@ short English paraphrase holds (some paraphrases carry a planted defect).
 Across the entire library, **zero** `Defs*.lean` or `Statements*.lean` files import any `Proofs*.lean` module
 or `Traegheit1905.lean`. Consequently:
 
-* All **715 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
+* All **720 `Prop` statements** (`proof_isolated: true`) can be evaluated by importing **only** `statement_module`
   (e.g., `EinsteinFormal.Schwarzschild1916.Statements61c`, `EinsteinFormal.Kosmologie1917.Statements59e`,
   `EinsteinFormal.ADM1959.Statements77`, or `EinsteinFormal.WeylPenrose1963.Statements78`), which exposes the required
   definitions and exact target `Prop` with zero access to any proving theorem in `Proofs*.lean`.
@@ -53,19 +53,19 @@ All JSONL records, `manifest.json`, baseline reports, and LLM evaluation reports
 in [`schema.json`](schema.json) (enforced automatically across all 940+ track records + manifest/baseline JSONs by
 `python3 scripts/export_benchmark.py --check`).
 
-### Track 1: Physics Proving (`einstein_proving_v2.3.0.jsonl`)
+### Track 1: Physics Proving (`einstein_proving_v2.4.0.jsonl`)
 
 | Bucket (amortized proof LOC) | Count | Description |
 |---|---:|---|
-| `short` (≤ 40 lines) | 95 | Direct algebraic / coordinate verifications |
-| `medium` (41–100 lines) | 379 | Multi-step calculus, Lorentz/tensor identities, expansions, 1905 quantum & statistical physics, FLRW domain (`EqFLRWLorentzianDomain`), & Oppenheimer–Snyder |
-| `long` (101–250 lines) | 199 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild vacuum pullback (`EqGeometricVacuumTransport`), EPR–CHSH & planar mean-width / `CAT(0)` legs (`EqGeneralStarAlgebraTsirelson`, `EqPlanarMeanWidthAndSharedBitTriangle`, `EqSquareCutObstructionAndHadamardCAT0`), Einstein–Rosen throat degeneracy & slice embedding (`EqEinsteinRosenThroatDegeneracyAndSliceEmbedding`), Buchdahl margin (`EqBuchdahlQuantitativeMargin`), Raychaudhuri–Penrose & Hawking / Kerr–Newman Penrose (`EqKerrNewmanAreaSpinChargeIdentity`, `EqKerrNewmanPenroseMonotonicityAndEMTailShift`) |
+| `short` (≤ 40 lines) | 96 | Direct algebraic / coordinate verifications |
+| `medium` (41–100 lines) | 382 | Multi-step calculus, Lorentz/tensor identities, expansions, 1905 quantum & statistical physics, FLRW domain (`EqFLRWLorentzianDomain`), & Oppenheimer–Snyder |
+| `long` (101–250 lines) | 200 | Full tensor calculus, conservation laws, retarded/quadrupole bounds, Schwarzschild vacuum pullback (`EqGeometricVacuumTransport`), EPR–CHSH & planar mean-width / `CAT(0)` legs (`EqGeneralStarAlgebraTsirelson`, `EqPlanarMeanWidthAndSharedBitTriangle`, `EqSquareCutObstructionAndHadamardCAT0`), Einstein–Rosen throat degeneracy & slice embedding (`EqEinsteinRosenThroatDegeneracyAndSliceEmbedding`), Buchdahl margin (`EqBuchdahlQuantitativeMargin`), Raychaudhuri–Penrose & Hawking / Kerr–Newman Penrose (`EqKerrNewmanAreaSpinChargeIdentity`, `EqKerrNewmanPenroseMonotonicityAndEMTailShift`) |
 | `very_long` (> 250 lines) | 51 | Deep constructions (`EqStars143`, `EqStarsScaleRegimes`, `EqFlatSufficient`, `EqHamiltonIntegralGstar`, `EqKruskalSzekeres`, `EqBirkhoffTheorem`, `EqReissnerNordstrom`, `EqKerrVacuum`, `EqKerrNewmanEinsteinMaxwell`, `EqRWEinsteinEquations`, `EqBuchdahlCompactnessBound`, `EqADMSchwarzschildAndFLRWFoliations`, `EqPenroseConformalCompactification`) |
-| **Total** | **724** | **715 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
+| **Total** | **729** | **720 strictly isolated `Prop` statements + 9 *E = mc²* theorems** |
 
 *(Amortized proof LOC divides each `Proofs*.lean` file's total line count across the statements proved in that file—taking the maximum with the wrapper theorem's own line count—so helper-lemma-heavy proofs are not misclassified as short.)*
 
-### Track 2: Formal Referee (`einstein_referee_v2.3.0.jsonl`)
+### Track 2: Formal Referee (`einstein_referee_v2.4.0.jsonl`)
 
 | Gold Verdict | Count | Included Kinds |
 |---|---:|---|
@@ -75,7 +75,7 @@ in [`schema.json`](schema.json) (enforced automatically across all 940+ track re
 | `notation_or_wording` | 46 | `notation` (30), `wording` (12), `notation, no change of value` (4) |
 | **Total** | **147** | **102 errata + 45 deviations (40 with explicit Lean refutation witnesses; 140 stated in Lean)** |
 
-### Track 3: Blind Referee (`einstein_blind_referee_v2.3.0.jsonl`)
+### Track 3: Blind Referee (`einstein_blind_referee_v2.4.0.jsonl`)
 
 | Gold Verdict | Count | Category & Source Balance |
 |---|---:|---|

@@ -449,11 +449,12 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 629
+Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 634
 statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
-[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 629, 602 come from the comparison
-with the prints, 18 were added later and go beyond the print, and 9, added in `v2.3.0`, state further claims
-of the papers of November 1915, all but one of them made in words. Not stated: the physics the equations are meant to
+[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 634, 602 come from the comparison
+with the prints, 18 were added later and go beyond the print, 9, added in `v2.3.0`, state further claims
+of the papers of November 1915, all but one of them made in words, and 5, added in `v2.4.0`, state claims that two
+papers of 1916 and 1918 make in words. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
 Einstein's 1922 remark, the 86 statements of the eighteen further directories are outside this record; for 44 of them,
 in nine directories, the comparison with the prints is in

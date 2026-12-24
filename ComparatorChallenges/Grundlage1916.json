@@ -157,6 +157,8 @@
     "Einstein1916.Grundlage.eqCoordChoice",
     "Einstein1916.Grundlage.eqFlatParallelFrame",
     "Einstein1916.Grundlage.eqFlatSufficient",
+    "Einstein1916.Grundlage.eqRiemTensorRegion",
+    "Einstein1916.Grundlage.eqFlatIff",
     "Einstein1916.Grundlage.eqStraightGeodesic",
     "Einstein1916.Grundlage.eq46K1",
     "Einstein1916.Grundlage.eq46",
@@ -179,6 +181,7 @@
     "Einstein1916.Grundlage.eq47",
     "Einstein1916.Grundlage.eqFootnoteLam",
     "Einstein1916.Grundlage.eqCosmoTerm",
+    "Einstein1916.Grundlage.eqMassPoint803",
     "Einstein1916.Grundlage.eqH47a",
     "Einstein1916.Grundlage.eqDeltaH804",
     "Einstein1916.Grundlage.eqDeltaGGam",
@@ -264,7 +267,8 @@
     "Einstein1916.Grundlage.eqPlanar70",
     "Einstein1916.Grundlage.eqSphericalWave",
     "Einstein1916.Grundlage.eqBallPotIntegral",
-    "Einstein1916.Grundlage.eqRetardedBallPot"
+    "Einstein1916.Grundlage.eqRetardedBallPot",
+    "Einstein1916.Grundlage.eqDisc775"
   ],
   "definition_names": [],
   "permitted_axioms": [

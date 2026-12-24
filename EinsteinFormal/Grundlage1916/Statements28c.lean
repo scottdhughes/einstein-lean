@@ -12,8 +12,9 @@ space. Here they are stated for changes of coordinates between open regions:
 * `EqFlatIff`: B^ϱ_{μστ} = 0 on an open set is necessary and sufficient for coordinates with constant g_{μν} near each
   of its points.
 
-The law for the contracted B_{μν} on regions is `CovG800` of leg 80b (`EinsteinFormal/Nov1915/Statements80b.lean`),
-for the G_{μν} of 4 November 1915, which leg 28 identifies with the B_{μν} of (44).
+Contracting `EqRiemTensorRegion` over ϱ and τ gives the law for the B_{μν} of (44) on regions. The first clause of
+`CovG800` in leg 80b (`EinsteinFormal/Nov1915/Statements80b.lean`) is the corresponding law for the G_{μν} of 4
+November 1915.
 
 Not formalized here: the tensor A_{μστ} of rank 3 of p. 799 on a region.
 -/

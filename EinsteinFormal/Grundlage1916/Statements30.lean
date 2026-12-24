@@ -61,8 +61,9 @@ Richtigkeit der Theorie überzeugen" (a judgement); "aus der Forderung der allge
 mathematischem Wege fließenden" (p. 804, a claim of derivability: no Prop states that general covariance alone yields
 the equations); changes of coordinates defined only on a region, and fields g regular and nondegenerate only near the
 region for the second part of `EqVanishRegion`, the last part of `EqTooStrong` and the tensor laws (every change of
-coordinates here is a bijection of the whole space, and the hypotheses are global; the tensor laws between open
-regions are `EqRiemTensorRegion` of leg 28c and `CovG800` of leg 80b). -/
+coordinates here is a bijection of the whole space, and the hypotheses are global; for regions, `EqRiemTensorRegion` of
+leg 28c is the law of B^ϱ_{μστ}, whose contraction is that of B_{μν}, and `CovG800` of leg 80b the law of the
+corresponding G_{μν} of 1915). -/
 
 namespace Einstein1916.Grundlage
 
