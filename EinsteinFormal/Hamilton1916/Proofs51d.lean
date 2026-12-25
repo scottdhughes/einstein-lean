@@ -632,7 +632,7 @@ private lemma isOpen_detNeg {X : Type*} [TopologicalSpace X] {f : X → Fin 4 �
 set_option maxHeartbeats 1000000 in
 /-- (6), (7), (8), pp. 1112–1113. -/
 theorem eqHamiltonSeparated : EqHamiltonSeparated := by
-  intro m κ lam M O g q U hO hM hg hq hj
+  intro m κ lam M O g q U _ hO hM hg hq hj
   let π : JetH m → JetM m := fun p => (p.1, p.2.2.1, p.2.2.2)
   have hπ : ContDiff ℝ 2 π := by fun_prop
   let O' : Set (JetH m) := {p | (Matrix.of p.1).det < 0} ∩ π ⁻¹' O
@@ -720,7 +720,7 @@ theorem eq21_of_principle {κ lam : ℝ} (hκ : κ ≠ 0)
       deriv (actionDiffH (addGM κ lam M) g q h η) 0 = 0) :
     ∀ y ∈ U, ∀ σ, ∑ ν, pd (fun z => T19 g (dMg M g q) ν σ z + t20a κ lam g ν σ z) ν y = 0 := by
   have hg2 : Fld 2 g U := ⟨hg.1, fun μ ν => (hg.2.1 μ ν).of_le (by norm_num), hg.2.2⟩
-  have h7 := ((eqHamiltonSeparated m κ lam M O g q U hO hM hg2 hq hj).1 hstat).1
+  have h7 := ((eqHamiltonSeparated m κ lam M O g q U hκ hO hM hg2 hq hj).1 hstat).1
   exact fun y hy σ => (eq21 κ lam g U (dMg M g q) hκ hg h7 y hy σ).2
 
 end Separated

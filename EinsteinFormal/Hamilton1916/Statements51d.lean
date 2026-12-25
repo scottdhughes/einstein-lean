@@ -18,13 +18,14 @@ nothing is supposed of them elsewhere. So functions with the factor `√−g`, w
 * `EqHamiltonJoint`: a function `ℌ*` of the `g^{μν}`, `g^{μν}_σ`, `q_(ϱ)`, `q_(ϱ)α`.
   (A) the first variation is `−∫ (Σ E4 h^{μν} + Σ E5 η_ϱ) dτ`;
   (B) it vanishes for all pairs of variations if and only if (4) and (5) hold on `U`.
-* `EqHamiltonSeparated`: `ℌ* = 𝔊* + 𝔐`, `𝔊* = GsG κ lam` for every `κ` and `lam` (the paper's is `κ = 1`, `lam = 0`), `𝔐` a
+* `EqHamiltonSeparated`: `ℌ* = 𝔊* + 𝔐`, `𝔊* = GsG κ lam` for every `κ ≠ 0` and every `lam` (the paper's is `κ = 1`, `lam = 0`), `𝔐` a
   function of the `g^{μν}`, `q_(ϱ)`, `q_(ϱ)α`: the first variation vanishes for all pairs if and only if (7) and (8) hold
   on `U`.
 
 Not stated here: (1) for a function `ℌ` that contains the `g^{μν}_στ`, and the step from it to (1a) (`Eq2` of `Statements51`
 has the part of it that concerns the partial integration); variations that vanish on the boundary with their first
-derivatives, as on p. 1112, without compact support inside the region; the covariance of (7) and (8).
+derivatives, as on p. 1112, without compact support inside the region; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
+fixes 𝔊 (here 𝔊* is the function of footnote 2 of p. 1113, with the constants `κ`, `lam`); the covariance of (7) and (8).
 -/
 
 namespace Einstein1916.Hamilton
@@ -61,13 +62,13 @@ def EqHamiltonJoint : Prop :=
 /-- (6), (7), (8), pp. 1112–1113: "machen wir folgende Annahme ℌ = 𝔊 + 𝔐, (6) wobei 𝔊 nur von den g^{μν}, g^{μν}_σ,
 g^{μν}_στ, 𝔐 nur von g^{μν}, q_(ϱ), q_(ϱ)α abhänge. Die Gleichungen (4), (4a) [(4), (5)] nehmen dann die Form an
 ∂/∂x_α (∂𝔊*/∂g^{μν}_α) − ∂𝔊*/∂g^{μν} = ∂𝔐/∂g^{μν} (7) ∂/∂x_α (∂𝔐/∂q_(ϱ)α) − ∂𝔐/∂q_(ϱ) = 0. (8) Dabei steht 𝔊* zu 𝔊 in
-derselben Beziehung wie ℌ* zu ℌ." With `𝔊* = GsG κ lam` for all `κ`, `lam`, and `𝔐` C² on an open set `O` that contains the
+derselben Beziehung wie ℌ* zu ℌ." With `𝔊* = GsG κ lam` for `κ ≠ 0` and every `lam`, and `𝔐` C² on an open set `O` that contains the
 arguments given by the fields on `U`: the first variation of the integral of `𝔊* + 𝔐` vanishes for all pairs of `C^∞`
 variations with compact support inside `U`, symmetric for the `g^{μν}`, if and only if (7) and (8) hold on `U`. -/
 def EqHamiltonSeparated : Prop :=
   ∀ (m : ℕ) (κ lam : ℝ) (M : Matrix (Fin 4) (Fin 4) ℝ → (Fin m → ℝ) → (Fin 4 → Fin m → ℝ) → ℝ)
     (O : Set (JetM m)) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ) (q : Pt → Fin m → ℝ) (U : Set Pt),
-    IsOpen O → ContDiffOn ℝ 2 (ofJetM M) O → Fld 2 g U → ContDiffOn ℝ 2 q U → (∀ x ∈ U, jetM g q x ∈ O) →
+    κ ≠ 0 → IsOpen O → ContDiffOn ℝ 2 (ofJetM M) O → Fld 2 g U → ContDiffOn ℝ 2 q U → (∀ x ∈ U, jetM g q x ∈ O) →
     ((∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ),
         (∀ μ ν, ContDiff ℝ (⊤ : ℕ∞) (fun z => h z μ ν)) → (∀ z μ ν, h z μ ν = h z ν μ) →
         HasCompactSupport h → tsupport h ⊆ U →
