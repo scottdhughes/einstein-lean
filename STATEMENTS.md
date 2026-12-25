@@ -952,7 +952,7 @@ Namespace `Einstein1975.HawkingRadiation`, 3 statements.
 
 ## Initial singularity of Robertson–Walker universes (modern supplement)
 
-Namespace `EinsteinFormal.FLRWSingularity`, 15 statements.
+Namespace `EinsteinFormal.FLRWSingularity`, 16 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -970,6 +970,7 @@ Namespace `EinsteinFormal.FLRWSingularity`, 15 statements.
 | 79 | `PastNullBoundDeceleration` | `pastNullBoundDeceleration` (Proofs79b.lean) | Statements79b.lean | If `q ≥ 0` and `q a'² ≤ −a a''` at the times the geodesic visits, then `S ≤ a(τ)²/((2 + q) a'(τ) E)`. |
 | 79 | `CoastingSharp` | `coastingSharp` (Proofs79b.lean) | Statements79b.lean | `k = 0`, `a = t`, `κρ = 3/t²`, `p = −ρ/3` (so `ρ + 3p = 0`), `tb = 0`, and the radial null geodesic `t = √(t₀² − 2es)`, `r = 1 + log(t₀/t)`, which starts at `t₀` with … |
 | 79 | `NullScaleFactorBounds` | `nullScaleFactorBounds` (Proofs79c.lean) | Statements79c.lean | If `q ≥ 0` and `q a'² ≤ −a a''` at the times the geodesic visits, then `(1 − s/S)^(1/(2+q)) ≤ a(t(s))/a(τ) ≤ (1 − s/Smax)^(1/(2+q))` for `0 ≤ s &lt; S`, with … |
+| 79 | `NullScaleFactorClose` | `nullScaleFactorClose` (Proofs79c.lean) | Statements79c.lean | Under the same hypotheses `\|a(t(s))/a(τ) − (1 − s/Smax)^(1/(2+q))\| ≤ (1 − S/Smax)^(1/(2+q))` for `0 ≤ s &lt; S`. |
 | 79 | `PowerLawSharp` | `powerLawSharp` (Proofs79c.lean) | Statements79c.lean | `k = 0`, `a = tⁿ` with `n = 1/(1+q)`, `κρ = 3n²/t²`, `p = (2q − 1)ρ/3`, `tb = 0`, and the radial null geodesic `t = T(s) = (t₀ⁿ⁺¹ − (n+1)es)^(1/(n+1))`, which starts at … |
 
 The E = mc² file `EinsteinFormal/Traegheit1905.lean` (no Statements file): `energy_ratio_section8`, `two_complexes`, `balance_difference`, `kinetic_difference`, `second_order`, `second_order_isBigO`, `coeff_eq_zero_of_isBigO`, `mass_decrease`, `traegheit`.

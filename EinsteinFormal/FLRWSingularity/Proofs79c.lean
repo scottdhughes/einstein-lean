@@ -7,6 +7,7 @@ import EinsteinFormal.FLRWSingularity.Statements79c
 Proves `EinsteinFormal.FLRWSingularity.Statements79c`.
 * With `F = a²/a'` along the geodesic, `F' ≤ −(2+q)E` and `F > 0`, so `(2+q)E(S − s) ≤ F(s) ≤ (2+q)E(Smax − s)`. Since
   `(log a)' = −E/F`, comparing with the logarithms of the two profiles gives `NullScaleFactorBounds`.
+* `NullScaleFactorClose` follows from it because `x ↦ x^(1/(2+q))` is subadditive.
 * `PowerLawSharp` is checked on the explicit curve.
 -/
 
@@ -131,6 +132,25 @@ theorem nullScaleFactorBounds : NullScaleFactorBounds := by
     rw [hae, Real.rpow_def_of_pos hpos, Real.exp_le_exp, hcmp Smax hmax0 hsT]
     simp only [sub_zero] at hm
     linarith only [hm]
+
+theorem nullScaleFactorClose : NullScaleFactorClose := by
+  intro κ k a ρ p tb t₀ hκ h γ S hc hg q hq0 hq τ E Smax s hs
+  obtain ⟨h1, h2⟩ := nullScaleFactorBounds κ k a ρ p tb t₀ hκ h γ S hc hg q hq0 hq s hs
+  have hmax : S ≤ Smax := pastNullBoundDeceleration κ k a ρ p tb t₀ hκ h γ S hc hg q hq0 hq
+  have hS := hc.pos
+  have hM : 0 < Smax := hS.trans_le hmax
+  have hb : 0 ≤ 1 / (2 + q) := by positivity
+  have hb1 : 1 / (2 + q) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+  have hx : 0 ≤ 1 - s / S := sub_nonneg.2 ((div_le_one hS).2 hs.2.le)
+  have he : 0 ≤ 1 - S / Smax := sub_nonneg.2 ((div_le_one hM).2 hmax)
+  have hy : 0 ≤ s / S := div_nonneg hs.1 hS.le
+  have hsplit : 1 - s / Smax = (1 - s / S) + s / S * (1 - S / Smax) := by field_simp; ring
+  have h3 : (1 - s / Smax) ^ (1 / (2 + q)) ≤ (1 - s / S) ^ (1 / (2 + q)) + (1 - S / Smax) ^ (1 / (2 + q)) := by
+    rw [hsplit]
+    refine (Real.rpow_add_le_add_rpow hx (mul_nonneg hy he) hb hb1).trans (add_le_add_right ?_ _)
+    exact Real.rpow_le_rpow (mul_nonneg hy he) (mul_le_of_le_one_left he (by linarith)) hb
+  rw [abs_sub_le_iff]
+  exact ⟨(sub_nonpos.2 h2).trans (Real.rpow_nonneg he _), by linarith only [h1, h3]⟩
 
 theorem powerLawSharp : PowerLawSharp := by
   intro κ t₀ e q hκ ht he hq n a ρ S T γ

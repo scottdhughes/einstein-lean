@@ -8,13 +8,16 @@ leg 79b bounds the affine length `S` of a past null geodesic by `Smax = a(τ)²/
 is at least `q ≥ 0` along it. Here `τ` is the time at which the geodesic starts and `E = a(τ)·|dt/ds|` there.
 
 * `NullScaleFactorBounds`: at affine parameter `s` the ratio `a(t(s))/a(τ)` lies between `(1 − s/S)^(1/(2+q))` and
-  `(1 − s/Smax)^(1/(2+q))`. If `S` is close to `Smax` the two are close to each other, except near the end `s = S`.
+  `(1 − s/Smax)^(1/(2+q))`.
+* `NullScaleFactorClose`: the ratio differs from `(1 − s/Smax)^(1/(2+q))`, the profile for constant deceleration parameter `q`, by
+  at most `(1 − S/Smax)^(1/(2+q))` on the whole segment. This is an absolute error; the quotient of the two bounds of
+  `NullScaleFactorBounds` is unbounded near `s = S` if `S < Smax`.
 * `PowerLawSharp`: for every `q > 0` a universe with constant deceleration parameter `q` and a null geodesic with `S = Smax`,
   along which the ratio equals both bounds: `q = 1/2` is dust, `q = 1` radiation, `q = 2` a fluid with `p = ρ`. For `q = 0`
   see `CoastingSharp` of leg 79b.
 
-The lower bound uses the length `S` of the given segment, so it is weak for a segment that could be continued. As in leg 79 this
-is about null geodesic segments in the chart, and `ρ + 3p ≥ 0` is assumed.
+The lower bound uses the length `S` of the given segment; on a longer segment with the same hypotheses it is larger for `s > 0`.
+As in leg 79 this is about null geodesic segments in the chart, and `ρ + 3p ≥ 0` is assumed.
 -/
 
 namespace EinsteinFormal.FLRWSingularity
@@ -36,6 +39,18 @@ def NullScaleFactorBounds : Prop :=
         let Smax := a τ ^ 2 / ((2 + q) * deriv a τ * E)
         ∀ s ∈ Ico 0 S, (1 - s / S) ^ (1 / (2 + q)) ≤ a (γ s 3) / a τ ∧
           a (γ s 3) / a τ ≤ (1 - s / Smax) ^ (1 / (2 + q))
+
+/-- Under the same hypotheses `|a(t(s))/a(τ) − (1 − s/Smax)^(1/(2+q))| ≤ (1 − S/Smax)^(1/(2+q))` for `0 ≤ s < S`. -/
+def NullScaleFactorClose : Prop :=
+  ∀ (κ k : ℝ) (a ρ p : ℝ → ℝ) (tb t₀ : ℝ), 0 < κ → ExpandingUniverse κ k a ρ p tb t₀ →
+    ∀ (γ : ℝ → Point 4) (S : ℝ), PastCurve k a tb t₀ 0 γ S →
+      (∀ s ∈ Ico 0 S, IsGeodesicAt (gRW k a) γ s) →
+      ∀ q : ℝ, 0 ≤ q →
+        (∀ s ∈ Ico 0 S, q * deriv a (γ s 3) ^ 2 ≤ -(a (γ s 3) * deriv (deriv a) (γ s 3))) →
+        let τ := γ 0 3
+        let E := a τ * -deriv (fun u => γ u 3) 0
+        let Smax := a τ ^ 2 / ((2 + q) * deriv a τ * E)
+        ∀ s ∈ Ico 0 S, |a (γ s 3) / a τ - (1 - s / Smax) ^ (1 / (2 + q))| ≤ (1 - S / Smax) ^ (1 / (2 + q))
 
 /-- `k = 0`, `a = tⁿ` with `n = 1/(1+q)`, `κρ = 3n²/t²`, `p = (2q − 1)ρ/3`, `tb = 0`, and the radial null geodesic
 `t = T(s) = (t₀ⁿ⁺¹ − (n+1)es)^(1/(n+1))`, which starts at `t₀` with `E = e` and has affine length `S = t₀ⁿ⁺¹/((n+1)e)`. The
