@@ -21,8 +21,8 @@ a longer segment, the lower bound of that segment is larger for `0 < s < S`. As 
 segments in the chart, and `ρ + 3p ≥ 0` is assumed.
 
 Related: for `q = 0` the upper bound also follows from equations (16)–(17) of A. Heinesen, arXiv:2212.05568, which hold for more
-general spacetimes; R. Sengupta, arXiv:2612.06922, equation (3), bounds the affine length for `ρ + p ≥ 0` and `k ≤ 0`, and
-gives the exact length for a flat universe with a power law `a`.
+general spacetimes; R. Sengupta, arXiv:2612.06922, equation (3), bounds the affine length by `a(τ)²/(a'(τ) E)` for `ρ > 0`,
+`ρ + p ≥ 0` and `k ≤ 0`, and gives the exact length for a flat universe with a power law `a`.
 -/
 
 namespace EinsteinFormal.FLRWSingularity
