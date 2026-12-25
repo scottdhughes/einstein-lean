@@ -1,7 +1,7 @@
 import EinsteinFormal.FLRWSingularity.Defs79
 
 /-!
-# Statements: the scale factor along a long past null geodesic, leg 79c
+# Statements: the scale factor along past null geodesic segments, leg 79c
 
 A modern statement, in the setting of legs 79 and 79b; it is not taken from a historical paper. `PastNullBoundDeceleration` of
 leg 79b bounds the affine length `S` of a past null geodesic by `Smax = a(τ)²/((2 + q) a'(τ) E)` if the deceleration parameter
@@ -10,14 +10,19 @@ is at least `q ≥ 0` along it. Here `τ` is the time at which the geodesic star
 * `NullScaleFactorBounds`: at affine parameter `s` the ratio `a(t(s))/a(τ)` lies between `(1 − s/S)^(1/(2+q))` and
   `(1 − s/Smax)^(1/(2+q))`.
 * `NullScaleFactorClose`: the ratio differs from `(1 − s/Smax)^(1/(2+q))`, the profile for constant deceleration parameter `q`, by
-  at most `(1 − S/Smax)^(1/(2+q))` on the whole segment. This is an absolute error; the quotient of the two bounds of
-  `NullScaleFactorBounds` is unbounded near `s = S` if `S < Smax`.
+  at most `(1 − S/Smax)^(1/(2+q))` on the whole segment. This is an absolute error; if `S < Smax`, the upper bound of
+  `NullScaleFactorBounds` divided by the lower one tends to `+∞` as `s → S`.
 * `PowerLawSharp`: for every `q > 0` a universe with constant deceleration parameter `q` and a null geodesic with `S = Smax`,
   along which the ratio equals both bounds: `q = 1/2` is dust, `q = 1` radiation, `q = 2` a fluid with `p = ρ`. For `q = 0`
   see `CoastingSharp` of leg 79b.
 
-The lower bound uses the length `S` of the given segment; on a longer segment with the same hypotheses it is larger for `s > 0`.
-As in leg 79 this is about null geodesic segments in the chart, and `ρ + 3p ≥ 0` is assumed.
+The lower bound uses the length `S` of the given segment; if the geodesic continues, with the same hypotheses and the same `q`, to
+a longer segment, the lower bound of that segment is larger for `0 < s < S`. As in leg 79 this is about null geodesic
+segments in the chart, and `ρ + 3p ≥ 0` is assumed.
+
+Related: for `q = 0` the upper bound also follows from equations (16)–(17) of A. Heinesen, arXiv:2212.05568, which hold for more
+general spacetimes; R. Sengupta, arXiv:2612.06922, equation (3), bounds the affine length for `ρ + p ≥ 0` and `k ≤ 0`, and
+gives the exact length for a flat universe with a power law `a`.
 -/
 
 namespace EinsteinFormal.FLRWSingularity

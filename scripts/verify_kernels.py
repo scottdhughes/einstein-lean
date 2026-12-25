@@ -15,14 +15,14 @@ Gates:
        and uses only standard Lean axioms (`{propext, Classical.choice, Quot.sound}`) via `CoreM`.
      - Verifies `ComparatorChallenges/` and `formalization.yaml` (v0.4) match the live corpus.
   2. Lean 4.37.1 Kernel Type-Pairing & Axiom Audit:
-     - Verifies in `CoreM` that each of the 733 `Prop` statements (720 of the corpus, 13 of the supplement) matches its theorem's elaborated
-       `ConstantInfo.type` (`levelParams = []`) plus all 9 `Traegheit1905` theorems (742 total), that
-       all 742 use only `{propext, Classical.choice, Quot.sound}`, and runs `scripts/Axioms.lean`.
+     - Verifies in `CoreM` that each of the 736 `Prop` statements (720 of the corpus, 16 of the supplement) matches its theorem's elaborated
+       `ConstantInfo.type` (`levelParams = []`) plus all 9 `Traegheit1905` theorems (745 total), that
+       all 745 use only `{propext, Classical.choice, Quot.sound}`, and runs `scripts/Axioms.lean`.
   3. Rust `nanoda-check` Independent Typechecker + Negative Controls:
-     - Exports and checks all 742 theorems and their full transitive Mathlib closure, plus a
+     - Exports and checks all 745 theorems and their full transitive Mathlib closure, plus a
        `--expect-fail` missing-declaration control and a schema-valid ill-typed NDJSON kernel mutant.
   4. Rocq-Extracted OCaml `con-leche --verified` Kernel + Negative Controls:
-     - Verifies the exported `v4.37.1` NDJSON declaration stream (checking all 742 target `thm` records
+     - Verifies the exported `v4.37.1` NDJSON declaration stream (checking all 745 target `thm` records
        are present) in the verified Rocq-extracted kernel and confirms rejection of both a malformed
        NDJSON stream and the schema-valid ill-typed NDJSON kernel mutant.
   5. Wolfram `LeanLink` (`KernelCheck`, a replay through Lean's own kernel, not an independent kernel)

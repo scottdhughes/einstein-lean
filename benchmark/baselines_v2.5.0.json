@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 3.7,
+        "avg_elapsed_s": 3.22,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 4.37,
+        "avg_elapsed_s": 3.63,
         "by_bucket": {
           "short": {
             "total": 16,

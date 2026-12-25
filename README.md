@@ -24,11 +24,11 @@ Three examples:
 |---|---|---|
 | [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 634 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. Each statement was compared with the paper as first printed. |
 | [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 86 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 13 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 720. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 720. |
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 720 statements and each of the 13 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 720 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring names the page, quotes the German where there is a
@@ -114,7 +114,7 @@ The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstei
 
 ### Modern supplement: the initial singularity of Robertson–Walker universes
 
-`FLRWSingularity` (legs `79`, `79b`, namespace `EinsteinFormal.FLRWSingularity`, 13 statements) is a modern statement about the
+`FLRWSingularity` (legs `79`, `79b`, `79c`, namespace `EinsteinFormal.FLRWSingularity`, 16 statements) is a modern statement about the
 metric of `FLRW1935`, for every spatial curvature `k`. The scale factor is assumed `C²` and positive only after the
 initial time `tb`, so matter and radiation universes, whose expansion rate is unbounded there, are included. For an
 expanding universe that satisfies the field equations with `ρ + 3p ≥ 0`:
@@ -122,6 +122,9 @@ expanding universe that satisfies the field equations with `ρ + 3p ≥ 0`:
 - the past is no longer than `1/H₀`, and neither is the proper time along any past-directed timelike curve in the chart;
   the affine length of past-directed null geodesics in the chart is bounded by their initial data: with `τ` the time at which
   the geodesic starts and `E = a(τ)·|dt/ds|` there, it is at most `a(τ)²/(2 a′(τ) E)`, and a universe with `a = t` attains this;
+- if the deceleration parameter is at least `q ≥ 0` along the geodesic, the bound is `a(τ)²/((2 + q) a′(τ) E)`, and the scale
+  factor along a geodesic whose length is close to it is close to that of a universe with constant deceleration parameter `q`.
+  For every `q > 0` such a universe attains the bound;
 - if also `ρ(t₀) > 0` and `a → 0` at `tb`, the density and `R_{abcd} R^{abcd}` are unbounded along every such curve on
   which `t → tb`, and the comoving timelike geodesics are incomplete to the past: they have proper time at most `1/H₀`
   and no end point, in any larger space, at which `R_{abcd} R^{abcd}` is still continuous;
@@ -230,7 +233,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 733 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 736 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -238,7 +241,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 729 theorems and the 13 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 729 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -314,7 +317,7 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.4.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+- **EinsteinBench (`v2.5.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
   the 729 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the

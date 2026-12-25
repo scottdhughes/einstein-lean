@@ -31,6 +31,19 @@ docstring and in the scope section of the [README](README.md).
 | `v2.2.0` | 700 + 10 | `FLRWSingularity` leg `79`, a modern supplement of ten statements on the initial singularity of Robertson–Walker universes, counted separately from the 700; Lean and Mathlib `v4.37.1`. No earlier statement changed. The benchmark files are exported again as `v2.2.0`. See below. |
 | `v2.3.0` | 715 + 13 | `Nov1915` legs `80`, `80b`, `80c` (nine statements on further claims of the November 1915 papers, mostly on covariance); `WeylPenrose1963` leg `78b` (six); `FLRWSingularity` leg `79b` (three, in the supplement). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.3.0`. See below. |
 | `v2.4.0` | 720 + 13 | `Grundlage1916` legs `28c`, `30b`, `81` (four statements) and `Energiesatz1918` leg `53c` (one) on claims that the papers of 1916 and 1918 make in words. File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.4.0`. See below. |
+| `v2.5.0` | 720 + 16 | `FLRWSingularity` leg `79c` (three statements, in the supplement) on the scale factor along past null geodesics. No earlier statement changed. The benchmark files are exported again as `v2.5.0`. See below. |
+
+## `v2.5.0`
+
+- `FLRWSingularity` leg `79c`, in the setting of `PastNullBoundDeceleration` (leg `79b`), with `S` the affine length and `Smax` its
+  bound: `NullScaleFactorBounds` (`a(t(s))/a(τ)` lies between `(1 − s/S)^(1/(2+q))` and `(1 − s/Smax)^(1/(2+q))`),
+  `NullScaleFactorClose` (it differs from the second by at most `(1 − S/Smax)^(1/(2+q))`), `PowerLawSharp` (for every
+  `q > 0` a flat universe and a null geodesic with `S = Smax`; dust, radiation and `p = ρ` are among them).
+  The header names two papers with related results.
+- One sentence in the header of leg `79b` now points to leg `79c`.
+- No earlier statement, definition or theorem changed.
+- Benchmark: the same 729 targets, 147 findings and 88 passages; the supplement is not part of it.
+  The baselines were measured again, with the same results.
 
 ## `v2.4.0`
 

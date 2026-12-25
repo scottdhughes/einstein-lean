@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: Einstein's relativity papers, 1905–1918, in Lean 4, with selected later results"
-version: 2.4.0
+version: 2.5.0
 date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
@@ -20,7 +20,7 @@ abstract: >-
   Oppenheimer–Volkoff, Oppenheimer–Snyder, Arnowitt–Deser–Misner, Penrose, Kerr, Newman et al. and Hawking.
   The statements of seventeen of these works were compared with the prints, while those of Newman et al. were not; the
   README says for each work what is stated and what is not.
-  A modern supplement of thirteen further statements treats the initial singularity of Robertson–Walker universes.
+  A modern supplement of sixteen further statements treats the initial singularity of Robertson–Walker universes.
   The repository also holds a coordinate general-relativity core, a web explorer and a three-track benchmark
   (proving targets, refereeing items, and blind-refereeing passages written for the benchmark).
 keywords:
