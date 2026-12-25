@@ -119,3 +119,4 @@ import EinsteinFormal.WeylPenrose1963.Proofs78b
 import EinsteinFormal.FLRWSingularity.Proofs79
 import EinsteinFormal.FLRWSingularity.Controls79
 import EinsteinFormal.FLRWSingularity.Proofs79b
+import EinsteinFormal.FLRWSingularity.Proofs79c

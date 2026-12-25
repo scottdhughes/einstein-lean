@@ -15,7 +15,7 @@ the time at which the geodesic starts, `τ ≤ t₀`. Each statement is a `Prop`
 
 As in leg 79 this is about null geodesic segments in the chart, and `ρ + 3p ≥ 0` is assumed; nothing is assumed at `tb`, and
 the density need not be positive. `A/E` is always smaller than the bound of `PastNullBound`; `a(τ)²/(2 a'(τ) E)` need not be
-(for `a = tⁿ` with `n < 1/2`, `tb = 0` and `τ = t₀` it is larger). That the bound with `q > 0` is attained is not stated.
+(for `a = tⁿ` with `n < 1/2`, `tb = 0` and `τ = t₀` it is larger). That the bound with `q > 0` is attained is in leg 79c.
 -/
 
 namespace EinsteinFormal.FLRWSingularity
