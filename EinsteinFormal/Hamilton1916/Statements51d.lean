@@ -7,6 +7,9 @@ A. Einstein, *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzun
 pp. 1111–1113: from (1a) to (4) and (5), and, with the separation (6), to (7) and (8), when the `g^{μν}` and the `q_(ϱ)` are
 varied together.
 
+"First variation" means here, as in `Statements51c`, the derivative at `ε = 0` of the integral of the *change* of `ℌ*`
+(`actionDiffH`), an integrand of compact support. That the integral of `ℌ*` itself over `ℝ⁴` or `U` is finite is not supposed.
+
 Same layout as `Statements51c`: each statement is a `Prop`, proved in `Proofs51d`. Integrals are Lebesgue integrals over
 `ℝ⁴`, and the variations have compact support inside an open set `U`. The fields need to be given on `U` only: `Fld 2 g U`
 (the `g_μν` C², symmetric, with g < 0) and `q` C² on `U`.
@@ -23,8 +26,9 @@ nothing is supposed of them elsewhere. So functions with the factor `√−g`, w
   on `U`.
 
 Not stated here: (1) for a function `ℌ` that contains the `g^{μν}_στ`, and the step from it to (1a) (`Eq2` of `Statements51`
-has the part of it that concerns the partial integration); variations that vanish on the boundary with their first
-derivatives, as on p. 1112, without compact support inside the region; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
+has the part of it that concerns the partial integration); the derivative of the integral of `ℌ*` itself, which need not
+exist; variations under the boundary conditions of p. 1112 (δq_(ϱ), δg^{μν} and ∂δg_μν/∂x_σ vanish on the boundary), without
+compact support inside the region; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
 fixes 𝔊 (here 𝔊* is the function of footnote 2 of p. 1113, with the constants `κ`, `lam`); the covariance of (7) and (8).
 -/
 
@@ -62,8 +66,9 @@ def EqHamiltonJoint : Prop :=
 /-- (6), (7), (8), pp. 1112–1113: "machen wir folgende Annahme ℌ = 𝔊 + 𝔐, (6) wobei 𝔊 nur von den g^{μν}, g^{μν}_σ,
 g^{μν}_στ, 𝔐 nur von g^{μν}, q_(ϱ), q_(ϱ)α abhänge. Die Gleichungen (4), (4a) [(4), (5)] nehmen dann die Form an
 ∂/∂x_α (∂𝔊*/∂g^{μν}_α) − ∂𝔊*/∂g^{μν} = ∂𝔐/∂g^{μν} (7) ∂/∂x_α (∂𝔐/∂q_(ϱ)α) − ∂𝔐/∂q_(ϱ) = 0. (8) Dabei steht 𝔊* zu 𝔊 in
-derselben Beziehung wie ℌ* zu ℌ." With `𝔊* = GsG κ lam` for `κ ≠ 0` and every `lam`, and `𝔐` C² on an open set `O` that contains the
-arguments given by the fields on `U`: the first variation of the integral of `𝔊* + 𝔐` vanishes for all pairs of `C^∞`
+derselben Beziehung wie ℌ* zu ℌ." With `𝔊* = GsG κ lam` for `κ ≠ 0` and every `lam`, `Fld 2 g U`, `q` C² on `U`, and `𝔐` C² on an
+open set `O` that contains the arguments given by the fields on `U`: the derivative at `ε = 0` of the integral of the change of
+`𝔊* + 𝔐` vanishes for all pairs of `C^∞`
 variations with compact support inside `U`, symmetric for the `g^{μν}`, if and only if (7) and (8) hold on `U`. -/
 def EqHamiltonSeparated : Prop :=
   ∀ (m : ℕ) (κ lam : ℝ) (M : Matrix (Fin 4) (Fin 4) ℝ → (Fin m → ℝ) → (Fin 4 → Fin m → ℝ) → ℝ)
