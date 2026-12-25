@@ -3,7 +3,7 @@ message: "If you use this Lean 4 formalization, the errata catalogue, or Einstei
 type: software
 title: "einstein-lean: Einstein's relativity papers, 1905–1918, in Lean 4, with selected later results"
 version: 2.6.0
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
 url: "https://scottdhughes.github.io/einstein-lean/"
