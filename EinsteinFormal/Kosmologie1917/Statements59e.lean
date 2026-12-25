@@ -22,7 +22,7 @@ Not stated here: centres outside the middle half of a shell; for `β = 4/5` a li
 the two sequences (that the cubes meet no other shell is (1), for all centres in the middle half); other averaging regions
 than these cubes; and the potential φ, which does not occur. `EqStars143` of leg 59c has, for this system, that the potential of the
 stars tends to `0` at infinity along points at distance at least `2^n` from every star of shell `n`, and that the radial potential
-of the cumulative mass has a finite limit; near a star the potential of the stars is unbounded.
+of the cumulative mass has a finite limit.
 -/
 
 set_option autoImplicit false

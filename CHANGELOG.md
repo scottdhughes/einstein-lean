@@ -43,8 +43,8 @@ docstring and in the scope section of the [README](README.md).
   - `Hamilton1916` leg `51c`: the statements start from functions of first derivatives, so (1) and (3) of the paper are not
     among them; the matter term is a given array, and `𝔐` does not occur; `eulerLagrange` is minus the left side of (4) and (5).
   - `Kosmologie1917` leg `59d`: pp. 149–152 do not mention the elliptic space, and no clause connects the array (11) or the
-    integral with the sphere or its quotient. Leg `59e`: not a complete classification; for `β = 4/5` two sequences of centres are
-    treated. The shells, cubes and exponents are not the paper's.
+    integral with the sphere or its quotient. Leg `59e`: not a complete classification; for `β = 4/5` the limits of the
+    mean density are given along two sequences of centres only. The shells, cubes and exponents are not the paper's.
   - `Grundlage1916` leg `38b`: the potential integrals are those of a homogeneous sphere, not of a general source. `Grundlage1916`
     legs `37`, `38`, `Naeherung1916` leg `45`, `Gravitationswellen1918` legs `39`, `40`, `Kosmologie1917` leg `49` and `Hamilton1916` leg
     `51` now point to the legs that state what they leave out.

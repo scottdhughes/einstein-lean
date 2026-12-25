@@ -540,7 +540,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           Fifteen of Einstein's papers on special and general relativity (1905–1918), worked through equation by equation in
           Lean 4 and proved: nearly all their displayed equations, 602 statements from a comparison with the papers as first printed, and 33 later additions.
           Where the print is wrong, a corrected form is proved, or an example against the printed one; the errata tab lists the findings, conventions and wording included. Eighteen
-          further directories hold a smaller set of selected results from later works (to 1975), in modern notation and
+          further directories hold a smaller set of selected results from two more of his 1905 papers and from later works (to 1975), in modern notation and
           often narrower than the theorem their directory is named after; the repository's README says for each what is
           stated and what is not. Sixteen further statements, a modern supplement on the initial singularity of
           Robertson–Walker universes (<code>FLRWSingularity</code>), are in the repository and are not listed here.
@@ -642,7 +642,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="controls-bar">
         <input type="search" id="err-search" class="search-input" placeholder="Search errata, pages, symbols, Lean declarations, or effects… (press /)" />
         <select id="err-paper-filter" class="select-input">
-          <option value="">All works with findings</option>
+          <option value="">All works</option>
         </select>
         <select id="err-cat-filter" class="select-input">
           <option value="">All findings (147)</option>

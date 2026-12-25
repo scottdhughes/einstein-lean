@@ -83,8 +83,8 @@ English translation supplement.
 ## The eighteen further works
 
 These are selected results from two more of Einstein's 1905 papers and from later papers by Einstein and by other authors.
-They are written in modern notation; they are not the displayed equations of those papers, and several are later than the
-paper their directory is named after. A directory name or an `Einstein<year>` namespace says where a statement is filed, not
+They are written in modern notation. Some agree with a displayed equation of the paper, others are derived from it or stand in
+no print, and several are later than the paper their directory is named after. A directory name or an `Einstein<year>` namespace says where a statement is filed, not
 who wrote the result. The statements of seventeen of these works were compared with the prints
 ([below](#comparison-of-the-further-works-with-the-prints)); the three of `KerrNewman1965` were not.
 
