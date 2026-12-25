@@ -22,8 +22,8 @@ Readings, stated once:
   x₂²/r²), are the value at α = 0 plus α times the derivative there.
 * A unit rod "parallel der x-Achse" is dx = d e₁ with ds² = −1, one along x₂ is dx = d e₂, a clock period is
   dx = d e₄ with ds = 1; the coordinate length (period) is the positive root d.
-* (68a)'s integral is not formalized (Mathlib has no Newtonian potential). As in leg 37, the closed form `ballPot` of
-  a homogeneous sphere is an input, not derived from the integral: `ballPot C ρ₀ R` stands for −C ∫ϱ dτ/r,
+* (68a)'s integral is not formalized in this leg. As in leg 37, the closed form `ballPot` of a homogeneous sphere is an
+  input; leg 38b derives it from the integral (`EqBallPotIntegral`). Here `ballPot C ρ₀ R` stands for −C ∫ϱ dτ/r,
   `ballPot (−1) ρ₀ R` for ∫ϱ dτ/r, and `ballMass ρ₀ R` = (4π/3)ρ₀R³ for M. Outside the sphere it is the field of a
   mass M at the origin, "einen im Anfangspunkt des Koordinatensystems befindlichen felderzeugenden Massenpunkt". The
   potential of (67) is g₄₄/2, so in first order g₄₄ = 1 + 2Φ with Φ the (68a) (leg 37's `Eq68a` (i)).

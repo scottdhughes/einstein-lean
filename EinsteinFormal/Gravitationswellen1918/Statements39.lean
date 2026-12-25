@@ -31,9 +31,11 @@ Readings, stated once:
 * "Führe ich ein neues Koordinatensystem ein, so hängen die g_μν des neuen Systems von den 4 willkürlichen Funktionen
   ab": the substitution x = x′ + ε ξ(x′) (`shiftMap`), with the g_μν of the new system by the transformation law
   (`Einstein1915.Nov11.gpull`); the four functions are ξ₁, …, ξ₄.
-* (7): the integral is not formalized (Mathlib has no retarded potential, nor Newton's). `Eq7` states (6) for a field
+* (7): the integral is not formalized in this leg. `Eq7` states (6) for a field
   without x₄-dependence, where the integral is that of a static source, with the classical closed form `ballPot` of
-  −C ∫ϱ dτ/r for a homogeneous sphere (leg 37) standing for it: the closed form is an input, not derived.
+  −C ∫ϱ dτ/r for a homogeneous sphere (leg 37) standing for it: the closed form is an input here. Leg 38b
+  (`Grundlage1916`) derives it from the integral (`EqBallPotIntegral`) and states the retarded integral for a homogeneous
+  sphere whose density depends on the time (`EqRetardedBallPot`); other sources are not treated.
 
 Not formalized here: "Die wichtige Frage, wie die Ausbreitung der Gravitationsfelder erfolgt, ist schon vor anderthalb
 Jahren in einer Akademiearbeit von mir behandelt worden. Da aber meine damalige Darstellung des Gegenstandes nicht

@@ -27,9 +27,11 @@ Readings, stated once:
   g > 0 and √−g = i√g, a constant factor of a homogeneous row; `Eq7a` states the law's factors with √g.
 * "Durch Multiplikation mit ∂γ_μν/∂x_σ": the multiplier is printed unprimed (∂γ, not ∂γ′), γ the field of (8).
   `EqEnergy690` states the step with this multiplier and, for comparison, with ∂γ′.
-* (9): the retarded integral is not formalized (Mathlib has no retarded potential, nor Newton's); `Eq9` states its
+* (9): the retarded integral is not formalized in this leg; `Eq9` states its
   static case with the classical closed form `ballPot` of −C ∫ϱ dV₀/r for a homogeneous sphere (leg 37) standing for
-  it, as leg 39's `Eq7` does for (7) of 1918: the closed form is an input, not derived. The point mass of (13) is
+  it, as leg 39's `Eq7` does for (7) of 1918: the closed form is an input here. Leg 38b (`Grundlage1916`) derives it from the
+  integral (`EqBallPotIntegral`) and states the retarded integral for a homogeneous sphere whose density depends on the
+  time (`EqRetardedBallPot`); other sources are not treated. The point mass of (13) is
   the homogeneous sphere of leg 40 seen from outside.
 * Regularity, carried inline where a clause needs it: C² where second derivatives are exchanged or the first-order part
   of a derivative is taken, C³ where third derivatives are exchanged. Sufficient, not shown necessary.

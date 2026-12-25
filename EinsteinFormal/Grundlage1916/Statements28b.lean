@@ -9,7 +9,7 @@ A. Einstein, *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der P
 Same layout as `EinsteinFormal.Grundlage1916.Statements28`: each statement is a `Prop`, proved in
 `EinsteinFormal.Grundlage1916.Proofs28b`.
 
-This leg closes the Riemann flatness sufficiency gap documented in `Statements28.lean`:
+The sufficiency, near a point, that `Statements28.lean` refers to:
 * `EqFlatParallelFrame`: on a neighborhood of `y₀`, vanishing of `B43` for a `C³` symmetric nondegenerate metric `g`
   yields a `C²` parallel coframe `A : Pt → Matrix (Fin 4) (Fin 4) ℝ` with `A y₀ = 1` and
   `∂_σ A^a_μ = ∑_ρ {μσ, ρ} A^a_ρ` (equivalently `ext1 g (fun z μ => A z a μ) z μ σ = 0`).

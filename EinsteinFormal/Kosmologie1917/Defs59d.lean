@@ -1,18 +1,18 @@
 import EinsteinFormal.Kosmologie1917.Defs49
 
 /-!
-# Definitions: Global topology and volume of `S³` vs. elliptic space `ℝP³` (1917 S5), leg 59d
+# Definitions: the sphere and the elliptic space, leg 59d
 
 A. Einstein, *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917,
-pp. 149–152 (Deviation S5: "ein sphärischer Raum" vs. elliptic space obtained by identifying antipodal points,
-and the volume `2π²R³` in (15) vs. the elliptic volume `π²R³`).
+pp. 149–152: "ein sphärischer Raum", the sphere (10). The elliptic space, the sphere with opposite points identified, is
+not in those pages.
 
 Definitions:
 * `S3 R` — the 3-sphere `{p : Fin 4 → ℝ // sumSq p = R ^ 2}` of radius `R`.
 * `antipodal R` — the antipodal map `p ↦ -p` on `S3 R`.
 * `antipodalSetoid R` — the equivalence relation `p ~ q ↔ p = q ∨ p = antipodal R q`.
 * `RP3 R` — the elliptic space `Quotient (antipodalSetoid R)` with its quotient topology.
-* `projRP3 R` — the 2-sheeted covering projection `S3 R → RP3 R`.
+* `projRP3 R` — the projection `S3 R → RP3 R`.
 * `volElem11 R ξ` — the Riemannian volume density `√(det γ_μν) = R / √(R² − ρ²)` of (11) on `ρ² < R²`.
 * `openBall3 R` — `{ξ : Fin 3 → ℝ | rho2 ξ < R ^ 2}`.
 -/
@@ -55,7 +55,7 @@ def RP3 (R : ℝ) : Type := Quotient (antipodalSetoid R)
 instance (R : ℝ) : TopologicalSpace (RP3 R) :=
   inferInstanceAs (TopologicalSpace (Quotient (antipodalSetoid R)))
 
-/-- The canonical 2-sheeted covering projection `π : S³ → ℝP³`. -/
+/-- The projection `S³ → ℝP³` that sends a point to its class. -/
 def projRP3 (R : ℝ) : S3 R → RP3 R := Quotient.mk (antipodalSetoid R)
 
 /-- The half-meridian curve on `S³` from north pole `(0,0,0,R)` to south pole `(0,0,0,-R)`. -/

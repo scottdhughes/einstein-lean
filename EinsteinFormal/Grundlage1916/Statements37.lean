@@ -38,10 +38,10 @@ Readings, stated once:
   engeren Sinne bestimmt … d. h. durch das zweite Glied der rechten Seite von (58)": along the family the density is
   ερ (the matter is the source of a first-order field), the pressure ε²p (of higher order), and the matter moves
   slowly ("die das Gravitationsfeld erzeugende Materie nur langsam … bewegt"), with the velocities `slowField w ε`.
-* (68a), "−ϰ/8π ∫ϱ dτ/r": the integral is not formalized (Mathlib has no Newtonian potential). `Eq68a` states the
+* (68a), "−ϰ/8π ∫ϱ dτ/r": the integral is not formalized in this leg. `Eq68a` states the
   potential g₄₄/2 of (67) with (68), and for a homogeneous sphere, whose integral has the classical closed form
   `ballPot`, that Δ of the closed form is κϱ/2 inside exactly when the prefactor is κ/8π. The closed form is an input,
-  not derived from the integral.
+  not derived from the integral; leg 38b derives it (`EqBallPotIntegral`). Other sources are not treated.
 * (69): the page states K = 6,7 · 10⁻⁸ and not c; `Eq69` takes c between 2,997 · 10¹⁰ and 3 · 10¹⁰ (cm/sec).
 * The row of p. 816 as printed reads "v = √(dx₁²/dx₄ + dx₂²/dx₄ + dx₃²/dx₄)", each denominator dx₄ unsquared: the
   radicand is of degree 1 in the differentials, not a square of a speed. The Props use the squared ratios (`vSpeed`);

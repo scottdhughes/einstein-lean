@@ -1,7 +1,7 @@
 import EinsteinFormal.Kosmologie1917.Defs59c
 
 /-!
-# Definitions: *Kosmologische Betrachtungen* (1917), § 1, pp. 142–143, leg 59e — Continuous Averaging-Scale Regimes
+# Definitions: *Kosmologische Betrachtungen* (1917), § 1, pp. 142–143, leg 59e: the scale of the mean density
 
 Complements leg 59c (`Defs59c`, `EqStars143`), which exhibited two isolated averaging cube scales
 `starA n = (starR n)^(11/15)` and `starB n = (starR n)^(14/15)`. Here we parameterize the averaging cube

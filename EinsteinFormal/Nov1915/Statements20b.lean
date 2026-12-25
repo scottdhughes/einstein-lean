@@ -6,16 +6,16 @@ import EinsteinFormal.Nov1915.Statements20
 Same layout as `EinsteinFormal.Nov1915.Statements20`: each statement is a `Prop`, proved in
 `EinsteinFormal.Nov1915.Proofs20b`.
 
-This leg closes three mathematical gaps noted in `Statements9.lean` and `Statements20.lean`:
+Three points that `Statements9.lean` and `Statements20.lean` leave open:
 * `PlanarMotion` (p. 835, "in der Bahnebene"): any spatial central-force motion d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3)—which
   covers both the Newtonian equation (7a) and the post-Newtonian equation (7b)—conserves the 3D angular momentum vector
   L = x × v, stays in the fixed plane orthogonal to L, and when L ≠ 0 admits an explicit proper spatial rotation
-  R ∈ SO(3) placing the motion in the coordinate plane y₃ = 0 with constant positive areal velocity ‖L‖.
+  R ∈ SO(3) placing the motion in the coordinate plane y₃ = 0 with y₁y′₂ − y₂y′₁ = ‖L‖, twice the areal velocity.
 * `HalfOrbitUnique` (p. 838): any two strictly increasing solutions of (11) running from aphelion α₁ to perihelion α₂
   from the same starting angle φ₁ share the same angle span φ₂ − φ₁ and coincide pointwise on [φ₁, φ₂].
 * `GlobalOrbitExists` (p. 838): under the hypotheses of `OrbitExists` and `Eq13`, the perihelion–aphelion orbit
   continues to a globally differentiable `2L`-periodic solution of (11) on all of ℝ, alternating strictly between
-  aphelion and perihelion across every revolution n ∈ ℤ with cumulative advance n(2L − 2π) obeying the `Eq13` bounds.
+  aphelion and perihelion on every revolution; after n ∈ ℕ revolutions the advance n(2L − 2π) obeys n times the `Eq13` bounds.
 
 Not formalized here: that (7b) is the equation of motion of the field to the order considered (it is a hypothesis).
 -/
@@ -24,10 +24,10 @@ namespace Einstein1915.Nov18
 
 open Einstein1915.Nov4
 
-/-- p. 835, "in der Bahnebene" (closing the planarity hypothesis of `Polar` in `Statements9.lean`): under any central
+/-- p. 835, "in der Bahnebene" (a hypothesis of `Polar` in `Statements9.lean`): under any central
 acceleration d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3), the 3D angular momentum vector L = x × v is constant, both x(s) and
 v(s) lie in the fixed plane L · x = 0, and whenever L ≠ 0 there exists a proper orthogonal rotation R ∈ SO(3) mapping
-the motion into the coordinate plane y₃ = 0 with constant planar areal velocity y₁ y'₂ − y₂ y'₁ = ‖L‖. -/
+the motion into the coordinate plane y₃ = 0 with y₁ y'₂ − y₂ y'₁ = ‖L‖, twice the areal velocity. -/
 def PlanarMotion : Prop :=
   ∀ (x v : ℝ → Pt) (f : ℝ → ℝ), Moves x v →
     (∀ s (ν : Fin 4), ν ≠ 3 → HasDerivAt (fun s => v s ν) (f s * x s ν) s) →
@@ -46,7 +46,7 @@ def PlanarMotion : Prop :=
                 - (∑ j : Fin 3, R 1 j * x s j.castSucc) * (∑ j : Fin 3, R 0 j * v s j.castSucc)
                 = Real.sqrt (L₀ ^ 2 + L₁ ^ 2 + L₂ ^ 2))
 
-/-- p. 838, uniqueness of the half-orbit of (11) (closing the uniqueness gap noted in `Statements20.lean`): under the
+/-- p. 838, uniqueness of the half-orbit of (11): under the
 hypotheses of `HalfOrbitExists`, any two strictly increasing solutions of (11) starting at aphelion α₁ at φ₁ and
 reaching perihelion α₂ have the same upper endpoint φ₂ and agree identically on [φ₁, φ₂]. -/
 def HalfOrbitUnique : Prop :=
@@ -62,8 +62,7 @@ def HalfOrbitUnique : Prop :=
     StrictMonoOn Y (Set.Icc φ₁ ψ₂) → Y φ₁ = α₁ → Y ψ₂ = α₂ →
     ψ₂ = φ₂ ∧ ∀ φ ∈ Set.Icc φ₁ φ₂, Y φ = X φ
 
-/-- p. 838, global multi-revolution continuation of the orbit of (11) (closing the continuation gap noted in
-`Statements20.lean`): under the hypotheses of `OrbitExists` and `Eq13`, there exist a half-period L > 0 and a globally
+/-- p. 838, global multi-revolution continuation of the orbit of (11): under the hypotheses of `OrbitExists` and `Eq13`, there exist a half-period L > 0 and a globally
 differentiable `2L`-periodic solution `(X, X')` of (11) on all of ℝ visiting aphelion at every `2nL` and perihelion at
 every `(2n + 1)L`, strictly monotone on each half-revolution, with cumulative perihelion advance `n(2L − 2π)` bounded by
 `n · 3πk` and `n · (3πk + 32πk²)` for every number of revolutions `n : ℕ`. -/

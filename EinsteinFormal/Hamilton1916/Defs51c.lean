@@ -1,18 +1,15 @@
 import EinsteinFormal.Hamilton1916.Defs51b
 
 /-!
-# Definitions: Integral variational Euler–Lagrange derivations (1916 *Hamilton*), leg 51c
+# Definitions: the variational principle as an integral (1916 *Hamilton*), leg 51c
 
 A. Einstein, *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916,
-pp. 1111–1113, equations (1), (1a), (3), (4), (5), and (7).
-
-Upgrades the jet-level partial-integration identity (`Eq2`) to genuine 4D Lebesgue integral
-variational derivations (`δ ∫ 𝔥* dτ = 0`) for compactly supported variations:
+pp. 1111–1113, equations (1a), (4), (5) and (7), with Lebesgue integrals over `ℝ⁴` and variations of compact support:
 
 * `jetQ q x α i` — the first-order jet `∂q_i / ∂x_α` of a multi-component field `q : Pt → Fin m → ℝ`.
 * `dLq L q dq i` and `dLdq L q dq i α` — partial derivatives `∂L / ∂q_i` and `∂L / ∂q_{i,α}`.
 * `eulerLagrange L q i x` — the Euler–Lagrange expression `∂L/∂q_i − ∑_α ∂_α (∂L/∂q_{i,α})`
-  corresponding to equations (4) and (5) of p. 1112.
+  that is minus the left side of equations (4) and (5) of p. 1112.
 * `actionDiffQ L q η ε` — the compactly supported action difference
   `∫ x, (L (q x + ε η x, ∂(q + ε η) x) − L (q x, ∂q x))` over `Pt = ℝ⁴`.
 * `actionDiffGstar κ lam g h ε` — the compactly supported gravitational action difference
@@ -45,7 +42,7 @@ noncomputable def dLdq {m : ℕ} (L : (Fin m → ℝ) → (Fin 4 → Fin m → �
     (q : Fin m → ℝ) (dq : Fin 4 → Fin m → ℝ) (i : Fin m) (α : Fin 4) : ℝ :=
   deriv (fun ε : ℝ => L q (dq + ε • dirQ α i)) 0
 
-/-- The Euler–Lagrange expression `∂L/∂q_i − ∑_α ∂/∂x_α (∂L/∂q_{i,α})` at `x`, eqs. (4)–(5). -/
+/-- The Euler–Lagrange expression `∂L/∂q_i − ∑_α ∂/∂x_α (∂L/∂q_{i,α})` at `x`: minus the left side of (4), (5). -/
 noncomputable def eulerLagrange {m : ℕ} (L : (Fin m → ℝ) → (Fin 4 → Fin m → ℝ) → ℝ)
     (q : Pt → Fin m → ℝ) (i : Fin m) (x : Pt) : ℝ :=
   dLq L (q x) (jetQ q x) i - ∑ α, pd (fun z => dLdq L (q z) (jetQ q z) i α) α x

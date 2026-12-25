@@ -6,11 +6,12 @@ import EinsteinFormal.Grundlage1916.Defs38b
 Same layout as `EinsteinFormal.Grundlage1916.Statements38`: each statement is a `Prop`, proved in
 `EinsteinFormal.Grundlage1916.Proofs38b`.
 
-This leg closes the potential-integral caveat noted in `README.md`, `Statements37.lean` ((68a)), `Statements38.lean`
-((70a)), `Naeherung1916/Statements45.lean` ((9)), and `Gravitationswellen1918/Statements39–40.lean` ((7), (11)):
+For a homogeneous sphere centred at the origin this leg derives from the integrals what `Statements37.lean` ((68a)),
+`Statements38.lean` ((70a)), `Naeherung1916/Statements45.lean` ((9)) and `Gravitationswellen1918/Statements39–40.lean` ((7),
+(11)) take as a closed form. Not stated: the integrals for any other source, and with them (68a), (9) and (7) in general.
 * `EqSphericalWave`: every `C²` outgoing or incoming spherical wave `f(t ± r)/r` satisfies the exact 3+1D
   homogeneous wave equation `Δu − ∂²u/∂t² = 0` wherever `r ≠ 0`.
-* `EqBallPotIntegral`: Newton's Shell Theorem from genuine 3D Lebesgue integration — for every `R > 0`, `ρ₀`, `C`,
+* `EqBallPotIntegral`: Newton's shell theorem from the Lebesgue integral over the ball: for every `R > 0`, `ρ₀`, `C`,
   and every `x : Pt` (interior, exterior, boundary, and origin), `ρ₀ / |x - y|` is Lebesgue integrable on `ball3 R`,
   `newtonBallPot C ρ₀ R x = ballPot C ρ₀ R x` identically, and `Δ(newtonBallPot (κ / 8π) ρ₀ R)` equals `κ ρ₀ / 2`
   inside the ball and `0` outside.
@@ -34,8 +35,8 @@ def EqSphericalWave : Prop :=
   ∀ (f : ℝ → ℝ) (s : ℝ) (x : Pt), (s = 1 ∨ s = -1) → ContDiff ℝ 2 f → rr x ≠ 0 →
     dalembert (fun z => f (z 3 + s * rr z) / rr z) x = 0
 
-/-- pp. 818–820, (68a) and (70a), deriving `ballPot` from the genuine 3D Lebesgue Newtonian potential integral
-(Newton's Shell Theorem): for every `C ρ₀ R : ℝ` with `0 < R` and every `x : Pt`,
+/-- pp. 818–820, (68a) and (70a), deriving `ballPot` from the Newtonian potential as a Lebesgue integral
+(Newton's shell theorem): for every `C ρ₀ R : ℝ` with `0 < R` and every `x : Pt`,
 (i) `y ↦ ρ₀ / |x - y|` is Lebesgue integrable on `ball3 R`;
 (ii) `newtonBallPot C ρ₀ R x = ballPot C ρ₀ R x` identically (inside, outside, boundary, and origin);
 (iii) for `C = κ / (8π)`, `Δ(newtonBallPot (κ / (8π)) ρ₀ R) x = κ ρ₀ / 2` for `rr x < R` and `0` for `R < rr x`. -/
@@ -47,7 +48,7 @@ def EqBallPotIntegral : Prop :=
     ∧ (∀ (κ : ℝ) (x : Pt), R < rr x → lap3 (newtonBallPot (κ / (8 * Real.pi)) ρ₀ R) x = 0)
 
 /-- Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of
-radius `R > 0` (discharging the retarded-integral caveat of `Naeherung1916` (9) and `Gravitationswellen1918` (7)):
+radius `R > 0` (the integral of `Naeherung1916` (9) and `Gravitationswellen1918` (7) for this source):
 for every `C R : ℝ` with `0 < R` and every continuous `g : ℝ → ℝ` with successive antiderivatives `G, H, K`
 (`G' = g`, `H' = G`, `K' = H`),
 (i) `y ↦ g(x₄ - |x - y|) / |x - y|` is Lebesgue integrable on `ball3 R` for every `x : Pt`;
