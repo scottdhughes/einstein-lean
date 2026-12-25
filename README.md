@@ -3,15 +3,16 @@
 Fifteen of Einstein's papers on special and general relativity, worked through equation by equation in Lean 4 with
 Mathlib: from *Zur Elektrodynamik bewegter Körper* and *E = mc²* (1905), through the four papers of November 1915 and *Die
 Grundlage der allgemeinen Relativitätstheorie* (1916), to gravitational waves and the energy of the closed universe (1918).
-A formula is stated as Einstein printed it, where the print is right, and proved. Where the print is wrong, the corrected
-form is proved, and the mistake is recorded: [102 errata and 45 deviations](docs/ERRATA-AND-DEVIATIONS.md), all but one of them in
-these papers.
+A formula is stated as Einstein printed it, where the print is right, and proved, sometimes with an added hypothesis or in a
+special case. Where the print is wrong, a corrected form is proved, or an example against the printed one. A separate list records
+[102 errata and 45 deviations](docs/ERRATA-AND-DEVIATIONS.md), from wrong values to conventions that the print leaves unsaid; all
+but one are in these papers.
 
 Three examples:
 
-- **Mercury (18 November 1915, p. 838).** Einstein's orbit equation (11) has an orbit with the given nearest and farthest
-  distances, and its perihelion advances per revolution by `3πα/(a(1 − e²))`, with an explicit bound on the error of that
-  approximation, when `α/(a(1 − e²)) ≤ 1/8` (`AdvanceOfOrbit`).
+- **Mercury (18 November 1915, p. 838).** If the cubic of Einstein's orbit equation (11) has the reciprocal nearest and
+  farthest distances as roots, and `α/(a(1 − e²)) ≤ 1/8`, there is an orbit between them, and its perihelion advances per
+  revolution by `3πα/(a(1 − e²))`, with an explicit bound on the error of that approximation (`AdvanceOfOrbit`).
 - **Gravitational waves (1918, p. 164).** The printed formula (30) for the energy a system radiates has `ϰ/80π`. The
   value that follows from the paper's own energy expression (9) is `ϰ/40π`, twice as much. Both are derived (`Eq30`).
 - **De Sitter's universe (1918, pp. 271–272).** Einstein held that the surface `r = πR/2` is a genuine singularity until the
@@ -22,20 +23,21 @@ Three examples:
 
 | Part | Size | What it is |
 |---|---|---|
-| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 634 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. Each statement was compared with the paper as first printed. |
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 635 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 33 were added later (see *How to read a statement*, below). |
 | [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 86 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 720. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 721. |
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 720 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 721 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
-**How to read a statement of the fifteen papers.** Its docstring names the page, quotes the German where there is a
-sentence to quote, and says what is stated: the formula as printed, the formula corrected, or the formula under a
-hypothesis that the print leaves tacit. Approximations are stated as derivatives or with explicit error bounds. Statements
-marked unprinted go beyond the print; so do 18 statements added after the comparison (legs `20b`, `28b`, `29b`, `38b`,
-`51c`, `59c`, `59d`, `59e`). The nine added in `v2.3.0` (`Nov1915` legs `80`, `80b`, `80c`) state further claims of the
+**How to read a statement of the fifteen papers.** Its docstring as a rule names the page, quotes the German where
+there is a sentence to quote, and says what is stated: the formula as printed, the formula corrected, or the formula under a
+hypothesis that the print leaves tacit. Approximations are stated as derivatives, with exact remainders or with explicit error
+bounds; a few enter as hypotheses. Statements
+marked unprinted go beyond the print. So do, wholly or in part, 19 statements added after the comparison (legs `20b`, `28b`,
+`29b`, `38b`, `51c`, `59c`, `59d`, `59e`, and `59f`, added in `v2.6.0`). The nine added in `v2.3.0` (`Nov1915` legs `80`, `80b`, `80c`) state further claims of the
 papers of November 1915: the display (3) of 4 November, and what the papers say in words, mostly on the covariance of the
 field equations. Five more, added in `v2.4.0` (`Grundlage1916` legs `28c`, `30b`, `81`; `Energiesatz1918` leg `53c`) state claims that
 two papers of 1916 and 1918 make in words.
@@ -43,8 +45,11 @@ two papers of 1916 and 1918 make in words.
 **What it is not.**
 
 - It is not every line of the fifteen papers. Nearly all the displayed equations are stated, a few only in part or in a
-  special case. Left out are, among others, the variational principles as integrals (their pointwise equations are
-  stated), some integrals, such as the retarded potential beyond its static case, and physical interpretation. The headers
+  special case. Left out are, among others: the variational principle for the gravitational field and matter
+  together, with second derivatives (`Hamilton1916` leg `51c` varies the integral of a function of the fields and their first
+  derivatives, and that of the gravitational part with a given matter term); the potentials in space as integrals over a
+  general source (`Grundlage1916` leg `38b` has them for a homogeneous sphere, in the retarded case with a density that depends on
+  the time); and physical interpretation. The headers
   of the files name the main omissions; they do not list everything that a paper says only in words.
 - It is not a general theory of relativity on manifolds. Nearly everything is computed in coordinates, at a point or in one
   chart.
@@ -64,7 +69,7 @@ two papers of 1916 and 1918 make in words.
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 267 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 14 |
-| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 34 |
+| *Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie*, Sitzungsberichte 1917, 142–152 | `Kosmologie1917` | `Einstein1917.Kosmologie` | 35 |
 | *Über Gravitationswellen*, Sitzungsberichte 1918, 154–167 | `Gravitationswellen1918` | `Einstein1918.Gravitationswellen` | 52 |
 | *Prinzipielles zur allgemeinen Relativitätstheorie*, Annalen der Physik 55 (1918), 241–244 † | `Prinzipielles1918` | `Einstein1918.Prinzipielles` | 7 |
 | *Kritisches zu einer von Hrn. de Sitter gegebenen Lösung der Gravitationsgleichungen*, Sitzungsberichte 1918, 270–272 † | `DeSitter1918` | `Einstein1918.DeSitter` | 4 |
@@ -97,7 +102,7 @@ written into the definition or the statement and is not derived.
 | Lemaître, *Un Univers homogène de masse constante et de rayon croissant*, Ann. Soc. Sci. Bruxelles 47A (1927), 49–59; Eddington 1930 | `Lemaitre1927` | 5 | The field equations, energy conservation, the redshift for rays with a fixed value of `∫ dt/R`, the velocity–distance law as the limit of `z/d` for nearby sources, and, for dust with the `λ` and mass of the static solution, the sign of `R″` on either side of its radius. The instability of the static solution is not stated as a statement about solutions. |
 | Robertson, *Relativistic Cosmology* (1933) and *Kinematics and World-Structure* (1935–1936); Walker 1937; Etherington 1933 | `FLRW1935` | 4 | For the supplied Robertson–Walker metric with any real `k`: the field equations, computed from the metric, are equivalent to the two Friedmann equations; pullback identities with supplied Jacobians; the redshift for rays with a fixed value of `∫ dt/a`; the range of `r` in which the metric is Lorentzian. The relation `d_L = (1+z)² d_A` holds for the closed forms by their definitions. Not stated: that the symmetry forces this metric, and Etherington's theorem for a general spacetime. |
 | Einstein, Podolsky and Rosen, *Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?*, Phys. Rev. 47 (1935), 777–780; Bohm 1951; Bell 1964; Clauser, Horne, Shimony and Holt 1969; Tsirelson 1980 | `EPR1935` | 7 | The singlet correlations in Bohm's spin form, as real 4×4 matrices; the CHSH bound 2 over any probability space, and Bell's three-angle inequality when the two response functions are perfectly anticorrelated (`B = −A`); the violation by the singlet, and the bound 2√2 for real unit vectors and spin directions in one plane; Mathlib's Tsirelson inequality for ordered ★-algebras; also, marked unprinted (leg `69c`), Cauchy's planar half-perimeter average `(1/4) ∫_0^{2π} (max − min) dθ` (`π/2` times the directional mean width) for two and three points (distance and triangle half-perimeter, unchanged when a fourth point lies on a side `[a, b]`), algebraic identities for two hand-entered `2×4` and `4×4` matrices, and the planar `ℓ¹` metric on the unit square against the midpoint and four-point parallelogram-defect identities in any real inner-product space. The argument of the 1935 paper is not formalized. |
-| Einstein and Rosen, *The Particle Problem in the General Theory of Relativity*, Phys. Rev. 48 (1935), 73–77; Kruskal 1960; Fuller and Wheeler 1962 | `EinsteinRosen1935` | 4 | The bridge metric, its vacuum equations for `u ≠ 0` computed from the metric, its pullback from the Kruskal form, the degeneracy at `u = 0`, and injectivity of the fixed-time slice maps. A light-cone lemma in the `(X, T)` plane: a curve with `|X′| ≤ T′` that starts in `X > |T|` does not reach `X < −|T|`. That no causal curve of the metric crosses the bridge is not stated. |
+| Einstein and Rosen, *The Particle Problem in the General Theory of Relativity*, Phys. Rev. 48 (1935), 73–77; Kruskal 1960; Fuller and Wheeler 1962 | `EinsteinRosen1935` | 4 | The bridge metric, its vacuum equations for `u ≠ 0` computed from the metric, its pullback from the Kruskal form, the degeneracy at `u = 0`, and injectivity of the fixed-time slice maps. A light-cone lemma in the `(X, T)` plane: a curve with `abs X′ ≤ T′` that starts in `X > abs T` does not reach `X < −abs T`. That no causal curve of the metric crosses the bridge is not stated. |
 | Tolman 1939; Oppenheimer and Volkoff, *On Massive Neutron Cores*, Phys. Rev. 55 (1939), 374–381; Buchdahl 1959 | `TOV1939` | 4 | The Tolman–Oppenheimer–Volkoff equations derived from the field equations of a static spherically symmetric perfect fluid; Schwarzschild's interior solution satisfies them; `2M/R < 8/9` for functions `m`, `ζ` under the statement's hypotheses, among them Buchdahl's identity, `m/r³` non-increasing, `ζ` continuous on `[0, R]`, the matching at the surface and `ζ(0) > 0`. The two parts are not joined into a statement about every fluid star. |
 | Oppenheimer and Snyder, *On Continued Gravitational Contraction*, Phys. Rev. 56 (1939), 455–459 | `OppenheimerSnyder1939` | 3 | A closed dust interior in cycloid form (the paper itself treats the marginally bound case `f² = 1`, p. 457) satisfies the Friedmann identities; scalar identities at the boundary (mass, speed, one component of the extrinsic curvature, normalization); the surface reaches `r = 2M` in finite proper time, and `dt/dτ` diverges there. None of the three is printed in the paper, which matches the two sides by continuity (p. 458) and states the approach to `r = 2M` only as a limit (pp. 456, 459). No glued spacetime is built, and no event horizon or trapped surface is stated. |
 | Arnowitt, Deser and Misner, *Dynamical Structure and Definition of Energy in General Relativity*, Phys. Rev. 116 (1959), 1322–1330, and *The Dynamics of General Relativity* (1962) | `ADM1959` | 3 | The lapse and shift form of a metric with constant coefficients, its determinant and inverse; algebra of the extrinsic curvature and momentum, and `−2 G_nn` for a diagonal homogeneous metric; identities for Painlevé–Gullstrand and Robertson–Walker slices with supplied extrinsic curvature. No action, Hamiltonian, Poisson bracket, evolution equation or energy is stated. |
@@ -105,7 +110,7 @@ written into the definition or the statement and is not derived.
 | Kerr, *Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics*, Phys. Rev. Lett. 11 (1963), 237–238; Boyer and Lindquist 1967 | `Kerr1963` | 4 | The Kerr metric in Boyer–Lindquist coordinates: determinant, inverse, the limits `a = 0` and `M = 0`, and the vacuum equations computed from the metric on the chart; the roots of `Δ` and bounds on the ergosurface; at `r₊` the vector `∂_t + Ω_H ∂_φ` is null; a timelike vector of negative Killing energy in the ergoregion. The Penrose process is not stated: the vector is not shown to be tangent to a geodesic, and the energy balance is arithmetic. |
 | Penrose, *Gravitational Collapse and Space-Time Singularities*, Phys. Rev. Lett. 14 (1965), 57–59; Raychaudhuri 1955 | `Penrose1965` | 3 | The decomposition of `tr(B²)` for a real matrix; a comparison lemma for a real function with `θ′ ≤ −θ²/d`; the signs of the two supplied null expansions of round spheres in the Eddington–Finkelstein form. Penrose's singularity theorem is not stated: there is no incompleteness, energy condition or congruence in these statements. |
 | Newman, Couch, Chinnapared, Exton, Prakash and Torrence, *Metric of a Rotating, Charged Mass*, J. Math. Phys. 6 (1965), 918–919 | `KerrNewman1965` | 3 | The Kerr–Newman metric in Boyer–Lindquist coordinates with its limits; the field as the exterior derivative of the potential, with both Maxwell equations; the Einstein–Maxwell equations, with curvature and stress tensor computed from the metric and the field. |
-| Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 5 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality; also (leg `71b`) the lower bound `4π√(Q⁴ + 4J²) ≤ A`, printed for `Q = 0` only, and, marked unprinted, the factorization `A² − 16π²(Q⁴ + 4J²) = 4MκA²`, the minimum of the mass over the area, the monotonicity of the Christodoulou–Ruffini mass on `A ≥ 4π√(Q⁴ + 4J²)`, and the shift `4π δJ(2J + δJ)/A` under `J ↦ J + δJ`. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
+| Christodoulou and Ruffini 1971; Smarr 1973; Bardeen, Carter and Hawking 1973; Hawking 1971 and 1974 | `Hawking1974` | 5 | Identities among the closed-form horizon quantities of Kerr–Newman: the mass formulas of Christodoulou–Ruffini and Smarr, the differential of the mass formula (the form of the first law), a bound on the energy radiated when two Schwarzschild black holes merge, under the hypothesis that the area does not decrease, the temperature formula, and `κ = 0` at extremality; also (leg `71b`) the lower bound `4π√(Q⁴ + 4J²) ≤ A`, printed for `Q = 0` only, and, marked unprinted, the factorization `A² − 16π²(Q⁴ + 4J²) = 4MκA²`, the minimum of the mass over the area, the monotonicity of the Christodoulou–Ruffini mass on `A ≥ 4π√(Q⁴ + 4J²)`, and the change `4π δJ(2J + δJ)/A` of the squared mass under `J ↦ J + δJ`. The quantities are not computed from the metric, and the laws of black-hole mechanics are not proved. |
 | Hawking, *Particle Creation by Black Holes*, Commun. Math. Phys. 43 (1975), 199–220 | `Hawking1975` | 3 | Identities for the Kruskal null coordinates; the occupation numbers that follow from a supplied normalization and a supplied Boltzmann ratio of the Bogoliubov coefficients; the Planck form with its two limits; the solution of a supplied law `dM/dt = −γ/M²`. No quantum field is defined, and the ratio is not derived. Of the 36 clauses 15 are in the paper wholly or in part, about half of them in words only; among the formulas are `κ = 1/4M` (p. 209), the step to its (2.29) in general and for the fraction 1 (pp. 210–211), and its fermion form (p. 211). |
 
 The namespace of each directory is `Einstein<year>.<Name>` (for example `Einstein1963.Kerr`);
@@ -233,7 +238,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 736 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 737 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -241,7 +246,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 729 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 730 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -253,7 +258,7 @@ script, given by `--leanlink-root` and `--wolfram-local`. `LeanLink` must be bui
 repository: a build for another version, even `v4.37.0`, cannot read its files. `--skip-external` runs the part that needs only Lean.
 
 These checks show that each statement is proved. They do not show that a statement says what its docstring or this
-README says; for the fifteen papers that was the comparison with the prints, for nine of the eighteen further works it
+README says; for 602 statements of the fifteen papers that was the comparison with the prints, for nine of the eighteen further works it
 is [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md), for eight more the comparison reported in their docstrings,
 and for `KerrNewman1965` the table above.
 
@@ -302,7 +307,8 @@ finding that those prints are free of misprints.
 Three of the entries:
 
 - *Näherungsweise Integration* (1916), p. 695: the mean radiation over all directions, ⅔ ΣJ⃛², is not fixed by the two
-  reasons the paper gives for it. The mean of (20) is (7 ΣJ⃛² + (ΣJ⃛_αα)²)/15, and the total (21) exceeds the total of
+  reasons the paper gives for it. The mean of (20) is (7 ΣJ⃛² + (ΣJ⃛_αα)²)/15 (both without the factor
+  ϰ/64π²R² of (20)), and the total (21) exceeds the total of
   that mean by ϰ/80π [ΣJ⃛² − ⅓ (ΣJ⃛_αα)²], which for ϰ > 0 is positive unless J⃛ is a multiple of the identity
   (`EqMean695`, `EqTotal695`).
 - *Näherungsweise Integration* (1916), Nachtrag, p. 696: the claim that the ten equations of the plane-wave Ansatz
@@ -317,8 +323,8 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.5.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
-  the 729 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
+- **EinsteinBench (`v2.6.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+  the 730 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the
   prints. The directory also holds a schema, a grader that checks submitted proofs with Lean

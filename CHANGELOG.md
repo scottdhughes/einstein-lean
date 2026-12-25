@@ -32,6 +32,30 @@ docstring and in the scope section of the [README](README.md).
 | `v2.3.0` | 715 + 13 | `Nov1915` legs `80`, `80b`, `80c` (nine statements on further claims of the November 1915 papers, mostly on covariance); `WeylPenrose1963` leg `78b` (six); `FLRWSingularity` leg `79b` (three, in the supplement). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.3.0`. See below. |
 | `v2.4.0` | 720 + 13 | `Grundlage1916` legs `28c`, `30b`, `81` (four statements) and `Energiesatz1918` leg `53c` (one) on claims that the papers of 1916 and 1918 make in words. File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.4.0`. See below. |
 | `v2.5.0` | 720 + 16 | `FLRWSingularity` leg `79c` (three statements, in the supplement) on the scale factor along past null geodesics. No earlier statement changed. The benchmark files are exported again as `v2.5.0`. See below. |
+| `v2.6.0` | 721 + 16 | `Kosmologie1917` leg `59f` (one statement: near every point the projection of the sphere to the elliptic space is a homeomorphism). Descriptions corrected in 18 files and in the README. No earlier statement changed. The benchmark files are exported again as `v2.6.0`. See below. |
+
+## `v2.6.0`
+
+- `Kosmologie1917` leg `59f`: `EqEllipticLocal` (for `R > 0` every point of the sphere `S3 R` has an open neighbourhood, disjoint
+  from its antipodal image, on which the projection to `RP3 R` is an open embedding; the projection is a local
+  homeomorphism). The header of leg `59d` had claimed this for `EqEllipticQuotient149`, which does not state it.
+- Descriptions corrected, with no change to a statement, definition or proof:
+  - `Hamilton1916` leg `51c`: the statements start from functions of first derivatives, so (1) and (3) of the paper are not
+    among them; the matter term is a given array, and `𝔐` does not occur; `eulerLagrange` is minus the left side of (4) and (5).
+  - `Kosmologie1917` leg `59d`: pp. 149–152 do not mention the elliptic space, and no clause connects the array (11) or the
+    integral with the sphere or its quotient. Leg `59e`: not a complete classification; for `β = 4/5` two sequences of centres are
+    treated. The shells, cubes and exponents are not the paper's.
+  - `Grundlage1916` leg `38b`: the potential integrals are those of a homogeneous sphere, not of a general source. `Grundlage1916`
+    legs `37`, `38`, `Naeherung1916` leg `45`, `Gravitationswellen1918` legs `39`, `40`, `Kosmologie1917` leg `49` and `Hamilton1916` leg
+    `51` now point to the legs that state what they leave out.
+    The exact retarded potential is evaluated for `0 < r < R` and `r > R`, not at the centre or the surface.
+  - `Nov1915` leg `20b`: `y₁y′₂ − y₂y′₁` is twice the areal velocity; for angular momentum zero no plane is stated; the periodic orbit is
+    shown to exist, not to continue a given arc. `Grundlage1916` legs `28b`, `29b`: hypotheses named.
+  - Definitions of legs `51c`, `59d`, `38b`: what holds only for `R > 0`, or only with compact support, says so.
+- README: the variational principles and the potentials as integrals are no longer listed as left out altogether; 602 statements of the
+  fifteen papers come from the comparison with the first prints, and 33 were added later. The web page gives the
+  same numbers, `formalization.yaml` no longer calls the library a complete formalization, and the web page no longer says that two results of `WeylPenrose1963` leg `78b` are not stated.
+- Benchmark: 730 targets (1 new), and the same 147 findings (the entry on the elliptic space reworded) and 88 passages; the docstrings of the corrected statements changed.
 
 ## `v2.5.0`
 

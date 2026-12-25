@@ -227,9 +227,9 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 | 20 | `HalfOrbitExists` | `halfOrbitExists` (Proofs20.lean) | Statements20.lean | p. 838, the arc behind the first display: for α > 0 and roots 0 ≤ α₁ &lt; α₂ of P with α(α₁ + α₂) ≤ ¼ (the hypotheses of `EqPhi`), there is an arc x = X(φ) of (11) with … |
 | 20 | `OrbitExists` | `orbitExists` (Proofs20.lean) | Statements20.lean | p. 838, the orbit behind (13): for every parameter set admitted by `Eq12` and `Eq13` (α > 0, a > 0, 0 &lt; e &lt; 1, the reciprocal extreme distances 1/(a(1 + e)) and … |
 | 20 | `AdvanceOfOrbit` | `advanceOfOrbit` (Proofs20.lean) | Statements20.lean | p. 838, "Bei einem ganzen Umlauf rückt also das Perihel um ε = 3πα/(a(1 − e²)) im Sinne der Bahnbewegung vor", for an actual orbit: under the hypotheses of `OrbitExists` … |
-| 20 | `PlanarMotion` | `planarMotion` (Proofs20b.lean) | Statements20b.lean | p. 835, "in der Bahnebene" (closing the planarity hypothesis of `Polar` in `Statements9.lean`): under any central acceleration d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3), the 3D … |
-| 20 | `HalfOrbitUnique` | `halfOrbitUnique` (Proofs20b.lean) | Statements20b.lean | p. 838, uniqueness of the half-orbit of (11) (closing the uniqueness gap noted in `Statements20.lean`): under the hypotheses of `HalfOrbitExists`, any two strictly … |
-| 20 | `GlobalOrbitExists` | `globalOrbitExists` (Proofs20b.lean) | Statements20b.lean | p. 838, global multi-revolution continuation of the orbit of (11) (closing the continuation gap noted in `Statements20.lean`): under the hypotheses of `OrbitExists` and … |
+| 20 | `PlanarMotion` | `planarMotion` (Proofs20b.lean) | Statements20b.lean | p. 835, "in der Bahnebene" (a hypothesis of `Polar` in `Statements9.lean`): for a motion x with velocity v and d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3) for all s, L = x × v is … |
+| 20 | `HalfOrbitUnique` | `halfOrbitUnique` (Proofs20b.lean) | Statements20b.lean | p. 838, uniqueness of the half-orbit of (11): under the hypotheses of `HalfOrbitExists`, two strictly increasing solutions of (11) for the same A, B, α that have the … |
+| 20 | `GlobalOrbitExists` | `globalOrbitExists` (Proofs20b.lean) | Statements20b.lean | p. 838, a periodic orbit of (11): for the parameters of `OrbitExists` there are L > 0 and a differentiable X on ℝ with derivative X', of period 2L, that satisfies (11) … |
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
@@ -457,9 +457,9 @@ Namespace `Einstein1916.Grundlage`, 267 statements.
 | 29 | `EqFootnoteSecond` | `eqFootnoteSecond` (Proofs29.lean) | Statements29.lean | Footnote 1) of p. 802, "Erst zwischen den zweiten (und ersten) Ableitungen bestehen gemäß § 12 die Beziehungen B^ϱ_{μστ} = 0": every B^ϱ_{μστ} of the constant field (4) … |
 | 29 | `EqGammaZero` | `eqGammaZero` (Proofs29.lean) | Statements29.lean | p. 802, "Verschwinden die Γ^τ_{μν}, so bewegt sich der Punkt geradlinig und gleichförmig": for a C² curve x satisfying (46) at every s, with every Γ^τ_{μν} zero at every … |
 | 29 | `EqDeviation` | `eqDeviation` (Proofs29.lean) | Statements29.lean | p. 802, "diese Größen bedingen also die Abweichung der Bewegung von der Gleichförmigkeit": by (46) the deviation d²x_τ/ds² of a motion through y with dx/ds = u is … |
-| 29 | `EqGeodesicInDirection` | `eqGeodesicInDirection` (Proofs29b.lean) | Statements29b.lean | p. 793, "Da man von einem Punkt des Kontinuums aus in beliebiger Richtung eine geodätische Linie ziehen kann" (discharging the geodesic-existence premise of … |
-| 29 | `Eq25RouteUnconditional` | `eq25RouteUnconditional` (Proofs29b.lean) | Statements29b.lean | pp. 792–793, Einstein's geodesic route to the tensor law (25) (`Eq25Route`) without taking geodesic existence as a hypothesis: for `g` `C²`, symmetric, and nondegenerate … |
-| 29 | `EqNoRelationsDiffeo` | `eqNoRelationsDiffeo` (Proofs29b.lean) | Statements29b.lean | p. 802, local invertibility of `EqNoRelations` via the inverse function theorem (closing the IFT gap noted in `Statements29.lean`): for every `y`, nonsingular `M`, and … |
+| 29 | `EqGeodesicInDirection` | `eqGeodesicInDirection` (Proofs29b.lean) | Statements29b.lean | p. 793, "Da man von einem Punkt des Kontinuums aus in beliebiger Richtung eine geodätische Linie ziehen kann" (the premise of `Statements26.Eq25Route`): for open … |
+| 29 | `Eq25RouteUnconditional` | `eq25RouteUnconditional` (Proofs29b.lean) | Statements29b.lean | pp. 792–793, the tensor law (25) as in `Eq25Route`, without geodesic existence as a hypothesis: for a change of coordinates `e`, `C²` with `C²` inverse, `g'` the … |
+| 29 | `EqNoRelationsDiffeo` | `eqNoRelationsDiffeo` (Proofs29b.lean) | Statements29b.lean | p. 802, `EqNoRelations` with a local diffeomorphism: for every `y`, nonsingular `M`, and `D` with `D_{μνσ} = D_{νμσ}`, there exists a `C^∞` local diffeomorphism … |
 | 30 | `EqSpecial` | `eqSpecial` (Proofs30.lean) | Statements30.lean | p. 803, "Ein Spezialfall, in welchem die gesuchten Feldgleichungen jedenfalls erfüllt sein müssen, ist der der ursprünglichen Relativitätstheorie, in dem die g_{μν} … |
 | 30 | `EqVanishRegion` | `eqVanishRegion` (Proofs30.lean) | Statements30.lean | p. 803, "Dies sei der Fall in einem gewissen endlichen Gebiete in bezug auf ein bestimmtes Koordinatensystem K₀. In bezug auf dies System verschwinden sämtliche … |
 | 30 | `EqTooStrong` | `eqTooStrong` (Proofs30.lean) | Statements30.lean | p. 803, "Die gesuchten Gleichungen des materiefreien Gravitationsfeldes müssen also jedenfalls erfüllt sein, wenn alle B^ϱ_{μστ} verschwinden. Aber diese Bedingung ist … |
@@ -553,8 +553,8 @@ Namespace `Einstein1916.Grundlage`, 267 statements.
 | 38 | `EqCentral70` | `eqCentral70` (Proofs38.lean) | Statements38.lean | For (75)'s "Bahnellipse", whose plane 18 November takes as given: for (70) and every α, wherever r ≠ 0, for every velocity w, the space part of the right side of (7) of … |
 | 38 | `EqPlanar70` | `eqPlanar70` (Proofs38.lean) | Statements38.lean | The plane of the orbit: (i) a motion under (7) for (70) (d²x_ν/ds² the right side of (7) for ν = 1, 2, 3) with r ≠ 0 along it, which starts in the plane x₃ = 0 with its … |
 | 38 | `EqSphericalWave` | `eqSphericalWave` (Proofs38b.lean) | Statements38b.lean | Exact 3+1D homogeneous wave equation for outgoing (`s = -1`) and incoming (`s = 1`) spherical waves `u(x) = f(x₄ + s r) / r`: for every `C²` profile `f : ℝ → ℝ` and … |
-| 38 | `EqBallPotIntegral` | `eqBallPotIntegral` (Proofs38b.lean) | Statements38b.lean | pp. 818–820, (68a) and (70a), deriving `ballPot` from the genuine 3D Lebesgue Newtonian potential integral (Newton's Shell Theorem): for every `C ρ₀ R : ℝ` with … |
-| 38 | `EqRetardedBallPot` | `eqRetardedBallPot` (Proofs38b.lean) | Statements38b.lean | Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of radius `R > 0` (discharging the retarded-integral caveat … |
+| 38 | `EqBallPotIntegral` | `eqBallPotIntegral` (Proofs38b.lean) | Statements38b.lean | pp. 818–820, (68a) and (70a), deriving `ballPot` from the Newtonian potential of a homogeneous solid ball as a Lebesgue integral: for every `C ρ₀ R : ℝ` with `0 &lt; R` … |
+| 38 | `EqRetardedBallPot` | `eqRetardedBallPot` (Proofs38b.lean) | Statements38b.lean | Exact 3D Kirchhoff retarded potential integral for a spatially uniform time-varying spherical source `g(t)` of radius `R > 0` (the integral of `Naeherung1916` (9) and … |
 | 81 | `EqDisc775` | `eqDisc775` (Proofs81.lean) | Statements81.lean | pp. 774–775, for a circle of radius R > 0 about the origin with (ωR)² &lt; 1: (i) a clock at rest in K′ on the circle has g₄₄ = 1 − (ωR)², one at the origin g₄₄ = 1, and … |
 
 ## Näherungsweise Integration der Feldgleichungen der Gravitation (Sitzungsberichte 1916)
@@ -615,12 +615,12 @@ Namespace `Einstein1916.Hamilton`, 14 statements.
 | 51 | `Eq1116` | `eq1116` (Proofs51b.lean) | Statements51b.lean | The display before (22), p. 1116: "Aus den Feldgleichungen (7) der Gravitation folgt durch Multiplizieren mit g^{μν}\_σ und Summieren über μ und ν mit Rücksicht auf (20) … |
 | 51 | `Eq22` | `eq22` (Proofs51b.lean) | Statements51b.lean | (22), p. 1116, "oder mit Rücksicht auf (19) und (21) ∂𝔗^ν_σ/∂x_ν − ½ g^{μν}\_σ 𝔗_μν = 0, (22) wobei 𝔗_μν die Größen g_νσ 𝔗^σ_μ bedeuten. Es sind dies 4 Gleichungen, … |
 | 51 | `Eq1918` | `eq1918` (Proofs51b.lean) | Statements51b.lean | The 1918 *Energiesatz*'s use of this paper. Its (2), p. 449, "𝔘^ν_σ = 𝔗^ν_σ + 𝔱^ν_σ = −(∂𝔥*/∂g^{μσ}\_α g^{μν}\_α + ∂𝔥*/∂g^{μσ} g^{μν})" ("gemäß der Formel (19 und 20 l. … |
-| 51 | `EqEulerLagrangeIntegral` | `eqEulerLagrangeIntegral` (Proofs51c.lean) | Statements51c.lean | (1), (1a), (4), (5), pp. 1111–1112: integral variational first-variation formula and fundamental lemma of the calculus of variations for any `C²` first-order Lagrangian … |
-| 51 | `EqHamiltonIntegralGstar` | `eqHamiltonIntegralGstar` (Proofs51c.lean) | Statements51c.lean | (1), (3), (4), (7), pp. 1111–1113: integral variational derivation of Einstein's gravitational field equations `(7)` (`E7 κ lam g μ ν x = m μ ν x`) from … |
+| 51 | `EqEulerLagrangeIntegral` | `eqEulerLagrangeIntegral` (Proofs51c.lean) | Statements51c.lean | (1a), (4), (5), p. 1112, for a function `L(q, ∂q)` that is `C²` for all values of its arguments and a field `q` that is `C²` on `ℝ⁴`: the derivative at `ε = 0` of the … |
+| 51 | `EqHamiltonIntegralGstar` | `eqHamiltonIntegralGstar` (Proofs51c.lean) | Statements51c.lean | (7), p. 1113, for a given matter term, for `κ ≠ 0`, every `lam`, and a field `g` with `Fld 2 g U`: the derivative at `ε = 0` of the integral of the change of `𝔊*` under … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
-Namespace `Einstein1917.Kosmologie`, 34 statements.
+Namespace `Einstein1917.Kosmologie`, 35 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -654,10 +654,11 @@ Namespace `Einstein1917.Kosmologie`, 34 statements.
 | 59 | `EqShells143` | `eqShells143` (Proofs59.lean) | Statements59.lean | pp. 142–143, "Dann folgt aus der Poissonschen Gleichung, daß die mittlere Dichte ρ rascher als 1/r² mit wachsender Entfernung r vom Mittelpunkt zu null herabsinken muß, … |
 | 59 | `EqShells143Mean` | `eqShells143Mean` (Proofs59b.lean) | Statements59b.lean | pp. 142–143, "daß die mittlere Dichte ρ rascher als 1/r² … zu null herabsinken muß, damit φ im Unendlichen einem Limes zustrebe", read as "a finite limit of φ requires ρ … |
 | 59 | `EqStars143` | `eqStars143` (Proofs59c.lean) | Statements59c.lean | pp. 142–143 and footnote 1 of p. 143: an explicit discrete system of point stars of equal mass `m > 0` refuting the unqualified implication "finite potential limit at … |
-| 59 | `EqEllipticQuotient149` | `eqEllipticQuotient149` (Proofs59d.lean) | Statements59d.lean | Deviation S5, p. 149 ("ein sphärischer Raum"): for every `R > 0`, the elliptic quotient `RP3 R = S3 R / {±1}` is a compact space covered 2-to-1 locally homeomorphically … |
-| 59 | `EqEllipticVolume152` | `eqEllipticVolume152` (Proofs59d.lean) | Statements59d.lean | Deviation S5 & eq. (15), pp. 149–152: for every `R > 0`, (i) at every point of `openBall3 R`, `det (Matrix.of (gam11 R ξ)) = R² / (R² − ρ²)` so … |
-| 59 | `EqStarsScaleRegimes` | `eqStarsScaleRegimes` (Proofs59e.lean) | Statements59e.lean | Complete two-regime uniform phase transition of the normalized discrete mean density `normedCubeMean m n x (starScale β n)` over all admissible intermediate scale … |
-| 59 | `EqStarsCriticalScaleBoundary` | `eqStarsCriticalScaleBoundary` (Proofs59e.lean) | Statements59e.lean | At the critical shell-thickness exponent `β = 4/5` (`a_n = W_n = R_n^{4/5}`), `normedCubeMean` converges to `1` for centered middle-shell cubes (`critMidCenter n`) and … |
+| 59 | `EqEllipticQuotient149` | `eqEllipticQuotient149` (Proofs59d.lean) | Statements59d.lean | Beside p. 149, "ein sphärischer Raum" (unprinted): for every `R > 0`, the quotient `RP3 R` of the sphere `S3 R` by the antipodal map is compact, and exactly two points … |
+| 59 | `EqEllipticVolume152` | `eqEllipticVolume152` (Proofs59d.lean) | Statements59d.lean | Beside (11), p. 150, and the volume `2π²R³` of (15), p. 152: for every `R > 0`, (i) at every point of `openBall3 R`, `det (Matrix.of (gam11 R ξ)) = R² / (R² − ρ²)` and … |
+| 59 | `EqStarsScaleRegimes` | `eqStarsScaleRegimes` (Proofs59e.lean) | Statements59e.lean | Beside footnote 1 of p. 143 (unprinted), for every star mass `m > 0`: `normedCubeMean m n x (starScale β n)`, `‖x‖²` times the mean density of the stars of shell `n` in … |
+| 59 | `EqStarsCriticalScaleBoundary` | `eqStarsCriticalScaleBoundary` (Proofs59e.lean) | Statements59e.lean | Beside footnote 1 of p. 143 (unprinted), for every star mass `m > 0`: for `β = 4/5` the side of the cube equals the thickness of the shell, and `normedCubeMean` tends to … |
+| 59 | `EqEllipticLocal` | `eqEllipticLocal` (Proofs59f.lean) | Statements59f.lean | Beside p. 149, "ein sphärischer Raum" (unprinted): for every `R > 0`, (i) every point `p` of the sphere `S3 R` has an open neighbourhood `V` that is disjoint from its … |
 
 ## Über Gravitationswellen (Sitzungsberichte 1918)
 

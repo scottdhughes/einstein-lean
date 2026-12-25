@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -696,11 +696,11 @@
       "Einstein1916.Grundlage.Eq24",
       "Einstein1916.Grundlage.Eq38Tensor",
       "Einstein1916.Grundlage.Eq53Nov25",
-      "Einstein1916.Grundlage.Eq785ContractTensor",
+      "Einstein1916.Grundlage.Eq785InnerMixedExamples",
       "Einstein1916.Grundlage.EqChr23",
-      "Einstein1916.Grundlage.EqDphiDs",
+      "Einstein1916.Grundlage.EqExtG",
       "Einstein1916.Grundlage.EqNotByRelativity",
-      "Einstein1916.Grundlage.EqStraightGeodesic",
+      "Einstein1916.Grundlage.EqSym25",
       "Einstein1916.Naeherung.Eq18",
       "Einstein1915.Nov18.Eq10",
       "Einstein1915.Nov25.Eq5_8b",
@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 3.22,
+        "avg_elapsed_s": 2.62,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 3.63,
+        "avg_elapsed_s": 2.71,
         "by_bucket": {
           "short": {
             "total": 16,

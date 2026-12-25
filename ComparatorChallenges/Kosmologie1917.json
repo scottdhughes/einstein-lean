@@ -35,7 +35,8 @@
     "Einstein1917.Kosmologie.eqEllipticQuotient149",
     "Einstein1917.Kosmologie.eqEllipticVolume152",
     "Einstein1917.Kosmologie.eqStarsScaleRegimes",
-    "Einstein1917.Kosmologie.eqStarsCriticalScaleBoundary"
+    "Einstein1917.Kosmologie.eqStarsCriticalScaleBoundary",
+    "Einstein1917.Kosmologie.eqEllipticLocal"
   ],
   "definition_names": [],
   "permitted_axioms": [

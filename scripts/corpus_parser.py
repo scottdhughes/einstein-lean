@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.5.0"
+RELEASE_VERSION = "2.6.0"
 
 PAPERS_META = [
     {
@@ -212,7 +212,7 @@ PAPERS_META = [
         "date_sort": "1917-02-08",
         "citation": "Sitzungsberichte 1917, 142–152",
         "dir": "Kosmologie1917",
-        "release": "v1.0–v1.4 + v2.0",
+        "release": "v1.0–v1.4 + v2.0 + v2.6",
         "errata_heading": "Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (1917)",
         "topic": "Cosmology",
     },
