@@ -48,13 +48,14 @@ theorem slot_hasDerivAt (x : Pt) (s : ℝ) : HasDerivAt (slot x) (Pi.single 0 1)
   · subst h; simpa [slot] using hasDerivAt_id' s
   · simpa [slot, h] using hasDerivAt_const s (x i)
 
-/-- A function with ∂G/∂x₁ = ρ on a box, of the class of ρ. -/
+/-- A function with ∂G/∂x₁ = ρ on a box, of the class of ρ, and zero where x₁ = c₁. -/
 theorem exists_prim {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : ∀ i, (I i).OrdConnected)
     {ρ : Pt → ℝ} {n : ℕ∞} (hρ : ContDiffOn ℝ n ρ (univ.pi I)) {c : Pt} (hc : c ∈ univ.pi I) :
     ∃ G : Pt → ℝ, ContDiffOn ℝ n G (univ.pi I) ∧
-      ∀ x ∈ univ.pi I, HasDerivAt (fun s => G (slot x s)) (ρ x) (x 0) := by
+      (∀ x ∈ univ.pi I, HasDerivAt (fun s => G (slot x s)) (ρ x) (x 0)) ∧ ∀ x, x 0 = c 0 → G x = 0 := by
   have hB : IsOpen (univ.pi I) := isOpen_set_pi finite_univ fun i _ => hI i
-  refine ⟨fun x => (x 0 - c 0) * ∫ t in (0 : ℝ)..1, ρ (slot x (c 0 + (x 0 - c 0) * t)), ?_, ?_⟩
+  refine ⟨fun x => (x 0 - c 0) * ∫ t in (0 : ℝ)..1, ρ (slot x (c 0 + (x 0 - c 0) * t)), ?_, ?_,
+    fun x hx => by simp [hx]⟩
   · refine ContDiffOn.mul ((coord_contDiff 0).sub contDiff_const).contDiffOn ?_
     refine ContDiffOn.parametric_intervalIntegral (f := fun x t => ρ (slot x (c 0 + (x 0 - c 0) * t))) hB ?_
     have hm : ContDiff ℝ n (fun p : Pt × ℝ => slot p.1 (c 0 + (p.1 0 - c 0) * p.2)) :=
@@ -92,16 +93,16 @@ theorem jac_eq_toMatrix {φ : Pt → Pt} {y : Pt} (h : DifferentiableAt ℝ φ y
   rw [jac_apply_eq h, LinearMap.toMatrix'_apply]
   congr 2
 
-/-- New coordinates on a whole box whose Jacobian determinant is the reciprocal of a given positive density ρ. -/
-theorem exists_coords {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : ∀ i, (I i).OrdConnected)
-    {ρ : Pt → ℝ} {n : ℕ∞} (hn : 1 ≤ n) (hρ : ContDiffOn ℝ n ρ (univ.pi I)) (hpos : ∀ x ∈ univ.pi I, 0 < ρ x) :
+/-- New coordinates on a whole box whose Jacobian determinant is the reciprocal of a given positive density ρ. Where the first
+derivatives of ρ vanish at c, the second derivatives of the substitution vanish at the point of c. -/
+theorem exists_coords_at {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : ∀ i, (I i).OrdConnected)
+    {ρ : Pt → ℝ} {n : ℕ∞} (hn : 1 ≤ n) (hρ : ContDiffOn ℝ n ρ (univ.pi I)) (hpos : ∀ x ∈ univ.pi I, 0 < ρ x)
+    {c : Pt} (hc : c ∈ univ.pi I) :
     ∃ (V : Set Pt) (φ : Pt → Pt), IsOpen V ∧ BijOn φ V (univ.pi I) ∧ (∀ a, ContDiffOn ℝ n (fun z => φ z a) V) ∧
-      ∀ y ∈ V, (jac φ y).det = (ρ (φ y))⁻¹ := by
-  rcases (univ.pi I).eq_empty_or_nonempty with he | ⟨c, hc⟩
-  · rw [he]
-    exact ⟨∅, id, isOpen_empty, bijOn_empty _, fun a => contDiffOn_empty, fun y hy => hy.elim⟩
+      (∀ y ∈ V, (jac φ y).det = (ρ (φ y))⁻¹) ∧
+      (2 ≤ n → (∀ b, pd ρ b c = 0) → ∃ y₀ ∈ V, φ y₀ = c ∧ ∀ μ a b, pd2 (fun z => φ z μ) a b y₀ = 0) := by
   have hB : IsOpen (univ.pi I) := isOpen_set_pi finite_univ fun i _ => hI i
-  obtain ⟨G, hG, hGd⟩ := exists_prim hI hC hρ hc
+  obtain ⟨G, hG, hGd, hG0⟩ := exists_prim hI hC hρ hc
   have hn0 : (n : WithTop ℕ∞) ≠ 0 := by
     have : n ≠ 0 := (zero_lt_one.trans_le hn).ne'
     exact_mod_cast this
@@ -181,7 +182,14 @@ theorem exists_coords {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : �
     refine Filter.eventually_map.2 ?_
     filter_upwards [hleft, hB.mem_nhds hx] with z h1 h2
     rw [hinv z h2]; exact h1.symm
-  refine ⟨F '' univ.pi I, φ, ?_, ?_, ?_, ?_⟩
+  have hid : ∀ x ∈ univ.pi I, (fderiv ℝ φ (F x)).comp (fderiv ℝ F x) = ContinuousLinearMap.id ℝ Pt := by
+    intro x hx
+    have h1 := ((hloc x hx).2.differentiableAt hn0).hasFDerivAt.comp x (hdF x hx).hasFDerivAt
+    have h2 : HasFDerivAt (φ ∘ F) (ContinuousLinearMap.id ℝ Pt) x :=
+      (hasFDerivAt_id x).congr_of_eventuallyEq (by
+        filter_upwards [hB.mem_nhds hx] with z hz using hinv z hz)
+    exact h1.unique h2
+  refine ⟨F '' univ.pi I, φ, ?_, ?_, ?_, ?_, ?_⟩
   · rw [isOpen_iff_mem_nhds]
     rintro _ ⟨x, hx, rfl⟩; exact (hloc x hx).1
   · refine ⟨?_, ?_, ?_⟩
@@ -193,18 +201,128 @@ theorem exists_coords {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : �
     exact (contDiffAt_pi.1 (hloc x hx).2 a).contDiffWithinAt
   · rintro _ ⟨x, hx, rfl⟩
     have hdφ : DifferentiableAt ℝ φ (F x) := (hloc x hx).2.differentiableAt hn0
-    have hid : (fderiv ℝ φ (F x)).comp (fderiv ℝ F x) = ContinuousLinearMap.id ℝ Pt := by
-      have h1 := hdφ.hasFDerivAt.comp x (hdF x hx).hasFDerivAt
-      have h2 : HasFDerivAt (φ ∘ F) (ContinuousLinearMap.id ℝ Pt) x :=
-        (hasFDerivAt_id x).congr_of_eventuallyEq (by
-          filter_upwards [hB.mem_nhds hx] with z hz using hinv z hz)
-      exact h1.unique h2
     have hmul : (jac φ (F x)).det * (jac F x).det = 1 := by
       rw [← Matrix.det_mul, jac_eq_toMatrix hdφ, jac_eq_toMatrix (hdF x hx), ← LinearMap.toMatrix'_comp,
-        ← ContinuousLinearMap.toLinearMap_comp, hid]
+        ← ContinuousLinearMap.toLinearMap_comp, hid x hx]
       simp
     rw [hinv x hx, ← hjF x hx]
     exact eq_inv_of_mul_eq_one_left hmul
+  · intro h2n hρ0
+    have h2 : (2 : WithTop ℕ∞) ≤ n :=
+      show ((2 : ℕ∞) : WithTop ℕ∞) ≤ n from WithTop.coe_le_coe.2 h2n
+    have hGc : ContDiffAt ℝ 2 G c := (hG.contDiffAt (hB.mem_nhds hc)).of_le h2
+    -- the second derivatives of G vanish at c
+    have hG1 : ∀ x ∈ univ.pi I, pd G 0 x = ρ x := by
+      intro x hx
+      have h1 : HasFDerivAt G (fderiv ℝ G x) (slot x (x 0)) := by
+        rw [slot_self]; exact ((hG.contDiffAt (hB.mem_nhds hx)).differentiableAt hn0).hasFDerivAt
+      exact (h1.comp_hasDerivAt (x 0) (slot_hasDerivAt x (x 0))).unique (hGd x hx)
+    have hG0b : ∀ b, pd2 G 0 b c = 0 := fun b => by
+      rw [pd2, pd_eq_of_eventuallyEq (h := ρ) (by filter_upwards [hB.mem_nhds hc] with x hx using hG1 x hx), hρ0]
+    have hline : ∀ {f : Pt → ℝ} {a : Fin 4} {x : Pt}, a ≠ 0 → x 0 = c 0 → (∀ z : Pt, z 0 = c 0 → f z = 0) →
+        DifferentiableAt ℝ f x → pd f a x = 0 := by
+      intro f a x ha hx hf hfd
+      have hl : HasDerivAt (fun t : ℝ => x + t • (Pi.single a 1 : Pt)) (Pi.single a 1) 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single a 1 : Pt)).const_add x
+      have h1 : HasFDerivAt f (fderiv ℝ f x) (x + (0 : ℝ) • (Pi.single a 1 : Pt)) := by simpa using hfd.hasFDerivAt
+      refine (h1.comp_hasDerivAt (0 : ℝ) hl).unique ?_
+      have : (f ∘ fun t : ℝ => x + t • (Pi.single a 1 : Pt)) = fun _ => 0 := by
+        funext t; exact hf _ (by simp [hx, ha.symm])
+      rw [this]; exact hasDerivAt_const _ _
+    have hG2 : ∀ a b, pd2 G a b c = 0 := by
+      intro a b
+      by_cases ha : a = 0
+      · subst ha; exact hG0b b
+      by_cases hb : b = 0
+      · subst hb; rw [pd2_comm hGc]; exact hG0b a
+      have hsl : ∀ᶠ z in 𝓝 c, DifferentiableAt ℝ G z := by
+        filter_upwards [hB.mem_nhds hc] with x hx using (hG.contDiffAt (hB.mem_nhds hx)).differentiableAt hn0
+      have hl : HasDerivAt (fun t : ℝ => c + t • (Pi.single b 1 : Pt)) (Pi.single b 1) 0 := by
+        simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single b 1 : Pt)).const_add c
+      have h1 : HasFDerivAt (pd G a) (fderiv ℝ (pd G a) c) (c + (0 : ℝ) • (Pi.single b 1 : Pt)) := by
+        simpa using (differentiableAt_pd hGc a).hasFDerivAt
+      refine (h1.comp_hasDerivAt (0 : ℝ) hl).unique ?_
+      refine (hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq ?_
+      have hct : Tendsto (fun t : ℝ => c + t • (Pi.single b 1 : Pt)) (𝓝 0) (𝓝 c) := by
+        have := hl.continuousAt.tendsto; simpa using this
+      filter_upwards [hct.eventually hsl] with t ht
+      exact hline ha (by simp [Ne.symm hb]) hG0 ht
+    -- so the derivative of DF vanishes at c, and that of Dφ at F c
+    have hF2 : ContDiffAt ℝ 2 F c := (hF c hc).of_le h2
+    have hφ2 : ContDiffAt ℝ 2 φ (F c) := (hloc c hc).2.of_le h2
+    have hFpd : ∀ μ a b, pd2 (fun z => F z μ) a b c = 0 := by
+      intro μ a b
+      by_cases hμ : μ = 0
+      · subst hμ
+        have : (fun z => F z 0) = G := by funext z; simp [F, slot]
+        rw [this]; exact hG2 a b
+      · have e : pd (fun z => F z μ) a = fun _ => if μ = a then 1 else 0 := by
+          have : (fun z => F z μ) = fun z : Pt => z μ := by funext z; simp [F, slot, hμ]
+          funext z
+          have h3 : HasFDerivAt (fun z : Pt => z μ) (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) μ) z :=
+            (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) μ).hasFDerivAt
+          rw [this, pd, h3.fderiv]
+          simp [Pi.single_apply]
+        rw [pd2, e, pd_const]
+    refine ⟨F c, ⟨c, hc, rfl⟩, hinv c hc, ?_⟩
+    have hJF : ∀ μ a, HasFDerivAt (fun x => jac F x μ a) (0 : Pt →L[ℝ] ℝ) c := fun μ a => by
+      have hd := (differentiableAt_pd (contDiffAt_pi.1 hF2 μ) a).hasFDerivAt
+      have h0 : fderiv ℝ (pd (fun z => F z μ) a) c = 0 := by
+        ext v
+        have hv : v = ∑ j : Fin 4, v j • (Pi.single j 1 : Pt) := by ext k; simp [Finset.sum_apply, Pi.single_apply]
+        rw [hv, map_sum]
+        exact Finset.sum_eq_zero fun j _ => by
+          have := hFpd μ a j; rw [pd2, pd] at this; rw [map_smul, this, smul_zero]
+      rwa [h0] at hd
+    have hprod : ∀ x ∈ univ.pi I, jac φ (F x) * jac F x = 1 := fun x hx => by
+      rw [jac_eq_toMatrix ((hloc x hx).2.differentiableAt hn0), jac_eq_toMatrix (hdF x hx), ← LinearMap.toMatrix'_comp,
+        ← ContinuousLinearMap.toLinearMap_comp, hid x hx]
+      simp
+    intro μ a b
+    -- D²φ(F c)(DF c u) = 0 for every u
+    have hJφ : ∀ k, DifferentiableAt ℝ (fun w => jac φ w μ k) (F c) := fun k =>
+      differentiableAt_pd (contDiffAt_pi.1 hφ2 μ) k
+    have hcomp : ∀ k, HasFDerivAt (fun x => jac φ (F x) μ k)
+        ((fderiv ℝ (fun w => jac φ w μ k) (F c)).comp (fderiv ℝ F c)) c := fun k =>
+      (hJφ k).hasFDerivAt.comp c (hdF c hc).hasFDerivAt
+    have hzero : ∀ l, ∑ k, jac F c k l • ((fderiv ℝ (fun w => jac φ w μ k) (F c)).comp (fderiv ℝ F c)) = 0 := by
+      intro l
+      have h1 := HasFDerivAt.fun_sum fun k (_ : k ∈ Finset.univ) => (hcomp k).fun_mul (hJF k l)
+      have h3 : HasFDerivAt (fun x => ∑ k, jac φ (F x) μ k * jac F x k l) (0 : Pt →L[ℝ] ℝ) c :=
+        (hasFDerivAt_const ((1 : Matrix (Fin 4) (Fin 4) ℝ) μ l) c).congr_of_eventuallyEq (by
+          filter_upwards [hB.mem_nhds hc] with x hx
+          rw [← Matrix.mul_apply, hprod x hx])
+      simpa using h1.unique h3
+    have hprod' : jac F c * jac φ (F c) = 1 := mul_eq_one_comm.1 (hprod c hc)
+    have hall : ∀ k, (fderiv ℝ (fun w => jac φ w μ k) (F c)).comp (fderiv ℝ F c) = 0 := by
+      intro k
+      have h1 : ∑ l, jac φ (F c) l k • ∑ j, jac F c j l •
+          ((fderiv ℝ (fun w => jac φ w μ j) (F c)).comp (fderiv ℝ F c)) = 0 := by simp only [hzero, smul_zero,
+            Finset.sum_const_zero]
+      simp only [Finset.smul_sum, smul_smul] at h1
+      rw [Finset.sum_comm] at h1
+      simp only [← Finset.sum_smul] at h1
+      have h4 : ∀ j, ∑ l, jac φ (F c) l k * jac F c j l = if j = k then 1 else 0 := fun j => by
+        have := congrFun (congrFun hprod' j) k
+        rw [Matrix.mul_apply, Matrix.one_apply] at this
+        rw [← this]; exact Finset.sum_congr rfl fun l _ => mul_comm _ _
+      simpa [h4] using h1
+    obtain ⟨L, hL⟩ := heq c hc
+    have h5 := congrArg (fun T : Pt →L[ℝ] ℝ => T (L.symm (Pi.single b 1))) (hall a)
+    have h6 : fderiv ℝ F c (L.symm (Pi.single b 1)) = Pi.single b 1 := by
+      rw [hL.fderiv]; exact L.apply_symm_apply _
+    simp only [ContinuousLinearMap.comp_apply, h6] at h5
+    exact h5
+
+theorem exists_coords {I : Fin 4 → Set ℝ} (hI : ∀ i, IsOpen (I i)) (hC : ∀ i, (I i).OrdConnected)
+    {ρ : Pt → ℝ} {n : ℕ∞} (hn : 1 ≤ n) (hρ : ContDiffOn ℝ n ρ (univ.pi I)) (hpos : ∀ x ∈ univ.pi I, 0 < ρ x) :
+    ∃ (V : Set Pt) (φ : Pt → Pt), IsOpen V ∧ BijOn φ V (univ.pi I) ∧ (∀ a, ContDiffOn ℝ n (fun z => φ z a) V) ∧
+      ∀ y ∈ V, (jac φ y).det = (ρ (φ y))⁻¹ := by
+  rcases (univ.pi I).eq_empty_or_nonempty with he | ⟨c, hc⟩
+  · rw [he]
+    exact ⟨∅, id, isOpen_empty, bijOn_empty _, fun a => contDiffOn_empty, fun y hy => hy.elim⟩
+  obtain ⟨V, φ, h1, h2, h3, h4, _⟩ := exists_coords_at hI hC hn hρ hpos hc
+  exact ⟨V, φ, h1, h2, h3, h4⟩
 
 theorem lgs_C2 {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {x : Pt} {n : WithTop ℕ∞}
     (hg : ∀ a b, ContDiffAt ℝ n (fun y => g y a b) x) (hd : (g x).det < 0) : ContDiffAt ℝ n (lgs g) x := by
