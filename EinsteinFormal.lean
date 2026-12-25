@@ -56,6 +56,7 @@ import EinsteinFormal.Kosmologie1917.Proofs59b
 import EinsteinFormal.Kosmologie1917.Proofs59c
 import EinsteinFormal.Kosmologie1917.Proofs59d
 import EinsteinFormal.Kosmologie1917.Proofs59e
+import EinsteinFormal.Kosmologie1917.Proofs59f
 import EinsteinFormal.Elektrodynamik1905.Proofs12
 import EinsteinFormal.Elektrodynamik1905.Proofs13
 import EinsteinFormal.Elektrodynamik1905.Proofs14
