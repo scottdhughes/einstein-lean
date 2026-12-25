@@ -14,7 +14,7 @@ namespace Einstein1916.Grundlage
 open MeasureTheory
 open Einstein1915.Nov4 (Pt pd2)
 
-/-- The closed Euclidean ball of radius `R` centered at the origin in `ℝ³`. -/
+/-- For `R > 0`, the closed Euclidean ball of radius `R` centered at the origin in `ℝ³`. -/
 def ball3 (R : ℝ) : Set (Fin 3 → ℝ) :=
   {y | y 0 ^ 2 + y 1 ^ 2 + y 2 ^ 2 ≤ R ^ 2}
 

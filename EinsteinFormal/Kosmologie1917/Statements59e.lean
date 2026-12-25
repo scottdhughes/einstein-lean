@@ -8,7 +8,7 @@ Imports only `Defs59e`; the statements are proved in `Proofs59e`. For the system
 `R_n^β` with `2/3 < β < 1`. The shells, the cubes and the exponents are not the paper's.
 
 * `EqStarsScaleRegimes`, for every star mass `m > 0`, uniformly in the centre `x` in the middle half of shell `n`:
-  (1) for `2/3 < β < 1` the side divided by the distance of neighbouring stars tends to `+∞`, the side divided by `R_n` tends to
+  (1) for `2/3 < β < 1` the side divided by the lattice spacing `starH m n` tends to `+∞`, the side divided by `R_n` tends to
       `0`, and for large `n` no star of another shell lies in the cube;
   (2) for `2/3 < β < 4/5`, `‖x‖²` times the mean density has explicit bounds on both sides and tends to `1`;
   (3) for `4/5 < β < 1` it is at most `112 * (starR n) ^ (4/5 - β)` for large `n`, and tends to `0`.
@@ -18,9 +18,11 @@ Imports only `Defs59e`; the statements are proved in `Proofs59e`. For the system
 Readings: "klein gegenüber den Abmessungen des ganzen Sternsystems" (footnote 1 of p. 143) is read as (1) has it, small against
 the inner radius `R_n` of the shell. If it is read as small against the thickness of the shell, only `β < 4/5` is left.
 
-Not stated here: centres outside the middle half of a shell; for `β = 4/5` other centres than the two sequences; other
-averaging regions than these cubes; and the potential φ, which does not occur. That the potential of this system tends to a
-finite limit, which the sentence of pp. 142–143 presupposes, is in leg 59c (`EqStars143`, (vi) and (vii)).
+Not stated here: centres outside the middle half of a shell; for `β = 4/5` a limit of the mean density for other centres than
+the two sequences (that the cubes meet no other shell is (1), for all centres in the middle half); other averaging regions
+than these cubes; and the potential φ, which does not occur. `EqStars143` of leg 59c has, for this system, that the potential of the
+stars tends to `0` at infinity along points at distance at least `2^n` from every star of shell `n`, and that the radial potential
+of the cumulative mass has a finite limit; near a star the potential of the stars is unbounded.
 -/
 
 set_option autoImplicit false
@@ -29,10 +31,11 @@ namespace Einstein1917.Kosmologie
 
 open Filter Topology
 
-/-- Beside footnote 1 of p. 143 (unprinted): `normedCubeMean m n x (starScale β n)`, `‖x‖²` times the mean density of the stars in
-a cube of side `R_n^β` about `x`, for `x` in the middle half of shell `n`. For `2/3 < β < 1` the side is large against the
-distance of neighbouring stars and small against `R_n`, and for large `n` the cube has no star of another shell. The product tends
-to `1` for `2/3 < β < 4/5`, and to `0`, with the bound `112 R_n^{4/5 − β}`, for `4/5 < β < 1`, both uniformly in `x`. -/
+/-- Beside footnote 1 of p. 143 (unprinted), for every star mass `m > 0`: `normedCubeMean m n x (starScale β n)`, `‖x‖²` times the mean
+density of the stars of shell `n` in a cube of side `R_n^β` about `x`, for `x` in the middle half of shell `n`. For `2/3 < β < 1` the
+side is large against the lattice spacing of the stars and small against `R_n`, and for large `n` the cube has no star of another
+shell. The product tends to `1` for `2/3 < β < 4/5`, and to `0` for `4/5 < β < 1`, where it is at most `112 R_n^{4/5 − β}` for large `n`;
+both limits are uniform in `x`. -/
 def EqStarsScaleRegimes : Prop :=
   ∀ m : ℝ, 0 < m →
     (∀ β : ℝ, 2 / 3 < β → β < 1 →
@@ -54,9 +57,9 @@ def EqStarsScaleRegimes : Prop :=
       (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ x : Pt3, inMiddleShell n x →
         |normedCubeMean m n x (starScale β n)| < ε))
 
-/-- Beside footnote 1 of p. 143 (unprinted): for `β = 4/5` the side of the cube equals the thickness of the shell, and
-`normedCubeMean` tends to `1` for the centres `critMidCenter n` and to `3 / 4` for the centres `critOuterCenter n`, both in the
-middle half of the shell. -/
+/-- Beside footnote 1 of p. 143 (unprinted), for every star mass `m > 0`: for `β = 4/5` the side of the cube equals the thickness of the
+shell, and `normedCubeMean` tends to `1` for the centres `critMidCenter n` and to `3 / 4` for the centres `critOuterCenter n`, both in
+the middle half of the shell. -/
 def EqStarsCriticalScaleBoundary : Prop :=
   ∀ m : ℝ, 0 < m →
     (∀ n : ℕ, starScale ((4 : ℝ) / 5) n = starW n ∧

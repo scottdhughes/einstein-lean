@@ -13,8 +13,8 @@ Faktor"); the λ-term is the 1918 *Energiesatz*'s. ∂𝔊*/∂g^{μν} and ∂�
 directions (`dFg`, `dFd`, Defs51), the paper's convention.
 
 Not formalized here: that (5) or (8) "durch andere zu ersetzen wären" if ℌ or 𝔐 depended on higher derivatives of the
-q_(ϱ) (p. 1113); (1) as a principle for the integral of ℌ, second derivatives included ((3)'s content is `Eq2`'s second
-part; the step from (1a) to equations of the form (4), (5), and to (7) for a given matter term, is leg 51c); "so viele
+q_(ϱ) (p. 1113); (1) as a principle for the integral of ℌ, second derivatives included (`Eq2` has the divergence
+identity behind (2) and the invariance of the integrated difference behind (3); the step from (1a) to equations of the form (4), (5), and to (7) for a given matter term, is leg 51c); "so viele
 Differentialgleichungen, wie zu bestimmende Funktionen g_μν und q_(σ) vorhanden sind"; "Aus diesen Voraussetzungen folgt
 die allgemeine Kovarianz der aus (1) gefolgerten Gleichungen (7) und (8)"; "Ferner folgt, daß G (bis auf einen
 konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere

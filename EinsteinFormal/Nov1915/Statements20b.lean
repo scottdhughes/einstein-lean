@@ -7,27 +7,28 @@ Same layout as `EinsteinFormal.Nov1915.Statements20`: each statement is a `Prop`
 `EinsteinFormal.Nov1915.Proofs20b`.
 
 Three points that `Statements9.lean` and `Statements20.lean` leave open:
-* `PlanarMotion` (p. 835, "in der Bahnebene"): any spatial central-force motion d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3)—which
-  covers both the Newtonian equation (7a) and the post-Newtonian equation (7b)—conserves the 3D angular momentum vector
-  L = x × v, stays in the fixed plane orthogonal to L, and when L ≠ 0 admits an explicit proper spatial rotation
-  R ∈ SO(3) placing the motion in the coordinate plane y₃ = 0 with y₁y′₂ − y₂y′₁ = ‖L‖, twice the areal velocity.
-* `HalfOrbitUnique` (p. 838): any two strictly increasing solutions of (11) running from aphelion α₁ to perihelion α₂
-  from the same starting angle φ₁ share the same angle span φ₂ − φ₁ and coincide pointwise on [φ₁, φ₂].
-* `GlobalOrbitExists` (p. 838): under the hypotheses of `OrbitExists` and `Eq13`, the perihelion–aphelion orbit
-  continues to a globally differentiable `2L`-periodic solution of (11) on all of ℝ, alternating strictly between
-  aphelion and perihelion on every revolution; after n ∈ ℕ revolutions the advance n(2L − 2π) obeys n times the `Eq13` bounds.
+* `PlanarMotion` (p. 835, "in der Bahnebene"): for a motion x with velocity v (`Moves x v`) and d²x_ν/ds² = f(s) x_ν
+  (ν = 1, 2, 3) for all s, of which (7a) and (7b) are cases, L = x × v is constant and perpendicular to x and to v. If
+  L ≠ 0, one proper rotation puts x and v in the plane y₃ = 0 with y₁y′₂ − y₂y′₁ = ‖L‖, twice the areal velocity. (For L = 0 no
+  plane is singled out, and none is stated.)
+* `HalfOrbitUnique` (p. 838): for one cubic of (11) with α > 0, roots 0 ≤ α₁ < α₂ and α(α₁ + α₂) ≤ ¼, two strictly
+  increasing solutions that start at the same angle φ₁ with the value α₁ and end with α₂ end at the same angle and agree on
+  the interval between. α₁ = 0 is admitted; it is infinite distance, not an aphelion.
+* `GlobalOrbitExists` (p. 838): for the parameters of `OrbitExists` there is a `2L`-periodic solution of (11) on all of ℝ,
+  strictly monotone between aphelion and perihelion on each half-revolution; for n ∈ ℕ the advance n(2L − 2π) of n
+  revolutions obeys n times the `Eq13` bounds. That a given arc of (11) extends to such a solution, or to only one, is not stated.
 
-Not formalized here: that (7b) is the equation of motion of the field to the order considered (it is a hypothesis).
+Not formalized here: that (7b) is the equation of motion of the field to the order considered; `PlanarMotion` assumes
+only the form of the acceleration.
 -/
 
 namespace Einstein1915.Nov18
 
 open Einstein1915.Nov4
 
-/-- p. 835, "in der Bahnebene" (a hypothesis of `Polar` in `Statements9.lean`): under any central
-acceleration d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3), the 3D angular momentum vector L = x × v is constant, both x(s) and
-v(s) lie in the fixed plane L · x = 0, and whenever L ≠ 0 there exists a proper orthogonal rotation R ∈ SO(3) mapping
-the motion into the coordinate plane y₃ = 0 with y₁ y'₂ − y₂ y'₁ = ‖L‖, twice the areal velocity. -/
+/-- p. 835, "in der Bahnebene" (a hypothesis of `Polar` in `Statements9.lean`): for a motion x with velocity v and
+d²x_ν/ds² = f(s) x_ν (ν = 1, 2, 3) for all s, L = x × v is constant and L · x = L · v = 0; and if L ≠ 0 there is one R ∈ SO(3)
+that puts x and v in the plane y₃ = 0, with y₁ y'₂ − y₂ y'₁ = ‖L‖, twice the areal velocity. -/
 def PlanarMotion : Prop :=
   ∀ (x v : ℝ → Pt) (f : ℝ → ℝ), Moves x v →
     (∀ s (ν : Fin 4), ν ≠ 3 → HasDerivAt (fun s => v s ν) (f s * x s ν) s) →
@@ -46,9 +47,9 @@ def PlanarMotion : Prop :=
                 - (∑ j : Fin 3, R 1 j * x s j.castSucc) * (∑ j : Fin 3, R 0 j * v s j.castSucc)
                 = Real.sqrt (L₀ ^ 2 + L₁ ^ 2 + L₂ ^ 2))
 
-/-- p. 838, uniqueness of the half-orbit of (11): under the
-hypotheses of `HalfOrbitExists`, any two strictly increasing solutions of (11) starting at aphelion α₁ at φ₁ and
-reaching perihelion α₂ have the same upper endpoint φ₂ and agree identically on [φ₁, φ₂]. -/
+/-- p. 838, uniqueness of the half-orbit of (11): under the hypotheses of `HalfOrbitExists`, two strictly increasing
+solutions of (11) for the same A, B, α that have the value α₁ at the same angle φ₁ and reach α₂ reach it at the same angle φ₂
+and agree on [φ₁, φ₂]. α₁ is the aphelion if α₁ > 0; α₁ = 0 is infinite distance. -/
 def HalfOrbitUnique : Prop :=
   ∀ (A B α α₁ α₂ φ₁ φ₂ ψ₂ : ℝ) (X X' Y Y' : ℝ → ℝ),
     0 < α → 0 ≤ α₁ → α₁ < α₂ → P11 A B α α₁ = 0 → P11 A B α α₂ = 0 →
@@ -62,10 +63,10 @@ def HalfOrbitUnique : Prop :=
     StrictMonoOn Y (Set.Icc φ₁ ψ₂) → Y φ₁ = α₁ → Y ψ₂ = α₂ →
     ψ₂ = φ₂ ∧ ∀ φ ∈ Set.Icc φ₁ φ₂, Y φ = X φ
 
-/-- p. 838, global multi-revolution continuation of the orbit of (11): under the hypotheses of `OrbitExists` and `Eq13`, there exist a half-period L > 0 and a globally
-differentiable `2L`-periodic solution `(X, X')` of (11) on all of ℝ visiting aphelion at every `2nL` and perihelion at
-every `(2n + 1)L`, strictly monotone on each half-revolution, with cumulative perihelion advance `n(2L − 2π)` bounded by
-`n · 3πk` and `n · (3πk + 32πk²)` for every number of revolutions `n : ℕ`. -/
+/-- p. 838, a periodic orbit of (11): for the parameters of `OrbitExists` there are L > 0 and a differentiable X on ℝ with
+derivative X', of period 2L, that satisfies (11) everywhere. For every integer n it is at aphelion at 2nL and at perihelion
+at (2n + 1)L, strictly monotone between. For n ∈ ℕ the advance n(2L − 2π) of n revolutions lies between n · 3πk and
+n · (3πk + 32πk²), k = α/(a(1 − e²)). -/
 def GlobalOrbitExists : Prop :=
   ∀ (A B α a e : ℝ), 0 < α → 0 < a → 0 < e → e < 1 →
     P11 A B α (1 / (a * (1 + e))) = 0 → P11 A B α (1 / (a * (1 - e))) = 0 →

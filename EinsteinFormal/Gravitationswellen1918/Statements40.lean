@@ -24,7 +24,7 @@ Readings, stated once (those of leg 39 hold unchanged):
 * Regularity, inline: γ′ C² at the point where (8) is transformed (products of first derivatives are differentiated,
   second derivatives exchanged); γ differentiable at the point for the replacements of p. 157.
 * (7) and (11): the integral is not formalized in this leg (leg 39's `Eq7`; leg 38b for a homogeneous sphere); the homogeneous sphere's closed form `ballPot` stands
-  for it, and (11) is its value outside the sphere, γ′_44 = ϰM/2πr for every R.
+  for it (static, T₄₄ = −ρ₀), and (11) is its value outside the sphere, γ′_44 = ϰM/2πr for every R > 0.
 
 Not formalized here: the history of p. 156, "Ich habe früher die Energiekomponenten des Gravitationsfeldes für den Fall
 explizite angegeben, daß die Koordinatenwahl gemäß der Bedingung g = |g_μν| = 1 erfolgt", and its footnote (`EqDet156`

@@ -9,13 +9,14 @@ Same layout as `EinsteinFormal.Grundlage1916.Statements29`: each statement is a 
 Two points that `Statements26.lean` and `Statements29.lean` leave open:
 * `EqGeodesicInDirection` (p. 793, "Da man von einem Punkt des Kontinuums aus in beliebiger Richtung eine
   geodätische Linie ziehen kann"): for any `C²` symmetric nondegenerate metric `g` on an open `U ∋ y` and every
-  direction `v` of real arc length (`quad (g y) v = 1`), constructs a globally `C²` curve `x : ℝ → Pt` with
-  `x 0 = y`, `deriv x 0 = v` that lies in `U`, maintains `dsdl g x s = 1`, and satisfies the geodesic equation
-  (22) on `[-ε, ε]` for some `ε > 0`. This is the premise of `Statements26.Eq25Route`.
-* `Eq25RouteUnconditional`: assembles Einstein's § 10 geodesic proof of the tensor law (25) (`Eq25Route`) with
-  the geodesic-existence premise eliminated, for a `C²` metric with some direction of real `ds` at the point.
+  direction `v` of real arc length (`quad (g y) v = 1`), there is a curve `x : ℝ → Pt`, `C²` on ℝ, with
+  `x 0 = y` and `deriv x 0 = v`, that on `[-ε, ε]` for some `ε > 0` lies in `U`, has `dsdl g x s = 1` and satisfies the geodesic
+  equation (22). This is the premise of `Statements26.Eq25Route`.
+* `Eq25RouteUnconditional`: the tensor law of (25) as in `Eq25Route`, without the premise that geodesics exist: `e` is a `C²`
+  change of all four coordinates with `C²` inverse, `g'` the transform of `g`, `φ'` that of the scalar `φ`, and `g` is `C²` near the
+  point (in `Eq25Route` `C¹`) with some direction of real `ds` there.
 * `EqNoRelationsDiffeo` (p. 802, "zwischen denen auch im Spezialfalle der Existenz von K₀ keine Beziehungen
-  bestehen"): `Statements29.EqNoRelations` with, by the inverse function theorem, a `C^∞` local
+  bestehen"): the values and first derivatives of `Statements29.EqNoRelations`, realized by a `C^∞` local
   diffeomorphism `e : OpenPartialHomeomorph Pt Pt` around `y` (`ContDiffOn ℝ ∞ e e.source` and
   `ContDiffOn ℝ ∞ e.symm e.target`).
 -/
@@ -40,9 +41,9 @@ def EqGeodesicInDirection : Prop :=
       ∀ s ∈ Set.Icc (-ε) ε, x s ∈ U ∧ dsdl g x s = 1 ∧
         ∀ τ, deriv (deriv x) s τ + ∑ μ, ∑ ν, chr23 g μ ν τ (x s) * deriv x s μ * deriv x s ν = 0
 
-/-- pp. 792–793, Einstein's geodesic route to the tensor law (25) (`Eq25Route`) without taking geodesic existence
-as a hypothesis: for `g` `C²`, symmetric, and nondegenerate on an open `U ∋ y` with some direction of real `ds`,
-`A25 g' φ' (e y)` obeys the covariant tensor law (11). -/
+/-- pp. 792–793, the tensor law (25) as in `Eq25Route`, without geodesic existence as a hypothesis: for a change of coordinates `e`,
+`C²` with `C²` inverse, `g'` the transform of `g` by (11), `φ'` a scalar (`φ' ∘ e = φ`) with `φ` `C²` at `y`, and `g` `C²`, symmetric and
+nondegenerate on an open `U ∋ y` with some direction of real `ds` at `y`, `A25` at `y` obeys the covariant tensor law (11). -/
 def Eq25RouteUnconditional : Prop :=
   ∀ (g g' : Pt → Matrix (Fin 4) (Fin 4) ℝ) (e : Pt ≃ Pt) (φ φ' : Pt → ℝ) (U : Set Pt) (y : Pt),
     ContDiff ℝ 2 e → ContDiff ℝ 2 e.symm → (∀ z, g' (e z) = Matrix.of (cov2 (jac e z) (g z))) →
@@ -51,7 +52,8 @@ def Eq25RouteUnconditional : Prop :=
     (∃ v₀, 0 < quad (g y) v₀) →
     ∀ σ τ, A25 g' φ' (e y) σ τ = cov2 (jac e y) (A25 g φ y) σ τ
 
-/-- p. 802, local invertibility of `EqNoRelations` by the inverse function theorem: for every `y`, nonsingular `M`, and symmetric `D`, there exists a `C^∞` local diffeomorphism
+/-- p. 802, `EqNoRelations` with a local diffeomorphism: for every `y`, nonsingular `M`, and `D` with `D_{μνσ} = D_{νμσ}`, there
+exists a `C^∞` local diffeomorphism
 `e : OpenPartialHomeomorph Pt Pt` with `y ∈ e.source`, `ContDiffOn ℝ ∞ e e.source`, `ContDiffOn ℝ ∞ e.symm e.target`,
 `jac e y = M`, `flatPull e y = g3 M`, and `∂(flatPull e)_{μν}/∂x_σ(y) = D_{μνσ}`. -/
 def EqNoRelationsDiffeo : Prop :=

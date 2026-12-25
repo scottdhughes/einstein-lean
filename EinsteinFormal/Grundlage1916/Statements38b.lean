@@ -11,15 +11,14 @@ For a homogeneous sphere centred at the origin this leg derives from the integra
 (11)) take as a closed form. Not stated: the integrals for any other source, and with them (68a), (9) and (7) in general.
 * `EqSphericalWave`: every `C²` outgoing or incoming spherical wave `f(t ± r)/r` satisfies the exact 3+1D
   homogeneous wave equation `Δu − ∂²u/∂t² = 0` wherever `r ≠ 0`.
-* `EqBallPotIntegral`: Newton's shell theorem from the Lebesgue integral over the ball: for every `R > 0`, `ρ₀`, `C`,
+* `EqBallPotIntegral`: the potential of a homogeneous solid ball from the Lebesgue integral over it: for every `R > 0`, `ρ₀`, `C`,
   and every `x : Pt` (interior, exterior, boundary, and origin), `ρ₀ / |x - y|` is Lebesgue integrable on `ball3 R`,
   `newtonBallPot C ρ₀ R x = ballPot C ρ₀ R x` identically, and `Δ(newtonBallPot (κ / 8π) ρ₀ R)` equals `κ ρ₀ / 2`
   inside the ball and `0` outside.
-* `EqRetardedBallPot`: exact 3D Kirchhoff retarded potential integral `retardedBallPot C R g` for any continuous
-  time-varying uniform spherical source `g(t)` of radius `R > 0` — Lebesgue integrability everywhere, closed-form
-  interior and exterior evaluations in terms of iterated antiderivatives `(G, H, K)` of `g`, and the exact 3+1D
-  inhomogeneous wave equation `(Δ − ∂²/∂t²)(retardedBallPot (1 / 4π) R g) = g(t)` inside (`0 < r < R`) and `0`
-  outside (`r > R`).
+* `EqRetardedBallPot`: the retarded potential integral `retardedBallPot C R g` of a ball of radius `R > 0` whose density `g(t)` is
+  continuous and the same in the whole ball: Lebesgue integrability for every `x`; its value for `0 < r < R` and for `r > R` in
+  terms of given successive antiderivatives `(G, H, K)` of `g`; and `(Δ − ∂²/∂t²)(retardedBallPot (1 / 4π) R g) = g(t)` for
+  `0 < r < R` and `0` for `r > R`. The values at the centre and on the surface are not stated.
 -/
 
 namespace Einstein1916.Grundlage
@@ -35,8 +34,8 @@ def EqSphericalWave : Prop :=
   ∀ (f : ℝ → ℝ) (s : ℝ) (x : Pt), (s = 1 ∨ s = -1) → ContDiff ℝ 2 f → rr x ≠ 0 →
     dalembert (fun z => f (z 3 + s * rr z) / rr z) x = 0
 
-/-- pp. 818–820, (68a) and (70a), deriving `ballPot` from the Newtonian potential as a Lebesgue integral
-(Newton's shell theorem): for every `C ρ₀ R : ℝ` with `0 < R` and every `x : Pt`,
+/-- pp. 818–820, (68a) and (70a), deriving `ballPot` from the Newtonian potential of a homogeneous solid ball as a
+Lebesgue integral: for every `C ρ₀ R : ℝ` with `0 < R` and every `x : Pt`,
 (i) `y ↦ ρ₀ / |x - y|` is Lebesgue integrable on `ball3 R`;
 (ii) `newtonBallPot C ρ₀ R x = ballPot C ρ₀ R x` identically (inside, outside, boundary, and origin);
 (iii) for `C = κ / (8π)`, `Δ(newtonBallPot (κ / (8π)) ρ₀ R) x = κ ρ₀ / 2` for `rr x < R` and `0` for `R < rr x`. -/

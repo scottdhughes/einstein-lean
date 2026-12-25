@@ -25,8 +25,8 @@ Readings, stated once:
 * (12): the coordinates x₁, x₂, x₃ are ξ₁, ξ₂, ξ₃. The array is read on the open ball x₁² + x₂² + x₃² < R² for the
   closed forms that divide by R² − (x₁² + x₂² + x₃²).
 * "einen sphärischen Raum vom Krümmungsradius R" is read locally: the curvature tensor of (43) of the Grundlage (leg
-  28's `B43`) has at every point of the ball the form of a space of constant curvature 1/R² (`EqCurv150`). The global
-  topology is not formalized in this leg; legs 59d and 59f have some topological properties of the sphere (10) and of its
+  28's `B43`) has at every point of the ball the form of a space of constant curvature 1/R² (`EqCurv150`). Of the global
+  topology this leg has only that (10) is compact (`EqHyper149`); legs 59d and 59f have some topological properties of its
   quotient by the antipodal map.
 * "das Verhalten von Maßstäben, Uhren und Lichtstrahlen" is read through ds²: a clock at rest, dx_i = 0; a rod at one
   time, dx₄ = 0; a light ray, ds² = 0 (`EqRods150`).

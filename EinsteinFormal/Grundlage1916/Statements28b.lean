@@ -13,9 +13,9 @@ The sufficiency, near a point, that `Statements28.lean` refers to:
 * `EqFlatParallelFrame`: on a neighborhood of `y₀`, vanishing of `B43` for a `C³` symmetric nondegenerate metric `g`
   yields a `C²` parallel coframe `A : Pt → Matrix (Fin 4) (Fin 4) ℝ` with `A y₀ = 1` and
   `∂_σ A^a_μ = ∑_ρ {μσ, ρ} A^a_ρ` (equivalently `ext1 g (fun z μ => A z a μ) z μ σ = 0`).
-* `EqFlatSufficient`: integrating the closed 1-forms `A^a_μ dx^μ` on a star-shaped cube and applying the inverse
-  function theorem yields a `C²` local diffeomorphism `e : OpenPartialHomeomorph Pt Pt` around `y₀` whose transformed
-  metric `cov2 (jac e z) (g z)` is identically constant (`g y₀`) on `e.source`.
+* `EqFlatSufficient`: under the same hypotheses there is a `C²` local diffeomorphism `e : OpenPartialHomeomorph Pt Pt` around
+  `y₀` whose transformed metric `cov2 (jac e z) (g z)` is constant (`g y₀`) on `e.source`. (The proof integrates the closed
+  1-forms `A^a_μ dx^μ`.)
 
 The footnote names no region. The statement is local: constant g_{μν} near each point of `U`, with the values `g y₀`,
 and not one system of coordinates for all of `U`. Leg 28c joins it with the necessary condition. -/
