@@ -16,9 +16,9 @@ Hypotheses on the metric are those of the earlier legs: an open U; components C�
 derivative of the field equations occurs; symmetric; det g = −1 for √−g = 1. (16b) is
 `ricci g μ ν x = -κ * T μ ν x` for a covariant T_μν, assumed only where a statement says so.
 
-The general covariance of G_im and of (16b) (p. 800) is in leg 80b. Not formalized here: the hypothesis
-Σ T^μ_μ = 0 as a claim about matter (p. 800), that G_im is the only tensor available (p. 800), and
-that coordinates with √−g = 1 can always be introduced (p. 801).
+The general covariance of G_im and of (16b) (p. 800) is in leg 80b; that coordinates with √−g = 1 can be
+introduced (p. 801) is in leg 80d (for a metric of class C³, on a product of intervals). Not formalized here: the
+hypothesis Σ T^μ_μ = 0 as a claim about matter (p. 800), and that G_im is the only tensor available (p. 800).
 -/
 
 namespace Einstein1915.Nov11

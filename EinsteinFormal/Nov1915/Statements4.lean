@@ -16,7 +16,7 @@ Not formalized here: (1)–(4), which are (12)–(13b) and (15)–(16a) of the 4
 and leg 2), with (1a) printing {il, ρ}{mρ, l} where (13a) has {il, ρ}{ρm, l} (the brackets are symmetric
 in their upper pair); (8)–(10) and (8b), which are in leg 5; the covariance of (2) and (2a), the equivalence of (2a)
 with (6), and that the vacuum equations are unchanged (pp. 844–845), which are in leg 80c; that coordinates with
-√−g = 1 can always be chosen (p. 845).
+√−g = 1 can be chosen (p. 845), which is in leg 80d (near any point, for a metric of class C³).
 -/
 
 namespace Einstein1915.Nov25

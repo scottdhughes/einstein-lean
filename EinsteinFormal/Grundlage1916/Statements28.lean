@@ -43,7 +43,7 @@ regions, and the necessary and the sufficient condition as one equivalence (leg 
 Not formalized here: "In unserem Problem entspricht dies dem Falle, daß bei passender Wahl des
 Koordinatensystems in endlichen Gebieten die spezielle Relativitätstheorie gilt" (p. 801, physics); "Es ist schon in § 8
 im Anschluß an Gleichung (18a) bemerkt worden, daß die Koordinatenwahl mit Vorteil so getroffen werden kann, daß √−g = 1
-wird" (the existence of such coordinates, a remark of § 8); "Ein Blick auf die in den beiden letzten Paragraphen
+wird" (the existence of such coordinates, a remark of § 8; near any point for a metric of class C³, leg 80d); "Ein Blick auf die in den beiden letzten Paragraphen
 erlangten Gleichungen zeigt, daß durch eine solche Wahl die Bildungsgesetze der Tensoren eine bedeutende Vereinfachung
 erfahren" beyond S_{μν} = 0; "Ich will deshalb im folgenden alle Beziehungen in der vereinfachten Form angeben" (a
 plan); "welcher in der darzulegenden Theorie eine fundamentale Rolle spielt" and "Es ist dann ein Leichtes, auf die

@@ -10,7 +10,7 @@ scal g T x)`, as in leg 4.
 
 `Vac844` is a statement at one point and assumes nothing about the metric.
 
-Not formalized here: that coordinates with √−g = 1 can always be chosen (p. 845).
+That coordinates with √−g = 1 can be chosen (p. 845) is in leg 80d, near any point, for a metric of class C³.
 -/
 
 namespace Einstein1915.Nov25

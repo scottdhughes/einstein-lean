@@ -52,7 +52,7 @@ Readings, stated once:
 Not formalized here: "im 'örtlichen Bezugssystem' mit starren Maßstäben und Uhren im Sinne der speziellen
 Relativitätstheorie gemessen" beyond the linear algebra of (18a); "eine Hypothese über die physikalische Natur des
 betrachteten Kontinuums und gleichzeitig eine Festsetzung über die Koordinatenwahl"; that coordinates with −g = 1 can
-be chosen ("a posteriori so zu treffen"); "eine bedeutende Vereinfachung der Naturgesetze"; the paragraph on the
+be chosen ("a posteriori so zu treffen"; near any point for a metric of class C³, leg 80d); "eine bedeutende Vereinfachung der Naturgesetze"; the paragraph on the
 general relativity postulate ("Wie heißen die allgemein kovarianten Naturgesetze?"); a tensor as one object with
 components in every reference system (the statements see one J, as in legs 21–23).
 -/

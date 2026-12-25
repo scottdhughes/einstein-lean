@@ -7,8 +7,8 @@ import EinsteinFormal.Nov1915.Defs80
 `EinsteinFormal.Nov1915.Proofs80b`. New coordinates x' as in leg 80, for any substitution of class C³ with
 det ∂x/∂x' ≠ 0.
 
-Not formalized here: that G_im is the only tensor available (p. 800), and that coordinates with √−g = 1 can always be
-introduced (p. 801).
+Not formalized here: that G_im is the only tensor available (p. 800). That coordinates with √−g = 1 can be introduced
+(p. 801) is in leg 80d, for a metric of class C³ on a product of intervals.
 -/
 
 namespace Einstein1915.Nov11
