@@ -83,6 +83,7 @@ import EinsteinFormal.Schwerkraft1911.Proofs58
 import EinsteinFormal.Hamilton1916.Proofs51
 import EinsteinFormal.Hamilton1916.Proofs51b
 import EinsteinFormal.Hamilton1916.Proofs51c
+import EinsteinFormal.Hamilton1916.Proofs51d
 import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Core.CoordinateGR
 import EinsteinFormal.Core.LinearizedGR

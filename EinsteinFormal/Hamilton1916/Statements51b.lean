@@ -18,7 +18,7 @@ Not formalized: Δ(F) = 0, "Δ{∫𝔊 dτ} = Δ{∫𝔊* dτ}" and "Die linke S
 𝔊/√−g wie √−g dτ Invarianten sind" (the route to (16) through the invariance of ∫𝔊 dτ under transformations equal to
 the identity near the boundary; (16) is stated directly); "(allgemein kovarianten)" for (21), whose 𝔱^ν_σ is no tensor
 (the statements hold in every chart, which is what they say); "Wir nennen 𝔗^ν_σ die Komponenten der Energie der
-Materie, 𝔱^ν_σ die Komponenten der Energie des Gravitationsfeldes" (names); the matter equations (8) and § 2's
+Materie, 𝔱^ν_σ die Komponenten der Energie des Gravitationsfeldes" (names); the matter equations (8), which are in `Statements51d`, and § 2's
 "können die Energiekomponenten nicht in zwei Teile gespalten werden" (a judgement).
 
 Slips of the print in these pages (each one among the CPAE translation's notes {1}–{8}): "(4), (4a)" for (4) and (5) (p.

@@ -26,8 +26,8 @@ The paper's `𝔊*` is `κ = 1`, `lam = 0` (`Statements51`).
 
 Not stated here: (1) for a function `ℌ` that contains second derivatives, and the step from it to (1a) through (2) and (3)
 (`Eq2` of `Statements51` has the
-divergence identity behind them and the invariance of the integrated difference); `𝔐` as a function of the `g^{μν}` and the `q_(ϱ)`, and with it the
-separation (6) and the matter equations (8); a common variation of the `g^{μν}` and the `q_(ϱ)`. The first statement does not
+divergence identity behind them and the invariance of the integrated difference). `𝔐` as a function of the `g^{μν}` and the `q_(ϱ)`, the
+separation (6), the matter equations (8), and a common variation of the `g^{μν}` and the `q_(ϱ)` are in `Statements51d`. The first statement does not
 cover `𝔊*`, which contains `√−g` and is not `C²` for all values of its arguments; the second statement treats it directly.
 What the paper says of covariance and of the uniqueness of `G` is listed in `Statements51`.
 -/
