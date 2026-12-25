@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, the errata catalogue, or EinsteinBench in your research, please cite it as below."
 type: software
 title: "einstein-lean: Einstein's relativity papers, 1905–1918, in Lean 4, with selected later results"
-version: 2.6.0
+version: 2.7.0
 date-released: "2026-12-25"
 license: Apache-2.0
 repository-code: "https://github.com/scottdhughes/einstein-lean"
@@ -11,7 +11,7 @@ authors:
   - family-names: "Hughes"
     given-names: "Scott D."
 abstract: >-
-  A Lean 4 and Mathlib library of 721 proved statements and the nine theorems of the E = mc² paper, in two
+  A Lean 4 and Mathlib library of 728 proved statements and the nine theorems of the E = mc² paper, in two
   parts. The first, the main part, states nearly all the displayed equations of fifteen papers of Albert Einstein on relativity (1905–1918),
   most of them from a comparison with the first prints; a record lists
   102 errata and 45 deviations, conventions and wording included, all but one in these papers. The second holds 86 statements of selected results, in modern notation,

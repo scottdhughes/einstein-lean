@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.6.0"
+RELEASE_VERSION = "2.7.0"
 
 PAPERS_META = [
     {
@@ -134,7 +134,7 @@ PAPERS_META = [
         "date_sort": "1915-11-25",
         "citation": "Sitzungsberichte 1915, 844–847 (25 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0 + v2.3",
+        "release": "v1.0 + v2.3 + v2.7",
         "errata_heading": "Die Feldgleichungen der Gravitation (25 November 1915)",
         "topic": "Field Equations",
     },
@@ -199,7 +199,7 @@ PAPERS_META = [
         "date_sort": "1916-10-26",
         "citation": "Sitzungsberichte 1916, 1111–1116",
         "dir": "Hamilton1916",
-        "release": "v1.1 + v1.4",
+        "release": "v1.1 + v1.4 + v2.7",
         "errata_heading": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)",
         "topic": "Variational & Energy",
     },

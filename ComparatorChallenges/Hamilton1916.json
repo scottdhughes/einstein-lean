@@ -15,7 +15,9 @@
     "Einstein1916.Hamilton.eq22",
     "Einstein1916.Hamilton.eq1918",
     "Einstein1916.Hamilton.eqEulerLagrangeIntegral",
-    "Einstein1916.Hamilton.eqHamiltonIntegralGstar"
+    "Einstein1916.Hamilton.eqHamiltonIntegralGstar",
+    "Einstein1916.Hamilton.eqHamiltonJoint",
+    "Einstein1916.Hamilton.eqHamiltonSeparated"
   ],
   "definition_names": [],
   "permitted_axioms": [

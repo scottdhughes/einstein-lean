@@ -18,7 +18,12 @@
     "Einstein1915.Nov25.noOtherAssumption",
     "Einstein1915.Nov25.cov845",
     "Einstein1915.Nov25.vac844",
-    "Einstein1915.Nov25.eq2a_6"
+    "Einstein1915.Nov25.eq2a_6",
+    "Einstein1915.Nov25.coord801",
+    "Einstein1915.Nov25.coord845",
+    "Einstein1915.Nov25.eq2a_6_jet",
+    "Einstein1915.Nov25.coordPoint",
+    "Einstein1915.Nov25.coordGamma"
   ],
   "definition_names": [],
   "permitted_axioms": [

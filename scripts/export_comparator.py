@@ -275,7 +275,7 @@ python3 scripts/verify_kernels.py --leanlink-root DIR --wolfram-local FILE
 (Gates 3–5 need `nanoda-check`, `con-leche` and a Wolfram Engine with the `LeanLink` paclet and a runner script, which
 are not distributed with this repository; `--skip-external` runs Gates 1–2, which need only Lean.)
 
-which checks the 730 corpus theorems and the 16 of the modern supplement `FLRWSingularity` across `Lean 4.37.1` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
+which checks the 737 corpus theorems and the 16 of the modern supplement `FLRWSingularity` across `Lean 4.37.1` (`CoreM` statement-type pairing and `scripts/Axioms.lean`),
 Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml `con-leche --verified` (plus schema-valid
 ill-typed NDJSON kernel mutants), and replays 8 theorems across 6 modules through Lean's own kernel in Wolfram
 `LeanLink` (`KernelCheck`, not an independent kernel) with positive and bad-proof string-import controls, together
@@ -400,7 +400,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             "  divergences: "
             + _yaml_quote(
                 "602 statements from equation-by-equation comparison of the 15 Einstein papers against the first prints "
-                "(plus 19 statements added later, wholly or in part beyond the print, and 14 on further claims of the prints) and 83 statements across 17 further works "
+                "(plus 22 statements added later, wholly or in part beyond the print, and 18 on further claims of the prints) and 83 statements across 17 further works "
                 "were compared against the historical journal prints; 147 itemized differences (102 errata and 45 deviations) are catalogued in "
                 "docs/ERRATA-AND-DEVIATIONS.md. KerrNewman1965 (3 statements) was formalized from standard Boyer-Lindquist "
                 "secondary formulas and has not been compared against the 1965 J. Math. Phys. print."
@@ -412,7 +412,7 @@ def render_formalization_yaml(works: List[Dict]) -> str:
             + _yaml_quote(
                 "Audited via scripts/lean_audit.py --lean (1-to-1 Prop/theorem pairing and Axioms.lean), "
                 "bridges/InteropAndCHSHBridge.lean (zero-Proofs external statement bridges into Mathlib and pure-R "
-                "formulas), and scripts/verify_kernels.py (100% module reachability from EinsteinFormal.lean; the 730 "
+                "formulas), and scripts/verify_kernels.py (100% module reachability from EinsteinFormal.lean; the 737 "
                 "theorems and the 16 of the modern supplement FLRWSingularity checked in Lean 4.37.1 CoreM, Rust nanoda_bin 0.4.31, and Rocq-extracted OCaml "
                 "con-leche --verified with schema-valid ill-typed NDJSON mutants; plus 8 theorems across 6 modules "
                 "replayed through Lean's kernel in Wolfram LeanLink KernelCheck with positive and bad-proof string-import controls)."

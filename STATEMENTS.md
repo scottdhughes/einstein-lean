@@ -233,7 +233,7 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 17 statements.
+Namespace `Einstein1915.Nov25`, 22 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -254,6 +254,11 @@ Namespace `Einstein1915.Nov25`, 17 statements.
 | 80 | `Cov845` | `cov845` (Proofs80c.lean) | Statements80c.lean | pp. 844–845: the field equations "beliebigen Substitutionen der Raumzeitvariabeln gegenüber kovariant" (p. 844), and of (2a) "T ist der Skalar des Energietensors der … |
 | 80 | `Vac844` | `vac844` (Proofs80c.lean) | Statements80c.lean | p. 844: "Die Feldgleichungen für das Vakuum, auf welche ich die Erklärung der Perihelbewegung des Merkur gegründet habe, bleiben von dieser Modifikation unberührt." … |
 | 80 | `Eq2a_6` | `eq2a_6` (Proofs80c.lean) | Statements80c.lean | p. 845: "Spezialisieren wir wieder das Koordinatensystem in der gewohnten Weise, so erhalten wir an Stelle von (2a) die äquivalenten Gleichungen" (6) with (3a). Where … |
+| 80 | `Coord801` | `coord801` (Proofs80d.lean) | Statements80d.lean | p. 801: "Es ist nämlich klar, daß wir ein neues Koordinatensystem einführen können, derart, daß mit Bezug auf dieses überall √−g = 1 ist", for a metric of class C³ given … |
+| 80 | `Coord845` | `coord845` (Proofs80d.lean) | Statements80d.lean | p. 845: "Spezialisieren wir wieder das Koordinatensystem in der gewohnten Weise, so erhalten wir an Stelle von (2a) die äquivalenten Gleichungen" (6) with (3a), √−g = 1. … |
+| 80 | `Eq2a_6_jet` | `eq2a_6_jet` (Proofs80d.lean) | Statements80d.lean | An addition: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of S_im that the first and second derivatives of … |
+| 80 | `CoordPoint` | `coordPoint` (Proofs80d.lean) | Statements80d.lean | An addition: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in which √−g = 1 holds at x to the second order: det … |
+| 80 | `CoordGamma` | `coordGamma` (Proofs80e.lean) | Statements80e.lean | An addition: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U, every point x of U has coordinates x', depending on x, with det g' = −1 (√−g' = 1) on … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 
@@ -599,7 +604,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
 
-Namespace `Einstein1916.Hamilton`, 14 statements.
+Namespace `Einstein1916.Hamilton`, 16 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -617,6 +622,8 @@ Namespace `Einstein1916.Hamilton`, 14 statements.
 | 51 | `Eq1918` | `eq1918` (Proofs51b.lean) | Statements51b.lean | The 1918 *Energiesatz*'s use of this paper. Its (2), p. 449, "𝔘^ν_σ = 𝔗^ν_σ + 𝔱^ν_σ = −(∂𝔥*/∂g^{μσ}\_α g^{μν}\_α + ∂𝔥*/∂g^{μσ} g^{μν})" ("gemäß der Formel (19 und 20 l. … |
 | 51 | `EqEulerLagrangeIntegral` | `eqEulerLagrangeIntegral` (Proofs51c.lean) | Statements51c.lean | (1a), (4), (5), p. 1112, for a function `L(q, ∂q)` that is `C²` for all values of its arguments and a field `q` that is `C²` on `ℝ⁴`: the derivative at `ε = 0` of the … |
 | 51 | `EqHamiltonIntegralGstar` | `eqHamiltonIntegralGstar` (Proofs51c.lean) | Statements51c.lean | (7), p. 1113, for a given matter term, for `κ ≠ 0`, every `lam`, and a field `g` with `Fld 2 g U`: the derivative at `ε = 0` of the integral of the change of `𝔊*` under … |
+| 51 | `EqHamiltonJoint` | `eqHamiltonJoint` (Proofs51d.lean) | Statements51d.lean | (1a), (4), (5), p. 1112: "so daß wir unser Variationsprinzip (1) ersetzen dürfen durch das bequemere δ{∫ℌ* dτ} = 0. (1a) Durch Ausführung der Variation nach den g^{μν} … |
+| 51 | `EqHamiltonSeparated` | `eqHamiltonSeparated` (Proofs51d.lean) | Statements51d.lean | (6), (7), (8), pp. 1112–1113: "machen wir folgende Annahme ℌ = 𝔊 + 𝔐, (6) wobei 𝔊 nur von den g^{μν}, g^{μν}\_σ, g^{μν}\_στ, 𝔐 nur von g^{μν}, q_(ϱ), q_(ϱ)α abhänge. Die … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 

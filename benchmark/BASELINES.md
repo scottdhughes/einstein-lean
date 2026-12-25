@@ -1,6 +1,6 @@
-# EinsteinBench v2.6.0 — Reproducible Reference Baselines & Live LLM Evaluations
+# EinsteinBench v2.7.0 — Reproducible Reference Baselines & Live LLM Evaluations
 
-Archived in [`baselines_v2.6.0.json`](baselines_v2.6.0.json) (schema-validated via [`schema.json`](schema.json)).
+Archived in [`baselines_v2.7.0.json`](baselines_v2.7.0.json) (schema-validated via [`schema.json`](schema.json)).
 For `v2.1.0` (709 Track 1 targets, after adding `EPR1935` leg `69c` and `Hawking1974` leg `71b`), all three tracks were
 re-measured from scratch with
 `python3 -u scripts/run_baselines.py --per-bucket 16 --timeout 35 --workers 2 --out benchmark/baselines_v2.1.0.json`,
@@ -18,6 +18,8 @@ For `v2.5.0`, which has the same records in all three tracks, they were measured
 Track 1 latencies.
 For `v2.6.0` (730 Track 1 targets, 1 of them new) the tracks were measured again. Tracks 2 and 3 have the same figures. In
 Track 1, 61 of the 64 targets are the same as in `v2.5.0`, and again neither script solves a target.
+For `v2.7.0` (737 Track 1 targets, 7 of them new) the tracks were measured again. Tracks 2 and 3 have the same figures. In
+Track 1, 42 of the 64 targets are the same as in `v2.6.0`, and again neither script solves a target.
 (In earlier point releases `v2.0.1` to `v2.0.8`, Track 1 numbers from `v2.0.0` had been carried over because only
 docstrings, comments and titles changed; Track 2 and Track 3 records remain identical to `v2.0.2`–`v2.0.8`.)
 
@@ -35,8 +37,8 @@ Evaluated through the isolated Lean 4 kernel + `Lean.collectAxioms` verifier (`t
 
 | Baseline | Strategy | Passed | Pass Rate | `short` | `medium` | `long` | `very_long` | Avg time / target |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `tactic_direct` | `by intros; first \| rfl \| norm_num \| ring \| linarith \| simp` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 2.62 s |
-| `tactic_unfold_aesop` | Unfold target `Prop`, `intros`, `rfl \| norm_num \| ring \| linarith \| nlinarith \| simp_all \| aesop` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 2.71 s |
+| `tactic_direct` | `by intros; first \| rfl \| norm_num \| ring \| linarith \| simp` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 3.23 s |
+| `tactic_unfold_aesop` | Unfold target `Prop`, `intros`, `rfl \| norm_num \| ring \| linarith \| nlinarith \| simp_all \| aesop` | 0 / 64 | 0.0% | 0 / 16 | 0 / 16 | 0 / 16 | 0 / 16 | 3.55 s |
 
 *Note on re-measuring Track 1 in `v2.1.0`:* Adding the four `long` statements (`69c` and `71b`) grew the sorted `long`
 bucket from 194 to 198 targets, which shifted the deterministic 16-target stratified stride in
@@ -109,7 +111,7 @@ Lean 4 kernel + `Lean.collectAxioms`, zero `sorry`, zero `Proofs*` imports, zero
 | `gemini-3.8-flash` | Gemini | 77.6% | 0.766 | **94.6%** | **76.9%** | **0.821** | 0.651 | **0.844** | 0.747 | 4.85 s |
 | `gemini-3.1-pro-preview` | Gemini | **78.2%** | **0.771** | 92.5% | 76.2% | 0.812 | **0.667** | 0.833 | **0.773** | 9.63 s |
 
-Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.6.0` files) to 78.2% (`gemini-3.1-pro-preview`,
+Frontier models advance 4-class verdict accuracy from 49.0% (`lexical_rubric`, on the `v2.7.0` files) to 78.2% (`gemini-3.1-pro-preview`,
 macro-$F_1 = 0.771$), with binary erratum-versus-deviation discrimination reaching 94.6% (`gemini-3.8-flash`). Even at
 the Pro tier, 21.8% of historical findings remain misclassified—concentrated in distinguishing `ill_formed` index/syntax
 defects ($F_1 = 0.667$) from `false_as_printed` mathematical errors ($F_1 = 0.812$).

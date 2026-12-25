@@ -17,10 +17,10 @@ designed for CI and developer workflows rather than an OS sandbox for untrusted 
 
 Track 2 (Formal Referee) scores predicted verdicts (`false_as_printed`, `ill_formed`,
 `needs_premise_or_convention`, `notation_or_wording`) and categories (`erratum`,
-`deviation`) against `benchmark/einstein_referee_v2.6.0.jsonl`.
+`deviation`) against `benchmark/einstein_referee_v2.7.0.jsonl`.
 
 Track 3 (Blind Referee) scores 5-class verdicts (`correct_as_printed` plus
-the 4 defect/nuance classes) against `benchmark/einstein_blind_referee_v2.6.0.jsonl`,
+the 4 defect/nuance classes) against `benchmark/einstein_blind_referee_v2.7.0.jsonl`,
 reporting macro-F1, binary defect F1, and control false-positive rate (`control_fpr`).
 
 Usage:

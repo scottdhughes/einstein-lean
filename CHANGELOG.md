@@ -33,6 +33,32 @@ docstring and in the scope section of the [README](README.md).
 | `v2.4.0` | 720 + 13 | `Grundlage1916` legs `28c`, `30b`, `81` (four statements) and `Energiesatz1918` leg `53c` (one) on claims that the papers of 1916 and 1918 make in words. File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.4.0`. See below. |
 | `v2.5.0` | 720 + 16 | `FLRWSingularity` leg `79c` (three statements, in the supplement) on the scale factor along past null geodesics. No earlier statement changed. The benchmark files are exported again as `v2.5.0`. See below. |
 | `v2.6.0` | 721 + 16 | `Kosmologie1917` leg `59f` (one statement: near every point the projection of the sphere to the elliptic space is a homeomorphism). Descriptions corrected in 18 files and in the README. No earlier statement changed. The benchmark files are exported again as `v2.6.0`. See below. |
+| `v2.7.0` | 728 + 16 | `Hamilton1916` leg `51d` (two statements: the gravitational field and the matter functions varied together), `Nov1915` leg `80d` (four: coordinates with √−g = 1) and leg `80e` (one: such coordinates with every Γ zero at a point). No earlier statement changed. The benchmark files are exported again as `v2.7.0`. See below. |
+
+## `v2.7.0`
+
+- `Hamilton1916` leg `51d`, the common variation of the `g^{μν}` and the matter functions `q_(ϱ)`, with compact support:
+  - `EqHamiltonJoint`: for a function `ℌ*` of the fields and their first derivatives, the first variation, and its vanishing
+    for all pairs of variations if and only if (4) and (5) hold (pp. 1111–1112).
+  - `EqHamiltonSeparated`: for `ℌ* = 𝔊* + 𝔐`, with `𝔊*` that of footnote 2 of p. 1113, if and only if (7) and (8) hold.
+  - In the proofs, not counted as statements: the electromagnetic `𝔐` meets the hypotheses, and (21) follows from the
+    principle for fields of class C³.
+  - A function `ℌ` that contains second derivatives, and the step from (1) to (1a), are still left out.
+- `Nov1915` leg `80d`, coordinates with √−g = 1:
+  - `Coord801` (11 November, p. 801): for a metric of class C³ on a product of open intervals, ℝ⁴ included, coordinates with
+    √−g = 1 on the whole of it.
+  - `Coord845` (25 November, p. 845): for a metric of class C³ on any open region, such coordinates near every point, and in
+    them (2a) is equivalent to (6).
+  - `Eq2a_6_jet` and `CoordPoint`, additions, for a metric of class C²: (2a) and (6) are equivalent at a point where the
+    first and second derivatives of the determinant vanish, and every point has coordinates that achieve this at that point.
+  - Regions of another shape as a whole are left out, and so are coordinates with √−g = 1 near a point for a metric that is
+    only of class C².
+- `Nov1915` leg `80e`, `CoordGamma`, an addition: for a metric of class C³, every point has coordinates with √−g = 1 on a
+  neighbourhood in which, at the point, every Γ^σ_μν and every t^λ_σ of (20a) and (8a) vanishes, and (2a) reads
+  Σ_α ∂Γ^α_im/∂x_α = −κ(T_im − ½ g_im T).
+- The headers of `Nov1915` legs `4`, `6`, `80b`, `80c`, `Grundlage1916` legs `24`, `28` and `Hamilton1916` legs `51`, `51b`, `51c`, which named these
+  points as left out, now point to the new legs.
+- Benchmark: 737 targets (7 new), and the same 147 findings and 88 passages.
 
 ## `v2.6.0`
 
