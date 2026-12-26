@@ -49,11 +49,11 @@ docstring and in the scope section of the [README](README.md).
     √−g = 1 on the whole of it.
   - `Coord845` (25 November, p. 845): for a metric of class C³ on any open region, such coordinates near every point, and in
     them (2a) is equivalent to (6).
-  - `Eq2a_6_jet` and `CoordPoint`, additions, for a metric of class C²: (2a) and (6) are equivalent at a point where the
+  - `Eq2a_6_jet` and `CoordPoint`, unprinted, for a metric of class C²: (2a) and (6) are equivalent at a point where the
     first and second derivatives of the determinant vanish, and every point has coordinates that achieve this at that point.
   - Regions of another shape as a whole are left out, and so are coordinates with √−g = 1 near a point for a metric that is
     only of class C².
-- `Nov1915` leg `80e`, `CoordGamma`, an addition: for a metric of class C³, every point has coordinates with √−g = 1 on a
+- `Nov1915` leg `80e`, `CoordGamma`, unprinted: for a metric of class C³, every point has coordinates with √−g = 1 on a
   neighbourhood in which, at the point, every Γ^σ_μν and every t^λ_σ of (20a) and (8a) vanishes, and (2a) reads
   Σ_α ∂Γ^α_im/∂x_α = −κ(T_im − ½ g_im T).
 - The headers of `Nov1915` legs `4`, `6`, `80b`, `80c`, `Grundlage1916` legs `24`, `28` and `Hamilton1916` legs `51`, `51b`, `51c`, which named these

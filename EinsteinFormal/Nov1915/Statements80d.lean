@@ -13,7 +13,7 @@ region, and its class is that of its components there.
 `Eq2a_6` (leg 80c) and `Eq16b_16` (leg 6) require; class C³ of the g'_μν, which some statements of legs 4–6 require, is not
 asserted. `Coord801` covers a
 whole region when it is a product of four open intervals, bounded or not; `Coord845` covers a neighbourhood of any point
-of any open region. `Eq2a_6_jet` and `CoordPoint` are additions, not statements of the two papers: they take a metric of class C² and concern one point.
+of any open region. `Eq2a_6_jet` and `CoordPoint` are unprinted: they take a metric of class C² and concern one point.
 
 Not formalized here: a general statement on coordinates with √−g = 1 on the whole of a region of another shape, or on a
 neighbourhood for every metric of class C².
@@ -53,7 +53,7 @@ def Coord845 : Prop :=
           ∀ i m, L16a (gpull g φ) i m y
             = -κ * (T' i m y - 1 / 2 * gpull g φ y i m * scal (gpull g φ) T' y))
 
-/-- An addition: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of
+/-- Unprinted: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of
 S_im that the first and second derivatives of det g vanish at x; the value of det g there may be any negative number. Then
 S_im of (13b) vanishes at x, G_im is there the left side of (6), and for every κ and T_im (2a) holds at x exactly when (6)
 does. -/
@@ -67,7 +67,7 @@ def Eq2a_6_jet : Prop :=
         (∀ i m, ricci g i m x = -κ * (T i m x - 1 / 2 * g x i m * scal g T x)) ↔
           ∀ i m, L16a g i m x = -κ * (T i m x - 1 / 2 * g x i m * scal g T x)
 
-/-- An addition: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in
+/-- Unprinted: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in
 which √−g = 1 holds at x to the second order: det g' = −1 at y₀ = x'(x), and the first and second derivatives of det g'
 vanish there. For every κ and T_im, with T'_im the transformed components at y₀, (2a) holds at x in the given coordinates exactly when (6) holds at y₀ in the new ones.
 Nothing is said about (6) at other points of V. -/

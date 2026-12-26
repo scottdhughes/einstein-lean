@@ -42,7 +42,7 @@ papers of November 1915: the display (3) of 4 November, and what the papers say 
 field equations. Five more, added in `v2.4.0` (`Grundlage1916` legs `28c`, `30b`, `81`; `Energiesatz1918` leg `53c`) state claims that
 two papers of 1916 and 1918 make in words. Seven more were added in `v2.7.0`: `Hamilton1916` leg `51d` (two statements) varies the
 gravitational field and the matter functions together, `Nov1915` leg `80d` has coordinates with √−g = 1 (two statements on
-sentences of 11 and 25 November 1915, and two additions, on one point), and leg `80e` adds that they can be
+sentences of 11 and 25 November 1915, and two unprinted, on one point), and leg `80e` (one, unprinted) shows that they can be
 chosen so that every Γ vanishes at a given point.
 
 **What it is not.**

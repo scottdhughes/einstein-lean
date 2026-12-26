@@ -256,9 +256,9 @@ Namespace `Einstein1915.Nov25`, 22 statements.
 | 80 | `Eq2a_6` | `eq2a_6` (Proofs80c.lean) | Statements80c.lean | p. 845: "Spezialisieren wir wieder das Koordinatensystem in der gewohnten Weise, so erhalten wir an Stelle von (2a) die äquivalenten Gleichungen" (6) with (3a). Where … |
 | 80 | `Coord801` | `coord801` (Proofs80d.lean) | Statements80d.lean | p. 801: "Es ist nämlich klar, daß wir ein neues Koordinatensystem einführen können, derart, daß mit Bezug auf dieses überall √−g = 1 ist", for a metric of class C³ given … |
 | 80 | `Coord845` | `coord845` (Proofs80d.lean) | Statements80d.lean | p. 845: "Spezialisieren wir wieder das Koordinatensystem in der gewohnten Weise, so erhalten wir an Stelle von (2a) die äquivalenten Gleichungen" (6) with (3a), √−g = 1. … |
-| 80 | `Eq2a_6_jet` | `eq2a_6_jet` (Proofs80d.lean) | Statements80d.lean | An addition: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of S_im that the first and second derivatives of … |
-| 80 | `CoordPoint` | `coordPoint` (Proofs80d.lean) | Statements80d.lean | An addition: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in which √−g = 1 holds at x to the second order: det … |
-| 80 | `CoordGamma` | `coordGamma` (Proofs80e.lean) | Statements80e.lean | An addition: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U, every point x of U has coordinates x', depending on x, with det g' = −1 (√−g' = 1) on … |
+| 80 | `Eq2a_6_jet` | `eq2a_6_jet` (Proofs80d.lean) | Statements80d.lean | Unprinted: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of S_im that the first and second derivatives of det … |
+| 80 | `CoordPoint` | `coordPoint` (Proofs80d.lean) | Statements80d.lean | Unprinted: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in which √−g = 1 holds at x to the second order: det g' … |
+| 80 | `CoordGamma` | `coordGamma` (Proofs80e.lean) | Statements80e.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U, every point x of U has coordinates x', depending on x, with det g' = −1 (√−g' = 1) on a … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 
