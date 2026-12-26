@@ -25,10 +25,9 @@ nothing is supposed of them elsewhere. So functions with the factor `√−g`, w
   function of the `g^{μν}`, `q_(ϱ)`, `q_(ϱ)α`: the first variation vanishes for all pairs if and only if (7) and (8) hold
   on `U`.
 
-Not stated here: (1) for a function `ℌ` that contains the `g^{μν}_στ`, and the step from it to (1a) (`Eq2` of `Statements51`
-has the part of it that concerns the partial integration); the derivative of the integral of `ℌ*` itself, which need not
-exist; variations under the boundary conditions of p. 1112 (δq_(ϱ), δg^{μν} and ∂δg_μν/∂x_σ vanish on the boundary), without
-compact support inside the region; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
+Not stated here: (1) for a function `ℌ` that contains the `g^{μν}_στ`, the step from it to (1a), and variations under the
+boundary conditions of p. 1112 (δq_(ϱ), δg^{μν} and ∂δg_μν/∂x_σ vanish on the boundary) on a bounded region, all of which are in
+`Statements51e`; the derivative of the integral of `ℌ*` itself over `U`, which need not exist; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
 fixes 𝔊 (here 𝔊* is the function of footnote 2 of p. 1113, with the constants `κ`, `lam`); the covariance of (7) and (8).
 -/
 

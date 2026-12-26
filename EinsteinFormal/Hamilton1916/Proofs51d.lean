@@ -630,9 +630,14 @@ private lemma isOpen_detNeg {X : Type*} [TopologicalSpace X] {f : X → Fin 4 �
   isOpen_lt (Continuous.matrix_det hf) continuous_const
 
 set_option maxHeartbeats 1000000 in
-/-- (6), (7), (8), pp. 1112–1113. -/
-theorem eqHamiltonSeparated : EqHamiltonSeparated := by
-  intro m κ lam M O g q U _ hO hM hg hq hj
+/-- `ℌ* = 𝔊* + 𝔐`: C² on an open set that contains the arguments given by the fields, and its `E4`, `E5`. -/
+lemma addGM_facts {m : ℕ} (κ lam : ℝ) {M : Matrix (Fin 4) (Fin 4) ℝ → (Fin m → ℝ) → (Fin 4 → Fin m → ℝ) → ℝ}
+    {O : Set (JetM m)} {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {q : Pt → Fin m → ℝ} {U : Set Pt}
+    (hO : IsOpen O) (hM : ContDiffOn ℝ 2 (ofJetM M) O) (hg : Fld 2 g U) (hj : ∀ x ∈ U, jetM g q x ∈ O) :
+    ∃ O' : Set (JetH m), IsOpen O' ∧ ContDiffOn ℝ 2 (ofJetH (addGM κ lam M)) O' ∧ (∀ x ∈ U, jetH g q x ∈ O') ∧
+      (∀ p ∈ O', (Matrix.of p.1).det < 0) ∧
+      (∀ x ∈ U, ∀ μ ν, E4 (addGM κ lam M) g q μ ν x = E7 κ lam g μ ν x - dMg M g q μ ν x) ∧
+      ∀ x i, E5 (addGM κ lam M) g q i x = E8 M g q i x := by
   let π : JetH m → JetM m := fun p => (p.1, p.2.2.1, p.2.2.2)
   have hπ : ContDiff ℝ 2 π := by fun_prop
   let O' : Set (JetH m) := {p | (Matrix.of p.1).det < 0} ∩ π ⁻¹' O
@@ -680,6 +685,12 @@ theorem eqHamiltonSeparated : EqHamiltonSeparated := by
         dLq (M (gup (g x))) (q x) (jetQ q x) i := deriv_const_add _
     unfold E5 E8
     simp only [hD, hG]
+  exact ⟨O', hO', hH, hj', fun p hp => hp.1, h4, h5⟩
+
+/-- (6), (7), (8), pp. 1112–1113. -/
+theorem eqHamiltonSeparated : EqHamiltonSeparated := by
+  intro m κ lam M O g q U _ hO hM hg hq hj
+  obtain ⟨O', hO', hH, hj', -, h4, h5⟩ := addGM_facts κ lam hO hM hg hj
   rw [(eqHamiltonJoint m (addGM κ lam M) O' g q U hO' hH hg hq hj').2]
   refine and_congr (forall₂_congr fun x hx => forall₂_congr fun μ ν => ?_) (forall₂_congr fun x _ => forall_congr' fun i => ?_)
   · rw [h4 x hx, sub_eq_zero]
