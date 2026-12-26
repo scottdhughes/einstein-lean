@@ -456,7 +456,7 @@ with the prints, 19 were added later and go, wholly or in part, beyond the print
 of the papers of November 1915, all but one of them made in words, 5, added in `v2.4.0`, state claims that two
 papers of 1916 and 1918 make in words, 7 were added in `v2.7.0`: 4 on the joint variation of p. 1112 f. of 1916 and on the
 coordinates with √−g = 1 of November 1915, and 3 that go beyond the print, and 2, added in `v2.8.0`, state the
-variational principle (1) of p. 1111 of 1916 with second derivatives. Not stated: the physics the equations are meant to
+variational principle (1) of p. 1111 of 1916 for a function linear in the second derivatives. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
 Einstein's 1922 remark, the 86 statements of the eighteen further directories are outside this record; for 44 of them,
 in nine directories, the comparison with the prints is in

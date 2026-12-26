@@ -34,7 +34,7 @@ docstring and in the scope section of the [README](README.md).
 | `v2.5.0` | 720 + 16 | `FLRWSingularity` leg `79c` (three statements, in the supplement) on the scale factor along past null geodesics. No earlier statement changed. The benchmark files are exported again as `v2.5.0`. See below. |
 | `v2.6.0` | 721 + 16 | `Kosmologie1917` leg `59f` (one statement: near every point the projection of the sphere to the elliptic space is a homeomorphism). Descriptions corrected in 18 files and in the README. No earlier statement changed. The benchmark files are exported again as `v2.6.0`. See below. |
 | `v2.7.0` | 728 + 16 | `Hamilton1916` leg `51d` (two statements: the gravitational field and the matter functions varied together), `Nov1915` leg `80d` (four: coordinates with √−g = 1) and leg `80e` (one: such coordinates with every Γ zero at a point). No earlier statement changed. The benchmark files are exported again as `v2.7.0`. See below. |
-| `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) with second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
+| `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) for a function linear in the second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
 
 ## `v2.8.0`
 

@@ -19,7 +19,7 @@ over `Ω` are finite, and the variation is the derivative at `ε = 0` of the int
   (3): both have at `ε = 0` the derivative `−∫_Ω (Σ E4 h^{μν} + Σ E5 η_ϱ)`, `E4` and `E5` formed with `ℌ*`.
   (1), the vanishing of the derivative for all these variations, holds if and only if (1a) holds, and if and only if (4) and (5) hold in `Ω`.
 * `EqHamiltonCurvature`: `ℌ = 𝔊 + 𝔐` with `𝔊 = −(1/κ) √−g (G − 2 lam)`, `G` the scalar of the Riemann tensor of the varied field:
-  the derivative at `ε = 0`, and (1) if and only if (7) and (8) hold in `Ω`, with `𝔊* = GsG κ lam`, for every `κ ≠ 0` and every `lam`.
+  for small `ε` the integral exists; its derivative at `ε = 0`; and (1) if and only if (7) and (8) hold in `Ω`, with `𝔊* = GsG κ lam`, for every `κ ≠ 0` and every `lam`.
   The paper's `𝔊*` is `κ = 1`, `lam = 0`; the factor `−1/κ` is the "konstanten Faktor" that p. 1113 leaves open, with the sign that
   goes with the `𝔊*` of footnote 2. The term with `lam` is not in this paper; it is that of the 1918 *Energiesatz*.
 
@@ -81,7 +81,7 @@ def EqHamiltonSecond : Prop :=
 /-- (1), (6), (7), (8), pp. 1111–1113, with the `𝔊` of p. 1113 and a term with `lam` added, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem
 Skalar des Riemannschen Tensors der Krümmung sein muß": for `𝔊 = −(1/κ) √−g (G − 2 lam)`, `κ ≠ 0`, formed from the varied field
 itself, and `𝔐` C² on an open set of its arguments that contains those given on `U`: for every variation of p. 1112 the integral
-`∫_Ω (𝔊 + 𝔐) dτ` has at `ε = 0` the derivative `−∫_Ω (Σ (E7 − ∂𝔐/∂g^{μν}) h^{μν} + Σ E8 η_ϱ)`, and this derivative vanishes
+`∫_Ω (𝔊 + 𝔐) dτ` exists for small `ε` and has at `ε = 0` the derivative `−∫_Ω (Σ (E7 − ∂𝔐/∂g^{μν}) h^{μν} + Σ E8 η_ϱ)`, and this derivative vanishes
 for all of them if and only if (7) and (8) hold in `Ω`. -/
 def EqHamiltonCurvature : Prop :=
   ∀ (m : ℕ) (κ lam : ℝ) (M : Matrix (Fin 4) (Fin 4) ℝ → (Fin m → ℝ) → (Fin 4 → Fin m → ℝ) → ℝ)
@@ -89,6 +89,8 @@ def EqHamiltonCurvature : Prop :=
     κ ≠ 0 → IsOpen O → ContDiffOn ℝ 2 (ofJetM M) O → Fld 2 g U → ContDiffOn ℝ 2 q U → (∀ x ∈ U, jetM g q x ∈ O) →
     IsOpen Ω → Bornology.IsBounded Ω → closure Ω ⊆ U →
     (∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ), VarBd h η Ω →
+      (∀ᶠ ε in 𝓝 (0 : ℝ), IntegrableOn (fun x => Gdens κ lam (gvar g h ε) x
+        + M (gup (g x) + ε • h x) (q x + ε • η x) (jetQ q x + ε • jetQ η x)) Ω) ∧
       HasDerivAt (actionG κ lam M g q h η Ω)
         (-∫ x in Ω, (∑ μ, ∑ ν, (E7 κ lam g μ ν x - dMg M g q μ ν x) * h x μ ν + ∑ i, E8 M g q i x * η x i)) 0) ∧
     ((∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ), VarBd h η Ω →

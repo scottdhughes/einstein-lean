@@ -215,6 +215,8 @@ theorem eqHamiltonCurvature : EqHamiltonCurvature := by
   obtain ⟨O', hO', hH, hj', hdet, h4, h5⟩ := addGM_facts κ lam hO hM hg hj
   have hsub : Ω ⊆ U := subset_closure.trans hΩU
   have key : ∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ), VarBd h η Ω →
+      (∀ᶠ ε in 𝓝 (0 : ℝ), IntegrableOn (fun x => Gdens κ lam (gvar g h ε) x
+        + M (gup (g x) + ε • h x) (q x + ε • η x) (jetQ q x + ε • jetQ η x)) Ω) ∧
       HasDerivAt (actionG κ lam M g q h η Ω)
         (-∫ x in Ω, (∑ μ, ∑ ν, E4 (addGM κ lam M) g q μ ν x * h x μ ν + ∑ i, E5 (addGM κ lam M) g q i x * η x i)) 0 := by
     intro h η hv
@@ -234,7 +236,12 @@ theorem eqHamiltonCurvature : EqHamiltonCurvature := by
       rw [hgu ε hε z hz]
     have h0δ : (0 : ℝ) ∈ Metric.ball (0 : ℝ) δ := Metric.mem_ball_self hδ
     have h1 := region1 hO' hH hg hq hj' hΩ hb hΩU hv
-    refine (h1.2.add_const (-(1 / κ) * ∫ x in Ω, ∑ α, pd (Vfn (gvar g h 0) α) α x)).congr_of_eventuallyEq ?_
+    suffices hs : ∀ᶠ ε in 𝓝 (0 : ℝ), IntegrableOn (fun x => Gdens κ lam (gvar g h ε) x
+        + M (gup (g x) + ε • h x) (q x + ε • η x) (jetQ q x + ε • jetQ η x)) Ω ∧
+        actionG κ lam M g q h η Ω ε = action1 (addGM κ lam M) g q h η Ω ε
+          + -(1 / κ) * ∫ x in Ω, ∑ α, pd (Vfn (gvar g h 0) α) α x from
+      ⟨hs.mono fun _ e => e.1, (h1.2.add_const (-(1 / κ) * ∫ x in Ω, ∑ α, pd (Vfn (gvar g h 0) α) α x)).congr_of_eventuallyEq
+        (hs.mono fun _ e => e.2)⟩
     filter_upwards [Metric.ball_mem_nhds 0 hδ, h1.1] with ε hε hi1
     have hiV : IntegrableOn (fun x => ∑ α, pd (Vfn (gvar g h ε) α) α x) Ω :=
       integrable_finsetSum _ fun α _ => intOn hb fun x hx => contAt_pd (Vfn_contDiffAt (hF ε hε) (hKW hx) α) α
@@ -254,20 +261,22 @@ theorem eqHamiltonCurvature : EqHamiltonCurvature := by
       have hdj : gupd (gvar g h ε) x = gupd (gvar g h 0) x := by
         rw [hgd ε hε x hxW, hgd 0 h0δ x hxW, e2, smul_zero, smul_zero]
       simp only [Vfn, sqrtg, chr23_jet (hF ε hε) hxW, chr23_jet (hF 0 h0δ) hxW, hm, hdj]
+    refine ⟨(hi1.add (hiV.const_mul (-(1 / κ)))).congr_fun (fun x hx => (hpt x hx).symm) hΩ.measurableSet, ?_⟩
     rw [actionG, setIntegral_congr_fun hΩ.measurableSet hpt, integral_add hi1 (hiV.const_mul _), integral_const_mul, hfl,
       action1]
   refine ⟨fun h η hv => ?_, ?_⟩
-  · have hk := key h η hv
+  · obtain ⟨hi, hk⟩ := key h η hv
     have he : ∫ x in Ω, (∑ μ, ∑ ν, E4 (addGM κ lam M) g q μ ν x * h x μ ν + ∑ i, E5 (addGM κ lam M) g q i x * η x i) =
         ∫ x in Ω, (∑ μ, ∑ ν, (E7 κ lam g μ ν x - dMg M g q μ ν x) * h x μ ν + ∑ i, E8 M g q i x * η x i) :=
       setIntegral_congr_fun hΩ.measurableSet fun x hx => by simp only [h4 x (hsub hx), h5]
-    rwa [he] at hk
+    rw [he] at hk
+    exact ⟨hi, hk⟩
   · have h6 : (∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ), VarBd h η Ω →
           deriv (actionG κ lam M g q h η Ω) 0 = 0) ↔
         ∀ (h : Pt → Matrix (Fin 4) (Fin 4) ℝ) (η : Pt → Fin m → ℝ), VarBd h η Ω →
           deriv (action1 (addGM κ lam M) g q h η Ω) 0 = 0 :=
       forall₃_congr fun h η hv => by
-        rw [(key h η hv).deriv, (region1 hO' hH hg hq hj' hΩ hb hΩU hv).2.deriv]
+        rw [(key h η hv).2.deriv, (region1 hO' hH hg hq hj' hΩ hb hΩU hv).2.deriv]
     rw [h6, region_iff hO' hH hg hq hj' hΩ hb hΩU]
     refine and_congr (forall₂_congr fun x hx => forall₂_congr fun μ ν => ?_)
       (forall₂_congr fun x _ => forall_congr' fun i => by rw [h5])
