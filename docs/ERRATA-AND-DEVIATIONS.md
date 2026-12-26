@@ -449,14 +449,15 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 644
+Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 645
 statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
-[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 644, 602 come from the comparison
+[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 645, 602 come from the comparison
 with the prints, 19 were added later and go, wholly or in part, beyond the print, 9, added in `v2.3.0`, state further claims
 of the papers of November 1915, all but one of them made in words, 5, added in `v2.4.0`, state claims that two
 papers of 1916 and 1918 make in words, 7 were added in `v2.7.0`: 4 on the joint variation of p. 1112 f. of 1916 and on the
-coordinates with √−g = 1 of November 1915, and 3 that go beyond the print, and 2, added in `v2.8.0`, state the
-variational principle (1) of p. 1111 of 1916 for a function linear in the second derivatives. Not stated: the physics the equations are meant to
+coordinates with √−g = 1 of November 1915, and 3 that go beyond the print, 2, added in `v2.8.0`, state the
+variational principle (1) of p. 1111 of 1916 for a function linear in the second derivatives, and 1, added in
+`v2.9.0`, states the uniqueness of the curvature scalar of p. 1113 of 1916. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
 Einstein's 1922 remark, the 86 statements of the eighteen further directories are outside this record; for 44 of them,
 in nine directories, the comparison with the prints is in

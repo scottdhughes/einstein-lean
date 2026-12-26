@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.8.0"
+RELEASE_VERSION = "2.9.0"
 
 PAPERS_META = [
     {
@@ -199,7 +199,7 @@ PAPERS_META = [
         "date_sort": "1916-10-26",
         "citation": "Sitzungsberichte 1916, 1111–1116",
         "dir": "Hamilton1916",
-        "release": "v1.1 + v1.4 + v2.7 + v2.8",
+        "release": "v1.1 + v1.4 + v2.7–v2.9",
         "errata_heading": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)",
         "topic": "Variational & Energy",
     },

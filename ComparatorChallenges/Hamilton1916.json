@@ -19,7 +19,8 @@
     "Einstein1916.Hamilton.eqHamiltonJoint",
     "Einstein1916.Hamilton.eqHamiltonSeparated",
     "Einstein1916.Hamilton.eqHamiltonSecond",
-    "Einstein1916.Hamilton.eqHamiltonCurvature"
+    "Einstein1916.Hamilton.eqHamiltonCurvature",
+    "Einstein1916.Hamilton.eqScalarUnique"
   ],
   "definition_names": [],
   "permitted_axioms": [

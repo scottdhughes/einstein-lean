@@ -35,6 +35,21 @@ docstring and in the scope section of the [README](README.md).
 | `v2.6.0` | 721 + 16 | `Kosmologie1917` leg `59f` (one statement: near every point the projection of the sphere to the elliptic space is a homeomorphism). Descriptions corrected in 18 files and in the README. No earlier statement changed. The benchmark files are exported again as `v2.6.0`. See below. |
 | `v2.7.0` | 728 + 16 | `Hamilton1916` leg `51d` (two statements: the gravitational field and the matter functions varied together), `Nov1915` leg `80d` (four: coordinates with √−g = 1) and leg `80e` (one: such coordinates with every Γ zero at a point). No earlier statement changed. The benchmark files are exported again as `v2.7.0`. See below. |
 | `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) for a function linear in the second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
+| `v2.9.0` | 731 + 16 | `Hamilton1916` leg `51f` (one statement: the uniqueness of the curvature scalar, p. 1113). No earlier statement changed. The benchmark files are exported again as `v2.9.0`. See below. |
+
+## `v2.9.0`
+
+- `Hamilton1916` leg `51f`, `EqScalarUnique`, on the sentence of p. 1113 that `G` must be the scalar of the Riemann tensor up to a
+  constant factor. Let `G` be linear in the second derivatives of the `g^{μν}`, with coefficients that depend on the `g^{μν}` only,
+  and invariant for arbitrary substitutions. For fields with the signature of diag(−1, −1, −1, 1):
+  - `G` is `c` times the curvature scalar plus `d`, with the same two constants for all fields and points, and every such
+    combination is an invariant of this form. The constants are determined. If `G` is 0 for constant `g_μν`, then `d = 0`.
+  - Nothing is supposed of `G` as a function, not even continuity.
+  - With g < 0 alone, which admits two signatures, no single pair of constants need serve both.
+  - The classical theorem is known; Pauli's *Theory of Relativity*, § 17, states it, up to a constant factor, and refers to
+    Vermeil and Weyl.
+- The header of leg `51`, which named this point as left out, now points to the new leg.
+- Benchmark: 740 targets (1 new), and the same 147 findings and 88 passages.
 
 ## `v2.8.0`
 

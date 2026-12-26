@@ -28,7 +28,7 @@ Not stated here: (1) for a function `ℌ` that contains second derivatives, and 
 are in `Statements51e` for an `ℌ` linear in them. `𝔐` as a function of the `g^{μν}`, the `q_(ϱ)` and the `q_(ϱ)α`, the
 separation `ℌ* = 𝔊* + 𝔐`, the matter equations (8), and a common variation of the `g^{μν}` and the `q_(ϱ)` are in `Statements51d`. The first statement does not
 cover `𝔊*`, which contains `√−g` and is not `C²` for all values of its arguments; the second statement treats it directly.
-What the paper says of covariance and of the uniqueness of `G` is listed in `Statements51`.
+What the paper says of covariance is listed in `Statements51`; the uniqueness of `G` is in `Statements51f`.
 -/
 
 namespace Einstein1916.Hamilton

@@ -19,7 +19,7 @@ variation of the g^{μν} and the q_(ϱ), with (4), (5), (7) and (8), is leg 51d
 Differentialgleichungen, wie zu bestimmende Funktionen g_μν und q_(σ) vorhanden sind"; "Aus diesen Voraussetzungen folgt
 die allgemeine Kovarianz der aus (1) gefolgerten Gleichungen (7) und (8)"; "Ferner folgt, daß G (bis auf einen
 konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere
-Invariante von den für G geforderten Eigenschaften" (a uniqueness claim); the footnote "Hierin liegt es begründet, daß
+Invariante von den für G geforderten Eigenschaften" (a uniqueness claim, which is leg 51f); the footnote "Hierin liegt es begründet, daß
 die allgemeine Relativitätsforderung zu einer ganz bestimmten Gravitationstheorie führt" (a judgement); "Wie für
 die Koordinaten gilt für jede andere Größe ψ ein Transformationsgesetz vom Typus ψ′ = ψ + Δψ" (a notation).
 

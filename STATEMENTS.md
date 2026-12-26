@@ -604,7 +604,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
 
-Namespace `Einstein1916.Hamilton`, 18 statements.
+Namespace `Einstein1916.Hamilton`, 19 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -626,6 +626,7 @@ Namespace `Einstein1916.Hamilton`, 18 statements.
 | 51 | `EqHamiltonSeparated` | `eqHamiltonSeparated` (Proofs51d.lean) | Statements51d.lean | (6), (7), (8), pp. 1112–1113: "machen wir folgende Annahme ℌ = 𝔊 + 𝔐, (6) wobei 𝔊 nur von den g^{μν}, g^{μν}\_σ, g^{μν}\_στ, 𝔐 nur von g^{μν}, q_(ϱ), q_(ϱ)α abhänge. Die … |
 | 51 | `EqHamiltonSecond` | `eqHamiltonSecond` (Proofs51e.lean) | Statements51e.lean | (1), (2), (3), (1a), (4), (5), pp. 1111–1112: "Dann liefert uns das Variationsprinzip δ{∫ℌ dτ} = 0 (1) so viele Differentialgleichungen, wie zu bestimmende Funktionen … |
 | 51 | `EqHamiltonCurvature` | `eqHamiltonCurvature` (Proofs51e.lean) | Statements51e.lean | (1), (6), (7), (8), pp. 1111–1113, with the `𝔊` of p. 1113 and a term with `lam` added, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des … |
+| 51 | `EqScalarUnique` | `eqScalarUnique` (Proofs51f.lean) | Statements51f.lean | p. 1113: "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere Invariante … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 

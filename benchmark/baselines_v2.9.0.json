@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -728,10 +728,10 @@
       "Einstein1935.FLRW.EqRWCurvaturePullbacks",
       "Einstein1916.Grundlage.EqBallPotIntegral",
       "Einstein1916.Grundlage.EqSphericalWave",
-      "Einstein1916.Hamilton.Eq15",
+      "Einstein1916.Hamilton.Eq2",
       "Einstein1916.Hamilton.EqHamiltonJoint",
       "Einstein1963.Kerr.EqKerrHorizonsAndErgosphere",
-      "Einstein1965.KerrNewman.EqKerrNewmanMaxwell",
+      "Einstein1965.KerrNewman.EqKerrNewmanEinsteinMaxwell",
       "Einstein1917.Kosmologie.EqEllipticVolume152",
       "Einstein1917.Kosmologie.EqStarsCriticalScaleBoundary",
       "Einstein1916.ReissnerNordstrom.EqBirkhoffTheorem",
@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 2.34,
+        "avg_elapsed_s": 2.51,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 2.77,
+        "avg_elapsed_s": 2.78,
         "by_bucket": {
           "short": {
             "total": 16,
