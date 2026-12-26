@@ -27,7 +27,8 @@ nothing is supposed of them elsewhere. So functions with the factor `√−g`, w
 
 Not stated here: (1) for a function `ℌ` that contains the `g^{μν}_στ`, the step from it to (1a), and variations under the
 boundary conditions of p. 1112 (δq_(ϱ), δg^{μν} and ∂δg_μν/∂x_σ vanish on the boundary) on a bounded region, all of which are in
-`Statements51e`; the derivative of the integral of `ℌ*` itself over `U`, which need not exist; (6) with an unspecified 𝔊, as p. 1113 has it before § 3
+`Statements51e` for an `ℌ` linear in the `g^{μν}_στ`; the integral of `ℌ*` itself over `U`, which need not exist (the derivative
+here is that of the integral of the change); (6) with an unspecified 𝔊, as p. 1113 has it before § 3
 fixes 𝔊 (here 𝔊* is the function of footnote 2 of p. 1113, with the constants `κ`, `lam`); the covariance of (7) and (8).
 -/
 

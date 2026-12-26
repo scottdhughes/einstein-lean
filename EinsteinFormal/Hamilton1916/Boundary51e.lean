@@ -5,8 +5,8 @@ import EinsteinFormal.Hamilton1916.Proofs51d
 
 `region_pd_zero`: for a bounded open set `Ω` with any boundary and a function `V` that is C¹ near its closure and zero on the
 boundary, `∫_Ω ∂V/∂x_c dτ = 0`. `V` is replaced by `cut((n+1) V)/(n+1)`, which vanishes near the boundary, and `n → ∞`; at the
-zeros of `V` the limit needs `pd_ae_zero`: `∂V/∂x_c = 0` at almost all of them. `flux_eq`: two vector fields that agree on the
-boundary have the same integral of the divergence, the use of (2) that gives (3).
+zeros of `V` the limit needs `pd_ae_zero`: `∂V/∂x_c = 0` at almost all of them. `flux_eq`: two vector fields, C¹ near the closure, that
+agree on the boundary have the same integral of the divergence over `Ω`, the use of (2) that gives (3).
 -/
 
 set_option autoImplicit false
@@ -119,7 +119,7 @@ lemma deriv_cut_tendsto (t : ℝ) :
       _ ≤ (n + 1) ^ 2 * t ^ 2 := mul_le_mul_of_nonneg_right (by linarith) h2.le
       _ = _ := by ring
 
-/-- A partial derivative of a C¹ function of compact support is zero at almost all zeros of the function. -/
+/-- A partial derivative of a C¹ function is zero at almost all zeros of the function. -/
 lemma pd_ae_zero {V : Pt → ℝ} (hV : ContDiff ℝ 1 V) (c : Fin 4) :
     ∀ᵐ x, V x = 0 → pd V c x = 0 := by
   have hpc := ja_continuous_pd hV c
@@ -267,7 +267,8 @@ lemma intOn {W : Type*} [NormedAddCommGroup W] {f : Pt → W} {Ω : Set Pt} (hb 
 lemma contAt_pd {V : Pt → ℝ} {x : Pt} (hV : ContDiffAt ℝ 1 V x) (c : Fin 4) : ContinuousAt (pd V c) x :=
   (hV.continuousAt_fderiv one_ne_zero).clm_apply continuousAt_const
 
-/-- Two vector fields that agree on the boundary have the same integral of the divergence. -/
+/-- Two vector fields, C¹ near the closure of a bounded open set, that agree on its boundary have the same integral of the
+divergence over it. -/
 lemma flux_eq {V V' : Fin 4 → Pt → ℝ} {U Ω : Set Pt} (hU : IsOpen U) (hV : ∀ c, ∀ x ∈ U, ContDiffAt ℝ 1 (V c) x)
     (hV' : ∀ c, ∀ x ∈ U, ContDiffAt ℝ 1 (V' c) x) (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (hΩU : closure Ω ⊆ U)
     (h0 : ∀ c, ∀ x ∈ frontier Ω, V c x = V' c x) :

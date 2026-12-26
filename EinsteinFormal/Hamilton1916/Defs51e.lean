@@ -11,15 +11,18 @@ pp. 1111–1113, equations (1), (2), (3), (1a) and (6).
 
 * `Hlin a R` — an `ℌ` linear in the `g^{μν}_στ` with coefficients `a^{στ}_{μν}` that depend on the `g^{μν}` only:
   `Σ a^{στ}_{μν} g^{μν}_στ + R`, `R` a function of the other arguments.
-* `Hstar a R` — the `ℌ*` that the partial integration gives: `h1st a + R` (`h1st` of `Defs51`), without the `g^{μν}_στ`.
+* `Hstar a R` — the `ℌ*` that the partial integration in `x_σ` gives for the chosen `a`: `h1st a + R` (`h1st` of `Defs51`),
+  without the `g^{μν}_στ`.
 * `VarBd h η Ω` — the variations of p. 1112: `h^{μν}` (symmetric) and `η_ϱ` are C², and `h^{μν}`, `∂h^{μν}/∂x_σ` and `η_ϱ`
-  vanish on the boundary of `Ω`. The page has `∂δg_μν/∂x_σ`; where the `δg^{μν}` vanish the two conditions agree.
+  vanish on the boundary of `Ω`; `h` and `η` are independent of each other. The page has `∂δg_μν/∂x_σ`; for a differentiable
+  metric with g ≠ 0 the two conditions agree where the `δg^{μν}` vanish.
 * `action1 H g q h η Ω ε`, `action2 H g q h η Ω ε` — `∫_Ω ℌ* dτ` and `∫_Ω ℌ dτ` for the fields `g^{μν} + ε h^{μν}`,
-  `q_(ϱ) + ε η_ϱ`.
-* `gvar g h ε` — the `g_μν` that belong to the `g^{μν} + ε h^{μν}`.
-* `Gdens κ lam g` — `−(1/κ) √−g (G − 2 lam)`, `G = Σ g^{μν} B_μν` (`Gsc`) the scalar of the Riemann tensor: the paper's `𝔊`, with
-  the constant factor it leaves open.
-* `actionG κ lam M g q h η Ω ε` — `∫_Ω (𝔊 + 𝔐) dτ` for the varied fields.
+  `q_(ϱ) + ε η_ϱ`; the derivatives enter as `∂g^{μν} + ε ∂h^{μν}` and so on, which are those of the varied fields where the
+  fields are differentiable.
+* `gvar g h ε` — the inverse matrix of `g^{μν} + ε h^{μν}`: the `g_μν` that belong to it, for small `ε` and a metric with g < 0.
+* `Gdens κ lam g` — `−(1/κ) √−g (G − 2 lam)`, `G = Σ g^{μν} B_μν` (`Gsc`) the scalar of the Riemann tensor: for `lam = 0` the
+  `𝔊` of p. 1113 with the constant factor it leaves open; the term with `lam` is an addition (the 1918 *Energiesatz* has it).
+* `actionG κ lam M g q h η Ω ε` — `∫_Ω (𝔊 + 𝔐) dτ` for the varied fields, `𝔊` formed from `gvar g h ε`.
 
 No definition assumes regularity, symmetry or a sign of the determinant, except `VarBd`.
 -/

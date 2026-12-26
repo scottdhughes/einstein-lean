@@ -4,9 +4,9 @@ import EinsteinFormal.Hamilton1916.Defs51e
 /-!
 # The first variation on a bounded region under the boundary conditions of p. 1112 (1916 *Hamilton*), leg 51e
 
-`region1`: for `ℌ*` C² on an open set of arguments and a variation that vanishes with the first derivatives of `δg^{μν}` on the
-boundary of a bounded open `Ω`, `∫_Ω ℌ* dτ` exists for small `ε` and has at `ε = 0` the derivative `−∫_Ω (Σ E4 h + Σ E5 η)`.
-`region_iff`: it vanishes for all of these variations if and only if (4) and (5) hold in `Ω`.
+`region1`: for fields C² on an open `U` with g < 0, `ℌ*` C² on an open set that contains their arguments on `U`, a bounded open `Ω`
+whose closure lies in `U`, and a variation of p. 1112 (`VarBd`), `∫_Ω ℌ* dτ` exists for small `ε` and has at `ε = 0` the derivative `−∫_Ω (Σ E4 h + Σ E5 η)`.
+`region_iff`: the derivative vanishes for all of these variations if and only if (4) and (5) hold in `Ω`.
 -/
 
 set_option autoImplicit false
