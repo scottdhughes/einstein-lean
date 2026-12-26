@@ -80,7 +80,7 @@ PAPERS = {
         "Particle Creation by Black Holes (Hawking, Commun. Math. Phys. 43, 1975): occupation numbers from supplied Bogoliubov relations",
 }
 # Modern statements that belong to no historical paper: {namespace: (directory, title)}. They are checked like the
-# others and indexed in STATEMENTS.md, but are not counted among the 728 statements and are not benchmark targets.
+# others and indexed in STATEMENTS.md, but are not counted among the 730 statements and are not benchmark targets.
 SUPPLEMENT = {
     "EinsteinFormal.FLRWSingularity":
         ("FLRWSingularity", "Initial singularity of Robertson–Walker universes (modern supplement)"),

@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -710,14 +710,14 @@
       "Einstein1918.Energiesatz.Eq20",
       "Einstein1918.Energiesatz.EqDiag",
       "Einstein1918.Energiesatz.NachLast459",
-      "Einstein1918.Gravitationswellen.Eq1",
+      "Einstein1918.Gravitationswellen.Eq10",
       "Einstein1918.Gravitationswellen.Eq3",
-      "Einstein1918.Gravitationswellen.Eq8",
-      "Einstein1918.Gravitationswellen.EqTensor167",
-      "Einstein1916.Grundlage.EqFlatIff",
-      "Einstein1974.Hawking.EqFirstLawBlackHoleMechanics",
+      "Einstein1918.Gravitationswellen.EqDet156",
+      "Einstein1916.Grundlage.Eq49aTotal",
+      "Einstein1916.Grundlage.EqFootnote811",
+      "Einstein1916.Hamilton.EqHamiltonSecond",
       "Einstein1917.Kosmologie.Eq14",
-      "Einstein1917.Kosmologie.EqEnd152",
+      "Einstein1917.Kosmologie.EqCurv150",
       "Einstein1915.Nov18.Eq3_first",
       "Einstein1915.Nov25.Coord801",
       "Einstein1915.Nov4.Eq6",
@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 3.23,
+        "avg_elapsed_s": 2.35,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 3.55,
+        "avg_elapsed_s": 2.64,
         "by_bucket": {
           "short": {
             "total": 16,

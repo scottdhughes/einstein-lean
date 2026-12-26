@@ -34,6 +34,22 @@ docstring and in the scope section of the [README](README.md).
 | `v2.5.0` | 720 + 16 | `FLRWSingularity` leg `79c` (three statements, in the supplement) on the scale factor along past null geodesics. No earlier statement changed. The benchmark files are exported again as `v2.5.0`. See below. |
 | `v2.6.0` | 721 + 16 | `Kosmologie1917` leg `59f` (one statement: near every point the projection of the sphere to the elliptic space is a homeomorphism). Descriptions corrected in 18 files and in the README. No earlier statement changed. The benchmark files are exported again as `v2.6.0`. See below. |
 | `v2.7.0` | 728 + 16 | `Hamilton1916` leg `51d` (two statements: the gravitational field and the matter functions varied together), `Nov1915` leg `80d` (four: coordinates with √−g = 1) and leg `80e` (one: such coordinates with every Γ zero at a point). No earlier statement changed. The benchmark files are exported again as `v2.7.0`. See below. |
+| `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) with second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
+
+## `v2.8.0`
+
+- `Hamilton1916` leg `51e`, the principle (1) of p. 1111 for a function `ℌ` linear in the second derivatives of the `g^{μν}`,
+  on any bounded open region, with the variations of p. 1112: `δq_(ϱ)`, `δg^{μν}` and the first derivatives of `δg^{μν}` vanish
+  on the boundary.
+  - `EqHamiltonSecond`: for `ℌ` linear in the second derivatives, with coefficients that depend on the `g^{μν}` only, (2) and (3)
+    hold with the `ℌ*` of the partial integration, (1) is equivalent to (1a), and both to (4) and (5).
+  - `EqHamiltonCurvature`: for `ℌ = 𝔊 + 𝔐`, with `𝔊` a constant times √−g times the curvature scalar, or that with a cosmological term
+    added, which this paper does not have, (1) is equivalent to (7) and (8).
+  - In the proofs, not counted as statements: `region_pd_zero`, the integral of ∂V/∂x_c over a bounded open set is 0 for a
+    function V of class C¹ near its closure that vanishes on the boundary, with nothing supposed of the boundary.
+  - Left out: that the `F` of (2) is a surface integral, and the uniqueness of the curvature scalar (p. 1113).
+- The headers of legs `51`, `51c` and `51d`, which named these points as left out, now point to the new leg.
+- Benchmark: 739 targets (2 new), and the same 147 findings and 88 passages.
 
 ## `v2.7.0`
 

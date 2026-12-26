@@ -604,7 +604,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
 
-Namespace `Einstein1916.Hamilton`, 16 statements.
+Namespace `Einstein1916.Hamilton`, 18 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -624,6 +624,8 @@ Namespace `Einstein1916.Hamilton`, 16 statements.
 | 51 | `EqHamiltonIntegralGstar` | `eqHamiltonIntegralGstar` (Proofs51c.lean) | Statements51c.lean | (7), p. 1113, for a given matter term, for `κ ≠ 0`, every `lam`, and a field `g` with `Fld 2 g U`: the derivative at `ε = 0` of the integral of the change of `𝔊*` under … |
 | 51 | `EqHamiltonJoint` | `eqHamiltonJoint` (Proofs51d.lean) | Statements51d.lean | (1a), (4), (5), p. 1112: "so daß wir unser Variationsprinzip (1) ersetzen dürfen durch das bequemere δ{∫ℌ* dτ} = 0. (1a) Durch Ausführung der Variation nach den g^{μν} … |
 | 51 | `EqHamiltonSeparated` | `eqHamiltonSeparated` (Proofs51d.lean) | Statements51d.lean | (6), (7), (8), pp. 1112–1113: "machen wir folgende Annahme ℌ = 𝔊 + 𝔐, (6) wobei 𝔊 nur von den g^{μν}, g^{μν}\_σ, g^{μν}\_στ, 𝔐 nur von g^{μν}, q_(ϱ), q_(ϱ)α abhänge. Die … |
+| 51 | `EqHamiltonSecond` | `eqHamiltonSecond` (Proofs51e.lean) | Statements51e.lean | (1), (2), (3), (1a), (4), (5), pp. 1111–1112: "Dann liefert uns das Variationsprinzip δ{∫ℌ dτ} = 0 (1) so viele Differentialgleichungen, wie zu bestimmende Funktionen … |
+| 51 | `EqHamiltonCurvature` | `eqHamiltonCurvature` (Proofs51e.lean) | Statements51e.lean | (1), (6), (7), (8), pp. 1111–1113, with the `𝔊` of p. 1113 and a term with `lam` added, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
