@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 2.51,
+        "avg_elapsed_s": 5.7,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 2.78,
+        "avg_elapsed_s": 12.82,
         "by_bucket": {
           "short": {
             "total": 16,

@@ -22,6 +22,8 @@ How the page is read:
 Nothing is supposed of the coefficients or of the rest as functions, not even continuity. The classical
 theorem is known: W. Pauli, *Theory of Relativity*, § 17, states that the scalar is, apart from a constant factor, the only invariant
 that contains only the `g_μν` and their first and second derivatives and is linear in the latter, and refers to Vermeil and Weyl.
+H. Weyl, *Space–Time–Matter* (1922), Appendix II, pp. 315–317, proves it for a definite metric, with the additive constant, in his (*);
+his coefficients can depend on the first derivatives too, and he says that another index of inertia needs a slight modification.
 
 Not stated here: the consequence for `𝔊*` and the left side of (7) (for `c = −1/κ`, `d = 2 lam/κ`, `κ ≠ 0`, the
 `𝔊 = √−g G` is the `Gdens κ lam` of `EqHamiltonCurvature`), and other numbers of dimensions.
