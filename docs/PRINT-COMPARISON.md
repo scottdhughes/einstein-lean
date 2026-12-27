@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 47 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
+Each clause of the 50 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -98,17 +98,38 @@ Paper compared: Einstein, Annalen der Physik 17, 132–148. The print writes L f
 | ∫₀^∞ (N/(Rβν))αν³e^(−βν/T) dν exists | p. 143 | unnumbered (§ 6) | NOT IN PRINT | as the row above. |
 | ∫₀^∞ αν³e^(−βν/T) dν / ∫₀^∞ (N/(Rβν))αν³e^(−βν/T) dν = 3(R/N)T | p. 143 | unnumbered (§ 6) | SAME | The display, «für die mittlere Größe des Energiequantums unter Zugrundelegung der Wienschen Formel». The statement takes R, N, α, β and T as positive. |
 
+### `EqAvogadroPlanck1905` (`Statements64c.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for α, β, T, ν > 0: the ratio of αν³/(e^(βν/T) − 1) to (α/β)ν²T tends to 1 as T/ν → ∞ | p. 136 | unnumbered (§ 2) | SAME | «Für große Werte von T/ν … geht diese Formel in der Grenze in folgende über: ϱ_ν = (α/β)ν²T.» |
+| (⟹) for positive constants: if the ratio of Planck's formula to the density of § 1 tends to 1 as T/ν → ∞, then (R/N)(8π/L³) = α/β | p. 137 | unnumbered (§ 2) | NOT IN PRINT | nearest: «Man erkennt, daß diese Formel mit der in § 1 … entwickelten übereinstimmt. Durch Gleichsetzung der Koeffizienten beider Formeln erhält man: (R/N)(8π/L³) = α/β». There "diese Formel" is the limit (α/β)ν²T of p. 136; the clause starts from Planck's formula itself. |
+| (⟸) if (R/N)(8π/L³) = α/β, then that ratio tends to 1 | p. 137 | unnumbered (§ 2) | NOT IN PRINT | nearest: the two sentences quoted in the row above, which go from the two formulas to the equation. |
+| (⟹) (R/N)(8π/L³) = α/β gives N = (β/α)(8πR/L³) | p. 137 | unnumbered (§ 2) | SAME | «oder N = (β/α)(8πR/L³)». |
+| (⟸) N = (β/α)(8πR/L³) gives (R/N)(8π/L³) = α/β | p. 137 | unnumbered (§ 2) | SAME | as the row above. |
+| N = (β/α)(8πR/L³) is 6,17·10²³ to three figures, for α = 6,10·10⁻⁵⁷, β = 4,866·10⁻¹¹, R = 8,31·10⁷, L = 3·10¹⁰ | pp. 136–137 | unnumbered (§ 2) | PRINT WRONG | β and N are as printed; p. 136 has α = 6,10·10⁻⁵⁶, with which the formula gives 6,17·10²² for the same R and L. The paper gives no value of R or L; both are supplied. |
+| for the same N, 1/N = 1,62·10⁻²⁴ to three figures | p. 137 | unnumbered (§ 2) | HYPOTHESIS NOT IN PRINT | «d. h. ein Atom Wasserstoff wiegt 1/N Gramm = 1,62·10⁻²⁴ g.» The statement has the number, with the values of the row above. |
+
+### `EqGasLaw1905` (`Statements64c.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| n independent points, each uniformly distributed over a region B with 0 < vol B < ∞, are all in a part A of B with the probability (vol A/vol B)ⁿ | pp. 141–142 | unnumbered (§ 5) | SAME | «alle n in einem gegebenen Volumen v₀ unabhängig voneinander beweglichen Punkte», with «kein Raumteil (und keine Richtung) von den anderen ausgezeichnet»; W = (v/v₀)ⁿ. The print asks for a moment picked at random; the statement has the positions at one moment. |
+| for vol A > 0, (R/N)·ln of this probability is R(n/N)·ln(v/v₀) | pp. 141–142 | unnumbered (§ 5) | SAME | «man erhält hieraus durch Anwendung des Boltzmannschen Prinzipes: S − S₀ = R(n/N) lg(v/v₀)», with S − S₀ = (R/N) lg W of p. 141. |
+| p = T·dS/dv at any v > 0, for any v₀ > 0 and any real n, if S − S₀ = R(n/N)·ln(w/v₀) at every volume w > 0, T and E are constant, and p = −d(E − TS)/dv | p. 142, footnote | unnumbered | HYPOTHESIS NOT IN PRINT | «−d(E − TS) = p dv = T dS». That T and E do not change is not said in the footnote; p. 141 has «ohne daß an dem System sonst etwas geändert wird». |
+| under the same hypotheses, T·dS/dv = R(n/N)·T/v | p. 142, footnote | unnumbered | PRINT WRONG | The last member of the display is printed R(n/N)·dv/v, without T; the next display, pv = R(n/N)T, has it. |
+| under the same hypotheses, p·v = R(n/N)·T | p. 142, footnote | unnumbered | HYPOTHESIS NOT IN PRINT | «also pv = R(n/N)T»; T and E constant, as above. |
+
 **Printed results no statement covers:**
 
 - p. 134: Ē = (R/N)T, the mean energy of a resonator per linear oscillation, from the kinetic theory of gases.
 - p. 135: Planck's Ē_ν = (L³/(8πν²))ϱ_ν, and footnote 2's description of the most disordered radiation process as a Fourier series with independent amplitude and phase probabilities.
 - p. 136: the equilibrium chain (R/N)T = Ē = Ē_ν = (L³/(8πν²))ϱ_ν (the statements take ϱ_ν as a definition), and the claim that it disagrees with experience and allows no definite distribution of energy between ether and matter.
-- p. 136 (§ 2): Planck's formula ϱ_ν = αν³/(exp(βν/T) − 1) with its two constants, and its limit ϱ_ν = (α/β)ν²T for large T/ν.
-- p. 137: the comparison of coefficients (R/N)(8π/L³) = α/β, the value of N it gives and the mass of the hydrogen atom; the conclusion that the theory fails for small wavelengths and densities.
+- p. 137: that 1/N gram is the mass of a hydrogen atom, and the agreement with the values found in other ways; the conclusion that the theory fails for small wavelengths and densities.
 - pp. 137–138 (§ 3): S = v∫₀^∞ φ(ϱ, ν) dν and the variational derivation of ∂φ/∂ϱ = 1/T through dS = (∂φ/∂ϱ)dE and dS = dE/T.
 - p. 139: 1/T = −(1/βν) lg(ϱ/αν³) as an equation of its own, the integration that gives φ, and S = vφ(ϱ, ν)dν = −(E/βν){lg(E/(vαν³dν)) − 1} (the statements take it as a definition, at dν = 1).
 - pp. 140–141 (§ 5): that the entropy is a function of the probability and that the probabilities of independent systems multiply (premises of the rows above); C = R/N.
-- p. 142: W = (v/v₀)ⁿ and the derivation of S − S₀ = R(n/N) lg(v/v₀) from it (the statements take the result as a definition); the footnote's derivation of the gas law pv = R(n/N)T.
+- p. 142: that the law of the osmotic pressure has the same form as the gas law.
 - p. 143: W = (v/v₀)^((N/R)(E/βν)), the probability that all the radiation energy is in the part v; the comparison of the mean energy quantum with (3/2)(R/N)T, the mean kinetic energy of the motion of the centre of mass of a molecule.
 - p. 144: at weak illumination the emitted light is proportional to the exciting intensity, with no lower threshold of intensity (prose).
 - p. 145: the two cases in which Stokes's rule may fail (prose).
@@ -150,6 +171,15 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 | the root of the mean square of the displacement along an axis is √(2Dt), if the displacement has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | SAME | λ_x = √(x̄²) = √(2Dt), for the X axis. The statement has it for each axis whose displacement has this law. |
 | the root of the mean square of the total displacement is λ_x√3, if the displacement along each of the three axes has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «daß die Wurzel aus dem Mittelwert der Quadrate der Gesamtverschiebungen der Teilchen den Wert λ_x√3 besitzt». The print derives the law for the X axis only and does not say that the other two have it. |
 
+### `EqAvogadroBrownian1905` (`Statements65c.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) for positive quantities, λ_x = √(2Dt) with D = (RT/N)/(6πkP) gives N = (t/λ_x²)·RT/(3πkP) | p. 560 | unnumbered (§ 5) | SAME | «Umgekehrt läßt sich die gefundene Beziehung zur Bestimmung von N benutzen. Man erhält: N = (t/λ_x²)·RT/(3πkP).» |
+| (⟸) for positive quantities, N = (t/λ_x²)·RT/(3πkP) gives λ_x = √(2Dt) | pp. 559–560 | unnumbered (§ 5) | NOT IN PRINT | nearest: p. 559 has λ_x = √t·√((RT/N)·1/(3πkP)) from λ_x = √(2Dt), and p. 560 gets N from it, the other direction. |
+| λ_x = 8·10⁻⁵ cm to one figure, for t = 1 s, N = 6·10²³, T = 290, k = 1,35·10⁻², P = 5·10⁻⁵ cm, R = 8,31·10⁷ | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «λ_x = 8·10⁻⁵ cm = 0,8 Mikron», for water of 17° C (T rounded) and a diameter of 0,001 mm. The paper gives no value of R; it is supplied. |
+| λ_x = 6·10⁻⁴ cm to one figure, for t = 60 s and the other values as above | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «Die mittlere Verschiebung in 1 Min. wäre also ca. 6 Mikron.» R is supplied. |
+
 **Printed results no statement covers:**
 
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and the claim (pp. 550–551) that suspended bodies exert the same osmotic pressure as the same number of dissolved molecules.
@@ -159,8 +189,6 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 - pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
 - p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
-- p. 559: λ_x = 8·10⁻⁵ cm = 0,8 Mikron for one second (N = 6·10²³, water at 17° C, k = 1,35·10⁻², particle diameter 0,001 mm), and about 6 Mikron in one minute.
-- p. 560: the closing formula for N in terms of t, λ_x², RT, k and P.
 
 ## Schwarzschild1916
 
@@ -859,8 +887,8 @@ Clauses by verdict and directory.
 
 | Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lichtquanten1905 | 6 | 7 | 0 | 0 | 2 | 1 | 0 | 4 | 7 | 0 | 21 |
-| Brownsche1905 | 4 | 5 | 0 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 10 |
+| Lichtquanten1905 | 8 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 | 33 |
+| Brownsche1905 | 5 | 6 | 0 | 0 | 1 | 0 | 0 | 4 | 3 | 0 | 14 |
 | Schwarzschild1916 | 11 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 | 62 |
 | ReissnerNordstrom1916 | 3 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 | 33 |
 | Friedmann1922 | 8 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 | 25 |
@@ -868,4 +896,4 @@ Clauses by verdict and directory.
 | FLRW1935 | 4 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 | 36 |
-| **Total** | **47** | **66** | **23** | **18** | **14** | **7** | **3** | **10** | **122** | **2** | **265** |
+| **Total** | **50** | **72** | **23** | **18** | **14** | **7** | **3** | **15** | **125** | **4** | **281** |

@@ -16,7 +16,7 @@ the point as they are and adds Σ_a ε_a g_am C_{a,ijkl} + Σ_b ε_b g_ib C_{b,m
 derivatives of g_im (`gpull_qrt_jet`); the coefficients come from `solve_quartic` of `Alg80h` (`qrt_coords`). `CoordThirdFlat`:
 forward from (i); backward, leg 51f's normal coordinates and leg 80f's substitution of the third degree with W = 0, here of class
 C⁴ (`exists_normal4`, `coords_flat4`), then (ii) with a = 0 and K = 0. `quartic_forms`: the substitution of the fourth degree as
-functions, with its normalisation. `coordThird_flrw`: ds² = −(1 + t³)(dx_1² + dx_2² + dx_3²) + dt² at t = 0, where G = 0 and
+functions, with its normalisation. `coordThird_flrw`: ds² = −(1 + t³)(dx_1² + dx_2² + dx_3²) + dt² at the origin, where G = 0 and
 ∂G/∂t = 18; the coordinates of leg 80f with W = 0 exist there, and in no coordinates of the kind in (i) do all third derivatives
 of lg √−g' and all second derivatives of Σ_μν g'^{μν} Γ'^α_μν vanish.
 -/
@@ -967,7 +967,7 @@ theorem pd2_qf (e : Fin 4 → ℝ) (a c d : Fin 4) (z : Pt) : pd2 (qf e C a) c d
 
 end Forms
 
-/-- The substitution as functions: under the trace condition, q_a = (e_a/24) Σ C_{a,bcdf} z_b z_c z_d z_f (`qf`), C symmetric
+/-- The substitution as functions: for A symmetric, B symmetric in its last two indices and Σ_i e_i A_{iic} = Σ_a e_a B_{a,ac}, q_a = (e_a/24) Σ C_{a,bcdf} z_b z_c z_d z_f (`qf`), C symmetric
 in b, c, d, f, with Σ_a ∂q_a/∂z_a = ⅙ Σ A_{bcd} z_b z_c z_d and Σ_i e_i ∂²q_a/∂z_i² = ½ e_a Σ B_{a,cd} z_c z_d for every z. -/
 theorem quartic_forms (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (A B : Fin 4 → Fin 4 → Fin 4 → ℝ)
     (hA1 : ∀ b c d, A b c d = A c b d) (hA2 : ∀ b c d, A b c d = A b d c) (hB : ∀ a c d, B a c d = B a d c)
@@ -1090,7 +1090,7 @@ theorem flrwCube_fld : Fld 3 flrwCube {y : Pt | -1 < y 3} := by
     rw [show -(1 + y 3 ^ 3) * -(1 + y 3 ^ 3) * -(1 + y 3 ^ 3) * 1 = -(1 + y 3 ^ 3) ^ 3 by ring]
     exact neg_neg_of_pos (pow_pos hp 3)
 
-/-- ds² = −(1 + t³)(dx_1² + dx_2² + dx_3²) + dt² at t = 0: g_μν = diag(−1, −1, −1, 1), ∂g_μν = 0, G = 0, ∂G/∂t = 18; leg 80f's
+/-- ds² = −(1 + t³)(dx_1² + dx_2² + dx_3²) + dt² at the origin: g_μν = diag(−1, −1, −1, 1), ∂g_μν = 0, G = 0, ∂G/∂t = 18; leg 80f's
 coordinates with W = 0 exist; in no C⁴ coordinates with ∂g'_μν = 0 do all ∂³ lg √−g' and all ∂²(Σ g'^{μν} Γ'^α_μν) vanish. -/
 theorem coordThird_flrw :
     Fld 3 flrwCube {y : Pt | -1 < y 3} ∧ (0 : Pt) ∈ {y : Pt | -1 < y 3} ∧ flrwCube 0 = Matrix.diagonal ![-1, -1, -1, 1] ∧

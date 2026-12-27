@@ -7,7 +7,9 @@
     "Einstein1905.Lichtquanten.eqStokesRule1905",
     "Einstein1905.Lichtquanten.eqPhotoelectric1905",
     "Einstein1905.Lichtquanten.eqBoltzmannLog1905",
-    "Einstein1905.Lichtquanten.eqMeanQuantum1905"
+    "Einstein1905.Lichtquanten.eqMeanQuantum1905",
+    "Einstein1905.Lichtquanten.eqAvogadroPlanck1905",
+    "Einstein1905.Lichtquanten.eqGasLaw1905"
   ],
   "definition_names": [],
   "permitted_axioms": [

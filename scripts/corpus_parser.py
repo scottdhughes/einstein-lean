@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.12.0"
+RELEASE_VERSION = "2.13.0"
 
 PAPERS_META = [
     {
@@ -30,7 +30,7 @@ PAPERS_META = [
         "date_sort": "1905-03-18",
         "citation": "Annalen der Physik 17 (1905), 132–148",
         "dir": "Lichtquanten1905",
-        "release": "v1.4 + v2.12",
+        "release": "v1.4 + v2.12 + v2.13",
         "errata_heading": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905)",
         "topic": "Quantum & Statistical",
     },
@@ -43,7 +43,7 @@ PAPERS_META = [
         "date_sort": "1905-05-11",
         "citation": "Annalen der Physik 17 (1905), 549–560",
         "dir": "Brownsche1905",
-        "release": "v1.4 + v2.12",
+        "release": "v1.4 + v2.12 + v2.13",
         "errata_heading": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (1905)",
         "topic": "Quantum & Statistical",
     },
@@ -134,7 +134,7 @@ PAPERS_META = [
         "date_sort": "1915-11-25",
         "citation": "Sitzungsberichte 1915, 844–847 (25 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0 + v2.3 + v2.7 + v2.10 + v2.11",
+        "release": "v1.0 + v2.3 + v2.7 + v2.10 + v2.11 + v2.13",
         "errata_heading": "Die Feldgleichungen der Gravitation (25 November 1915)",
         "topic": "Field Equations",
     },

@@ -23,13 +23,13 @@ Three examples:
 
 | Part | Size | What it is |
 |---|---|---|
-| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 649 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 47 were added later (see *How to read a statement*, below). |
-| [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 89 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 738. |
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 651 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 49 were added later (see *How to read a statement*, below). |
+| [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 92 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 743. |
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 738 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 743 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring as a rule names the page, quotes the German where
@@ -60,7 +60,13 @@ greater speed if it is not 0; the collapse at v = V is read as a limit, the X-di
 `Hamilton1916` leg `51g`, which joins legs `51e` and `51f`: for fields of the signature of diag(−1, −1, −1, 1), every invariant
 that p. 1113 allows, as leg `51f` reads its conditions, is c times the curvature scalar plus a constant (the print has the
 factor only), and if c ≠ 0 the variational principle holds if and only if the field equations (7), (8) of the curvature scalar
-do, with a factor and a term in √−g that c and the constant fix.
+do, with a factor and a term in √−g that c and the constant fix. Two more were added in `v2.13.0`: `Nov1915` leg `80h` (both
+unprinted) goes one order further than leg `80f`, in coordinates in which the first derivatives of the g_μν vanish at a point.
+In all of them Σ_α ∂²/∂x_α∂x_c (Σ_μν g^{μν} Γ^α_μν) + Σ_μν g^{μν} ∂³ lg √−g/∂x_μ∂x_ν∂x_c = ∂G/∂x_c there. If g_μν = diag(−1, −1, −1, 1)
+at the point, a change of coordinates that leaves the g_μν and their first and second derivatives there as they are can give the two
+arrays of derivatives any values that have the symmetry of such derivatives and satisfy this equation. And for the signature of
+diag(−1, −1, −1, 1) there are coordinates in which the first derivatives of the g_μν vanish at the point, √−g is constant to the third
+order and Σ_μν g^{μν} Γ^α_μν = 0 to the second, if and only if G and its first derivatives vanish at the point.
 
 **What it is not.**
 
@@ -83,7 +89,7 @@ do, with a factor and a term in √−g that c and the constant fix.
 | *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 36 |
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 7 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
-| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 24 |
+| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 26 |
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 267 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 20 |
@@ -112,8 +118,8 @@ written into the definition or the statement and is not derived.
 
 | Work | Directory | Statements | What is stated, and what is not |
 |---|---|---|---|
-| Einstein, *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt*, Annalen der Physik 17 (1905), 132–148 | `Lichtquanten1905` | 6 | The divergence of the Rayleigh–Jeans energy, the volume dependence of the entropy in Wien's regime, Stokes's rule and the photoelectric relation, each from supplied formulas; the step from φ(W₁W₂) = φ₁(W₁) + φ₂(W₂) to the logarithm (§ 5), for a φ that does not decrease; the mean energy quantum 3(R/N)T of Wien's formula (§ 6). Not stated: the derivation of the density in § 1, N from Planck's constants (§ 2), the extremum argument of § 3, W = (v/v₀)ⁿ by counting (§ 5), the numbers of § 8 and the ionization of gases (§ 9); the full list is in the headers of `Statements64` and `Statements64b`. |
-| Einstein, *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560 | `Brownsche1905` | 4 | The diffusion coefficient, the Gaussian solution of the diffusion equation, its normalization and second moment as Lebesgue integrals, and the root of the mean square of the total displacement, λ_x√3, if the displacement along each axis has the density found for the X-axis. Not stated: the osmotic pressure from the molecular theory (§ 2), the variation that gives (1) in § 3, the diffusion equation from the law of the displacements (§ 4), the uniqueness of the solution, the numbers of § 5 and N from a measured λ_x. |
+| Einstein, *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt*, Annalen der Physik 17 (1905), 132–148 | `Lichtquanten1905` | 8 | The divergence of the Rayleigh–Jeans energy, the volume dependence of the entropy in Wien's regime, Stokes's rule and the photoelectric relation, each from supplied formulas; the step from φ(W₁W₂) = φ₁(W₁) + φ₂(W₂) to the logarithm (§ 5), for a φ that does not decrease; the mean energy quantum 3(R/N)T of Wien's formula (§ 6); Planck's formula for large T/ν and N from its constants (§ 2); W = (v/v₀)ⁿ for independent, uniformly distributed points, the entropy from it, and the gas law from an entropy of this form at every volume (§ 5). Not stated: the derivation of the density in § 1, the extremum argument of § 3, the numbers of § 8 and the ionization of gases (§ 9); the headers of `Statements64`, `Statements64b` and `Statements64c` name more. |
+| Einstein, *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen*, Annalen der Physik 17 (1905), 549–560 | `Brownsche1905` | 5 | The diffusion coefficient, the Gaussian solution of the diffusion equation, its normalization and second moment as Lebesgue integrals, and the root of the mean square of the total displacement, λ_x√3, if the displacement along each axis has the density found for the X-axis; N from λ_x, and the two values of λ_x on p. 559. Not stated: the osmotic pressure from the molecular theory (§ 2), the variation that gives (1) in § 3, the diffusion equation from the law of the displacements (§ 4), the uniqueness of the solution. |
 | Schwarzschild, *Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie* and *Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit*, Sitzungsberichte 1916, 189–196 and 424–434 | `Schwarzschild1916` | 11 | The exterior metric, with its vacuum equations and Kretschmann scalar computed from the metric; the interior solution of uniform density with Schwarzschild's 9/8 limit. Later material: the ingoing Eddington–Finkelstein form (vacuum equations across `r = α`, and pointwise light-cone inequalities at and inside `r = α`), and the Kruskal–Szekeres map on regions I and II with its pullback identity. Not stated: the maximal extension, regions III and IV, the geodesic equation for the infall curve, trapped surfaces. At the surface of the sphere the metric values agree; only one component is matched in its derivative. |
 | Reissner, *Über die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie*, Annalen der Physik 50 (1916), 106–120; Nordström 1918; Jebsen 1921; Birkhoff 1923 | `ReissnerNordstrom1916` | 3 | The Reissner–Nordström metric with the Einstein–Maxwell equations computed from it, for all values of the two constants; the roots of `f` for `M > 0`, `Q ≠ 0`; and a vacuum reduction inside a supplied diagonal ansatz in the areal radius. Birkhoff's theorem for a general spherically symmetric metric is not stated. Nordström (1918) prints the solution and its two zeros (p. 1242); the curvature invariant and the bounds on the zeros are in neither print. |
 | Friedmann, *Über die Krümmung des Raumes*, Z. Phys. 10 (1922), 377–386; Einstein's remark and note on it, Z. Phys. 11 (1922), 326 and 16 (1923), 228 | `Friedmann1922` | 8 | Friedmann's metric and field equations, the conservation law, the static and de Sitter cases, a cycloid solution, and a solution with `R′(0) ≠ 0` against the claim of Einstein's 1922 remark. |
@@ -203,7 +209,8 @@ For `v2.3.0` the six statements added in `WeylPenrose1963` leg `78b` were compar
 Penrose 1965, not with Weyl 1918; the docstrings say which clauses are printed.
 
 The three statements added in `v2.12.0` (`Lichtquanten1905` leg `64b`, `Brownsche1905` leg `65b`) were compared with the printed
-pages once, when they were added; the table counts their twelve clauses.
+pages once, when they were added; the table counts their twelve clauses. The same holds for the three added in `v2.13.0`
+(`Lichtquanten1905` leg `64c`, `Brownsche1905` leg `65c`), with sixteen clauses.
 
 Each statement was split into clauses (its conjuncts, and the two directions of an equivalence). A clause counts as
 printed only where the page states it in words or in a display; a clause that follows from the printed text by a
@@ -213,8 +220,8 @@ in the introduction of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md). T
 
 | Directory | Statements | Clauses | Same | Special case | Generalization | Weaker | Stronger | Differs | Added hypothesis | Not in print | Print wrong |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Lichtquanten1905` | 6 | 21 | 7 | 0 | 0 | 2 | 1 | 0 | 4 | 7 | 0 |
-| `Brownsche1905` | 4 | 10 | 5 | 0 | 0 | 1 | 0 | 0 | 2 | 2 | 0 |
+| `Lichtquanten1905` | 8 | 33 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 |
+| `Brownsche1905` | 5 | 14 | 6 | 0 | 0 | 1 | 0 | 0 | 4 | 3 | 0 |
 | `Schwarzschild1916` | 11 | 62 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 |
 | `ReissnerNordstrom1916` | 3 | 33 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 |
 | `Friedmann1922` | 8 | 25 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 |
@@ -222,10 +229,11 @@ in the introduction of [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md). T
 | `FLRW1935` | 4 | 31 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 |
 | `OppenheimerSnyder1939` | 3 | 33 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 |
 | `Hawking1975` | 3 | 36 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 |
-| **Total** | **47** | **265** | **66** | **23** | **18** | **14** | **7** | **3** | **10** | **122** | **2** |
+| **Total** | **50** | **281** | **72** | **23** | **18** | **14** | **7** | **3** | **15** | **125** | **4** |
 
-"Print wrong" is one step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923; two clauses
-contradict it. The clauses not in the print are mostly consequences that the papers do not draw (determinants, inverses,
+"Print wrong" is, in two clauses, one step of Einstein's 1922 remark on Friedmann's paper, which he withdrew in 1923, and, in two
+clauses of `Lichtquanten1905` leg `64c`, the exponent of α on p. 136, which does not give the N of p. 137 with the values of the gas
+constant and the speed of light, and a factor T missing in the footnote on p. 142. The clauses not in the print are mostly consequences that the papers do not draw (determinants, inverses,
 Jacobians, curvature scalars, converses) or material that those papers do not have, such as the closed interior that
 `OppenheimerSnyder1939` uses where the paper has `f² = 1`, and the Kruskal coordinates of `Hawking1975`.
 
@@ -259,7 +267,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 754 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 759 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -267,7 +275,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 747 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 752 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -344,8 +352,8 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.12.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
-  the 747 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
+- **EinsteinBench (`v2.13.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+  the 752 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the
   prints. The directory also holds a schema, a grader that checks submitted proofs with Lean

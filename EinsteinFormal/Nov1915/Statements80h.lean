@@ -17,10 +17,10 @@ g_μν vanish at the point, √−g is constant there to the third order and Σ_
 first derivatives vanish (`CoordThirdFlat`). Each statement is a `Prop`, proved in `EinsteinFormal.Nov1915.Proofs80h`. New coordinates x' as in leg 80: x = φ(x'), `gpull g φ` the g'_μν. G is
 `scal g (ricci g)`, and Γ^σ_μν = −{μν, σ} as in leg 2. No field equation is supposed.
 
-The proof file also has the substitution of the fourth degree (`solve_quartic` of `Alg80h`, `quartic_forms`): homogeneous forms q_a of
-the fourth degree with Σ_a ∂q_a/∂x_a = f, a given cubic form, and Σ_i ε_i ∂²q_a/∂x_i² = H_a, given quadratic forms, exist just when
-Σ_i ε_i ∂²f/∂x_i² = Σ_a ∂H_a/∂x_a (in `solve_quartic` for the coefficients). And it has an example (`coordThird_flrw`): for
-ds² = −(1 + t³)(dx₁² + dx₂² + dx₃²) + dt², at t = 0, G = 0 and ∂G/∂t = 18, so that the coordinates of leg 80f with W = 0 exist there and
+The proof file also has the substitution of the fourth degree. If a cubic form f and quadratic forms H_a satisfy
+Σ_i ε_i ∂²f/∂x_i² = Σ_a ∂H_a/∂x_a, there are homogeneous forms q_a of the fourth degree with Σ_a ∂q_a/∂x_a = f and Σ_i ε_i ∂²q_a/∂x_i² = H_a
+(`quartic_forms`); for the coefficients, `solve_quartic` of `Alg80h` has that this condition is also necessary. And it has an example
+(`coordThird_flrw`): for ds² = −(1 + t³)(dx₁² + dx₂² + dx₃²) + dt², at the origin, G = 0 and ∂G/∂t = 18, so that the coordinates of leg 80f with W = 0 exist there and
 those of `CoordThirdFlat` do not.
 
 The nearest passages: p. 785 of 4 November 1915, where the scalar equation (21) contains Σ_αβ ∂²g^{αβ}/∂x_α∂x_β and lg √−g
@@ -30,7 +30,7 @@ Feldgleichungen der Gravitation* (1916), p. 692, where the choice of coordinates
 entsprechende im allgemeinen Falle". None of them has third derivatives of the g_μν.
 
 Not stated here: anything about coordinates in which the first derivatives of the g'_μν do not vanish at the point (leg 80g has
-such coordinates, in which the condition of the second order is absent); that any of the equations at the point holds in a neighbourhood
+such coordinates, in which the condition of leg 80f on the trace of the first derivatives of Σ_β ∂g^{αβ}/∂x_β is absent); that any of the equations at the point holds in a neighbourhood
 of it; orders higher than those named; a signature other than that of diag(−1, −1, −1, 1) in `CoordThird` (ii) and `CoordThirdFlat`.
 -/
 

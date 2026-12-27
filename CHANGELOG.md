@@ -39,6 +39,39 @@ docstring and in the scope section of the [README](README.md).
 | `v2.10.0` | 732 + 16 | `Nov1915` leg `80f` (one statement, unprinted: the scalar G in coordinates with √−g constant to the second order at a point). No earlier statement changed. The benchmark files are exported again as `v2.10.0`. See below. |
 | `v2.11.0` | 733 + 16 | `Nov1915` leg `80g` (one statement, unprinted: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, the first derivatives of the sum prescribed). No earlier statement changed. The benchmark files are exported again as `v2.11.0`. See below. |
 | `v2.12.0` | 738 + 16 | `Elektrodynamik1905` leg `13b` (one statement: a moving body of any shape), `Lichtquanten1905` leg `64b` (two: Boltzmann's logarithm, the mean energy quantum), `Brownsche1905` leg `65b` (one: the root of the mean square of the total displacement), `Hamilton1916` leg `51g` (one: the field equations (7), (8) for the invariants of p. 1113). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.12.0`. See below. |
+| `v2.13.0` | 743 + 16 | `Nov1915` leg `80h` (two statements, unprinted: √−g to the third order at a point where the first derivatives of the g_μν vanish), `Lichtquanten1905` leg `64c` (two: N from the constants of Planck's formula, the gas law), `Brownsche1905` leg `65c` (one: N from λ_x). No earlier statement changed. The benchmark files are exported again as `v2.13.0`. See below. |
+
+## `v2.13.0`
+
+- `Nov1915` leg `80h` (unprinted) goes one order further than leg `80f`. The coordinates are those in which the first derivatives of the
+  g_μν vanish at a point; the metric is of class C³.
+  - `CoordThird`: in all of them Σ_α ∂²/∂x_α∂x_c (Σ_μν g^{μν} Γ^α_μν) + Σ_μν g^{μν} ∂³ lg √−g/∂x_μ∂x_ν∂x_c = ∂G/∂x_c at the point (Γ^σ_μν = −{μν, σ}).
+    If g_μν = diag(−1, −1, −1, 1) there, arrays of third derivatives of lg √−g and of second derivatives of Σ_μν g^{μν} Γ^α_μν occur in
+    coordinates x' with ∂x_μ/∂x'_ν = δ_μν at the point and the same first and second derivatives of the g_μν there if and only if they have
+    the symmetry of such derivatives and satisfy this equation.
+  - `CoordThirdFlat`: for the signature of diag(−1, −1, −1, 1), there are coordinates with g_μν = diag(−1, −1, −1, 1) and vanishing first
+    derivatives of the g_μν at the point in which √−g is constant there to the third order and Σ_μν g^{μν} Γ^α_μν = 0 to the second order, if
+    and only if G and its first derivatives vanish at the point.
+  - `quartic_forms`: for a cubic form f and quadratic forms H_a with Σ_i ε_i ∂²f/∂x_i² = Σ_a ∂H_a/∂x_a there are homogeneous forms q_a of the
+    fourth degree with Σ_a ∂q_a/∂x_a = f and Σ_i ε_i ∂²q_a/∂x_i² = H_a. `solve_quartic` has the same for the coefficients, where the condition
+    is also shown to be necessary.
+  - `coordThird_flrw`: for ds² = −(1 + t³)(dx₁² + dx₂² + dx₃²) + dt² at the origin, G = 0 and ∂G/∂t = 18, so the coordinates of leg `80f` with W = 0
+    exist there and those of `CoordThirdFlat` do not.
+- `Lichtquanten1905` leg `64c`:
+  - `EqAvogadroPlanck1905` (pp. 136–137): the ratio of Planck's formula to (α/β) ν² T tends to 1 as T/ν → ∞; its ratio to the
+    density of § 1 tends to 1 if and only if (R/N)(8π/L³) = α/β, that is N = (β/α)(8πR/L³); and N = 6,17·10²³, 1/N = 1,62·10⁻²⁴, rounded to
+    three figures. For the numbers R = 8,31·10⁷ and L = 3·10¹⁰ are supplied, and α is 6,10·10⁻⁵⁷; p. 136 prints the exponent −56, which gives
+    6,17·10²² with the same R and L (`avogadro_printed_alpha`).
+  - `EqGasLaw1905` (pp. 141–142): W = (v/v₀)ⁿ for n independent points, each uniformly distributed over the whole region of volume v₀,
+    and a part of it of volume v; (R/N) lg W = R(n/N) lg(v/v₀) for v > 0; and, for S − S₀ of this form at every volume and constant T and E, pv = R(n/N)T from
+    −d(E − TS) = p dv. The last member of the first display of the footnote lacks the factor T (`gas_footnote_printed`).
+- `Brownsche1905` leg `65c`, `EqAvogadroBrownian1905` (pp. 559–560): N = (t/λ_x²) · RT/(3πkP), and the two values of λ_x on p. 559, with a
+  supplied value of R. λ_x is the root of the mean square of the displacements along one axis.
+- [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the three statements of legs `64c` and `65c`, sixteen clauses. Two are rated "print wrong":
+  the exponent and the factor named above. This paper is outside the errata record, whose 147 entries are unchanged.
+- Corrected: `CITATION.cff` and `benchmark/README.md` still gave 86 as the number of statements on the further works (it was 89 in `v2.12.0`), and
+  the table of proof lengths in `benchmark/README.md` had not been updated; `export_benchmark.py --check` now compares that table with the records.
+- Benchmark: 752 targets (5 new), and the same 147 findings and 88 passages.
 
 ## `v2.12.0`
 

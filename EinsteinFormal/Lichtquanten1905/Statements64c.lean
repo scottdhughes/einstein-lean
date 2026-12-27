@@ -10,11 +10,12 @@ A. Einstein, *Über einen die Erzeugung und Verwandlung des Lichtes betreffenden
 **17** (1905), 132–148. Each statement is a `Prop`, proved in `Proofs64c`:
 
 * `EqAvogadroPlanck1905`: § 2 (pp. 136–137), Planck's formula for large `T/ν`, the comparison of its coefficient with that of § 1, and `N`.
-* `EqGasLaw1905`: § 5 (pp. 141–142), `W = (v/v₀)ⁿ`, the entropy from it, and the gas law of the footnote on p. 142.
+* `EqGasLaw1905`: § 5 (pp. 141–142), `W = (v/v₀)ⁿ`, the logarithm of it, and the gas law of the footnote on p. 142.
 
 Two places of the print do not agree with what surrounds them. On p. 136 the exponent of `α` is printed as `−56`. With it, with the
-printed `β` and with `R = 8,31·10⁷`, `L = 3·10¹⁰`, which the paper does not give, the formula of p. 137 is `6,17·10²²`, a tenth of the printed
-`N = 6,17·10²³`; with the exponent `−57` it is the printed `N` (`avogadro_printed_alpha` of `Proofs64c`). In the footnote on p. 142 the
+printed `β` and with `R = 8,31·10⁷`, `L = 3·10¹⁰`, which the paper does not give, the formula of p. 137 is `6,17·10²²` to three
+figures (`avogadro_printed_alpha` of `Proofs64c`), and the print has `N = 6,17·10²³`; with the exponent `−57` it is `6,17·10²³` to three figures
+(`EqAvogadroPlanck1905`). In the footnote on p. 142 the
 last member of the first display, `R (n/N) dv/v`, lacks the factor `T` that the second display has (`gas_footnote_printed`). The
 statements use `−57` and the member with `T`.
 
@@ -48,12 +49,13 @@ def EqAvogadroPlanck1905 : Prop :=
     |N - 6.17e23| < 0.005e23 ∧ |1 / N - 1.62e-24| < 0.005e-24
 
 /-- § 5 (pp. 141–142 with the footnote). `n` points in the volume `v₀`, "unabhängig voneinander", with "kein Raumteil … von den anderen
-ausgezeichnet": the positions `X i` are independent and each is uniformly distributed over the region `B` of volume `v₀`. The probability
-that all of them are in the part `A` of volume `v` is `W = (v/v₀)ⁿ`; for `v > 0`, `(R/N) lg W` (p. 141: `S − S₀ = (R/N) lg W`) is the printed
+ausgezeichnet": the positions `X i` are independent and each is uniformly distributed over the whole region `B` of volume `v₀`,
+`0 < v₀ < ∞`. The probability that all of them are in the measurable part `A` of `B`, of volume `v`, is `W = (v/v₀)ⁿ`; for `v > 0`, `(R/N) lg W` (p. 141: `S − S₀ = (R/N) lg W`) is the printed
 `R (n/N) lg(v/v₀)`. The footnote: "Ist E die Energie des Systems, so erhält man: −d(E − TS) = p dv = T dS …; also p v = R (n/N) T." The second
-part supposes `S − S₀ = R (n/N) lg(w/v₀)` for every volume `w > 0`, with `n` any real number, and constants `T` and `E` (the footnote does not
+part supposes `S − S₀ = R (n/N) lg(w/v₀)` for every volume `w > 0` (this is a hypothesis: the first
+part has it for `w ≤ v₀` only), with `n` any real number and `v₀ > 0`, and constants `T` and `E` (the footnote does not
 say that they do not change; p. 141 has "ohne daß an dem System sonst etwas geändert wird"). The pressure `p` is minus the derivative of `E − TS`
-with respect to the volume; then `p = T dS/dv = R (n/N) T/v`. -/
+with respect to the volume at `v > 0`; then `p = T dS/dv = R (n/N) T/v`. -/
 def EqGasLaw1905 : Prop :=
   (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (n : ℕ)
       (X : Fin n → Ω → EuclideanSpace ℝ (Fin 3)) (A B : Set (EuclideanSpace ℝ (Fin 3))) (R N : ℝ),

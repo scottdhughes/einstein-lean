@@ -90,8 +90,8 @@ theorem lift_div (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (T : Fin
     refine this.trans ?_
     rw [et_pick e he, et_pick e he, et_pick e he, p4, h0, h0, h0, h2 a d c]; ring
 
-/-- Coefficients C_{a,bcdf}, symmetric in b, c, d, f, with Σ_l ε_l C_{l,lbcd} = A_{bcd} and Σ_j ε_j C_{a,jjcd} = B_{a,cd}, exist
-just when Σ_i ε_i A_{iic} = Σ_a ε_a B_{a,ac} for every c. -/
+/-- For A symmetric and B symmetric in its last two indices: coefficients C_{a,bcdf}, symmetric in b, c, d, f, with
+Σ_l ε_l C_{l,lbcd} = A_{bcd} and Σ_j ε_j C_{a,jjcd} = B_{a,cd} exist just when Σ_i ε_i A_{iic} = Σ_a ε_a B_{a,ac} for every c. -/
 theorem solve_quartic (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (A B : Fin 4 → Fin 4 → Fin 4 → ℝ)
     (hA1 : ∀ b c d, A b c d = A c b d) (hA2 : ∀ b c d, A b c d = A b d c) (hB : ∀ a c d, B a c d = B a d c) :
     (∃ C : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ, Sy4 C ∧ (∀ b c d, ∑ l, e l * C l l b c d = A b c d) ∧

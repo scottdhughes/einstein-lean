@@ -1,9 +1,9 @@
-"""Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus (v2.12.0).
+"""Export EinsteinBench JSONL datasets and manifest directly from the Lean 4 corpus (v2.13.0).
 
 Python 3 standard library only. Produces three machine-checkable tracks:
-  1. benchmark/einstein_proving_v2.12.0.jsonl        (747 targets: 738 Prop statements + 9 E=mc² theorems)
-  2. benchmark/einstein_referee_v2.12.0.jsonl        (147 findings: 102 errata + 45 deviations)
-  3. benchmark/einstein_blind_referee_v2.12.0.jsonl  (88 blinded passages: 44 controls + 44 defects)
+  1. benchmark/einstein_proving_v2.13.0.jsonl        (752 targets: 743 Prop statements + 9 E=mc² theorems)
+  2. benchmark/einstein_referee_v2.13.0.jsonl        (147 findings: 102 errata + 45 deviations)
+  3. benchmark/einstein_blind_referee_v2.13.0.jsonl  (88 blinded passages: 44 controls + 44 defects)
   4. benchmark/manifest.json                        (counts, distributions, and SHA-256 checksums)
 
 Usage:
@@ -424,6 +424,11 @@ def main() -> None:
                 mismatches.append(f"missing {fpath}")
             elif fpath.read_text(encoding="utf-8") != expected:
                 mismatches.append(f"stale {fpath}")
+        readme = (out / "README.md").read_text(encoding="utf-8") if (out / "README.md").exists() else ""
+        proving = json.loads(artifacts["manifest.json"])["tracks"]["proving"]
+        for bucket, n in proving["difficulty_buckets"].items():
+            if readme and not re.search(rf"^\| `{bucket}` \([^|]*\) \| {n} \|", readme, re.M):
+                mismatches.append(f"{out / 'README.md'}: the `{bucket}` row should read {n}")
         if mismatches:
             print("FAIL: EinsteinBench artifacts out of date:")
             for m in mismatches:

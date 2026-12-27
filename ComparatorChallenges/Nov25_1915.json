@@ -25,7 +25,9 @@
     "Einstein1915.Nov25.coordPoint",
     "Einstein1915.Nov25.coordGamma",
     "Einstein1915.Nov25.coordScalar",
-    "Einstein1915.Nov25.coordHarmonicPoint"
+    "Einstein1915.Nov25.coordHarmonicPoint",
+    "Einstein1915.Nov25.coordThird",
+    "Einstein1915.Nov25.coordThirdFlat"
   ],
   "definition_names": [],
   "permitted_axioms": [

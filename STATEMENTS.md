@@ -8,7 +8,7 @@ may go on to correct that passage (see [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ER
 
 ## Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Lichtquanten`, 6 statements.
+Namespace `Einstein1905.Lichtquanten`, 8 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -18,10 +18,12 @@ Namespace `Einstein1905.Lichtquanten`, 6 statements.
 | 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (p. 146): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. … |
 | 64 | `EqBoltzmannLog1905` | `eqBoltzmannLog1905` (Proofs64b.lean) | Statements64b.lean | § 5 (p. 141): "Aus diesen Gleichungen folgt: φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂) und hieraus endlich φ₁(W₁) = C lg(W₁) + konst., φ₂(W₂) = C lg(W₂) + konst., φ(W) = C lg(W) + … |
 | 64 | `EqMeanQuantum1905` | `eqMeanQuantum1905` (Proofs64b.lean) | Statements64b.lean | § 6 (p. 143): "während man für die mittlere Größe des Energiequantums unter Zugrundelegung der Wienschen Formel erhält: ∫₀^∞ α ν³ e^{−βν/T} dν / ∫₀^∞ (N/(Rβν)) α ν³ … |
+| 64 | `EqAvogadroPlanck1905` | `eqAvogadroPlanck1905` (Proofs64c.lean) | Statements64c.lean | § 2 (pp. 136–137). "Für große Werte von T/ν … geht diese Formel in der Grenze in folgende über: ϱ_ν = (α/β) ν² T": the ratio of the two is as near to 1 as one likes if … |
+| 64 | `EqGasLaw1905` | `eqGasLaw1905` (Proofs64c.lean) | Statements64c.lean | § 5 (pp. 141–142 with the footnote). `n` points in the volume `v₀`, "unabhängig voneinander", with "kein Raumteil … von den anderen ausgezeichnet": the positions `X i` … |
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Brownsche`, 4 statements.
+Namespace `Einstein1905.Brownsche`, 5 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -29,6 +31,7 @@ Namespace `Einstein1905.Brownsche`, 4 statements.
 | 65 | `EqDiffusionKernel1905` | `eqDiffusionKernel1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))` is a classical solution of the 1D diffusion equation `∂f/∂t = D ∂²f/∂x²` … |
 | 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` … |
 | 65 | `EqTotalDisplacement1905` | `eqTotalDisplacement1905` (Proofs65b.lean) | Statements65b.lean | § 4 (p. 559): the displacements `X 0`, `X 1`, `X 2` of a particle along the three axes in the time `t`, each distributed with the density `f(x, t)/n` of p. 558 … |
+| 65 | `EqAvogadroBrownian1905` | `eqAvogadroBrownian1905` (Proofs65c.lean) | Statements65c.lean | § 5 (p. 560): "Umgekehrt läßt sich die gefundene Beziehung zur Bestimmung von N benutzen. Man erhält: N = (t/λ_x²) · RT/(3πkP)." For positive quantities, `λ_x = √(2Dt)` … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 
@@ -237,7 +240,7 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 24 statements.
+Namespace `Einstein1915.Nov25`, 26 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -265,6 +268,8 @@ Namespace `Einstein1915.Nov25`, 24 statements.
 | 80 | `CoordGamma` | `coordGamma` (Proofs80e.lean) | Statements80e.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U, every point x of U has coordinates x', depending on x, with det g' = −1 (√−g' = 1) on a … |
 | 80 | `CoordScalar` | `coordScalar` (Proofs80f.lean) | Statements80f.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C² on an open U and a point x of U. (i) Take any new coordinates x' around x: x = φ(x') on an open V with … |
 | 80 | `CoordHarmonicPoint` | `coordHarmonicPoint` (Proofs80g.lean) | Statements80g.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C² on an open U, a point x of U at which the g_μν have the signature of diag(−1, −1, −1, 1), and every … |
+| 80 | `CoordThird` | `coordThird` (Proofs80h.lean) | Statements80h.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U and a point x of U. (i) Take any new coordinates x' around x: x = φ(x') on an open V with … |
+| 80 | `CoordThirdFlat` | `coordThirdFlat` (Proofs80h.lean) | Statements80h.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U and a point x of U at which the g_μν have the signature of diag(−1, −1, −1, 1), the … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 
