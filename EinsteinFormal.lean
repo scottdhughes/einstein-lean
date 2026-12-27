@@ -91,6 +91,7 @@ import EinsteinFormal.Hamilton1916.Proofs51c
 import EinsteinFormal.Hamilton1916.Proofs51d
 import EinsteinFormal.Hamilton1916.Proofs51e
 import EinsteinFormal.Hamilton1916.Proofs51f
+import EinsteinFormal.Hamilton1916.Proofs51g
 import EinsteinFormal.Core.ArithCongr
 import EinsteinFormal.Core.CoordinateGR
 import EinsteinFormal.Core.LinearizedGR

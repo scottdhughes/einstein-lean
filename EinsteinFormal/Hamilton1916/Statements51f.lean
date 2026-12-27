@@ -25,8 +25,8 @@ that contains only the `g_μν` and their first and second derivatives and is li
 H. Weyl, *Space–Time–Matter* (1922), Appendix II, pp. 315–317, proves it for a definite metric, with the additive constant, in his (*);
 his coefficients can depend on the first derivatives too, and he says that another index of inertia needs a slight modification.
 
-Not stated here: the consequence for `𝔊*` and the left side of (7) (for `c = −1/κ`, `d = 2 lam/κ`, `κ ≠ 0`, the
-`𝔊 = √−g G` is the `Gdens κ lam` of `EqHamiltonCurvature`), and other numbers of dimensions.
+The consequence for the variational principle and for (7), (8) is leg 51g (for `c = −1/κ`, `d = 2 lam/κ`, `κ ≠ 0`, the
+`𝔊 = √−g G` is the `Gdens κ lam` of `EqHamiltonCurvature`). Not stated here: other numbers of dimensions.
 -/
 
 namespace Einstein1916.Hamilton
