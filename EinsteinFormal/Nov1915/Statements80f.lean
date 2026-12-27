@@ -20,7 +20,8 @@ chooses the coordinates "von vornherein so, daß √g = 1 ist" for plane waves i
 80e have √−g = 1 at a point to the second order (`CoordPoint`) and near a point with vanishing Γ at it (`CoordGamma`).
 
 Leg 80g has coordinates in which Σ_β ∂g^{αβ}/∂x_β = 0 at the point and the first derivatives of the sum are any given array;
-there the first derivatives of the g'_μν need not vanish.
+there the first derivatives of the g'_μν need not vanish. Leg 80h goes one order further than this leg: the third derivatives of
+lg √−g and the second derivatives of Σ_μν g^{μν} Γ^α_μν, and ∂G/∂x_c.
 
 Not stated here: that any of the equations at the point holds in a neighbourhood of it; the relation of Σ_β ∂g^{αβ}/∂x_β to
 (4) of 1916; coordinates in which the first derivatives of the g'_μν do not vanish at the point; a signature other than that

@@ -23,7 +23,8 @@ vornherein so, daß √g = 1 ist" for plane waves in the first approximation (le
 pp. 155–156, where (5), Σ_α ∂γ'_μα/∂x_α = 0, is "eine von uns gewählte Vorschrift, nach welcher das Koordinatensystem zu
 wählen ist" (leg 39); p. 785 of 4 November 1915, where the scalar equation (21) contains Σ_αβ ∂²g^{αβ}/∂x_α∂x_β and lg √−g
 (leg 3, `Eq21`). Legs 80d and 80e have √−g = 1 at a point to the second order (`CoordPoint`) and near a point with
-vanishing Γ at it (`CoordGamma`); leg 80f has the scalar G in the coordinates named above (`CoordScalar`).
+vanishing Γ at it (`CoordGamma`); leg 80f has the scalar G in the coordinates named above (`CoordScalar`), and leg 80h
+the next order there, with ∂G/∂x_c.
 
 Not stated here: that any of the equations at the point holds in a neighbourhood of it; the relation of the two sums to (4)
 of 1916 and to (5) of 1918; values other than 0 of the two sums at the point; which first derivatives of the g'_μν occur; a
