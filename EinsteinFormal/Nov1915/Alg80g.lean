@@ -1,14 +1,15 @@
 import EinsteinFormal.Nov1915.Alg80f
 
 /-!
-# Algebra for leg 80g: a substitution of the second and third degree at a point
+# Algebra for leg 80g: substitutions of the third and of the second degree at a point
 
 At a point with g_μν = diag ε, ε_a = ±1, vanishing first derivatives and second derivatives H_{ab,cd}, the substitution
-x_a = x'_a + ε_a (½ Σ B_{a,jk} x'_j x'_k + ⅙ Σ C_{a,jkl} x'_j x'_k x'_l) gives the first derivatives `qD B` and the second
-derivatives `qH ε H B C` of the new g_μν. `cubic_for`: with B given, the C for which the second derivatives of lg √−g vanish
-and the first derivatives of Σ_μν g^{μν} Γ^α_μν are a given array W, when one scalar equation holds. `quadS t` and `quadH t` are
-two choices of B for which the first derivatives of lg √−g and the values of Σ_μν g^{μν} Γ^α_μν vanish and the scalar equation
-has the two signs (`qgap_s`, `qgap_h`). `quad_cubic_exists`: B and C for every H and every W.
+x_a = x'_a + ⅙ ε_a Σ C_{a,jkl} x'_j x'_k x'_l followed by x'_a = x''_a + ½ ε_a Σ B_{a,jk} x''_j x''_k gives the new g_μν the
+first derivatives `qD B` and the second derivatives `qH ε H B C`. `cubic_for`: with B given, the C for which the second
+derivatives of lg √−g vanish and the first derivatives of Σ_μν g^{μν} Γ^α_μν are a given array W, when one scalar equation
+holds. `quadS t` and `quadH t` are two choices of B for which the first derivatives of lg √−g and the values of
+Σ_μν g^{μν} Γ^α_μν vanish and the two sides of the scalar equation differ by 12 ε₁ε₂ε₃ t² and by −16 ε₁ε₂ε₃ t² (`qgap_s`,
+`qgap_h`). `quad_cubic_exists`: B and C for every H and every W.
 -/
 
 set_option autoImplicit false

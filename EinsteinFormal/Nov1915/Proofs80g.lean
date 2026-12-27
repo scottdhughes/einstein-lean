@@ -5,7 +5,7 @@ import EinsteinFormal.Nov1915.Statements80g
 /-!
 # Proofs: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, leg 80g
 
-Proves `CoordHarmonic` of `EinsteinFormal.Nov1915.Statements80g`. In coordinates with g_μν = diag(−1, −1, −1, 1) and vanishing
+Proves `CoordHarmonicPoint` of `EinsteinFormal.Nov1915.Statements80g`. In coordinates with g_μν = diag(−1, −1, −1, 1) and vanishing
 first derivatives at the point (leg 51f, `exists_normal`), a substitution of the third degree (leg 80f, `gpull_cub_jet`) is
 followed by one of the second degree (`gpull_qd_jet`), which gives the g_μν the first derivatives B_{i,mc} + B_{m,ic}. At a
 point with g_μν = diag(−1, −1, −1, 1) the derivatives of lg √−g and of Σ_μν g^{μν} Γ^α_μν are written in the first and second
@@ -408,13 +408,13 @@ theorem coords_harm {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : F
     fun z hz => hmap z hz.1, hinj.mono Set.inter_subset_right, fun a => (hφ a).mono Set.inter_subset_left,
     fun z hz => hJ z hz.1, n0, f1, f2, f3, f4, f5, f6⟩
 
-theorem coordHarmonic : CoordHarmonic := by
+theorem coordHarmonicPoint : CoordHarmonicPoint := by
   intro U g hU hC2 hs hd x hx hL W
   exact coords_harm ⟨hU, hC2, hs, hd⟩ hx hL W
 
 /-- In coordinates in which the second derivatives of det g' vanish at y₀ and the first derivatives of Σ_β ∂g'^{αβ}/∂x'_β
 there are an array W with Σ_α W_αα ≠ G at x, the first derivatives of the g'_μν do not all vanish at y₀ (leg 80f, (i)). -/
-theorem coordHarmonic_first {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
+theorem coordHarmonicPoint_first {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
     {V : Set Pt} {φ : Pt → Pt} {y₀ : Pt} (hV : IsOpen V) (hy : y₀ ∈ V) (hφx : φ y₀ = x) (hm : Set.MapsTo φ V U)
     (hφ : ∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) (hJ : ∀ y ∈ V, (jac φ y).det ≠ 0)
     (h2 : ∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) (W : Fin 4 → Fin 4 → ℝ)
@@ -424,24 +424,30 @@ theorem coordHarmonic_first {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt}
   exact hne (by rw [k]; exact (sum_congr rfl fun α _ => hW α α).symm)
 
 /-- One field with the signature of the statement and G = 1 at the point 0 (leg 51f's `gsc_test`): coordinates as in
-`CoordHarmonic` for W = 0, in which some first derivative of the g'_μν is not 0 at y₀. -/
-theorem coordHarmonic_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), Fld 2 g U ∧ (0 : Pt) ∈ U ∧ Lor (g 0) ∧
+`CoordHarmonicPoint` for W = 0, and for the array W with W₀₀ = 3, W₀₁ = 2 and all other entries 0 (trace 3, not symmetric); in
+both some first derivative of the g'_μν is not 0 at y₀. -/
+theorem coordHarmonicPoint_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), Fld 2 g U ∧ (0 : Pt) ∈ U ∧ Lor (g 0) ∧
     scal g (ricci g) 0 = 1 ∧
+    ∀ W : Fin 4 → Fin 4 → ℝ, (W = fun _ _ => 0) ∨ (W = fun α c => if α = 0 then (if c = 0 then 3 else if c = 1 then 2 else 0) else 0) →
     ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = 0 ∧ Set.MapsTo φ V U ∧ Set.InjOn φ V ∧
       (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧ gpull g φ y₀ = diagonal sg ∧
       (∀ a, pd (fun y => (gpull g φ y).det) a y₀ = 0) ∧
       (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) ∧
       (∀ α, ∑ β, pd (fun y => (gpull g φ y)⁻¹ α β) β y₀ = 0) ∧
       (∀ α, ∑ μ, ∑ ν, (gpull g φ y₀)⁻¹ μ ν * Γ (gpull g φ) μ ν α y₀ = 0) ∧
-      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = 0) ∧
-      (∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = 0) ∧
+      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = W α c) ∧
+      (∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = W α c) ∧
       ¬ ∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0 := by
   obtain ⟨U, h0, hg, hL, h1⟩ := Einstein1916.Hamilton.gsc_test
   have h1' : scal (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1) (ricci (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1)) 0
       = 1 := by rw [← h1]; exact (gsc_eq hg h0).symm
-  obtain ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11⟩ :=
-    coords_harm hg h0 (hL 0 h0) (fun _ _ => 0)
-  exact ⟨U, _, hg, h0, hL 0 h0, h1', V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11,
-    coordHarmonic_first hg h0 hV hy hφ w1 w3 w4 w7 (fun _ _ => 0) w10 (by rw [h1']; simp)⟩
+  refine ⟨U, _, hg, h0, hL 0 h0, h1', fun W hW => ?_⟩
+  obtain ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11⟩ := coords_harm hg h0 (hL 0 h0) W
+  refine ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11,
+    coordHarmonicPoint_first hg h0 hV hy hφ w1 w3 w4 w7 W w10 ?_⟩
+  rw [h1']
+  rcases hW with rfl | rfl
+  · simp
+  · simp
 
 end Einstein1915.Nov25
