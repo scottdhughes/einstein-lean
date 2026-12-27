@@ -1,6 +1,6 @@
 {
   "benchmark": "EinsteinBench",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "track2_referee": {
     "total_items": 147,
     "baselines": {
@@ -726,13 +726,13 @@
       "Einstein1918.DeSitter.EqDet271",
       "Einstein1918.Energiesatz.Eq6",
       "Einstein1935.FLRW.EqRWCurvaturePullbacks",
-      "Einstein1916.Grundlage.EqBallPotIntegral",
+      "Einstein1916.Grundlage.EqFlatParallelFrame",
       "Einstein1916.Grundlage.EqSphericalWave",
       "Einstein1916.Hamilton.Eq2",
-      "Einstein1916.Hamilton.EqHamiltonJoint",
+      "Einstein1916.Hamilton.EqHamiltonSeparated",
       "Einstein1963.Kerr.EqKerrHorizonsAndErgosphere",
-      "Einstein1965.KerrNewman.EqKerrNewmanEinsteinMaxwell",
-      "Einstein1917.Kosmologie.EqEllipticVolume152",
+      "Einstein1965.KerrNewman.EqKerrNewmanMaxwell",
+      "Einstein1917.Kosmologie.EqShells143",
       "Einstein1917.Kosmologie.EqStarsCriticalScaleBoundary",
       "Einstein1916.ReissnerNordstrom.EqBirkhoffTheorem",
       "Einstein1916.Schwarzschild.EqHorizonTrappedSurface",
@@ -745,7 +745,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 5.7,
+        "avg_elapsed_s": 5.83,
         "by_bucket": {
           "short": {
             "total": 16,
@@ -771,7 +771,7 @@
         "evaluated": 64,
         "passed": 0,
         "pass_rate": 0.0,
-        "avg_elapsed_s": 12.82,
+        "avg_elapsed_s": 5.51,
         "by_bucket": {
           "short": {
             "total": 16,

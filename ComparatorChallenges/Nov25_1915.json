@@ -23,7 +23,8 @@
     "Einstein1915.Nov25.coord845",
     "Einstein1915.Nov25.eq2a_6_jet",
     "Einstein1915.Nov25.coordPoint",
-    "Einstein1915.Nov25.coordGamma"
+    "Einstein1915.Nov25.coordGamma",
+    "Einstein1915.Nov25.coordScalar"
   ],
   "definition_names": [],
   "permitted_axioms": [

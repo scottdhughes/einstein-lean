@@ -17,6 +17,7 @@ import EinsteinFormal.Nov1915.Proofs80b
 import EinsteinFormal.Nov1915.Proofs80c
 import EinsteinFormal.Nov1915.Proofs80d
 import EinsteinFormal.Nov1915.Proofs80e
+import EinsteinFormal.Nov1915.Proofs80f
 import EinsteinFormal.Grundlage1916.Proofs21
 import EinsteinFormal.Grundlage1916.Proofs22
 import EinsteinFormal.Grundlage1916.Proofs23

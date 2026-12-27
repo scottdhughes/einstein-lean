@@ -3,14 +3,16 @@ import EinsteinFormal.Nov1915.Statements80f
 import EinsteinFormal.Nov1915.Alg80f
 
 /-!
-# Proofs: √−g = 1 to the second order with Σ_β ∂g^{αβ}/∂x_β stationary at a point, leg 80f
+# Proofs: the scalar G in coordinates with √−g constant to the second order at a point, leg 80f
 
 Proves `CoordScalar` of `EinsteinFormal.Nov1915.Statements80f`. (i): where lg √−g is stationary to the second order,
 Σ_μν g^{μν} Γ^α_μν and Σ_β ∂g^{αβ}/∂x_β have the same first derivatives (`con_pd`, from the contraction used for (21) in leg 3),
 and where the first derivatives of the g_μν vanish as well, G_im is Σ_α ∂Γ^α_im/∂x_α (`scal_flat`). (ii): coordinates with
 g_μν = diag(−1, −1, −1, 1) and vanishing first derivatives at the point (leg 51f's `exists_normal`), then a substitution of the
 third degree whose coefficients come from `cubic_exists`; `gpull_cub_jet` gives the second derivatives of the new g_μν.
-`coordScalar_test`: a field with G = 1 at the point, so that the right side of (ii) is not 0 there.
+`coordScalar_only`: what (i) excludes. `coordScalar_test`: one field with the signature of (ii) and G = 1 at a point, for
+which the right sides of (ii) are 1/4 on the diagonal and, in all coordinates of the kind in (i), neither Σ_β ∂g^{αβ}/∂x_β nor
+Σ_μν g^{μν} Γ^α_μν has all first derivatives 0 at the point.
 -/
 
 set_option autoImplicit false
@@ -83,7 +85,7 @@ theorem con_pd (h1 : ∀ a, pd (lgs g) a y = 0) (h2 : ∀ a b, pd2 (lgs g) a b y
 
 /-- (i) at the point itself: where the first derivatives of the g_μν and the second derivatives of det g vanish. -/
 theorem scal_flat (h0 : ∀ a b c, pd (fun w => g w a b) c y = 0) (h2 : ∀ a b, pd2 (fun w => (g w).det) a b y = 0) :
-    scal g (ricci g) y = ∑ α, ∑ β, pd2 (fun z => (g z)⁻¹ α β) α β y ∧
+    scal g (ricci g) y = ∑ α, ∑ β, pd2 (fun z => (g z)⁻¹ α β) β α y ∧
     scal g (ricci g) y = ∑ α, pd (fun z => ∑ μ, ∑ ν, (g z)⁻¹ μ ν * Γ g μ ν α z) α y := by
   have hdet : ∀ z ∈ U, (g z).det ≠ 0 := fun z hz => (hd z hz).ne
   have hC := fun a b => C2at hU hC2 hy a b
@@ -104,9 +106,7 @@ theorem scal_flat (h0 : ∀ a b c, pd (fun w => g w a b) c y = 0) (h2 : ∀ a b,
     exact sw fun ρ σ α => (g y)⁻¹ ρ σ * pd (Γ g ρ σ α) α y
   refine ⟨?_, A⟩
   rw [A]
-  refine sum_congr rfl fun α _ => ?_
-  rw [con_pd hU hC2 hs hd hy l.1 l.2 α α]
-  exact sum_congr rfl fun β _ => pd2_comm (inv_C2 hU hC2 hdet hy α β) β α
+  exact sum_congr rfl fun α _ => con_pd hU hC2 hs hd hy l.1 l.2 α α
 
 /-- At a point with g_μν = diag(−1, −1, −1, 1) and vanishing first derivatives: the second derivatives of the g^{μν} and of
 lg √−g. -/
@@ -316,10 +316,22 @@ theorem gpull_cub_jet {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg :
 
 end Cubic
 
+/-- A map of class C¹ with det ∂x/∂x' ≠ 0 at a point is one-to-one near it. -/
+theorem injOn_near {φ : Pt → Pt} {y : Pt} (hφ : ContDiffAt ℝ 1 φ y) (hJ : (jac φ y).det ≠ 0) :
+    ∃ W : Set Pt, IsOpen W ∧ y ∈ W ∧ Set.InjOn φ W := by
+  have hd := hφ.differentiableAt one_ne_zero
+  have h1 : HasStrictFDerivAt φ (fderiv ℝ φ y) y := ContDiffAt.hasStrictFDerivAt hφ hd.hasFDerivAt one_ne_zero
+  have hdet : (fderiv ℝ φ y).det ≠ 0 := by
+    rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', ← jac_eq_toMatrix hd]; exact hJ
+  have h2 : HasStrictFDerivAt φ (((fderiv ℝ φ y).toContinuousLinearEquivOfDetNeZero hdet : Pt ≃L[ℝ] Pt) : Pt →L[ℝ] Pt) y := by
+    rwa [ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero]
+  exact ⟨(h2.toOpenPartialHomeomorph φ).source, (h2.toOpenPartialHomeomorph φ).open_source,
+    h2.mem_toOpenPartialHomeomorph_source, (h2.toOpenPartialHomeomorph φ).injOn⟩
+
 /-- (ii). -/
 theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
     (hL : Lor (g x)) :
-    ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = x ∧ Set.MapsTo φ V U ∧
+    ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = x ∧ Set.MapsTo φ V U ∧ Set.InjOn φ V ∧
       (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧
       gpull g φ y₀ = diagonal sg ∧
       (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) ∧
@@ -371,7 +383,11 @@ theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg 
     rw [← b2]; exact pd2_congr (ev i j) k l
   obtain ⟨f1, f2, f3, f4, f5⟩ := flat_coords hg₂.1 hg₂.2.1 hg₂.2.2.1 hg₂.2.2.2 h0V n0 n1 (scal g (ricci g) x)
     (fun c d => by simp only [n2]; exact cv c d) (fun a d => by simp only [n2]; exact cw a d)
-  exact ⟨V, fun z => ψ (cub C z), 0, hV, h0V, by show ψ (cub C 0) = x; rw [c0, hψ0], hmap, hφ, hJ, n0, n1, f1, f2, f3, f4, f5⟩
+  obtain ⟨W, hW, h0W, hinj⟩ := injOn_near (φ := fun z => ψ (cub C z))
+    ((contDiffAt_pi.2 fun a => ((hφ a).contDiffAt (hV.mem_nhds h0V)).of_le (by norm_num))) (hJ 0 h0V)
+  exact ⟨V ∩ W, fun z => ψ (cub C z), 0, hV.inter hW, ⟨h0V, h0W⟩, by show ψ (cub C 0) = x; rw [c0, hψ0],
+    fun z hz => hmap z hz.1, hinj.mono Set.inter_subset_right, fun a => (hφ a).mono Set.inter_subset_left,
+    fun z hz => hJ z hz.1, n0, n1, f1, f2, f3, f4, f5⟩
 
 theorem coordScalar : CoordScalar := by
   intro U g hU hC2 hs hd x hx
@@ -387,15 +403,40 @@ theorem coordScalar : CoordScalar := by
     rw [← tr]; exact key
   · exact coords_of_scal ⟨hU, hC2, hs, hd⟩ hx hL
 
-/-- (ii) at a point where G = 1 (leg 51f's `gsc_test`). -/
-theorem coordScalar_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), Fld 2 g U ∧ (0 : Pt) ∈ U ∧
-    scal g (ricci g) 0 = 1 ∧ ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = 0 ∧
+/-- Coordinates as in (i) in which Σ_β ∂g'^{αβ}/∂x'_β, or Σ_μν g'^{μν} Γ'^α_μν, is stationary at the point: G = 0 there. -/
+theorem coordScalar_only {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
+    {V : Set Pt} {φ : Pt → Pt} {y₀ : Pt} (hV : IsOpen V) (hy : y₀ ∈ V) (hφx : φ y₀ = x) (hm : Set.MapsTo φ V U)
+    (hφ : ∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) (hJ : ∀ y ∈ V, (jac φ y).det ≠ 0)
+    (h0 : ∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) (h2 : ∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) :
+    ((∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = 0) → scal g (ricci g) x = 0) ∧
+    ((∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = 0) → scal g (ricci g) x = 0) := by
+  obtain ⟨k1, k2⟩ := (coordScalar U g hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 x hx).1 V φ y₀ hV hy hφx hm hφ hJ h0 h2
+  exact ⟨fun h => by rw [k1]; simp only [h, sum_const_zero], fun h => by rw [k2]; simp only [h, sum_const_zero]⟩
+
+/-- One field with the signature of (ii) and G = 1 at the point 0 (leg 51f's `gsc_test`): a chart as in (ii), with the
+values 1/4 on the diagonal; and in every chart as in (i), not all first derivatives of Σ_β ∂g'^{αβ}/∂x'_β vanish at y₀, and
+not all those of Σ_μν g'^{μν} Γ'^α_μν. -/
+theorem coordScalar_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), Fld 2 g U ∧ (0 : Pt) ∈ U ∧ Lor (g 0) ∧
+    scal g (ricci g) 0 = 1 ∧
+    (∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = 0 ∧ Set.MapsTo φ V U ∧ Set.InjOn φ V ∧
+      (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧ gpull g φ y₀ = diagonal sg ∧
       (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) ∧ (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) ∧
-      ∀ α, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β α y₀ = 1 / 4 := by
+      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = if α = c then 1 / 4 else 0) ∧
+      ∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = if α = c then 1 / 4 else 0) ∧
+    ∀ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V → y₀ ∈ V → φ y₀ = 0 → Set.MapsTo φ V U →
+      (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) → (∀ y ∈ V, (jac φ y).det ≠ 0) →
+      (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) → (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) →
+      (¬ ∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = 0) ∧
+      ¬ ∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = 0 := by
   obtain ⟨U, h0, hg, hL, h1⟩ := Einstein1916.Hamilton.gsc_test
   have h1' : scal (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1) (ricci (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1)) 0
       = 1 := by rw [← h1]; exact (gsc_eq hg h0).symm
-  obtain ⟨V, φ, y₀, hV, hy, hφ, -, -, -, -, k1, -, k2, -, k3, -⟩ := (coordScalar U _ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 0 h0).2 (hL 0 h0)
-  exact ⟨U, _, hg, h0, h1', V, φ, y₀, hV, hy, hφ, k1, k2, fun α => by rw [k3, h1']; simp⟩
+  obtain ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, -, w7, -, w8, w9⟩ :=
+    (coordScalar U _ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 0 h0).2 (hL 0 h0)
+  rw [h1'] at w8 w9
+  refine ⟨U, _, hg, h0, hL 0 h0, h1', ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9⟩,
+    fun V φ y₀ hV hy hφx hm hφ hJ k0 k2 => ?_⟩
+  obtain ⟨o1, o2⟩ := coordScalar_only hg h0 hV hy hφx hm hφ hJ k0 k2
+  exact ⟨fun k => one_ne_zero (h1'.symm.trans (o1 k)), fun k => one_ne_zero (h1'.symm.trans (o2 k))⟩
 
 end Einstein1915.Nov25

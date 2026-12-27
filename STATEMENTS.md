@@ -233,7 +233,7 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 22 statements.
+Namespace `Einstein1915.Nov25`, 23 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -259,6 +259,7 @@ Namespace `Einstein1915.Nov25`, 22 statements.
 | 80 | `Eq2a_6_jet` | `eq2a_6_jet` (Proofs80d.lean) | Statements80d.lean | Unprinted: for a metric of class C² on an open U and a point x of U, it suffices for `Eq2a_6` and for the vanishing of S_im that the first and second derivatives of det … |
 | 80 | `CoordPoint` | `coordPoint` (Proofs80d.lean) | Statements80d.lean | Unprinted: for a metric of class C², every point x of an open U has coordinates, of class C^∞ and depending on x, in which √−g = 1 holds at x to the second order: det g' … |
 | 80 | `CoordGamma` | `coordGamma` (Proofs80e.lean) | Statements80e.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U, every point x of U has coordinates x', depending on x, with det g' = −1 (√−g' = 1) on a … |
+| 80 | `CoordScalar` | `coordScalar` (Proofs80f.lean) | Statements80f.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C² on an open U and a point x of U. (i) Take any new coordinates x' around x: x = φ(x') on an open V with … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 

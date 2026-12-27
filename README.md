@@ -23,13 +23,13 @@ Three examples:
 
 | Part | Size | What it is |
 |---|---|---|
-| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 645 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 43 were added later (see *How to read a statement*, below). |
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 646 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 44 were added later (see *How to read a statement*, below). |
 | [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 86 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 731. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 732. |
 | `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 731 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 732 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring as a rule names the page, quotes the German where
@@ -47,7 +47,10 @@ chosen so that every Γ vanishes at a given point. Two more were added in `v2.8.
 principle (1) for a function linear in the second derivatives of the gravitational field, on a bounded region and with the
 boundary conditions of p. 1112, and the case in which that function is formed from the curvature scalar. One more was added in
 `v2.9.0`: `Hamilton1916` leg `51f`, the uniqueness of the curvature scalar that p. 1113 claims, up to a constant factor and an
-additive constant.
+additive constant. One more was added in `v2.10.0`: `Nov1915` leg `80f` (unprinted), on coordinates in which the first
+derivatives of the g_μν and the second derivatives of det g vanish at a point, so that √−g is constant there to the second
+order. In all of them the scalar G at the point is Σ_α ∂/∂x_α (Σ_β ∂g^{αβ}/∂x_β), and for the signature of
+diag(−1, −1, −1, 1) some of them have ∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = (G/4) δ_αc there.
 
 **What it is not.**
 
@@ -70,7 +73,7 @@ additive constant.
 | *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 36 |
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 7 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
-| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 22 |
+| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 23 |
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 267 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 19 |
@@ -243,7 +246,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 747 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 748 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -251,7 +254,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 740 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 741 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -328,8 +331,8 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.9.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
-  the 740 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
+- **EinsteinBench (`v2.10.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+  the 741 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the
   prints. The directory also holds a schema, a grader that checks submitted proofs with Lean

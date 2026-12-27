@@ -36,6 +36,21 @@ docstring and in the scope section of the [README](README.md).
 | `v2.7.0` | 728 + 16 | `Hamilton1916` leg `51d` (two statements: the gravitational field and the matter functions varied together), `Nov1915` leg `80d` (four: coordinates with √−g = 1) and leg `80e` (one: such coordinates with every Γ zero at a point). No earlier statement changed. The benchmark files are exported again as `v2.7.0`. See below. |
 | `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) for a function linear in the second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
 | `v2.9.0` | 731 + 16 | `Hamilton1916` leg `51f` (one statement: the uniqueness of the curvature scalar, p. 1113). No earlier statement changed. The benchmark files are exported again as `v2.9.0`. See below. |
+| `v2.10.0` | 732 + 16 | `Nov1915` leg `80f` (one statement, unprinted: the scalar G in coordinates with √−g constant to the second order at a point). No earlier statement changed. The benchmark files are exported again as `v2.10.0`. See below. |
+
+## `v2.10.0`
+
+- `Nov1915` leg `80f`, `CoordScalar`, unprinted. For a metric of class C² and a point x, take coordinates in which the first
+  derivatives of the `g_μν` and the second derivatives of det g vanish at the point, so that √−g is constant there to the
+  second order. No field equation is supposed.
+  - In all such coordinates the scalar `G` at x is `Σ_α ∂/∂x_α (Σ_β ∂g^{αβ}/∂x_β)`, and it is
+    `Σ_α ∂/∂x_α (Σ_μν g^{μν} Γ^α_μν)`. The double sum is the one in (21) of 4 November 1915.
+  - For the signature of diag(−1, −1, −1, 1) there are such coordinates, one-to-one, with `g_μν` = diag(−1, −1, −1, 1) at the
+    point and `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = (G/4) δ_αc` for all α and c; `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν)` has the same value.
+  - So where `G = 0` all first derivatives of `Σ_β ∂g^{αβ}/∂x_β` vanish at the point in these coordinates, and where `G ≠ 0`
+    they do so in no coordinates of the first kind.
+  - No statement of the second part was found in the literature searched.
+- Benchmark: 741 targets (1 new), and the same 147 findings and 88 passages.
 
 ## `v2.9.0`
 
