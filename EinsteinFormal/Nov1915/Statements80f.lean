@@ -1,0 +1,58 @@
+import EinsteinFormal.Nov1915.Defs80
+
+/-!
+# Statements: √−g = 1 to the second order with Σ_β ∂g^{αβ}/∂x_β stationary at a point, leg 80f
+
+Unprinted. On p. 785 of the paper of 4 November 1915 the scalar equation (21) contains Σ_αβ ∂²g^{αβ}/∂x_α∂x_β and lg √−g
+(leg 3, `Eq21`); the paper then requires (22a), "Wir aber fordern", and remarks that (21a) does not allow √−g = 1; p. 801 of
+11 November has "daß dort √−g nur dann konstant sein kann, wenn der Skalar des Energietensors verschwindet" (leg 6). Here: what
+(21) says at one point, in coordinates in which the first derivatives of the g_μν vanish there and √−g = 1 holds there to the
+second order, and how far such coordinates can in addition make Σ_β ∂g^{αβ}/∂x_β stationary: up to (G/4) δ_αc. The statement is a `Prop`, proved in
+`EinsteinFormal.Nov1915.Proofs80f`. New coordinates x' as in leg 80: x = φ(x'), `gpull g φ` the g'_μν. G_im is `ricci`, its
+scalar G = Σ g^{im} G_im is `scal g (ricci g)`, and Γ^σ_μν = −{μν, σ} as in leg 2.
+
+The other nearest passages: *Näherungsweise Integration der Feldgleichungen der Gravitation* (1916), p. 692, where the choice
+of coordinates of the first approximation, (4), has "keine entsprechende im allgemeinen Falle", and its Nachtrag, p. 696, which
+takes √g = 1 beside (16) for plane waves in the first approximation (leg 47). Legs 80d and 80e have √−g = 1 at a point to the
+second order (`CoordPoint`) and near a point with vanishing Γ at it (`CoordGamma`).
+
+Not stated here: anything about a neighbourhood of the point; the relation of Σ_β ∂g^{αβ}/∂x_β to (4) of 1916; coordinates in
+which the first derivatives of the g_μν do not vanish at the point; a signature other than that of diag(−1, −1, −1, 1) in (ii).
+-/
+
+namespace Einstein1915.Nov25
+
+open Einstein1915.Nov4 Einstein1915.Nov11
+
+/-- Unprinted: for a metric (symmetric g_μν, det g < 0) of class C² on an open U and a point x of U.
+(i) In any coordinates x' around x, of class C³, in which all first derivatives of the g'_μν and all second derivatives of
+det g' vanish at y₀ = x'(x), the scalar G at x is Σ_αβ ∂²g'^{αβ}/∂x'_α∂x'_β at y₀, and it is Σ_α ∂/∂x'_α (Σ_μν g'^{μν} Γ'^α_μν)
+there.
+(ii) If the g_μν at x have the signature of diag(−1, −1, −1, 1), there are such coordinates in which moreover
+g'_μν = diag(−1, −1, −1, 1) at y₀ and, for all α and c, ∂/∂x'_c (Σ_β ∂g'^{αβ}/∂x'_β) = (G/4) δ_αc at y₀, with G taken at x;
+∂/∂x'_c (Σ_μν g'^{μν} Γ'^α_μν) has the same value, and the first derivatives of det g' and the Γ'^σ_μν vanish at y₀.
+So where G = 0 at x, Σ_β ∂g'^{αβ}/∂x'_β and Σ_μν g'^{μν} Γ'^α_μν are stationary at y₀ in these coordinates; by (i) no coordinates
+of the kind in (i) have this where G ≠ 0. -/
+def CoordScalar : Prop :=
+  ∀ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), IsOpen U →
+    (∀ μ ν, ContDiffOn ℝ 2 (fun y => g y μ ν) U) →
+    (∀ y ∈ U, ∀ μ ν, g y μ ν = g y ν μ) → (∀ y ∈ U, (g y).det < 0) → ∀ x ∈ U,
+    (∀ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V → y₀ ∈ V → φ y₀ = x → Set.MapsTo φ V U →
+      (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) → (∀ y ∈ V, (jac φ y).det ≠ 0) →
+      (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) →
+      (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) →
+      scal g (ricci g) x = ∑ α, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) α β y₀
+      ∧ scal g (ricci g) x = ∑ α, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) α y₀)
+    ∧ ((∃ A : Matrix (Fin 4) (Fin 4) ℝ, A.det ≠ 0 ∧ g x = A.transpose * Matrix.diagonal ![-1, -1, -1, 1] * A) →
+      ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = x ∧ Set.MapsTo φ V U ∧
+        (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧
+        gpull g φ y₀ = Matrix.diagonal ![-1, -1, -1, 1] ∧
+        (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) ∧
+        (∀ a, pd (fun y => (gpull g φ y).det) a y₀ = 0) ∧
+        (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) ∧
+        (∀ μ ν σ, Γ (gpull g φ) μ ν σ y₀ = 0) ∧
+        (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = if α = c then scal g (ricci g) x / 4 else 0) ∧
+        (∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀
+          = if α = c then scal g (ricci g) x / 4 else 0))
+
+end Einstein1915.Nov25
