@@ -8,10 +8,11 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 * `eqAvogadroPlanck1905`: with `u = βν/T` the ratio of Planck's formula to its limit is `u/(e^u − 1)`, which differs from 1 by at most `u`
   for `0 < u ≤ 1`.
-* `avogadro_printed_alpha`: with the printed exponent `−56` the formula of p. 137 gives `6,17·10²²`, and for no `R` and `L` near the
-  values used does it give the printed `N`.
+* `avogadro_printed_alpha`: with the printed exponent `−56` the formula of p. 137 gives `6,17·10²²` for the `R` and `L` used, and not the
+  printed `N` for any `R` up to `8,4·10⁷` and `L` from `2,9·10¹⁰`.
 * `eqGasLaw1905`: the product rule for independent events, and the derivative of the logarithm.
-* `gas_footnote_printed`: the last member of the first display of the footnote on p. 142, `R (n/N) dv/v`, is `T dS` only for `T = 1`.
+* `gas_footnote_printed`: the last member of the first display of the footnote on p. 142, `R (n/N) dv/v`, is `T dS` only for `T = 1`,
+  if `R`, `n`, `N` are positive.
 * `independent_positions_exist`: for every such `B` and `n` there are positions as in `EqGasLaw1905`.
 -/
 
@@ -140,18 +141,19 @@ private lemma entropy_deriv {R N n S₀ v₀ v : ℝ} {S : ℝ → ℝ} (hv₀ :
   linarith
 
 theorem eqGasLaw1905 : EqGasLaw1905 := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro Ω _ P _ n X A B hA hB hAB hB0 hBt hX hind hlaw
+  refine ⟨?_, ?_⟩
+  · intro Ω _ P _ n X A B R N hA hB hAB hB0 hBt hX hind hlaw
     have hset : {ω | ∀ i, X i ω ∈ A} = ⋂ i ∈ (Finset.univ : Finset (Fin n)), X i ⁻¹' A := by
       ext ω; simp
     have hone : ∀ i, P (X i ⁻¹' A) = (volume B)⁻¹ * volume A := fun i => by
       rw [← Measure.map_apply (hX i) hA, hlaw i, cond_apply hB, Set.inter_eq_self_of_subset_right hAB]
-    rw [measureReal_def, hset, hind.measure_inter_preimage_eq_mul Finset.univ fun _ _ => hA,
-      Finset.prod_congr rfl fun i _ => hone i, Finset.prod_const, Finset.card_univ, Fintype.card_fin, ENNReal.toReal_pow,
-      ENNReal.toReal_mul, ENNReal.toReal_inv, measureReal_def, measureReal_def, div_eq_inv_mul]
-  · intro R N v v₀ n _ _
+    have hW : P.real {ω | ∀ i, X i ω ∈ A} = (volume.real A / volume.real B) ^ n := by
+      rw [measureReal_def, hset, hind.measure_inter_preimage_eq_mul Finset.univ fun _ _ => hA,
+        Finset.prod_congr rfl fun i _ => hone i, Finset.prod_const, Finset.card_univ, Fintype.card_fin, ENNReal.toReal_pow,
+        ENNReal.toReal_mul, ENNReal.toReal_inv, measureReal_def, measureReal_def, div_eq_inv_mul]
+    refine ⟨hW, fun _ => ?_⟩
     unfold boltzmannGasEntropyDiff
-    rw [Real.log_pow]; ring
+    rw [hW, Real.log_pow]; ring
   · intro R N n T E S₀ v₀ p v S hv₀ hv hS hp
     have hd := entropy_deriv hv₀ hv hS
     have hF : HasDerivAt (fun w => E - T * S w) (-(T * (R / N * n / v))) v := (hd.const_mul T).const_sub E

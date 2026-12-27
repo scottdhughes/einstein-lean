@@ -2,9 +2,9 @@ import EinsteinFormal.Brownsche1905.Statements65c
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# Proof of leg 65c: N from a measured displacement, and the numbers of p. 559 (1905)
+# Proof of leg 65c: N from λ_x, and the numbers of p. 559 (1905)
 
-`2Dt = (t/N) · RT/(3πkP)` is solved for `N`; the numbers follow from `3.1415 < π < 3.1416` on squaring.
+`λ_x² = 2Dt = (t/N) · RT/(3πkP)` is solved for `N`; the numbers follow from `3.1415 < π < 3.1416` on squaring.
 -/
 
 namespace Einstein1905.Brownsche

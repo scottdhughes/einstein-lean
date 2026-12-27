@@ -18,8 +18,8 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
   displays the root of the mean and not this integral), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0`
   (p. 559), and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
 
-Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559). Leg 65c has the numbers of p. 559 and `N` from a
-measured `λ_x` (p. 560).
+Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559). Leg 65c has the numbers of p. 559 and `N` from
+`λ_x` (p. 560).
 
 Not stated in these three legs: § 2, the osmotic pressure of suspended particles from the molecular theory of heat (pp. 551–553); § 3,
 the variation of the free energy that gives (1) (p. 554); § 4, the diffusion equation from the law `φ(Δ)` of the displacements in the

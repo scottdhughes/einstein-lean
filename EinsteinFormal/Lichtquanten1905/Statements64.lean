@@ -13,7 +13,7 @@ Strictly proof-isolated statement file (imports only `Defs64`). Each statement i
   unprinted.
 * `EqWienEntropyVolume`: `∂φ/∂ρ = 1/T` (§ 3, p. 138) along Wien's law (§ 4, p. 139), the volume law
   `S(E, v) − S(E, v₀) = (E / (β ν)) ln(v / v₀)` (§ 4, p. 139), and equality with the supplied Boltzmann form
-  `(R / N) n ln(v / v₀)` (§ 5, p. 142; the § 5 counting argument is not formalized) iff `n = E / ((R / N) β ν)`
+  `(R / N) n ln(v / v₀)` (§ 5, p. 142; leg 64c has it from the probability) iff `n = E / ((R / N) β ν)`, for `v ≠ v₀`
   (§ 6, pp. 142–143: quanta of energy `R β ν / N`).
 * `EqStokesRule1905`: § 7 (p. 144) Stokes's rule: single-quantum energy conservation
   `(R / N) β ν₁ = (R / N) β ν₂ + Q` with `Q ≥ 0` implies `ν₂ ≤ ν₁` and, the same rule in wavelengths, `λ₂ ≥ λ₁`
@@ -25,7 +25,7 @@ Strictly proof-isolated statement file (imports only `Defs64`). Each statement i
 
 Leg 64b has the step from `φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂)` to the logarithm (§ 5), for a `φ` that does not
 decrease, and the mean energy quantum `3 (R/N) T` (§ 6). Leg 64c has Planck's formula for large `T/ν` and `N` from its constants (§ 2), and
-`W = (v/v₀)ⁿ` for independent points with the gas law from it (§ 5).
+`W = (v/v₀)ⁿ` for independent points, the entropy from it, and the gas law from that entropy (§ 5).
 
 Not stated in these three legs: § 1, the derivation of the density from the resonators and the footnote on the most disordered
 radiation (pp. 133–136); § 3, the extremum argument by which `∂φ/∂ρ` does not depend on `ν` (p. 138);
