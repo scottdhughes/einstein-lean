@@ -37,6 +37,24 @@ docstring and in the scope section of the [README](README.md).
 | `v2.8.0` | 730 + 16 | `Hamilton1916` leg `51e` (two statements: the variational principle (1) for a function linear in the second derivatives of the gravitational field, and the case of the curvature scalar). No earlier statement changed. The benchmark files are exported again as `v2.8.0`. See below. |
 | `v2.9.0` | 731 + 16 | `Hamilton1916` leg `51f` (one statement: the uniqueness of the curvature scalar, p. 1113). No earlier statement changed. The benchmark files are exported again as `v2.9.0`. See below. |
 | `v2.10.0` | 732 + 16 | `Nov1915` leg `80f` (one statement, unprinted: the scalar G in coordinates with √−g constant to the second order at a point). No earlier statement changed. The benchmark files are exported again as `v2.10.0`. See below. |
+| `v2.11.0` | 733 + 16 | `Nov1915` leg `80g` (one statement, unprinted: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, the first derivatives of the sum prescribed). No earlier statement changed. The benchmark files are exported again as `v2.11.0`. See below. |
+
+## `v2.11.0`
+
+- `Nov1915` leg `80g`, `CoordHarmonicPoint`, unprinted. The nearest printed passage is (22) of p. 786 of the paper of
+  4 November 1915, `Σ_β ∂g^{αβ}/∂x_β = 0`, which the paper sets for the first approximation. Here there is no approximation
+  and no field equation, and the statement is about one point. `Γ^σ_μν = −{μν, σ}` as in that paper.
+  - Take a symmetric metric of class C² with det g < 0, a point x at which the `g_μν` have the signature of
+    diag(−1, −1, −1, 1), and any array `W_αc` of real numbers. There are coordinates of class C³, one-to-one near the point, in
+    which at the point: `g_μν` = diag(−1, −1, −1, 1); all first and second derivatives of det g vanish, so that √−g is 1 there
+    and constant to the second order; `Σ_β ∂g^{αβ}/∂x_β = 0` and `Σ_μν g^{μν} Γ^α_μν = 0`; and
+    `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = W_αc` and `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν) = W_αc` for all α and c.
+  - There is no condition on `W`. With `W = 0` both sums vanish at the point together with all their first derivatives.
+  - In leg `80f` the first derivatives of the `g_μν` vanish at the point, and the trace of `W` is then the scalar `G`. Here
+    they are left free: where `Σ_α W_αα ≠ G` they do not all vanish in these coordinates, and for `W = 0` that is so wherever
+    `G ≠ 0`.
+  - Not stated: that any of these equations holds in a neighbourhood of the point.
+- Benchmark: 742 targets (1 new), and the same 147 findings and 88 passages.
 
 ## `v2.10.0`
 
