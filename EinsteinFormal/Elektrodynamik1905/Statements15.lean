@@ -59,7 +59,7 @@ the fields of p. 908 are shown to meet it); the inference "bis auf einen … Fak
 (above); that ψ(v) is "von ξ, η, ζ und τ unabhängig" (ψ is a real parameter); that the two inverses of p. 909 "identisch
 sein müssen" (a premise of `Eq909Inverse`); the symmetry reason of the footnote (the premise of `Eq909Even`); the
 sign of ψ(v) (above); the interpretation of the final equations on pp. 909–910 (the unit pole and the force in the
-two systems); §§ 7–10.
+two systems, to the first order in v/V and exactly; the same for the "magnetomotorischen Kräfte", p. 910); §§ 7–10.
 -/
 
 namespace Einstein1905.Elektrodynamik

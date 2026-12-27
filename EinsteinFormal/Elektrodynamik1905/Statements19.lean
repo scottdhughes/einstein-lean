@@ -74,7 +74,8 @@ statements under these hypotheses; the interval integral of a non-integrable fun
 **Not formalized.** The relativity principle as a principle (the law in k is a hypothesis); "für kleine Werte von
 t" beyond the instant; "Überlichtgeschwindigkeiten haben … keine Existenzmöglichkeit"; the remark that the results
 hold for ponderable material points (a charge added to a material point); the experimental accessibility of the
-three relations ("dem Experimente zugänglich"); the closing acknowledgement.
+three relations ("dem Experimente zugänglich"); that they are "ein vollständiger Ausdruck für die Gesetze" of the electron's
+motion (p. 921); the closing acknowledgement.
 
 **Further named lemmas** (proved in `Proofs19`): `rest_needs_velocity` (the uniform motion with x′ = w ≠ v is not at
 rest in k: Ξ′ ≠ 0), `eqA_at_rest` (at v = 0 (A) is the law of p. 917), `energy_printed_false` (the middle member of W as

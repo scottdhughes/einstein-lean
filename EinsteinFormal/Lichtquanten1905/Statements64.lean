@@ -23,6 +23,17 @@ Strictly proof-isolated statement file (imports only `Defs64`). Each statement i
   `dΠ/dν = (R / N) β / ε` (the print says only that `Π` as a function of `ν` is a straight line whose slope does
   not depend on the substance).
 
+Leg 64b has the step from `φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂)` to the logarithm (§ 5) and the mean energy quantum `3 (R/N) T` (§ 6).
+
+Not stated in these two legs: § 1, the derivation of the density from the resonators and the footnote on the most disordered
+radiation (pp. 133–136); § 2, that Planck's formula goes over into the density of § 1 for large `T/ν`, the value of `N` from its
+constants and the mass of the hydrogen atom (pp. 136–137); § 3, the extremum argument by which `∂φ/∂ρ` does not depend on `ν` (p. 138);
+§ 5, `W = (v/v₀)ⁿ` from the counting of the points and the gas law from it (pp. 141–142); § 6, `W = (v/v₀)^(NE/(Rβν))` as a
+probability (p. 143; the comparison of the entropies is `EqWienEntropyVolume`); § 7, the proportionality to the exciting intensity and the
+two cases in which Stokes's rule may fail (pp. 144–145); § 8, the number of volts, the number and the velocities of the electrons
+against the intensity, the inequalities for a partial transfer of the energy and for cathode luminescence (pp. 146–147); § 9, the
+ionization of gases (pp. 147–148).
+
 The name Rayleigh–Jeans is later: pp. 133–137 derive the density from Maxwell's theory, electron theory and Planck's
 relation and name neither Rayleigh nor Jeans.
 -/

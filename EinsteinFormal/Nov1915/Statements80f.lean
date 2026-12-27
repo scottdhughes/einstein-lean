@@ -4,7 +4,8 @@ import EinsteinFormal.Nov1915.Defs80
 # Statements: the scalar G in coordinates with √−g constant to the second order at a point, leg 80f
 
 Unprinted. On p. 785 of the paper of 4 November 1915 the scalar equation (21) contains Σ_αβ ∂²g^{αβ}/∂x_α∂x_β and lg √−g
-(leg 3, `Eq21`); the paper then requires (22a), "Wir aber fordern", and remarks that (21a) does not allow √−g = 1; p. 801 of
+(leg 3, `Eq21`); the paper then requires (22a), "Wir aber fordern", sets Σ_β ∂g^{αβ}/∂x_β = 0 for the first approximation, the
+second of its equations (22), p. 786, and remarks that (21a) does not allow √−g = 1; p. 801 of
 11 November has "daß dort √−g nur dann konstant sein kann, wenn der Skalar des Energietensors verschwindet" (leg 6). Here no
 field equation is supposed. The statement is about the scalar G of the g_μν at one point, in coordinates in which the first
 derivatives of the g_μν and the second derivatives of det g vanish at that point (so √−g is constant there to the second
@@ -17,6 +18,9 @@ The other nearest passages: *Näherungsweise Integration der Feldgleichungen der
 of coordinates of the first approximation, (4), has "keine entsprechende im allgemeinen Falle", and its Nachtrag, p. 696, which
 chooses the coordinates "von vornherein so, daß √g = 1 ist" for plane waves in the first approximation (leg 47). Legs 80d and
 80e have √−g = 1 at a point to the second order (`CoordPoint`) and near a point with vanishing Γ at it (`CoordGamma`).
+
+Leg 80g has coordinates in which Σ_β ∂g^{αβ}/∂x_β = 0 at the point and the first derivatives of the sum are any given array;
+there the first derivatives of the g'_μν need not vanish.
 
 Not stated here: that any of the equations at the point holds in a neighbourhood of it; the relation of Σ_β ∂g^{αβ}/∂x_β to
 (4) of 1916; coordinates in which the first derivatives of the g'_μν do not vanish at the point; a signature other than that

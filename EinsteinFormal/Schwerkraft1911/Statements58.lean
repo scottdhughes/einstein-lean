@@ -59,7 +59,10 @@ two grazing deflections is (M_J/M_S)(R_S/R_J).
 Not formalized: the hypothesis of § 1 as such (the equivalence of K and K′) and every step "Nach unserer Annahme" that
 carries a relation from K′ to K; that the equations of motion hold in K "aus der Erfahrung"; the definition of time in K
 (p. 905) and the clock reading of (3); the numbers 2·10⁻⁶ and ¹/₁₀₀; the apparent increase of the star's distance from
-the sun; that the path of (4) may be taken as the undeflected straight line; the deflection beyond first order; the
+the sun; that an arbitrary gravitational field cannot be replaced by a state of motion (footnote, p. 899) and that the field is
+homogeneous only in first approximation (footnote, p. 900); what would follow if the gravitating mass did not grow with the energy
+(p. 900); (2a) for fields of another form, which the print assumes (p. 904); that the constancy of the velocity of light does not hold
+here in its usual form (p. 906); the same bend taken directly from K′ (p. 907); that the path of (4) may be taken as the undeflected straight line; the deflection beyond first order; the
 paper plane of p. 907, "P₁ und P₂ liegen in der Papierebene, die so gewählt ist, daß der in der Richtung ihrer Normale
 genommene Differentialquotient von Φ also auch von c verschwindet", in general (`papierebene_phiN` gives it for Φ =
 −kM/r, the ray of `Eq4Sun` and the plane x₃ = 0).

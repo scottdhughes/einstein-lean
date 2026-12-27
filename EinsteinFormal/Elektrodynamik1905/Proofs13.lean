@@ -18,8 +18,9 @@ Proves `EinsteinFormal.Elektrodynamik1905.Statements13`:
 * pp. 906–907: β(u) = β(v)β(w)(1 + vw/V²) for u = (v + w)/(1 + vw/V²) (`beta_addVel`), then the four components;
   closure from V ∓ u = (V ∓ v)(V ∓ w)/(V(1 + vw/V²)); the identity from β(0) = 1.
 
-Unprinted remarks: `arctg_needs_positive_wxi`, `axis_zero_at_V`, `addVel_assoc` (from the injectivity of v ↦ `lorentz V
-v` and the associativity of composition), `addVel_symm`; `moved_clock_lower` (the lower bound ⅛ t (v/V)⁴ `Eq904Lag`
+Printed, not among the statements: `axis_zero_at_V` (p. 903, "Für v = V schrumpfen …", for the axis of the ellipsoid; leg 13b
+has the limit for a body of any shape). Unprinted remarks: `arctg_needs_positive_wxi`, `addVel_assoc` (from the injectivity of
+v ↦ `lorentz V v` and the associativity of composition), `addVel_symm`; `moved_clock_lower` (the lower bound ⅛ t (v/V)⁴ `Eq904Lag`
 leaves out) and `lorentz_group` (closure, identity and inverse in one statement).
 -/
 

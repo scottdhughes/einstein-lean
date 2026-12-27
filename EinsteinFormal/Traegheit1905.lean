@@ -19,7 +19,13 @@ Proved:
   `|v| ≤ V/2`, hence `O(v⁴)` as `v → 0`;
 * the conclusion: if the kinetic energy is `½ m v²` up to fourth order before and after, the mass drops by `L/V²`;
 * that the law `l*` follows by algebra from the two § 8 formulas it rests on (electrodynamics paper, `A'²` on p. 912 and
-  `S'/S` on p. 913). Those two formulas themselves are not formalized here.
+  `S'/S` on p. 913). Those two formulas are not in this file; they are stated in legs 16 (`A'²`) and 17 (`S'/S`) of
+  `EinsteinFormal.Elektrodynamik1905`.
+
+Not stated here: that the principle of the constancy of the velocity of light is contained in Maxwell's equations (footnote, p. 639);
+that `K₀ − K₁` depends on the velocity as the kinetic energy of the electron does (p. 641; that energy is in leg 19); the number
+`L/9·10²⁰` for the change of mass in grams; and the physical conclusions of p. 641: that the mass of a body is a measure of its
+energy content whatever form the energy takes, the test with radium salts, and that radiation carries inertia between bodies.
 -/
 
 namespace Einstein1905.Traegheit

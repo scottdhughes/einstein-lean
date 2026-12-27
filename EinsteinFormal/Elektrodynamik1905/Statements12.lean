@@ -42,7 +42,8 @@ Not formalized: the homogeneity argument for linearity (a premise); the synchron
 (here the hypothesis of `Eq898`); the step from the rays to the general formulas for ξ, η, ζ (above); the additive
 constants remark (p. 900); that K and K′ rest relative to each other makes the transformation K → K′ the identity
 (p. 902, a premise of `Eq902Identity`); the symmetry argument for the equal lengths (a premise of `Eq902Even`); the
-sign of φ(v) (above); §§ 1–2 and §§ 4–5.
+sign of φ(v) (above); the sentence of p. 901, "Hiermit ist gezeigt, daß unsere beiden Grundprinzipien miteinander vereinbar
+sind" (`Eq901Sphere` has the computation before it, not a statement about the two principles); §§ 1–2 and §§ 4–5.
 -/
 
 namespace Einstein1905.Elektrodynamik

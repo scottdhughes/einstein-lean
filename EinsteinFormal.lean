@@ -63,6 +63,7 @@ import EinsteinFormal.Kosmologie1917.Proofs59e
 import EinsteinFormal.Kosmologie1917.Proofs59f
 import EinsteinFormal.Elektrodynamik1905.Proofs12
 import EinsteinFormal.Elektrodynamik1905.Proofs13
+import EinsteinFormal.Elektrodynamik1905.Proofs13b
 import EinsteinFormal.Elektrodynamik1905.Proofs14
 import EinsteinFormal.Elektrodynamik1905.Proofs15
 import EinsteinFormal.Elektrodynamik1905.Proofs16
@@ -104,7 +105,9 @@ import EinsteinFormal.Schwarzschild1916.Proofs62
 import EinsteinFormal.ReissnerNordstrom1916.Proofs66
 import EinsteinFormal.Lemaitre1927.Proofs63
 import EinsteinFormal.Lichtquanten1905.Proofs64
+import EinsteinFormal.Lichtquanten1905.Proofs64b
 import EinsteinFormal.Brownsche1905.Proofs65
+import EinsteinFormal.Brownsche1905.Proofs65b
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.EPR1935.Proofs69b
 import EinsteinFormal.EPR1935.Proofs69c
