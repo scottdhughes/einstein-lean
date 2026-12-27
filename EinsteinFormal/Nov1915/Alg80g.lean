@@ -4,12 +4,18 @@ import EinsteinFormal.Nov1915.Alg80f
 # Algebra for leg 80g: substitutions of the third and of the second degree at a point
 
 At a point with g_μν = diag ε, ε_a = ±1, vanishing first derivatives and second derivatives H_{ab,cd}, the substitution
-x_a = x'_a + ⅙ ε_a Σ C_{a,jkl} x'_j x'_k x'_l followed by x'_a = x''_a + ½ ε_a Σ B_{a,jk} x''_j x''_k gives the new g_μν the
-first derivatives `qD B` and the second derivatives `qH ε H B C`. `cubic_for`: with B given, the C for which the second
-derivatives of lg √−g vanish and the first derivatives of Σ_μν g^{μν} Γ^α_μν are a given array W, when one scalar equation
-holds. `quadS t` and `quadH t` are two choices of B for which the first derivatives of lg √−g and the values of
-Σ_μν g^{μν} Γ^α_μν vanish and the two sides of the scalar equation differ by 12 ε₁ε₂ε₃ t² and by −16 ε₁ε₂ε₃ t² (`qgap_s`,
-`qgap_h`). `quad_cubic_exists`: B and C for every H and every W.
+x_a = x'_a + ⅙ ε_a Σ C_{a,jkl} x'_j x'_k x'_l followed by x'_a = x''_a + ½ ε_a Σ B_{a,jk} x''_j x''_k, with B symmetric in
+its last two indices and C in its last three, gives the new g_μν the first derivatives D = `qD B` and the second derivatives
+H′ = `qH ε H B C`. In these the first derivatives of lg √−g are ½ Σ_a ε_a D_{aa,c}, its second derivatives
+½ (Σ_a ε_a H′_{aa,cd} − Σ_ab ε_a ε_b D_{ab,c} D_{ab,d}), and Σ_μν g^{μν} Γ^α_μν is −ε_α Σ_j ε_j (D_{αj,j} − ½ D_{jj,α})
+(`lgs_eta` and `con_eta` of the proof file). `cubic_for`: with B given, the C for which
+Σ_a ε_a H′_{aa,cd} = Σ_ab ε_a ε_b D_{ab,c} D_{ab,d} and
+Σ_j ε_j (H′_{aj,jd} − ½ H′_{jj,ad}) − Σ_jk ε_j ε_k D_{jk,d} (D_{aj,k} − ½ D_{jk,a}) = −ε_a W_ad for a given array W, when one
+scalar equation holds. The first makes the second derivatives of lg √−g vanish; where Σ_μν g^{μν} Γ^α_μν vanishes at the
+point, the second makes its first derivatives the array W. `quadS t` and `quadH t` are two choices of B for which the first
+derivatives of lg √−g and the values of Σ_μν g^{μν} Γ^α_μν vanish (`qlin_s`, `qlin_h`) and for which, with H = 0 and W = 0,
+the two sides of the scalar equation differ by 12 ε₁ε₂ε₃ t² and by −16 ε₁ε₂ε₃ t² (`qgap_s`, `qgap_h`); `qgap_split` has the
+terms in H and W. `quad_cubic_exists`: B and C for every H symmetric in its last two indices and every W.
 -/
 
 set_option autoImplicit false
@@ -132,8 +138,8 @@ theorem qlin_h (e : Fin 4 → ℝ) (t : ℝ) : (∀ c, ∑ a, e a * qD (quadH t)
     ∀ a, ∑ j, e j * (qD (quadH t) a j j - qD (quadH t) j j a / 2) = 0 := by
   constructor <;> intro c <;> fin_cases c <;> simp [Fin.sum_univ_four, qD, quadH]
 
-/-- For every H and every W: B of the second degree and C of the third, after which Σ_a ε_a D_{aa,c} = 0,
-Σ_j ε_j (D_{aj,j} − ½ D_{jj,a}) = 0, Σ_a ε_a H′_{aa,cd} = Σ_ab ε_a ε_b D_{ab,c} D_{ab,d}, and
+/-- For every H symmetric in its last two indices and every W: B of the second degree and C of the third, after which
+Σ_a ε_a D_{aa,c} = 0, Σ_j ε_j (D_{aj,j} − ½ D_{jj,a}) = 0, Σ_a ε_a H′_{aa,cd} = Σ_ab ε_a ε_b D_{ab,c} D_{ab,d}, and
 Σ_j ε_j (H′_{aj,jd} − ½ H′_{jj,ad}) − Σ_jk ε_j ε_k D_{jk,d} (D_{aj,k} − ½ D_{jk,a}) = −ε_a W_ad, with D = `qD B` and
 H′ = `qH ε H B C`. -/
 theorem quad_cubic_exists (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (H : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)

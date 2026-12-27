@@ -11,8 +11,8 @@ g_μν = diag(−1, −1, −1, 1), the first and second derivatives of det g va
 order), Σ_β ∂g^{αβ}/∂x_β = 0 and Σ_μν g^{μν} Γ^α_μν = 0, and the first derivatives of both are the array W. There is no
 condition on W; W = 0 makes both stationary at the point. Leg 80f takes coordinates in which the first derivatives of the
 g_μν and the second derivatives of det g vanish at a point; in those the array of first derivatives has the trace G, the
-scalar of the g_μν at the point. Here the first derivatives of the g_μν are left free. The statement is a `Prop`, proved in
-`EinsteinFormal.Nov1915.Proofs80g`. New coordinates x' as in leg 80: x = φ(x'), `gpull g φ` the g'_μν, and
+scalar of the g_μν at the point. Here the first derivatives of the g_μν are not required to vanish. The statement is a
+`Prop`, proved in `EinsteinFormal.Nov1915.Proofs80g`. New coordinates x' as in leg 80: x = φ(x'), `gpull g φ` the g'_μν, and
 Γ^σ_μν = −{μν, σ} as in leg 2. (Σ_μν g^{μν} Γ^α_μν = 0 in a region is the condition of harmonic coordinates; the statement
 has it at one point, with the first derivatives.)
 
@@ -22,8 +22,8 @@ of coordinates has "keine entsprechende im allgemeinen Falle", and its Nachtrag,
 vornherein so, daß √g = 1 ist" for plane waves in the first approximation (leg 47); *Über Gravitationswellen* (1918),
 pp. 155–156, where (5), Σ_α ∂γ'_μα/∂x_α = 0, is "eine von uns gewählte Vorschrift, nach welcher das Koordinatensystem zu
 wählen ist" (leg 39); p. 785 of 4 November 1915, where the scalar equation (21) contains Σ_αβ ∂²g^{αβ}/∂x_α∂x_β and lg √−g
-(leg 3, `Eq21`). Legs 80d, 80e and 80f have √−g = 1 at a point to the second order (`CoordPoint`), near a point with
-vanishing Γ at it (`CoordGamma`), and the scalar G in such coordinates (`CoordScalar`).
+(leg 3, `Eq21`). Legs 80d and 80e have √−g = 1 at a point to the second order (`CoordPoint`) and near a point with
+vanishing Γ at it (`CoordGamma`); leg 80f has the scalar G in the coordinates named above (`CoordScalar`).
 
 Not stated here: that any of the equations at the point holds in a neighbourhood of it; the relation of the two sums to (4)
 of 1916 and to (5) of 1918; values other than 0 of the two sums at the point; which first derivatives of the g'_μν occur; a

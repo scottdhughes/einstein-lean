@@ -51,7 +51,7 @@ additive constant. One more was added in `v2.10.0`: `Nov1915` leg `80f` (unprint
 derivatives of the g_μν and the second derivatives of det g vanish at a point, so that √−g is constant there to the second
 order. In all of them the scalar G at the point is Σ_α ∂/∂x_α (Σ_β ∂g^{αβ}/∂x_β), and for the signature of
 diag(−1, −1, −1, 1) every array of trace G is the array of the ∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) there in some of them. One more was added in
-`v2.11.0`: `Nov1915` leg `80g` (unprinted), in which the first derivatives of the g_μν are left free. For the signature of
+`v2.11.0`: `Nov1915` leg `80g` (unprinted), in which the first derivatives of the g_μν need not vanish. For the signature of
 diag(−1, −1, −1, 1) and every array W there are coordinates in which, at the point, the first and second derivatives of
 det g vanish, Σ_β ∂g^{αβ}/∂x_β = 0, and the ∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) are the array W, with no condition on its trace.
 

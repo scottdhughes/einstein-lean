@@ -50,9 +50,9 @@ docstring and in the scope section of the [README](README.md).
     and constant to the second order; `Σ_β ∂g^{αβ}/∂x_β = 0` and `Σ_μν g^{μν} Γ^α_μν = 0`; and
     `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = W_αc` and `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν) = W_αc` for all α and c.
   - There is no condition on `W`. With `W = 0` both sums vanish at the point together with all their first derivatives.
-  - In leg `80f` the first derivatives of the `g_μν` vanish at the point, and the trace of `W` is then the scalar `G`. Here
-    they are left free: where `Σ_α W_αα ≠ G` they do not all vanish in these coordinates, and for `W = 0` that is so wherever
-    `G ≠ 0`.
+  - In leg `80f` the first derivatives of the `g_μν` and the second derivatives of det g vanish at the point, and the trace
+    of `W` is then the scalar `G`. Here the first derivatives of the `g_μν` are not required to vanish: where
+    `Σ_α W_αα ≠ G` they do not all vanish in these coordinates, and for `W = 0` that is so wherever `G ≠ 0`.
   - Not stated: that any of these equations holds in a neighbourhood of the point.
 - Benchmark: 742 targets (1 new), and the same 147 findings and 88 passages.
 
