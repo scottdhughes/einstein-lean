@@ -40,15 +40,19 @@ docstring and in the scope section of the [README](README.md).
 
 ## `v2.10.0`
 
-- `Nov1915` leg `80f`, `CoordScalar`, unprinted. For a metric of class C² and a point x, take coordinates in which the first
-  derivatives of the `g_μν` and the second derivatives of det g vanish at the point, so that √−g is constant there to the
-  second order. No field equation is supposed.
+- `Nov1915` leg `80f`, `CoordScalar`, unprinted. For a symmetric metric of class C² with det g < 0 and a point x, take
+  coordinates of class C³ in which the first derivatives of the `g_μν` and the second derivatives of det g vanish at the
+  point, so that √−g is constant there to the second order. No field equation is supposed. `Γ^σ_μν = −{μν, σ}` and `G` are
+  those of the paper of 4 November 1915.
   - In all such coordinates the scalar `G` at x is `Σ_α ∂/∂x_α (Σ_β ∂g^{αβ}/∂x_β)`, and it is
-    `Σ_α ∂/∂x_α (Σ_μν g^{μν} Γ^α_μν)`. The double sum is the one in (21) of 4 November 1915.
-  - For the signature of diag(−1, −1, −1, 1) there are such coordinates, one-to-one, with `g_μν` = diag(−1, −1, −1, 1) at the
-    point and `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = (G/4) δ_αc` for all α and c; `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν)` has the same value.
-  - So where `G = 0` all first derivatives of `Σ_β ∂g^{αβ}/∂x_β` vanish at the point in these coordinates, and where `G ≠ 0`
-    they do so in no coordinates of the first kind.
+    `Σ_α ∂/∂x_α (Σ_μν g^{μν} Γ^α_μν)`. The double sum is the one in (21) of 4 November 1915. Up to the sign conventions this
+    is the value at the point of a known coordinate formula for the scalar; see for instance the proof of Proposition 3.4
+    in M. Lassas and T. Liimatainen, *Conformal harmonic coordinates*, arXiv:1912.08030.
+  - For the signature of diag(−1, −1, −1, 1) and every array `W_αc` with `Σ_α W_αα = G` there are such coordinates, one-to-one
+    near the point, with `g_μν` = diag(−1, −1, −1, 1) at the point and `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = W_αc` for all α and c;
+    `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν)` has the same value. `(G/4) δ_αc` is one such array.
+  - So for this signature the arrays of first derivatives of `Σ_β ∂g^{αβ}/∂x_β` at the point in such coordinates are the
+    arrays of trace `G`. Where `G = 0` there are coordinates in which all of them vanish, and where `G ≠ 0` there are none.
 - Benchmark: 741 targets (1 new), and the same 147 findings and 88 passages.
 
 ## `v2.9.0`

@@ -4,9 +4,9 @@ import Mathlib
 # Algebra for leg 80f: the coefficients of a substitution of the third degree
 
 `solve_cubic`: coefficients C_{a,bcd}, symmetric in b, c, d, with given contractions Σ_a ε_a C_{a,acd} and Σ_j ε_j C_{a,jjd},
-whenever the two have the same trace. `cubic_exists`: for second derivatives H_{ab,cd} of the g_μν, the C for which the new
-second derivatives H′ = H + C + Cᵀ have Σ_a ε_a H′_{aa,cd} = 0 and Σ_j ε_j H′_{aj,jd} = −(T/4) ε_a δ_ad, where
-T = Σ ε_i ε_k (H_{ii,kk} − H_{ik,ik}). Here ε_a = ±1 is the diagonal of the g_μν at the point.
+whenever the two have the same trace. `cubic_exists`: for second derivatives H_{ab,cd} of the g_μν and an array W with trace
+T = Σ ε_i ε_k (H_{ii,kk} − H_{ik,ik}), the C for which the new second derivatives H′ = H + C + Cᵀ have Σ_a ε_a H′_{aa,cd} = 0
+and Σ_j ε_j H′_{aj,jd} = −ε_a W_ad. Here ε_a = ±1 is the diagonal of the g_μν at the point.
 -/
 
 set_option autoImplicit false
@@ -72,25 +72,24 @@ theorem solve_cubic (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (Q V 
     refine this.trans ?_
     rw [et_pick e he, et_pick e he, tZ, p4, hM]; ring
 
-/-- Second derivatives H_{ab,cd}: coefficients C of the third degree after which H′ = H + C + Cᵀ has Σ_a ε_a H′_{aa,cd} = 0 and
-Σ_j ε_j H′_{aj,jd} = −(T/4) ε_a δ_ad, with T = Σ ε_i ε_k (H_{ii,kk} − H_{ik,ik}). -/
+/-- Second derivatives H_{ab,cd} and an array W whose trace is T = Σ ε_i ε_k (H_{ii,kk} − H_{ik,ik}): coefficients C of the third
+degree after which H′ = H + C + Cᵀ has Σ_a ε_a H′_{aa,cd} = 0 and Σ_j ε_j H′_{aj,jd} = −ε_a W_ad. -/
 theorem cubic_exists (e : Fin 4 → ℝ) (he : ∀ i, e i = 1 ∨ e i = -1) (H : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
-    (hH : ∀ a b c d, H a b c d = H a b d c) :
+    (hH : ∀ a b c d, H a b c d = H a b d c) (W : Fin 4 → Fin 4 → ℝ)
+    (hW : ∑ a, W a a = ∑ i, ∑ k, e i * e k * (H i i k k - H i k i k)) :
     ∃ C : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ, ((∀ a b c d, C a b c d = C a c b d) ∧ ∀ a b c d, C a b c d = C a b d c) ∧
       (∀ c d, ∑ a, e a * (H a a c d + C a a c d + C a a c d) = 0) ∧
-      ∀ a d, ∑ j, e j * (H a j j d + C a j j d + C j a j d)
-        = -((∑ i, ∑ k, e i * e k * (H i i k k - H i k i k)) / 4) * et e a d := by
-  obtain ⟨T, hT⟩ : ∃ T, T = ∑ i, ∑ k, e i * e k * (H i i k k - H i k i k) := ⟨_, rfl⟩
-  rw [← hT]
+      ∀ a d, ∑ j, e j * (H a j j d + C a j j d + C j a j d) = -(e a * W a d) := by
+  have h1 : ∀ d, e d * e d = 1 := by intro d; rcases he d with h | h <;> rw [h] <;> norm_num
   obtain ⟨C, hC, c1, c2⟩ := solve_cubic e he (fun c d => -(∑ a, e a * H a a c d) / 2)
-    (fun a d => -(∑ j, e j * H a j j d) - -(∑ j, e j * H j j a d) / 2 - T / 4 * et e a d)
+    (fun a d => -(∑ j, e j * H a j j d) - -(∑ j, e j * H j j a d) / 2 - e a * W a d)
     (fun c d => by simp only [hH _ _ c d])
     (by
       have q : ∀ a j, H a j j a = H a j a j := fun a j => hH a j j a
-      have s : ∑ i, e i * (-(∑ j, e j * H i j j i) - -(∑ j, e j * H j j i i) / 2 - T / 4 * et e i i)
-          = ∑ i, e i * (-(∑ j, e j * H i j j i) - -(∑ j, e j * H j j i i) / 2) - T / 4 * ∑ i, e i * et e i i := by
-        rw [mul_sum, ← sum_sub_distrib]; exact sum_congr rfl fun i _ => by ring
-      rw [s, et_trace e he, hT]
+      have s : ∑ i, e i * (-(∑ j, e j * H i j j i) - -(∑ j, e j * H j j i i) / 2 - e i * W i i)
+          = ∑ i, e i * (-(∑ j, e j * H i j j i) - -(∑ j, e j * H j j i i) / 2) - ∑ i, W i i := by
+        rw [← sum_sub_distrib]; exact sum_congr rfl fun i _ => by linear_combination (-W i i) * h1 i
+      rw [s, hW]
       simp only [q, Fin.sum_univ_four]
       ring)
   refine ⟨C, hC, fun c d => ?_, fun a d => ?_⟩

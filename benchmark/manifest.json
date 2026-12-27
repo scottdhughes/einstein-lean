@@ -21,7 +21,7 @@
         "short": 96,
         "very_long": 56
       },
-      "sha256": "ff9058341058b2b81012ad349f2c32002134a4d72365dfd8c78e15b16c43969d"
+      "sha256": "4c721c423090d1c8ecd230e0f7673f2f457c66b9c3f2e0b8d5f8951dd2451815"
     },
     "referee": {
       "file": "einstein_referee_v2.10.0.jsonl",

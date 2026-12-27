@@ -50,7 +50,7 @@ boundary conditions of p. 1112, and the case in which that function is formed fr
 additive constant. One more was added in `v2.10.0`: `Nov1915` leg `80f` (unprinted), on coordinates in which the first
 derivatives of the g_μν and the second derivatives of det g vanish at a point, so that √−g is constant there to the second
 order. In all of them the scalar G at the point is Σ_α ∂/∂x_α (Σ_β ∂g^{αβ}/∂x_β), and for the signature of
-diag(−1, −1, −1, 1) some of them have ∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = (G/4) δ_αc there.
+diag(−1, −1, −1, 1) every array of trace G is the array of the ∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) there in some of them.
 
 **What it is not.**
 

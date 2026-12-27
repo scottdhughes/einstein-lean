@@ -10,9 +10,9 @@ Proves `CoordScalar` of `EinsteinFormal.Nov1915.Statements80f`. (i): where lg �
 and where the first derivatives of the g_μν vanish as well, G_im is Σ_α ∂Γ^α_im/∂x_α (`scal_flat`). (ii): coordinates with
 g_μν = diag(−1, −1, −1, 1) and vanishing first derivatives at the point (leg 51f's `exists_normal`), then a substitution of the
 third degree whose coefficients come from `cubic_exists`; `gpull_cub_jet` gives the second derivatives of the new g_μν.
-`coordScalar_only`: what (i) excludes. `coordScalar_test`: one field with the signature of (ii) and G = 1 at a point, for
-which the right sides of (ii) are 1/4 on the diagonal and, in all coordinates of the kind in (i), neither Σ_β ∂g^{αβ}/∂x_β nor
-Σ_μν g^{μν} Γ^α_μν has all first derivatives 0 at the point.
+`coordScalar_only`: what (i) excludes. `coordScalar_test`: one field with the signature of (ii) and G = 1 at a point, with
+coordinates as in (ii) for one array of trace 1 that is not symmetric, and, in all coordinates of the kind in (i), neither
+Σ_β ∂g^{αβ}/∂x_β nor Σ_μν g^{μν} Γ^α_μν has all first derivatives 0 at the point.
 -/
 
 set_option autoImplicit false
@@ -140,24 +140,22 @@ theorem flat_inv_lgs (hη : g y = diagonal sg) (h0 : ∀ a b c, pd (fun w => g w
     ring
 
 /-- (ii) for a field that already has g_μν = diag(−1, −1, −1, 1) and vanishing first derivatives at the point, when its second
-derivatives H satisfy Σ_a ε_a H_{aa,cd} = 0 and Σ_j ε_j H_{aj,jd} = −(T/4) ε_a δ_ad. -/
-theorem flat_coords (hη : g y = diagonal sg) (h0 : ∀ a b c, pd (fun w => g w a b) c y = 0) (T : ℝ)
-    (v : ∀ c d, ∑ a, sg a * H2 g y a a c d = 0) (w : ∀ a d, ∑ j, sg j * H2 g y a j j d = -(T / 4) * et sg a d) :
+derivatives H satisfy Σ_a ε_a H_{aa,cd} = 0 and Σ_j ε_j H_{aj,jd} = −ε_a W_ad. -/
+theorem flat_coords (hη : g y = diagonal sg) (h0 : ∀ a b c, pd (fun w => g w a b) c y = 0) (W : Fin 4 → Fin 4 → ℝ)
+    (v : ∀ c d, ∑ a, sg a * H2 g y a a c d = 0) (w : ∀ a d, ∑ j, sg j * H2 g y a j j d = -(sg a * W a d)) :
     (∀ a, pd (fun z => (g z).det) a y = 0) ∧ (∀ a b, pd2 (fun z => (g z).det) a b y = 0) ∧ (∀ μ ν σ, Γ g μ ν σ y = 0) ∧
-    (∀ α c, ∑ β, pd2 (fun z => (g z)⁻¹ α β) β c y = if α = c then T / 4 else 0) ∧
-    ∀ α c, pd (fun z => ∑ μ, ∑ ν, (g z)⁻¹ μ ν * Γ g μ ν α z) c y = if α = c then T / 4 else 0 := by
+    (∀ α c, ∑ β, pd2 (fun z => (g z)⁻¹ α β) β c y = W α c) ∧
+    ∀ α c, pd (fun z => ∑ μ, ∑ ν, (g z)⁻¹ μ ν * Γ g μ ν α z) c y = W α c := by
   have hC := fun a b => C2at hU hC2 hy a b
   have hG : ∀ a b, DifferentiableAt ℝ (fun z => g z a b) y := fun a b => (hC a b).differentiableAt two_ne_zero
   obtain ⟨f1, f2, f3⟩ := flat_inv_lgs hU hC2 hs hd hy hη h0
   have l2 : ∀ i m, pd2 (lgs g) i m y = 0 := fun i m => by rw [f3, v]; ring
   have dj := det_jet_of_lgs hC (hd y hy) f2 l2
-  have B : ∀ α c, ∑ β, pd2 (fun z => (g z)⁻¹ α β) β c y = if α = c then T / 4 else 0 := fun α c => by
+  have B : ∀ α c, ∑ β, pd2 (fun z => (g z)⁻¹ α β) β c y = W α c := fun α c => by
     have : ∑ β, pd2 (fun z => (g z)⁻¹ α β) β c y = -(sg α * ∑ β, sg β * H2 g y α β β c) := by
       rw [mul_sum, ← sum_neg_distrib]; exact sum_congr rfl fun β _ => by rw [f1]; ring
-    rw [this, w, et]
-    split_ifs
-    · linear_combination T / 4 * sg_sq α
-    · ring
+    rw [this, w]
+    linear_combination W α c * sg_sq α
   exact ⟨dj.1, dj.2, (flat_jet hG (hd y hy).ne h0).1, B, fun α c => by rw [con_pd hU hC2 hs hd hy f2 l2, B]⟩
 
 end Field
@@ -328,9 +326,9 @@ theorem injOn_near {φ : Pt → Pt} {y : Pt} (hφ : ContDiffAt ℝ 1 φ y) (hJ :
   exact ⟨(h2.toOpenPartialHomeomorph φ).source, (h2.toOpenPartialHomeomorph φ).open_source,
     h2.mem_toOpenPartialHomeomorph_source, (h2.toOpenPartialHomeomorph φ).injOn⟩
 
-/-- (ii). -/
+/-- (ii), for every array W of trace G. -/
 theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
-    (hL : Lor (g x)) :
+    (hL : Lor (g x)) (W : Fin 4 → Fin 4 → ℝ) (hW : ∑ α, W α α = scal g (ricci g) x) :
     ∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = x ∧ Set.MapsTo φ V U ∧ Set.InjOn φ V ∧
       (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧
       gpull g φ y₀ = diagonal sg ∧
@@ -338,9 +336,8 @@ theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg 
       (∀ a, pd (fun y => (gpull g φ y).det) a y₀ = 0) ∧
       (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) ∧
       (∀ μ ν σ, Γ (gpull g φ) μ ν σ y₀ = 0) ∧
-      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = if α = c then scal g (ricci g) x / 4 else 0) ∧
-      (∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀
-        = if α = c then scal g (ricci g) x / 4 else 0) := by
+      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = W α c) ∧
+      (∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = W α c) := by
   obtain ⟨V₀, ψ, hV₀, h0V₀, hm, hψ, hJψ, hψ0, hη, hp⟩ := exists_normal hg hx hL
   have hg₁ : Fld 2 (gpull g ψ) V₀ := gpull_fld hg hV₀ hm hψ hJψ
   -- the scalar in the second derivatives
@@ -349,8 +346,7 @@ theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg 
     rw [← gsc_at hg₁ h0V₀ hp (s := 1) (by norm_num) (by rw [one_smul]; exact hη), gsc_gpull hg hV₀ hm hψ hJψ h0V₀,
       gsc_eq hg (hm 0 h0V₀), hψ0]
   obtain ⟨C, ⟨C1, C2⟩, cv, cw⟩ := cubic_exists sg (fun i => by fin_cases i <;> simp [sg]) (H2 (gpull g ψ) 0)
-    (H2_sy hg₁ h0V₀).2
-  rw [hT] at cw
+    (H2_sy hg₁ h0V₀).2 W (hW.trans hT.symm)
   have hj := jac_cub_zero C1 C2
   have c0 : cub C 0 = 0 := by funext a; simp [cub]
   have hcubc : Continuous (cub C) := continuous_pi fun a => (cub_cd (n := 1) C a).continuous
@@ -381,7 +377,7 @@ theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg 
   have n2 : ∀ i j k l, H2 (gpull g fun z => ψ (cub C z)) 0 i j k l
       = H2 (gpull g ψ) 0 i j k l + C i j k l + C j i k l := fun i j k l => by
     rw [← b2]; exact pd2_congr (ev i j) k l
-  obtain ⟨f1, f2, f3, f4, f5⟩ := flat_coords hg₂.1 hg₂.2.1 hg₂.2.2.1 hg₂.2.2.2 h0V n0 n1 (scal g (ricci g) x)
+  obtain ⟨f1, f2, f3, f4, f5⟩ := flat_coords hg₂.1 hg₂.2.1 hg₂.2.2.1 hg₂.2.2.2 h0V n0 n1 W
     (fun c d => by simp only [n2]; exact cv c d) (fun a d => by simp only [n2]; exact cw a d)
   obtain ⟨W, hW, h0W, hinj⟩ := injOn_near (φ := fun z => ψ (cub C z))
     ((contDiffAt_pi.2 fun a => ((hφ a).contDiffAt (hV.mem_nhds h0V)).of_le (by norm_num))) (hJ 0 h0V)
@@ -391,7 +387,7 @@ theorem coords_of_scal {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg 
 
 theorem coordScalar : CoordScalar := by
   intro U g hU hC2 hs hd x hx
-  refine ⟨fun V φ y₀ hV hy₀ hφx hm hφ hJ h0 h2 => ?_, fun hL => ?_⟩
+  refine ⟨fun V φ y₀ hV hy₀ hφx hm hφ hJ h0 h2 => ?_, fun hL W hW => ?_⟩
   · have hg' := gpull_fld ⟨hU, hC2, hs, hd⟩ hV hm hφ hJ
     have key := scal_flat hg'.1 hg'.2.1 hg'.2.2.1 hg'.2.2.2 hy₀ h0 h2
     have tr : scal (gpull g φ) (ricci (gpull g φ)) y₀ = scal g (ricci g) x := by
@@ -401,7 +397,7 @@ theorem coordScalar : CoordScalar := by
       rw [hφx] at b c
       exact a.symm.trans (b.trans c)
     rw [← tr]; exact key
-  · exact coords_of_scal ⟨hU, hC2, hs, hd⟩ hx hL
+  · exact coords_of_scal ⟨hU, hC2, hs, hd⟩ hx hL W hW
 
 /-- Coordinates as in (i) in which Σ_β ∂g'^{αβ}/∂x'_β, or Σ_μν g'^{μν} Γ'^α_μν, is stationary at the point: G = 0 there. -/
 theorem coordScalar_only {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (hg : Fld 2 g U) {x : Pt} (hx : x ∈ U)
@@ -413,16 +409,17 @@ theorem coordScalar_only {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {U : Set Pt} (h
   obtain ⟨k1, k2⟩ := (coordScalar U g hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 x hx).1 V φ y₀ hV hy hφx hm hφ hJ h0 h2
   exact ⟨fun h => by rw [k1]; simp only [h, sum_const_zero], fun h => by rw [k2]; simp only [h, sum_const_zero]⟩
 
-/-- One field with the signature of (ii) and G = 1 at the point 0 (leg 51f's `gsc_test`): a chart as in (ii), with the
-values 1/4 on the diagonal; and in every chart as in (i), not all first derivatives of Σ_β ∂g'^{αβ}/∂x'_β vanish at y₀, and
-not all those of Σ_μν g'^{μν} Γ'^α_μν. -/
+/-- One field with the signature of (ii) and G = 1 at the point 0 (leg 51f's `gsc_test`): a chart as in (ii) for the array
+W with W₀₀ = 1, W₀₁ = 2 and all other entries 0; and in every chart as in (i), not all first derivatives of
+Σ_β ∂g'^{αβ}/∂x'_β vanish at y₀, and not all those of Σ_μν g'^{μν} Γ'^α_μν. -/
 theorem coordScalar_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) ℝ), Fld 2 g U ∧ (0 : Pt) ∈ U ∧ Lor (g 0) ∧
     scal g (ricci g) 0 = 1 ∧
     (∃ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V ∧ y₀ ∈ V ∧ φ y₀ = 0 ∧ Set.MapsTo φ V U ∧ Set.InjOn φ V ∧
       (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) ∧ (∀ y ∈ V, (jac φ y).det ≠ 0) ∧ gpull g φ y₀ = diagonal sg ∧
       (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) ∧ (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) ∧
-      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = if α = c then 1 / 4 else 0) ∧
-      ∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀ = if α = c then 1 / 4 else 0) ∧
+      (∀ α c, ∑ β, pd2 (fun y => (gpull g φ y)⁻¹ α β) β c y₀ = if α = 0 then (if c = 0 then 1 else if c = 1 then 2 else 0) else 0) ∧
+      ∀ α c, pd (fun y => ∑ μ, ∑ ν, (gpull g φ y)⁻¹ μ ν * Γ (gpull g φ) μ ν α y) c y₀
+        = if α = 0 then (if c = 0 then 1 else if c = 1 then 2 else 0) else 0) ∧
     ∀ (V : Set Pt) (φ : Pt → Pt) (y₀ : Pt), IsOpen V → y₀ ∈ V → φ y₀ = 0 → Set.MapsTo φ V U →
       (∀ a, ContDiffOn ℝ 3 (fun z => φ z a) V) → (∀ y ∈ V, (jac φ y).det ≠ 0) →
       (∀ μ ν c, pd (fun y => gpull g φ y μ ν) c y₀ = 0) → (∀ a b, pd2 (fun y => (gpull g φ y).det) a b y₀ = 0) →
@@ -432,8 +429,8 @@ theorem coordScalar_test : ∃ (U : Set Pt) (g : Pt → Matrix (Fin 4) (Fin 4) �
   have h1' : scal (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1) (ricci (Einstein1916.Hamilton.gq Einstein1916.Hamilton.H1)) 0
       = 1 := by rw [← h1]; exact (gsc_eq hg h0).symm
   obtain ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, -, w7, -, w8, w9⟩ :=
-    (coordScalar U _ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 0 h0).2 (hL 0 h0)
-  rw [h1'] at w8 w9
+    (coordScalar U _ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2 0 h0).2 (hL 0 h0) (fun α c => if α = 0 then (if c = 0 then 1 else if c = 1 then 2 else 0) else 0)
+      (by rw [h1']; simp)
   refine ⟨U, _, hg, h0, hL 0 h0, h1', ⟨V, φ, y₀, hV, hy, hφ, w1, w2, w3, w4, w5, w6, w7, w8, w9⟩,
     fun V φ y₀ hV hy hφx hm hφ hJ k0 k2 => ?_⟩
   obtain ⟨o1, o2⟩ := coordScalar_only hg h0 hV hy hφx hm hφ hJ k0 k2
