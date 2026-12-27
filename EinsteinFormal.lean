@@ -107,8 +107,10 @@ import EinsteinFormal.ReissnerNordstrom1916.Proofs66
 import EinsteinFormal.Lemaitre1927.Proofs63
 import EinsteinFormal.Lichtquanten1905.Proofs64
 import EinsteinFormal.Lichtquanten1905.Proofs64b
+import EinsteinFormal.Lichtquanten1905.Proofs64c
 import EinsteinFormal.Brownsche1905.Proofs65
 import EinsteinFormal.Brownsche1905.Proofs65b
+import EinsteinFormal.Brownsche1905.Proofs65c
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.EPR1935.Proofs69b
 import EinsteinFormal.EPR1935.Proofs69c

@@ -18,12 +18,12 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
   displays the root of the mean and not this integral), the mean-squared displacement `⟨x²⟩ = 2 D t` for `n ≠ 0`
   (p. 559), and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
 
-Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559).
+Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559). Leg 65c has the numbers of p. 559 and `N` from a
+measured `λ_x` (p. 560).
 
-Not stated in these two legs: § 2, the osmotic pressure of suspended particles from the molecular theory of heat (pp. 551–553); § 3,
+Not stated in these three legs: § 2, the osmotic pressure of suspended particles from the molecular theory of heat (pp. 551–553); § 3,
 the variation of the free energy that gives (1) (p. 554); § 4, the diffusion equation from the law `φ(Δ)` of the displacements in the
-time `τ`, and the displacements counted for each particle from its own starting point (pp. 556–558); § 5, the numbers of p. 559 (0,8 micron in one second,
-about 6 in one minute) and `N` from a measured `λ_x` (p. 560).
+time `τ`, and the displacements counted for each particle from its own starting point (pp. 556–558).
 
 The print does not use the names van 't Hoff, Stokes, Fick or Stokes–Einstein (for the drag of a
 sphere its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
