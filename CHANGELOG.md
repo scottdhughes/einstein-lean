@@ -38,6 +38,31 @@ docstring and in the scope section of the [README](README.md).
 | `v2.9.0` | 731 + 16 | `Hamilton1916` leg `51f` (one statement: the uniqueness of the curvature scalar, p. 1113). No earlier statement changed. The benchmark files are exported again as `v2.9.0`. See below. |
 | `v2.10.0` | 732 + 16 | `Nov1915` leg `80f` (one statement, unprinted: the scalar G in coordinates with √−g constant to the second order at a point). No earlier statement changed. The benchmark files are exported again as `v2.10.0`. See below. |
 | `v2.11.0` | 733 + 16 | `Nov1915` leg `80g` (one statement, unprinted: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, the first derivatives of the sum prescribed). No earlier statement changed. The benchmark files are exported again as `v2.11.0`. See below. |
+| `v2.12.0` | 738 + 16 | `Elektrodynamik1905` leg `13b` (one statement: a moving body of any shape), `Lichtquanten1905` leg `64b` (two: Boltzmann's logarithm, the mean energy quantum), `Brownsche1905` leg `65b` (one: the root of the mean square of the total displacement), `Hamilton1916` leg `51g` (one: the field equations (7), (8) for the invariants of p. 1113). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.12.0`. See below. |
+
+## `v2.12.0`
+
+- `Elektrodynamik1905` leg `13b`, `Eq903Body`: p. 903, the sentences on a body "von beliebiger Gestalt". The body is any set of points at
+  rest in k, and |v| < V. Its region in K at the time t is its image under (ξ, η, ζ) ↦ (√(1 − (v/V)²) ξ + vt, η, ζ). For a bounded body
+  the X-dimension is √(1 − (v/V)²) times that at rest, and the Y- and Z-dimensions are those at rest; the X-dimension is smaller at the
+  greater speed, if it is not 0, and tends to 0 as v → V from below. "Dimension" is read as the diameter of the projection to the axis,
+  and the sentence on v = V as this limit.
+- `Lichtquanten1905` leg `64b`:
+  - `EqBoltzmannLog1905` (pp. 140–141): `φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂)` gives the logarithm with one constant `C ≥ 0` for the three functions, if `φ` does not
+    decrease. The equation alone does not give it, and the proof file has a counterexample. The print names no such condition at this step;
+    its premise on p. 140, that every increase of the entropy is a passage to a more probable state, is read as this condition.
+  - `EqMeanQuantum1905` (p. 143): the quotient of the two integrals is `3 (R/N) T`, and both integrals exist, for positive `R`, `N`, `α`, `β`, `T`.
+- `Brownsche1905` leg `65b`, `EqTotalDisplacement1905` (p. 559): the root of the mean square of the total displacement is `λ_x√3`. The print finds the law
+  for the X-axis only; that the displacements along the other two axes have that same density `f(x, t)/n` is a hypothesis. Independence is not needed.
+- `Hamilton1916` leg `51g`, `EqInvariantAction` (pp. 1111–1113), joins legs `51e` and `51f`. For every `G` linear in the second derivatives, with
+  coefficients that depend on the `g^{μν}` only, up to a term in the `g^{μν}` and their first derivatives, and invariant for arbitrary substitutions, there are constants `c`, `d` with `G = c · Gsc + d` for
+  the fields of the signature of diag(−1, −1, −1, 1); if `c ≠ 0`, the variational principle for `√−g G + 𝔐` is equivalent to (7) and (8) with the
+  `𝔊*` of the curvature scalar, `κ = −1/c` and `lam = −d/(2c)`. Not stated: what the principle gives for `c = 0`, and the other signature.
+- Headers: legs `12`, `15`, `19`, `58`, `64`, `65` and the file of the *E = mc²* paper name more of what the papers say and these files do not
+  state; the last also points to legs `16` and `17`, which state two formulas it said were not formalized. The header of `Proofs13` listed
+  `axis_zero_at_V` as unprinted; p. 903 has it in words. The header of leg `80f` names the second equation (22) of p. 786.
+- [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the three statements of legs `64b` and `65b`, twelve clauses.
+- Benchmark: 747 targets (5 new), and the same 147 findings and 88 passages.
 
 ## `v2.11.0`
 

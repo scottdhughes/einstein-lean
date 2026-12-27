@@ -3,13 +3,13 @@ import EinsteinFormal.Hamilton1916.Proofs51e
 import EinsteinFormal.Hamilton1916.Proofs51f
 
 /-!
-# Proofs of leg 51g: the field equations (7), (8) of every admissible invariant
+# Proofs of leg 51g: the field equations (7), (8) for the invariants of p. 1113
 
 * `lor_open`: the matrices congruent to diag(−1, −1, −1, 1) are open among the symmetric ones (`lor_near` of leg 51f, moved by the
   congruence).
 * `gvar_lor`: for each point of the closure of `Ω` this gives a bound on `ε` and a neighbourhood of the point; the closure is compact, so
-  one bound serves for all of `Ω`. That g < 0 is kept is not enough: it allows the other signature.
-* `eqInvariantAction`: `eqScalarUnique` (i) gives `c` and `d`. For small `ε` it applies to the varied field, so that the integrand is the
+  one bound serves for all of `Ω`. That g < 0 at a point does not settle the signature there: the opposite one has it too.
+* `eqInvariantAction`: `eqScalarUnique` (i) gives `c` and `d`. For small `ε` it applies to the varied field, so that for `c ≠ 0` the integrand is the
   one of `EqHamiltonCurvature` with `κ = −1/c`, `lam = −d/(2c)`; the two integrals agree near `ε = 0`, and so do their derivatives there.
 
 By `eqScalarUnique` (ii) every pair `c`, `d` occurs.

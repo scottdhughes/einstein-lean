@@ -23,7 +23,8 @@ Strictly proof-isolated statement file (imports only `Defs64`). Each statement i
   `dΠ/dν = (R / N) β / ε` (the print says only that `Π` as a function of `ν` is a straight line whose slope does
   not depend on the substance).
 
-Leg 64b has the step from `φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂)` to the logarithm (§ 5) and the mean energy quantum `3 (R/N) T` (§ 6).
+Leg 64b has the step from `φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂)` to the logarithm (§ 5), for a `φ` that does not
+decrease, and the mean energy quantum `3 (R/N) T` (§ 6).
 
 Not stated in these two legs: § 1, the derivation of the density from the resonators and the footnote on the most disordered
 radiation (pp. 133–136); § 2, that Planck's formula goes over into the density of § 1 for large `T/ν`, the value of `N` from its

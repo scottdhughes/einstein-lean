@@ -20,7 +20,8 @@
     "Einstein1916.Hamilton.eqHamiltonSeparated",
     "Einstein1916.Hamilton.eqHamiltonSecond",
     "Einstein1916.Hamilton.eqHamiltonCurvature",
-    "Einstein1916.Hamilton.eqScalarUnique"
+    "Einstein1916.Hamilton.eqScalarUnique",
+    "Einstein1916.Hamilton.eqInvariantAction"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.11.0"
+RELEASE_VERSION = "2.12.0"
 
 PAPERS_META = [
     {
@@ -30,7 +30,7 @@ PAPERS_META = [
         "date_sort": "1905-03-18",
         "citation": "Annalen der Physik 17 (1905), 132–148",
         "dir": "Lichtquanten1905",
-        "release": "v1.4",
+        "release": "v1.4 + v2.12",
         "errata_heading": "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (1905)",
         "topic": "Quantum & Statistical",
     },
@@ -43,7 +43,7 @@ PAPERS_META = [
         "date_sort": "1905-05-11",
         "citation": "Annalen der Physik 17 (1905), 549–560",
         "dir": "Brownsche1905",
-        "release": "v1.4",
+        "release": "v1.4 + v2.12",
         "errata_heading": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (1905)",
         "topic": "Quantum & Statistical",
     },
@@ -56,7 +56,7 @@ PAPERS_META = [
         "date_sort": "1905-06-30",
         "citation": "Annalen der Physik 17 (1905), 891–921",
         "dir": "Elektrodynamik1905",
-        "release": "v1.0",
+        "release": "v1.0 + v2.12",
         "errata_heading": "Zur Elektrodynamik bewegter Körper (1905)",
         "topic": "Special Relativity",
     },
@@ -199,7 +199,7 @@ PAPERS_META = [
         "date_sort": "1916-10-26",
         "citation": "Sitzungsberichte 1916, 1111–1116",
         "dir": "Hamilton1916",
-        "release": "v1.1 + v1.4 + v2.7–v2.9",
+        "release": "v1.1 + v1.4 + v2.7–v2.9 + v2.12",
         "errata_heading": "Hamiltonsches Prinzip und allgemeine Relativitätstheorie (1916)",
         "topic": "Variational & Energy",
     },

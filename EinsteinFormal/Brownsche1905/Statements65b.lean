@@ -19,8 +19,8 @@ namespace Einstein1905.Brownsche
 open MeasureTheory
 
 /-- § 4 (p. 559): the displacements `X 0`, `X 1`, `X 2` of a particle along the three axes in the time `t`, each distributed with the
-density `f(x, t)/n` of p. 558 (`brownianDensity 1 D x t`). For each the root of the mean square is `λ_x = √(2Dt)`, and for the total
-displacement, whose square is the sum of the three squares, it is `λ_x√3`. -/
+density `f(x, t)/n` of p. 558 (`brownianDensity 1 D x t`), `D > 0`, `t > 0`. The square of each is integrable and the root of its mean
+is `λ_x = √(2Dt)`; for the total displacement, whose square is the sum of the three squares, the root of the mean square is `λ_x√3`. -/
 def EqTotalDisplacement1905 : Prop :=
   ∀ (S : Type) [MeasurableSpace S] (μ : Measure S) (X : Fin 3 → S → ℝ) (D t : ℝ), 0 < D → 0 < t →
     (∀ i, AEMeasurable (X i) μ) →

@@ -8,7 +8,7 @@ may go on to correct that passage (see [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ER
 
 ## Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Lichtquanten`, 4 statements.
+Namespace `Einstein1905.Lichtquanten`, 6 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -16,20 +16,23 @@ Namespace `Einstein1905.Lichtquanten`, 4 statements.
 | 64 | `EqWienEntropyVolume` | `eqWienEntropyVolume` (Proofs64.lean) | Statements64.lean | §§ 3–6 (pp. 138–143): Wien radiation entropy satisfies `∂φ/∂ρ = 1/T` on `ρ = wienDensity α β T ν` (the relation is printed in § 3, p. 138; p. 139, at the end of § 3, … |
 | 64 | `EqStokesRule1905` | `eqStokesRule1905` (Proofs64.lean) | Statements64.lean | § 7 (p. 144): Stokes's rule of photoluminescence: if a single absorbed quantum of frequency `ν₁` produces an emitted quantum of frequency `ν₂` with non-negative energy … |
 | 64 | `EqPhotoelectric1905` | `eqPhotoelectric1905` (Proofs64.lean) | Statements64.lean | § 8 (p. 146): Einstein's relation `Π ε = (R / N) β ν − P` (true by the definition of `Π`), the threshold equivalence `Π > 0 ↔ ν > P / ((R / N) β)` (unprinted: pp. … |
+| 64 | `EqBoltzmannLog1905` | `eqBoltzmannLog1905` (Proofs64b.lean) | Statements64b.lean | § 5 (p. 141): "Aus diesen Gleichungen folgt: φ(W₁·W₂) = φ₁(W₁) + φ₂(W₂) und hieraus endlich φ₁(W₁) = C lg(W₁) + konst., φ₂(W₂) = C lg(W₂) + konst., φ(W) = C lg(W) + … |
+| 64 | `EqMeanQuantum1905` | `eqMeanQuantum1905` (Proofs64b.lean) | Statements64b.lean | § 6 (p. 143): "während man für die mittlere Größe des Energiequantums unter Zugrundelegung der Wienschen Formel erhält: ∫₀^∞ α ν³ e^{−βν/T} dν / ∫₀^∞ (N/(Rβν)) α ν³ … |
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Brownsche`, 3 statements.
+Namespace `Einstein1905.Brownsche`, 4 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
 | 65 | `EqStokesEinstein1905` | `eqStokesEinstein1905` (Proofs65.lean) | Statements65.lean | § 3 (pp. 554–555): given the osmotic force balance `K ν = ∂p/∂x` (the "oder" form of (1), p. 554) at a point `x` with `∂ν/∂x ≠ 0`, the diffusion balance (2), … |
 | 65 | `EqDiffusionKernel1905` | `eqDiffusionKernel1905` (Proofs65.lean) | Statements65.lean | § 4 (pp. 557–558): Einstein's Gaussian kernel `f(x, t) = (n / √(4 π D t)) exp(−x² / (4 D t))` is a classical solution of the 1D diffusion equation `∂f/∂t = D ∂²f/∂x²` … |
 | 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` … |
+| 65 | `EqTotalDisplacement1905` | `eqTotalDisplacement1905` (Proofs65b.lean) | Statements65b.lean | § 4 (p. 559): the displacements `X 0`, `X 1`, `X 2` of a particle along the three axes in the time `t`, each distributed with the density `f(x, t)/n` of p. 558 … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Elektrodynamik`, 70 statements.
+Namespace `Einstein1905.Elektrodynamik`, 71 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -58,6 +61,7 @@ Namespace `Einstein1905.Elektrodynamik`, 70 statements.
 | 13 | `Eq906Sub` | `eq906Sub` (Proofs13.lean) | Statements13.lean | p. 906, third display: "Setzt man nämlich v = V − ϰ, w = V − λ, wobei ϰ und λ positiv und kleiner als V seien, so ist" U = V(2V − ϰ − λ)/(2V − ϰ − λ + ϰλ/V) &lt; V. Here … |
 | 13 | `Eq906Light` | `eq906Light` (Proofs13.lean) | Statements13.lean | p. 906, fourth display, as printed (w/V): "die Lichtgeschwindigkeit V [kann] durch Zusammensetzung mit einer „Unterlichtgeschwindigkeit“ nicht geändert werden. Man … |
 | 13 | `Eq906Group` | `eq906Group` (Proofs13.lean) | Statements13.lean | p. 906, fifth display, and p. 907 (prose, not a display): a third system k′ whose origin moves along Ξ with the velocity w gives, between x, y, z, t and the quantities … |
+| 13 | `Eq903Body` | `eq903Body` (Proofs13b.lean) | Statements13b.lean | p. 903: "Während also die Y- und Z-Dimension der Kugel (also auch jedes starren Körpers von beliebiger Gestalt) durch die Bewegung nicht modifiziert erscheinen, … |
 | 14 | `Eq894Sync` | `eq894Sync` (Proofs14.lean) | Statements14.lean | p. 894, first display: "Es gehe nämlich ein Lichtstrahl zur „A-Zeit“ t_A von A nach B ab, werde zur „B-Zeit“ t_B in B gegen A zu reflektiert und gelange zur „A-Zeit“ … |
 | 14 | `Eq894Const` | `eq894Const` (Proofs14.lean) | Statements14.lean | p. 894, second display: "Wir setzen noch der Erfahrung gemäß fest, daß die Größe 2AB/(t′\_A − t_A) = V eine universelle Konstante (die Lichtgeschwindigkeit im leeren … |
 | 14 | `Eq894Relations` | `eq894Relations` (Proofs14.lean) | Statements14.lean | p. 894 (prose, not a display): "Wir nehmen an, daß diese Definition des Synchronismus in widerspruchsfreier Weise möglich sei, und zwar für beliebig viele Punkte, daß … |
@@ -606,7 +610,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
 
-Namespace `Einstein1916.Hamilton`, 19 statements.
+Namespace `Einstein1916.Hamilton`, 20 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -629,6 +633,7 @@ Namespace `Einstein1916.Hamilton`, 19 statements.
 | 51 | `EqHamiltonSecond` | `eqHamiltonSecond` (Proofs51e.lean) | Statements51e.lean | (1), (2), (3), (1a), (4), (5), pp. 1111–1112: "Dann liefert uns das Variationsprinzip δ{∫ℌ dτ} = 0 (1) so viele Differentialgleichungen, wie zu bestimmende Funktionen … |
 | 51 | `EqHamiltonCurvature` | `eqHamiltonCurvature` (Proofs51e.lean) | Statements51e.lean | (1), (6), (7), (8), pp. 1111–1113, with the `𝔊` of p. 1113 and a term with `lam` added, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des … |
 | 51 | `EqScalarUnique` | `eqScalarUnique` (Proofs51f.lean) | Statements51f.lean | p. 1113: "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere Invariante … |
+| 51 | `EqInvariantAction` | `eqInvariantAction` (Proofs51g.lean) | Statements51g.lean | (1), (6), (7), (8), pp. 1111–1113, with p. 1113, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 

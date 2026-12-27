@@ -43,8 +43,8 @@ again satisfies |u| < V (two-sided, a strengthening of the print's sentence abou
 that v = 0 is the identity; the inverse is the last conjunct of `Eq902Final`, associativity is that of composition
 (`Eq906Group`).
 
-The sentences of p. 903 on a body "von beliebiger Gestalt", on the shortening "um so stärker, je größer v ist" and on
-v = V are in leg 13b (`Eq903Body`).
+The sentences of p. 903 on a body "von beliebiger Gestalt", on the shortening "um so stärker, je größer v ist" and,
+as a limit v → V, on v = V are in leg 13b (`Eq903Body`).
 
 Not formalized: "Für Überlichtgeschwindigkeiten werden unsere Überlegungen sinnlos" (Lean's √ of a negative number is
 0, a junk value; every statement that uses the transformation assumes |v| < V); "Das Gesetz vom Parallelogramm der

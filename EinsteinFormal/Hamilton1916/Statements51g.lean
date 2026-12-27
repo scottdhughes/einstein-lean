@@ -1,14 +1,16 @@
 import EinsteinFormal.Hamilton1916.Defs51g
 
 /-!
-# Statements: the field equations (7), (8) of every admissible invariant (1916 *Hamilton*, pp. 1111–1113), leg 51g
+# Statements: the field equations (7), (8) for the invariants of p. 1113 (1916 *Hamilton*, pp. 1111–1113), leg 51g
 
 A. Einstein, *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, pp. 1111–1113.
 
 `EqInvariantAction` joins legs 51e and 51f. Leg 51f: a `G` that is linear in the `g^{μν}_στ`, with coefficients that depend on the
-`g^{μν}` only, and invariant for arbitrary substitutions, is `c · Gsc + d`. Leg 51e: the variational principle (1) for
+`g^{μν}` only, up to a term in the `g^{μν}` and `g^{μν}_σ`, and that is invariant for arbitrary substitutions, is `c · Gsc + d` for the
+fields of the signature of diag(−1, −1, −1, 1). Leg 51e: the variational principle (1) for
 `𝔊 = Gdens κ lam`, the density of the curvature scalar. Here (1) is taken for `ℌ = √−g G + 𝔐` with any such `G`, formed from the varied
-field itself. If `c ≠ 0`, it gives (7) and (8) with the `𝔊*` of the curvature scalar, `κ = −1/c` and `lam = −d/(2c)`, and no others.
+field itself. If `c ≠ 0`, it holds if and only if (7) and (8) do, with the `𝔊*` of the curvature scalar, `κ = −1/c` and
+`lam = −d/(2c)`.
 
 Equality of `G` and `c · Gsc + d` for the given field alone would not give this, since the variation compares neighbouring fields. For small
 `ε` the varied field has the signature of diag(−1, −1, −1, 1) at every point of `Ω`, with one bound on `ε` for all of them, so that leg 51f
@@ -17,7 +19,8 @@ applies to it too.
 The region, the fields, `𝔐` and the variations are those of leg 51e, and the `g_μν` have at every point of `U` the signature of
 diag(−1, −1, −1, 1) (`Lor`), as in leg 51f. The statement is a `Prop`, proved in `EinsteinFormal.Hamilton1916.Proofs51g`.
 
-Not stated here: the case `c = 0`, in which `√−g G = d √−g` and (7) has no derivatives of the field; `𝔊*` for the coefficients `a`, `r`
+Not stated here: what the variational principle gives for `c = 0`, where `√−g G = d √−g` (the constants `c`, `d` are stated for
+that case too); `𝔊*` for the coefficients `a`, `r`
 themselves (it can differ from that of the curvature scalar by a divergence, leg 51e); the other signature; other numbers of
 dimensions.
 -/
