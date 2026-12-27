@@ -49,7 +49,6 @@ docstring and in the scope section of the [README](README.md).
     point and `∂/∂x_c (Σ_β ∂g^{αβ}/∂x_β) = (G/4) δ_αc` for all α and c; `∂/∂x_c (Σ_μν g^{μν} Γ^α_μν)` has the same value.
   - So where `G = 0` all first derivatives of `Σ_β ∂g^{αβ}/∂x_β` vanish at the point in these coordinates, and where `G ≠ 0`
     they do so in no coordinates of the first kind.
-  - No statement of the second part was found in the literature searched.
 - Benchmark: 741 targets (1 new), and the same 147 findings and 88 passages.
 
 ## `v2.9.0`
