@@ -48,14 +48,15 @@ def EqAvogadroPlanck1905 : Prop :=
   ∀ N : ℝ, N = 4.866e-11 / 6.10e-57 * (8 * Real.pi * 8.31e7 / 3e10 ^ 3) →
     |N - 6.17e23| < 0.005e23 ∧ |1 / N - 1.62e-24| < 0.005e-24
 
-/-- § 5 (pp. 141–142 with the footnote). `n` points in the volume `v₀`, "unabhängig voneinander", with "kein Raumteil … von den anderen
-ausgezeichnet": the positions `X i` are independent and each is uniformly distributed over the whole region `B` of volume `v₀`,
-`0 < v₀ < ∞`. The probability that all of them are in the measurable part `A` of `B`, of volume `v`, is `W = (v/v₀)ⁿ`; for `v > 0`, `(R/N) lg W` (p. 141: `S − S₀ = (R/N) lg W`) is the printed
-`R (n/N) lg(v/v₀)`. The footnote: "Ist E die Energie des Systems, so erhält man: −d(E − TS) = p dv = T dS …; also p v = R (n/N) T." The second
-part supposes `S − S₀ = R (n/N) lg(w/v₀)` for every volume `w > 0` (this is a hypothesis: the first
-part has it for `w ≤ v₀` only), with `n` any real number and `v₀ > 0`, and constants `T` and `E` (the footnote does not
-say that they do not change; p. 141 has "ohne daß an dem System sonst etwas geändert wird"). The pressure `p` is minus the derivative of `E − TS`
-with respect to the volume at `v > 0`; then `p = T dS/dv = R (n/N) T/v`. -/
+/-- § 5 (pp. 141–142 with the footnote). `n` points in the volume `v₀`, "unabhängig voneinander", with "kein Raumteil … von den
+anderen ausgezeichnet": the positions `X i` are independent and each is uniformly distributed over the whole region `B` of volume
+`v₀`, `0 < v₀ < ∞`. The probability that all of them are in the measurable part `A` of `B`, of volume `v`, is `W = (v/v₀)ⁿ`; for
+`v > 0`, `(R/N) lg W` (p. 141: `S − S₀ = (R/N) lg W`) is the printed `R (n/N) lg(v/v₀)`. The footnote: "Ist E die Energie des Systems, so
+erhält man: −d(E − TS) = p dv = T dS …; also p v = R (n/N) T." The second part supposes `S − S₀ = R (n/N) lg(w/v₀)` for every volume
+`w > 0` (this is a hypothesis; the first part has the value of `(R/N) lg W`, for a whole number `n` and `w ≤ v₀`, and does not speak
+of `S`), with `n` any real number and `v₀ > 0`, and constants `T` and `E` (the footnote does not say that they do not change; p. 141
+has "ohne daß an dem System sonst etwas geändert wird"). The pressure `p` is minus the derivative of `E − TS` with respect to the
+volume at `v > 0`; then `p = T dS/dv = R (n/N) T/v`. -/
 def EqGasLaw1905 : Prop :=
   (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (n : ℕ)
       (X : Fin n → Ω → EuclideanSpace ℝ (Fin 3)) (A B : Set (EuclideanSpace ℝ (Fin 3))) (R N : ℝ),

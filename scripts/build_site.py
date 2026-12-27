@@ -734,7 +734,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <ul class="clean-list">
             <li><strong>Toolchain:</strong> Lean <code>v4.37.1</code> + Mathlib <code>v4.37.1</code></li>
             <li><strong>Allowed axioms:</strong> <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li>
-            <li><strong><code>sorry</code> count:</strong> 0 across all 373 Lean library files (372 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 116,553 LOC)</li>
+            <li><strong><code>sorry</code> count:</strong> 0 across all 373 Lean library files (372 under <code>EinsteinFormal/</code> + root <code>EinsteinFormal.lean</code>; 116,555 LOC)</li>
             <li><strong>Multi-kernel &amp; bridge audit:</strong> <code>scripts/verify_kernels.py</code> checks 100% module reachability, external statement bridges (<code>bridges/InteropAndCHSHBridge.lean</code>), <code>ComparatorChallenges/</code> &amp; <code>formalization.yaml</code> (<code>v0.4</code>), verifies the 752 theorems and the 16 of the modern supplement <code>FLRWSingularity</code> (not listed on this page) across Lean <code>v4.37.1</code> (<code>CoreM</code> + <code>Axioms.lean</code>), Rust <code>nanoda-check</code>, and Rocq-extracted <code>con-leche --verified</code>, and replays 8 theorems across 6 modules through Lean's kernel in Wolfram <code>LeanLink</code></li>
             <li><strong>Proof isolation:</strong> 0 <code>Defs*</code> or <code>Statements*</code> files import any <code>Proofs*</code> module</li>
             <li><strong>Reusable GR core:</strong> 5 modules in <code>EinsteinFormal/Core/</code> (coordinate curvature, linearized gravity, a bridge to the definitions of the fifteen papers, a bridge to Mathlib's manifolds, and conversions between index orders and signature conventions with the behaviour of curvature under a change of coordinates)</li>
@@ -3707,9 +3707,9 @@ def build_site(out_dir: str, verify: bool = False) -> dict:
         assert s["subdir_lean_files"] == 372, f"Expected 372 subdir Lean files, got {s['subdir_lean_files']}"
         assert s["core_files"] == 5, f"Expected 5 Core files, got {s['core_files']}"
         assert s["core_declarations"] == 165, f"Expected 165 Core decls, got {s['core_declarations']}"
-        assert s["total_loc"] == 116553, f"Expected total LOC 116553, got {s['total_loc']}"
+        assert s["total_loc"] == 116555, f"Expected total LOC 116555, got {s['total_loc']}"
         assert f"{s['total_loc']:,} LOC" in INDEX_HTML, "INDEX_HTML hardcoded total_loc is out of sync"
-        assert sum(p["loc"] for p in corpus["papers"]) == 110765, "Expected paper LOC sum 110765"
+        assert sum(p["loc"] for p in corpus["papers"]) == 110767, "Expected paper LOC sum 110767"
         stmt_ids = {x["id"] for x in corpus["statements"]}
         find_ids = {x["id"] for x in corpus["findings"]}
         paper_ids = {x["id"] for x in corpus["papers"]}
