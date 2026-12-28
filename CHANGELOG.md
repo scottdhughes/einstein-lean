@@ -44,21 +44,22 @@ docstring and in the scope section of the [README](README.md).
 
 ## `v2.14.0`
 
-- `Brownsche1905` leg `65d` has § 2 of the paper, pp. 551–553. The state of the system is (p₁, …, p_l), B is ∫e^(−EN/(RT)) dp₁…dp_l over the states
+- `Brownsche1905` leg `65d` has the argument of § 2, pp. 551–553, for the osmotic pressure; the expression for the entropy is supplied. The state of the system is (p₁, …, p_l), B is ∫e^(−EN/(RT)) dp₁…dp_l over the admissible states
   with all n centres of gravity in V∗, and dB is the same integral with each centre in its own small cell.
   - `EqEqualCells1905` (p. 553): if the positions of the particles are independent and each is uniformly distributed over V∗, two systems of
     cells that differ only in position have the same probability dB/B. The converse is proved too; it is unprinted.
   - `EqOsmotic1905` (pp. 551–553): F = −(RT/N) lg B from the printed entropy. Let the wall be moved outward, so that the volumes V∗ lie one inside the
-    other, and let it change only the limits of integration. If equal cells have equal probabilities in each V∗, then dB = dx₁dy₁…dz_n · J with
+    other, and let it change only the limits of integration. If in each V∗ two systems of cells that differ only in position have the same probability, then dB = dx₁dy₁…dz_n · J with
     one J for all of them, B = J V∗ⁿ, F = −(RT/N){lg J + n lg V∗} and p = −∂F/∂V∗ = (RT/V∗)(n/N) = (RT/N)ν.
-  - `EqOsmoticWall1905` (unprinted): the energy and the other conditions may depend on the position of the wall. If equal cells have equal probabilities at each
-    position, then B = J(V∗) V∗ⁿ, and where J has a derivative −∂F/∂V∗ = (RT/N)(n/V∗ + J′/J). On an interval J is constant if and only if dB does not
-    depend on the position of the wall, and if and only if J has a derivative and −∂F/∂V∗ = (RT/N)ν everywhere. The print says that J does not
+  - `EqOsmoticWall1905` (unprinted): the energy and the other conditions may depend on the position of the wall. The same condition at each
+    position gives dB = dx₁dy₁…dz_n · J(V∗) and B = J(V∗) V∗ⁿ, and where J has a derivative −∂F/∂V∗ = (RT/N)(n/V∗ + J′/J). On an interval J is constant if and
+    only if dB is the same for every two positions of the wall and all cells inside both, and if and only if J has a derivative and −∂F/∂V∗ = (RT/N)ν everywhere. The print says that J does not
     depend on the position of the wall (p. 552).
-  - `wall_energy`, an example: the centres of gravity are the only state variables, V∗ is a box, and the energy is c·V∗ for every state. Equal cells have equal
-    probabilities at every position of the wall, and the pressure is (RT/N)ν − c.
+  - `wall_energy`, an example: the centres of gravity are the only state variables, V∗ is a box, and the energy is c·V∗ for every state. The condition on the
+    probabilities holds at every position of the wall, and the pressure is (RT/N)ν − c.
 - `Hamilton1916` leg `51h`, `EqInvariantActionAll` (unprinted): leg `51g` has the field equations for the invariants c · G + d of p. 1113 if c ≠ 0. Here they
-  are not divided by c and hold for every c: −c times the left side of (7), plus ½ d √−g g_μν, is ∂𝔐/∂g^{μν}, with (8). For c = 0 the first is
+  are not divided by c, and for every c the variational principle holds if and only if these equations hold: −c times the left side of (7), plus ½ d √−g g_μν, is
+  ∂𝔐/∂g^{μν}, with (8). For c = 0 the first is
   ½ d √−g g_μν = ∂𝔐/∂g^{μν}, without derivatives of the g_μν; if also 𝔐 = 0 and d ≠ 0 it has no solution (`volume_vacuum`).
 - [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the three statements of leg `65d`, seventeen clauses. The 147 entries of the errata record are unchanged.
 - Benchmark: 756 targets (4 new), and the same 147 findings and 88 passages.

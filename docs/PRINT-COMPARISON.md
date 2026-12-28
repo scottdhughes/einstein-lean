@@ -201,14 +201,14 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 
 ### `EqOsmoticWall1905` (`Statements65d.lean`)
 
-The energy and the conditions of the problem may depend on the position of the wall here. The print says that the wall changes the limits of integration and that J does not depend on its position (p. 552).
+The energy and the conditions of the problem may depend on the position of the wall here; the volumes V∗ lie one inside the other, and their sizes fill an open interval. J′ is the derivative of J, not the J′ of p. 553. The print says that the wall changes the limits of integration and that J does not depend on its position (p. 552).
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | for each position of the wall dB = dx₁dy₁…dz_n·J, with J the same for all regions in V∗ | p. 553 | unnumbered (§ 2) | GENERALIZATION | «J = J′», for two systems of infinitely small cells in the same V∗; here for any measurable regions, and with an energy that may depend on the wall. |
 | −∂F/∂V∗ = (RT/N)(n/V∗ + J′(V∗)/J(V∗)), where J has a derivative | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: p = −∂F/∂V∗, with a J that does not depend on V∗. |
-| (⟹) if this is (RT/N)ν, then J′(V∗) = 0 | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
-| (⟸) if J′(V∗) = 0, then this is (RT/N)ν | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+| (⟹) where J has a derivative: if −∂F/∂V∗ = (RT/N)ν, then J′(V∗) = 0 | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+| (⟸) where J has a derivative: if J′(V∗) = 0, then −∂F/∂V∗ = (RT/N)ν | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
 | (⟹) if dB is the same for every two positions of the wall, for all cells inside both, then J is constant | p. 552 | unnumbered (§ 2) | NOT IN PRINT | nearest: J is «von V∗, d. h. von der Lage der semipermeabeln Wand, unabhängig». |
 | (⟸) if J is constant, then dB is the same for every two positions of the wall, for all cells inside both | p. 552 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
 | (⟹) if J is constant, then J has a derivative and −∂F/∂V∗ = (RT/N)ν for all V∗ of the interval | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: the display for p, in the setting of `EqOsmotic1905`. |
@@ -218,7 +218,7 @@ The energy and the conditions of the problem may depend on the position of the w
 
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
 - p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
-- p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal; that this holds approximately, for great dilution.
+- p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; that the result is for great dilution.
 - p. 554: δF = δE − TδS = 0, δE = −∫₀ˡ Kν δx dx, δS = −(R/N)∫₀ˡ (∂ν/∂x) δx dx, and the derivation of (1) from them (the statements take (1) as a hypothesis).
 - pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.

@@ -34,7 +34,7 @@ private lemma volume_box (t : Fin 3 → Set ℝ) (ht : ∀ j, MeasurableSet (t j
   have h : {x : EuclideanSpace ℝ (Fin 3) | ∀ j, x j ∈ t j} = WithLp.ofLp ⁻¹' univ.pi t := by ext x; simp
   rw [h, (PiLp.volume_preserving_ofLp (Fin 3)).measure_preimage (MeasurableSet.univ_pi ht).nullMeasurableSet, volume_pi_pi]
 
-/-- The volume of a cell is the product of its edges. -/
+/-- The volume of a cell is the product of its edges, and 0 if one of them is negative. -/
 private lemma volume_cell (a d : Fin 3 → ℝ) : volume (cell a d) = ∏ j, ENNReal.ofReal (d j) :=
   (volume_box (fun j => Ico (a j) (a j + d j)) fun _ => measurableSet_Ico).trans (by simp)
 
@@ -440,7 +440,7 @@ private lemma volume_wallStates (n : ℕ) (t : Fin n → Fin 3 → Set ℝ) :
     rwa [Prod.mk.eta, Equiv.apply_symm_apply] at this
   rw [h, volume_pi_pi, Equiv.prod_comp finProdFinEquiv.symm fun p : Fin n × Fin 3 => volume (t p.1 p.2), Fintype.prod_prod_type]
 
-/-- In the example the integral over boxes is the constant `e^{−EN/RT}` times the product of the lengths. -/
+/-- In the example the integral over boxes is the constant `e^{−EN/(RT)}` times the product of the lengths. -/
 private lemma stateIntegral_wall (n : ℕ) (R T N κ : ℝ) (t : Fin n → Fin 3 → Set ℝ) :
     stateIntegral R T N univ (fun _ => κ) (wallCentres n) (fun i => {x | ∀ j, x j ∈ t i j}) =
       Real.exp (-(κ * N / (R * T))) * ∏ i, ∏ j, volume.real (t i j) := by

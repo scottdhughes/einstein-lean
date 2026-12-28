@@ -35,7 +35,7 @@ Track 1, 46 of the 64 targets are the same as in `v2.12.0`. One of the others, `
 `tactic_unfold_aesop`; it was not in the slice of `v2.12.0`. It took 30 to 37 s in four runs, close to the limit, so on a slower
 machine it may count as failed.
 For `v2.14.0` (756 Track 1 targets, 4 of them new) the tracks were measured again. Tracks 2 and 3 have the same figures. In
-Track 1, 44 of the 64 targets are the same as in `v2.13.0`, and again only `Eq907Maxwell` is solved, by `tactic_unfold_aesop`.
+Track 1, 44 of the 64 targets are the same as in `v2.13.0`, and again only `Eq907Maxwell` of these 64 is solved, by `tactic_unfold_aesop`.
 (In earlier point releases `v2.0.1` to `v2.0.8`, Track 1 numbers from `v2.0.0` had been carried over because only
 docstrings, comments and titles changed; Track 2 and Track 3 records remain identical to `v2.0.2`–`v2.0.8`.)
 
