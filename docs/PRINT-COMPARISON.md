@@ -139,14 +139,14 @@ Paper compared: Einstein, Annalen der Physik 17, 132–148. The print writes L f
 
 ## Brownsche1905
 
-Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers two equations (1): the equilibrium condition of § 3 (p. 554) and the diffusion equation of § 4 (p. 558).
+Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers two equations (1): the equilibrium condition of § 3 (p. 554) and the diffusion equation of § 4 (p. 558). In the rows below x̄² is the mean of x².
 
 ### `EqStokesEinstein1905` (`Statements65.lean`)
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | (⟹) at a point x with ν′(x) ≠ 0: Kν = d/dx[(RT/N)ν] and νK/(6πkP) = D·ν′ imply D = (RT/N)/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | The print computes D = (RT/N)·1/(6πkP) «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2)» (p. 555); the statement takes (1), p. 554, in its «oder» form. The print divides by ∂ν/∂x tacitly; the statement adds ∂ν/∂x ≠ 0 at x. |
-| (⟸) D = (RT/N)/(6πkP) implies νK/(6πkP) = D·ν′ | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the equilibrium condition, «Da dynamisches Gleichgewicht herrschen soll, so muß sein»; the converse is not printed. |
+| (⟸) with Kν = d/dx[(RT/N)ν], D = (RT/N)/(6πkP) implies νK/(6πkP) = D·ν′ | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the equilibrium condition, «Da dynamisches Gleichgewicht herrschen soll, so muß sein»; the converse is not printed. |
 
 ### `EqDiffusionKernel1905` (`Statements65.lean`)
 
@@ -158,7 +158,7 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| ∫ f(x, t) dx = n | p. 558 | unnumbered | SAME | Printed as a condition on f at t = 0: ∫ from −∞ to +∞ of f(x, t) dx = n. f(x, t)dx counts the n particles at every t, and the clause holds for the printed f at every t > 0. |
+| ∫ f(x, t) dx = n | p. 558 | unnumbered | SAME | Printed as a condition on f at t = 0: ∫ from −∞ to +∞ of f(x, t) dx = n. The clause has it for the printed f at every t > 0. |
 | ∫ x²·f(x, t) dx = 2Dtn | pp. 558–559 | unnumbered | SAME | The mean of the next row times n = ∫ f dx, which p. 558 prints; the page displays the root of the mean, λ_x = √(x̄²) = √(2Dt), and not the integral. |
 | for n ≠ 0: ∫ x²f dx / ∫ f dx = 2Dt | p. 559 | unnumbered | SAME | The square of λ_x = √(x̄²) = √(2Dt), the root of the mean square displacement along the X axis. |
 | √(2Dt) = √t·√((RT/N)/(3πkP)) with D = (RT/N)/(6πkP) | p. 559 | unnumbered (§ 5) | SAME | «Durch Eliminieren von D erhalten wir:» λ_x = √t·√((RT/N)·1/(3πkP)). |
@@ -167,7 +167,7 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| the square of the displacement along each axis is integrable, if the displacement has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | NOT IN PRINT | nearest: λ_x = √(x̄²) = √(2Dt), computed from f(x, t); that the integral of the mean exists is not said. |
+| the square of the displacement along each axis is integrable, if the displacement has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | NOT IN PRINT | nearest: λ_x = √(x̄²) = √(2Dt), computed from f(x, t); that x² is integrable with this density is not said. |
 | the root of the mean square of the displacement along an axis is √(2Dt), if the displacement has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | SAME | λ_x = √(x̄²) = √(2Dt), for the X axis. The statement has it for each axis whose displacement has this law. |
 | the root of the mean square of the total displacement is λ_x√3, if the displacement along each of the three axes has the density f(x, t)/n | p. 559 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «daß die Wurzel aus dem Mittelwert der Quadrate der Gesamtverschiebungen der Teilchen den Wert λ_x√3 besitzt». The print derives the law for the X axis only and does not say that the other two have it. |
 
@@ -176,7 +176,7 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | (⟹) for positive quantities, λ_x = √(2Dt) with D = (RT/N)/(6πkP) gives N = (t/λ_x²)·RT/(3πkP) | p. 560 | unnumbered (§ 5) | SAME | «Umgekehrt läßt sich die gefundene Beziehung zur Bestimmung von N benutzen. Man erhält: N = (t/λ_x²)·RT/(3πkP).» |
-| (⟸) for positive quantities, N = (t/λ_x²)·RT/(3πkP) gives λ_x = √(2Dt) | pp. 559–560 | unnumbered (§ 5) | NOT IN PRINT | nearest: p. 559 has λ_x = √t·√((RT/N)·1/(3πkP)) from λ_x = √(2Dt), and p. 560 gets N from it, the other direction. |
+| (⟸) for positive quantities and the same D, N = (t/λ_x²)·RT/(3πkP) gives λ_x = √(2Dt) | pp. 559–560 | unnumbered (§ 5) | NOT IN PRINT | nearest: p. 559 has λ_x = √t·√((RT/N)·1/(3πkP)) from λ_x = √(2Dt), and p. 560 gets N from it, the other direction. |
 | λ_x = 8·10⁻⁵ cm to one figure, for t = 1 s, N = 6·10²³, T = 290, k = 1,35·10⁻², P = 5·10⁻⁵ cm, R = 8,31·10⁷ | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «λ_x = 8·10⁻⁵ cm = 0,8 Mikron», for water of 17° C (T rounded) and a diameter of 0,001 mm. The paper gives no value of R; it is supplied. |
 | λ_x = 6·10⁻⁴ cm to one figure, for t = 60 s and the other values as above | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «Die mittlere Verschiebung in 1 Min. wäre also ca. 6 Mikron.» R is supplied. |
 
@@ -218,7 +218,7 @@ The energy and the conditions of the problem may depend on the position of the w
 
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
 - p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
-- p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; that the result is for great dilution.
+- p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; the closing sentence of § 2, that dissolved molecules and suspended bodies of equal number behave quite alike with regard to osmotic pressure at great dilution (in the statements the number n is the only property of the particles in p; the dilution does not occur).
 - p. 554: δF = δE − TδS = 0, δE = −∫₀ˡ Kν δx dx, δS = −(R/N)∫₀ˡ (∂ν/∂x) δx dx, and the derivation of (1) from them (the statements take (1) as a hypothesis).
 - pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
