@@ -19,7 +19,7 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
   (p. 559), and Einstein's RMS displacement formula `√(2 D t) = √t · √((R T / N) / (3 π k P))` (p. 559).
 
 Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559). Leg 65c has the numbers of p. 559 and `N` from
-`λ_x` (p. 560). Leg 65d has § 2, the osmotic pressure of suspended particles from the molecular theory of heat (pp. 551–553).
+`λ_x` (p. 560). Leg 65d has the argument of § 2 for the osmotic pressure of suspended particles (pp. 551–553), with the entropy as supplied there.
 
 Not stated in these four legs: § 3, the variation of the free energy that gives (1) (p. 554); § 4, the diffusion equation from the law `φ(Δ)` of the displacements in the
 time `τ`, and the displacements counted for each particle from its own starting point (pp. 556–558).

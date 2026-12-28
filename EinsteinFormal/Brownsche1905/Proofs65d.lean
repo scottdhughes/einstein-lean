@@ -8,8 +8,8 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 /-!
 # Proofs of leg 65d: equal cells, the free energy and the osmotic pressure (1905, pp. 551–553)
 
-* `eqEqualCells1905`: for independent, uniformly distributed positions the probability of a system of cells is the product of their
-  volumes over that of `V*`. Conversely, the integral `dB` is a multiple of the product of the volumes (`stateIntegral_eq_prod_mul`), so
+* `eqEqualCells1905`: for independent, uniformly distributed positions the probability of a system of cells is the product of the
+  ratios of their volumes to that of `V*`. Conversely, the integral `dB` is a multiple of the product of the volumes (`stateIntegral_eq_prod_mul`), so
   the law of the positions is the product of the uniform laws.
 * `eqOsmotic1905`: the first part is algebra. The second is `eqOsmoticWall1905` with `G` and `E` fixed: a system of cells in two of the
   volumes then has the same integral for both, so `J` is constant.
@@ -390,7 +390,7 @@ theorem eqEqualCells1905 : EqEqualCells1905 := by
     exact congrArg Measure.pi (funext fun i => (hmarg i).symm)
   · rintro ⟨hind, hlaw⟩
     refine ⟨1, one_pos, fun a a' d _ hsub => ?_⟩
-    -- the probability of a system of cells in `V` is the product of the volumes of the cells over that of `V`
+    -- the probability of a system of cells in `V` is the product of the ratios of their volumes to that of `V`
     have key : ∀ a : Fin n → Fin 3 → ℝ, (∀ i, cell (a i) (d i) ⊆ V) →
         stateIntegral R T N G E X (fun i => cell (a i) (d i)) / stateIntegral R T N G E X (fun _ => V) =
           ∏ i, ((volume V)⁻¹ * ∏ j, ENNReal.ofReal (d i j)).toReal := by
@@ -419,7 +419,7 @@ theorem eqEqualCells1905 : EqEqualCells1905 := by
 def wallCentres (n : ℕ) (i : Fin n) (q : Fin (n * 3) → ℝ) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 fun j => q (finProdFinEquiv (i, j))
 
-/-- The open box `0 < x < 1`, `0 < y < 1`, `0 < z < w`, of volume `w`. -/
+/-- The open box `0 < x < 1`, `0 < y < 1`, `0 < z < w`, for `w > 0` of volume `w`. -/
 def wallBox (w : ℝ) : Set (EuclideanSpace ℝ (Fin 3)) := {x | 0 < x 0 ∧ x 0 < 1 ∧ 0 < x 1 ∧ x 1 < 1 ∧ 0 < x 2 ∧ x 2 < w}
 
 /-- `wallBox w` as a product of intervals. -/
@@ -449,7 +449,7 @@ private lemma stateIntegral_wall (n : ℕ) (R T N κ : ℝ) (t : Fin n → Fin 3
 
 /-- An energy that depends on the position of the wall. The state variables are the coordinates of the `n` centres of gravity
 (`wallCentres`), there are no further conditions, `V*` is the box `0 < x < 1`, `0 < y < 1`, `0 < z < w` (`wallBox`), and when its size
-is `w` the energy is `c·w` for every state. The conditions of `EqOsmoticWall1905` hold for all `w > 0`, with `J(w) = e^{−cwN/RT}`, and
+is `w` the energy is `c·w` for every state. The conditions of `EqOsmoticWall1905` hold for all `w > 0`, with `J(w) = e^{−cwN/(RT)}`, and
 `−∂F/∂V*` is the osmotic pressure of § 1 less `c`: the equal probabilities at each position of the wall do not fix the pressure. For
 `c = 0` the energy does not depend on the wall, so the hypotheses of `EqOsmotic1905` can be met. -/
 theorem wall_energy (n : ℕ) {R T N : ℝ} (c : ℝ) (hR : 0 < R) (hT : 0 < T) (hN : 0 < N) :

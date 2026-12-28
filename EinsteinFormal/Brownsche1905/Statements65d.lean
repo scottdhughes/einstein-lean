@@ -18,9 +18,9 @@ suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560. Each state
 The state of the system is `q = (p₁, …, p_l)`. The "unendlich kleinen parallelepipedförmigen Gebiete" of p. 552 are finite cells here,
 with edges below some bound `δ > 0`; no limit is taken. The print says two things of the factor `J` in `dB = dx₁dy₁ … dz_n · J`. That `J` does
 not depend on `V*`, "d. h. von der Lage der semipermeabeln Wand", is said on p. 552 with the form of `dB`; that it is the same for two
-systems of regions in the same `V*` is shown on p. 553, from the equal probabilities. In `EqOsmotic1905` the wall enters only through the
-region of integration ("es werden hierdurch die Integrationsgrenzen … beeinflußt", p. 552), and `dB` then does not depend on it.
-`EqOsmoticWall1905` has what the equal probabilities give without that.
+systems of regions in the same `V*` is shown on p. 553, from the equal probabilities. In `EqOsmotic1905` the wall changes the region of
+integration and nothing else (p. 552: "es werden hierdurch die Integrationsgrenzen … beeinflußt"), so that `dB` does not depend on it; and the
+volumes `V*` lie one inside the other. `EqOsmoticWall1905` has what the equal probabilities give without the first of these.
 
 Not stated here: the expression for `S` (p. 551) and the probability `dB/B` (p. 553), which the print takes from the papers of 1902 and
 1903, with the equations `∂p_ν/∂t = φ_ν`, `Σ ∂φ_ν/∂p_ν = 0` (p. 551); that independent motions, a homogeneous liquid and the absence of forces lead
@@ -35,7 +35,7 @@ open MeasureTheory ProbabilityTheory
 /-- § 2 (p. 552): a region `dx dy dz` for a centre of gravity, the parallelepiped with the corner `a` and the edges `d`. -/
 def cell (a d : Fin 3 → ℝ) : Set (EuclideanSpace ℝ (Fin 3)) := {x | ∀ j, a j ≤ x j ∧ x j < a j + d j}
 
-/-- § 2 (pp. 551–552): the integral `∫ e^{−EN/RT} dp₁ … dp_l` over the states in `G` for which the centre of gravity `X i` of the `i`-th
+/-- § 2 (pp. 551–552): the integral `∫ e^{−EN/(RT)} dp₁ … dp_l` over the states in `G` for which the centre of gravity `X i` of the `i`-th
 particle lies in `C i`, for each `i`. `G` stands for the conditions of the problem other than the wall. With `C i = V*` for every `i` this is `B`, with `C i` the
 cells of p. 552 it is `dB`. -/
 noncomputable def stateIntegral {l n : ℕ} (R T N : ℝ) (G : Set (Fin l → ℝ)) (E : (Fin l → ℝ) → ℝ)
@@ -62,7 +62,7 @@ def WallPosition {l n : ℕ} (R T N : ℝ) (G : Set (Fin l → ℝ)) (E : (Fin l
     IntegrableOn (fun q => Real.exp (-(E q * N / (R * T)))) {q | q ∈ G ∧ ∀ i, X i q ∈ V} ∧
     0 < stateIntegral R T N G E X (fun _ => V) ∧ EqualCells R T N G E X V
 
-/-- § 2 (p. 553). `P` is the probability of the states, `dB/B` for the states of `dB`; the print takes this from the paper of 1903. "Sind nun
+/-- § 2 (p. 553). `P` is the probability of the states, the integral over a set of states divided by `B`; the print has this for `dB`, from the paper of 1903. "Sind nun
 die Bewegungen der einzelnen Teilchen (mit genügender Annäherung) voneinander unabhängig, ist die Flüssigkeit homogen und wirken auf die Teilchen keine
 Kräfte, so müssen bei gleicher Größe der Gebiete die den beiden Gebietssystemen zukommenden Wahrscheinlichkeiten einander gleich sein": if the positions
 of the particles are independent and each is uniformly distributed over `V*`, open and of finite volume, the probabilities of equal
@@ -77,8 +77,9 @@ def EqEqualCells1905 : Prop :=
       (∫ q in A ∩ {q | q ∈ G ∧ ∀ i, X i q ∈ V}, Real.exp (-(E q * N / (R * T)))) / stateIntegral R T N G E X (fun _ => V)) →
     (EqualCells R T N G E X V ↔ iIndepFun X P ∧ ∀ i, P.map (X i) = volume[|V])
 
-/-- § 2 (pp. 551–553). First part: with `S = Ē/T + 2ϰ lg ∫ e^{−E/2ϰT} dp₁ … dp_l` and `2ϰN = R`, `Ē − TS` is the printed
-`F = −(R/N) T lg ∫ e^{−EN/RT} dp₁ … dp_l` (the print says "daher" and does not write `Ē − TS`; `U` is `Ē`).
+/-- § 2 (pp. 551–553). First part: with `S = Ē/T + 2ϰ lg ∫ e^{−E/(2ϰT)} dp₁ … dp_l` and `2ϰN = R`, `Ē − TS` is the printed
+`F = −(R/N) T lg ∫ e^{−EN/(RT)} dp₁ … dp_l` (the print says "daher" and does not write `Ē − TS`; `U` is `Ē`). This is algebra; it speaks of a free
+energy only if the integral is finite and not 0.
 
 Second part: `V w` is the partial volume `V*` when its size is `w`, for `v₁ < w < v₂`. It grows with `w`, so the wall is moved outward. The states, the
 energy and the conditions `G` do not depend on the wall. For each `w` the probabilities of equal cells in `V w` are equal. Then
@@ -106,7 +107,7 @@ def EqOsmotic1905 : Prop :=
 /-- Unprinted. Here the conditions `G w` and the energy `E w` may depend on the position of the wall, given by the size `w` of `V*`, `v₁ < w < v₂`. For each
 `w` the probabilities of equal cells in `V w` are equal, and `V w` grows with `w`. Write `B(w) = J(w) wⁿ`. Then:
 
-* `dB = dx₁dy₁ … dz_n · J(w)` in `V w`: for each position of the wall `J` is the same for all regions.
+* `dB = dx₁dy₁ … dz_n · J(w)`, here for any measurable regions `C i` in `V w`: for each position of the wall `J` is the same for all of them.
 * Where `J` has a derivative, `−∂F/∂V* = (RT/N)(n/w + J′(w)/J(w))`. This is the osmotic pressure of § 1 if and only if `J′(w) = 0`.
 * The following are equivalent: the integral `dB` over cells that lie in both `V w` and `V w′` is the same for both positions of the wall, for all `w`, `w′`; `J`
   is constant; `J` has a derivative and `−∂F/∂V*` is the osmotic pressure of § 1 for every `w`.

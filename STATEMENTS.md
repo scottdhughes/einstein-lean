@@ -23,7 +23,7 @@ Namespace `Einstein1905.Lichtquanten`, 8 statements.
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Brownsche`, 5 statements.
+Namespace `Einstein1905.Brownsche`, 8 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -32,6 +32,9 @@ Namespace `Einstein1905.Brownsche`, 5 statements.
 | 65 | `EqMeanSqDisplacement1905` | `eqMeanSqDisplacement1905` (Proofs65.lean) | Statements65.lean | §§ 4–5 (pp. 558–559): Gaussian normalization `∫ f(x, t) dx = n` (p. 558, where the print imposes it as a condition on `f`), second moment `∫ x² f(x, t) dx = 2 D t n` … |
 | 65 | `EqTotalDisplacement1905` | `eqTotalDisplacement1905` (Proofs65b.lean) | Statements65b.lean | § 4 (p. 559): the displacements `X 0`, `X 1`, `X 2` of a particle along the three axes in the time `t`, each distributed with the density `f(x, t)/n` of p. 558 … |
 | 65 | `EqAvogadroBrownian1905` | `eqAvogadroBrownian1905` (Proofs65c.lean) | Statements65c.lean | § 5 (p. 560): "Umgekehrt läßt sich die gefundene Beziehung zur Bestimmung von N benutzen. Man erhält: N = (t/λ_x²) · RT/(3πkP)." For positive quantities, `λ_x = √(2Dt)` … |
+| 65 | `EqEqualCells1905` | `eqEqualCells1905` (Proofs65d.lean) | Statements65d.lean | § 2 (p. 553). `P` is the probability of the states, the integral over a set of states divided by `B`; the print has this for `dB`, from the paper of 1903. "Sind nun die … |
+| 65 | `EqOsmotic1905` | `eqOsmotic1905` (Proofs65d.lean) | Statements65d.lean | § 2 (pp. 551–553). First part: with `S = Ē/T + 2ϰ lg ∫ e^{−E/(2ϰT)} dp₁ … dp_l` and `2ϰN = R`, `Ē − TS` is the printed `F = −(R/N) T lg ∫ e^{−EN/(RT)} dp₁ … dp_l` (the … |
+| 65 | `EqOsmoticWall1905` | `eqOsmoticWall1905` (Proofs65d.lean) | Statements65d.lean | Unprinted. Here the conditions `G w` and the energy `E w` may depend on the position of the wall, given by the size `w` of `V*`, `v₁ &lt; w &lt; v₂`. For each `w` the … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 

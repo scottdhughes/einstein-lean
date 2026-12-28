@@ -40,6 +40,28 @@ docstring and in the scope section of the [README](README.md).
 | `v2.11.0` | 733 + 16 | `Nov1915` leg `80g` (one statement, unprinted: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, the first derivatives of the sum prescribed). No earlier statement changed. The benchmark files are exported again as `v2.11.0`. See below. |
 | `v2.12.0` | 738 + 16 | `Elektrodynamik1905` leg `13b` (one statement: a moving body of any shape), `Lichtquanten1905` leg `64b` (two: Boltzmann's logarithm, the mean energy quantum), `Brownsche1905` leg `65b` (one: the root of the mean square of the total displacement), `Hamilton1916` leg `51g` (one: the field equations (7), (8) for the invariants of p. 1113). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.12.0`. See below. |
 | `v2.13.0` | 743 + 16 | `Nov1915` leg `80h` (two statements, unprinted: √−g to the third order at a point where the first derivatives of the g_μν vanish), `Lichtquanten1905` leg `64c` (two: N from the constants of Planck's formula, the gas law), `Brownsche1905` leg `65c` (one: N from λ_x). No earlier statement changed. The benchmark files are exported again as `v2.13.0`. See below. |
+| `v2.14.0` | 747 + 16 | `Brownsche1905` leg `65d` (three statements: the osmotic pressure from the molecular theory of heat, § 2; one of them unprinted), `Hamilton1916` leg `51h` (one, unprinted: the field equations for every invariant of p. 1113, a constant one included). No earlier statement changed. The benchmark files are exported again as `v2.14.0`. See below. |
+
+## `v2.14.0`
+
+- `Brownsche1905` leg `65d` has § 2 of the paper, pp. 551–553. The state of the system is (p₁, …, p_l), B is ∫e^(−EN/(RT)) dp₁…dp_l over the states
+  with all n centres of gravity in V∗, and dB is the same integral with each centre in its own small cell.
+  - `EqEqualCells1905` (p. 553): if the positions of the particles are independent and each is uniformly distributed over V∗, two systems of
+    cells that differ only in position have the same probability dB/B. The converse is proved too; it is unprinted.
+  - `EqOsmotic1905` (pp. 551–553): F = −(RT/N) lg B from the printed entropy. Let the wall be moved outward, so that the volumes V∗ lie one inside the
+    other, and let it change only the limits of integration. If equal cells have equal probabilities in each V∗, then dB = dx₁dy₁…dz_n · J with
+    one J for all of them, B = J V∗ⁿ, F = −(RT/N){lg J + n lg V∗} and p = −∂F/∂V∗ = (RT/V∗)(n/N) = (RT/N)ν.
+  - `EqOsmoticWall1905` (unprinted): the energy and the other conditions may depend on the position of the wall. If equal cells have equal probabilities at each
+    position, then B = J(V∗) V∗ⁿ, and where J has a derivative −∂F/∂V∗ = (RT/N)(n/V∗ + J′/J). On an interval J is constant if and only if dB does not
+    depend on the position of the wall, and if and only if J has a derivative and −∂F/∂V∗ = (RT/N)ν everywhere. The print says that J does not
+    depend on the position of the wall (p. 552).
+  - `wall_energy`, an example: the centres of gravity are the only state variables, V∗ is a box, and the energy is c·V∗ for every state. Equal cells have equal
+    probabilities at every position of the wall, and the pressure is (RT/N)ν − c.
+- `Hamilton1916` leg `51h`, `EqInvariantActionAll` (unprinted): leg `51g` has the field equations for the invariants c · G + d of p. 1113 if c ≠ 0. Here they
+  are not divided by c and hold for every c: −c times the left side of (7), plus ½ d √−g g_μν, is ∂𝔐/∂g^{μν}, with (8). For c = 0 the first is
+  ½ d √−g g_μν = ∂𝔐/∂g^{μν}, without derivatives of the g_μν; if also 𝔐 = 0 and d ≠ 0 it has no solution (`volume_vacuum`).
+- [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the three statements of leg `65d`, seventeen clauses. The 147 entries of the errata record are unchanged.
+- Benchmark: 756 targets (4 new), and the same 147 findings and 88 passages.
 
 ## `v2.13.0`
 

@@ -6,7 +6,10 @@
     "Einstein1905.Brownsche.eqDiffusionKernel1905",
     "Einstein1905.Brownsche.eqMeanSqDisplacement1905",
     "Einstein1905.Brownsche.eqTotalDisplacement1905",
-    "Einstein1905.Brownsche.eqAvogadroBrownian1905"
+    "Einstein1905.Brownsche.eqAvogadroBrownian1905",
+    "Einstein1905.Brownsche.eqEqualCells1905",
+    "Einstein1905.Brownsche.eqOsmotic1905",
+    "Einstein1905.Brownsche.eqOsmoticWall1905"
   ],
   "definition_names": [],
   "permitted_axioms": [

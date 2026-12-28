@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 50 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
+Each clause of the 53 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -180,11 +180,45 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 | λ_x = 8·10⁻⁵ cm to one figure, for t = 1 s, N = 6·10²³, T = 290, k = 1,35·10⁻², P = 5·10⁻⁵ cm, R = 8,31·10⁷ | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «λ_x = 8·10⁻⁵ cm = 0,8 Mikron», for water of 17° C (T rounded) and a diameter of 0,001 mm. The paper gives no value of R; it is supplied. |
 | λ_x = 6·10⁻⁴ cm to one figure, for t = 60 s and the other values as above | p. 559 | unnumbered (§ 5) | HYPOTHESIS NOT IN PRINT | «Die mittlere Verschiebung in 1 Min. wäre also ca. 6 Mikron.» R is supplied. |
 
+### `EqEqualCells1905` (`Statements65d.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟸) the positions of the particles are independent and each is uniformly distributed over V∗: two systems of equal cells in V∗ have the same probability | p. 553 | unnumbered (§ 2) | HYPOTHESIS NOT IN PRINT | «Sind nun die Bewegungen der einzelnen Teilchen (mit genügender Annäherung) voneinander unabhängig, ist die Flüssigkeit homogen und wirken auf die Teilchen keine Kräfte, so müssen bei gleicher Größe der Gebiete die den beiden Gebietssystemen zukommenden Wahrscheinlichkeiten einander gleich sein». The statement has the uniform distribution in place of the homogeneous liquid and the absence of forces, and positions at one moment in place of motions. |
+| (⟹) if two systems of equal cells in V∗ always have the same probability, the positions are independent and each is uniformly distributed over V∗ | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: the sentence of the row above, which has the equal probabilities as its conclusion. |
+
+### `EqOsmotic1905` (`Statements65d.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| F = Ē − TS is −(R/N)T lg∫exp(−EN/(RT)) dp₁…dp_l, for the printed S and 2ϰN = R | p. 551 | unnumbered (§ 2) | SAME | «Für die freie Energie F erhalten wir daher: F = −(R/N)T lg∫exp(−EN/(RT)) dp₁…dp_l = −(RT/N) lg B.» F = Ē − TS is taken here as what the free energy means; the print does not write it. |
+| F = Ē − TS is −(RT/N) lg B | p. 551 | unnumbered (§ 2) | SAME | the last member of the display, with F as in the row above. |
+| there is one number J > 0 for all positions of the wall with dB = dx₁dy₁…dz_n·J | pp. 552–553 | unnumbered (§ 2) | GENERALIZATION | dB = dx₁dy₁…dz_n·J (p. 552) and «daß J weder von V∗ noch von x₁, y₁…z_n abhängig ist» (p. 553), for infinitely small cells; the statement has it for any measurable regions in V∗, and for volumes V∗ that lie one inside the other, with an energy and further conditions that do not depend on the wall. That J does not depend on the position of the wall is said on p. 552 with the form of dB; J = J′ on p. 553 is for two systems of cells in the same V∗. |
+| B = J·V∗ⁿ | p. 553 | unnumbered (§ 2) | SAME | «Durch Integration erhält man B = ∫J dx₁…dz_n = J V∗ⁿ». |
+| F = −(RT/N){lg J + n lg V∗} | p. 553 | unnumbered (§ 2) | SAME | «und daraus F = −(RT/N){lg J + n lg V∗}». |
+| −∂F/∂V∗ = (RT/V∗)(n/N) | p. 553 | unnumbered (§ 2) | SAME | «p = −∂F/∂V∗ = (RT/V∗)(n/N) = (RT/N)ν». |
+| (RT/V∗)(n/N) = (RT/N)ν with ν = n/V∗ | pp. 550–551, 553 | unnumbered (§§ 1, 2) | SAME | the last member of the display; ν = n/V∗ is on p. 550. |
+
+### `EqOsmoticWall1905` (`Statements65d.lean`)
+
+The energy and the conditions of the problem may depend on the position of the wall here. The print says that the wall changes the limits of integration and that J does not depend on its position (p. 552).
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for each position of the wall dB = dx₁dy₁…dz_n·J, with J the same for all regions in V∗ | p. 553 | unnumbered (§ 2) | GENERALIZATION | «J = J′», for two systems of infinitely small cells in the same V∗; here for any measurable regions, and with an energy that may depend on the wall. |
+| −∂F/∂V∗ = (RT/N)(n/V∗ + J′(V∗)/J(V∗)), where J has a derivative | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: p = −∂F/∂V∗, with a J that does not depend on V∗. |
+| (⟹) if this is (RT/N)ν, then J′(V∗) = 0 | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+| (⟸) if J′(V∗) = 0, then this is (RT/N)ν | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+| (⟹) if dB is the same for every two positions of the wall, for all cells inside both, then J is constant | p. 552 | unnumbered (§ 2) | NOT IN PRINT | nearest: J is «von V∗, d. h. von der Lage der semipermeabeln Wand, unabhängig». |
+| (⟸) if J is constant, then dB is the same for every two positions of the wall, for all cells inside both | p. 552 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+| (⟹) if J is constant, then J has a derivative and −∂F/∂V∗ = (RT/N)ν for all V∗ of the interval | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: the display for p, in the setting of `EqOsmotic1905`. |
+| (⟸) if J has a derivative and −∂F/∂V∗ = (RT/N)ν for all V∗ of the interval, then J is constant | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
+
 **Printed results no statement covers:**
 
-- p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and the claim (pp. 550–551) that suspended bodies exert the same osmotic pressure as the same number of dissolved molecules.
-- p. 551: p = (RT/V∗)(n/N) = (RT/N)ν, which the statements use only as a definition.
-- pp. 551–553 (§ 2): the molecular-kinetic derivation of the osmotic pressure: S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l with 2ϰN = R; F = −(RT/N) lg B; dB/dB′ = J/J′ and J = J′; B = JV∗ⁿ; F = −(RT/N){lg J + n lg V∗}; p = −∂F/∂V∗.
+- p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
+- p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
+- p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal; that this holds approximately, for great dilution.
 - p. 554: δF = δE − TδS = 0, δE = −∫₀ˡ Kν δx dx, δS = −(R/N)∫₀ˡ (∂ν/∂x) δx dx, and the derivation of (1) from them (the statements take (1) as a hypothesis).
 - pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
@@ -888,7 +922,7 @@ Clauses by verdict and directory.
 | Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lichtquanten1905 | 8 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 | 33 |
-| Brownsche1905 | 5 | 6 | 0 | 0 | 1 | 0 | 0 | 4 | 3 | 0 | 14 |
+| Brownsche1905 | 8 | 12 | 0 | 2 | 1 | 0 | 0 | 5 | 11 | 0 | 31 |
 | Schwarzschild1916 | 11 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 | 62 |
 | ReissnerNordstrom1916 | 3 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 | 33 |
 | Friedmann1922 | 8 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 | 25 |
@@ -896,4 +930,4 @@ Clauses by verdict and directory.
 | FLRW1935 | 4 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 | 36 |
-| **Total** | **50** | **72** | **23** | **18** | **14** | **7** | **3** | **15** | **125** | **4** | **281** |
+| **Total** | **53** | **78** | **23** | **20** | **14** | **7** | **3** | **16** | **133** | **4** | **298** |
