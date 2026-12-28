@@ -46,10 +46,12 @@ docstring and in the scope section of the [README](README.md).
 
 - `Brownsche1905` leg `65d` has the argument of § 2, pp. 551–553, for the osmotic pressure; the expression for the entropy is supplied. The state of the system is (p₁, …, p_l), B is ∫e^(−EN/(RT)) dp₁…dp_l over the admissible states
   with all n centres of gravity in V∗, and dB is the same integral with each centre in its own small cell.
-  - `EqEqualCells1905` (p. 553): if the positions of the particles are independent and each is uniformly distributed over V∗, two systems of
-    cells that differ only in position have the same probability dB/B. The converse is proved too; it is unprinted.
+  - `EqEqualCells1905` (p. 553): if the positions of the particles are independent and each is uniformly distributed over V∗, any two systems of
+    cells in V∗, one cell for each particle, that differ only in position have the same probability dB/B. The converse is proved too; it is unprinted. Its
+    hypothesis is this equality for all systems of cells with edges below some δ > 0, of every such size and at any two places in V∗, and not for the cells
+    of one fixed partition only.
   - `EqOsmotic1905` (pp. 551–553): F = −(RT/N) lg B from the printed entropy. Let the wall be moved outward, so that the volumes V∗ lie one inside the
-    other, and let it change only the limits of integration. If in each V∗ two systems of cells that differ only in position have the same probability, then dB = dx₁dy₁…dz_n · J with
+    other, and let it change only the limits of integration. If in each V∗ any two systems of cells, with edges below some δ > 0, that differ only in position have the same probability, then dB = dx₁dy₁…dz_n · J with
     one J for all of them, B = J V∗ⁿ, F = −(RT/N){lg J + n lg V∗} and p = −∂F/∂V∗ = (RT/V∗)(n/N) = (RT/N)ν.
   - `EqOsmoticWall1905` (unprinted): the energy and the other conditions may depend on the position of the wall. The same condition at each
     position gives dB = dx₁dy₁…dz_n · J(V∗) and B = J(V∗) V∗ⁿ, and where J has a derivative −∂F/∂V∗ = (RT/N)(n/V∗ + J′/J). On an interval J is constant if and
