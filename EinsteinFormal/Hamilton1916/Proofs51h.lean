@@ -7,7 +7,7 @@ import EinsteinFormal.Hamilton1916.Proofs51g
 * `E7_split`: `𝔊*` for the constants `κ`, `lam` is `1/κ` times the paper's `𝔊*` plus `(2 lam/κ) √−g`, and
   `∂√−g/∂g^{μν} = −½ √−g g_μν` (`jd_sG_line`). So the left side of (7) is `1/κ` times the paper's, plus `(lam/κ) √−g g_μν`.
 * `volume_action`: if `G` has a constant value `d` on the varied fields for small `ε`, the integrand is `ℌ* = d √−g + 𝔐`, which
-  contains no `g^{μν}_σ`. It is C² where `|g^{μν}| < 0`, so the first variation and (1a) ⟺ (4), (5) are those of leg 51e
+  contains no `g^{μν}_σ`. It is C² where `|g^{μν}| < 0` and `𝔐` is C² (`volM_facts`), so the first variation and (1a) ⟺ (4), (5) are those of leg 51e
   (`region1`, `region_iff`); here the left side of (4) is `½ d √−g g_μν − ∂𝔐/∂g^{μν}`, and that of (5) is that of (8).
 * `eqInvariantActionAll`: `eqInvariantAction` gives `c`, `d`. For `c ≠ 0` it also gives the field equations with `κ = −1/c`,
   `lam = −d/(2c)`, and `E7_split` turns their left side into `−c E7 + ½ d √−g g_μν`. For `c = 0`, `G = d` on the varied fields for
@@ -277,8 +277,8 @@ theorem volume_vacuum {d : ℝ} (hd : d ≠ 0) :
   rw [h μ ν]
   simp [dMg, dFg]
 
-/-- For every `d` the constant `G = d` is an invariant of the form of p. 1113, with the coefficients 0 and the rest `d`: the case
-`c = 0` of `EqInvariantActionAll` occurs. -/
+/-- For every `d` the constant `G = d` is an invariant of the form of p. 1113 (the proof takes the coefficients 0 and the rest `d`), and
+by `EqScalarUnique` (iii) its constants are `0` and `d`: the case `c = 0` of `EqInvariantActionAll` occurs. -/
 theorem glin_const (d : ℝ) :
     ∃ (a : Matrix (Fin 4) (Fin 4) ℝ → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
       (r : Matrix (Fin 4) (Fin 4) ℝ → (Fin 4 → Fin 4 → Fin 4 → ℝ) → ℝ),
