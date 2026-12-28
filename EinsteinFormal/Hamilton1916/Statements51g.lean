@@ -19,10 +19,9 @@ applies to it too.
 The region, the fields, `𝔐` and the variations are those of leg 51e, and the `g_μν` have at every point of `U` the signature of
 diag(−1, −1, −1, 1) (`Lor`), as in leg 51f. The statement is a `Prop`, proved in `EinsteinFormal.Hamilton1916.Proofs51g`.
 
-Not stated here: what the variational principle gives for `c = 0`, where `√−g G = d √−g` (the constants `c`, `d` are stated for
-that case too); `𝔊*` for the coefficients `a`, `r`
-themselves (it can differ from that of the curvature scalar by a divergence, leg 51e); the other signature; other numbers of
-dimensions.
+Not stated here: what the variational principle gives for `c = 0`, where `√−g G = d √−g` (leg 51h; the constants `c`, `d` are stated
+for that case too); `𝔊*` for the coefficients `a`, `r` themselves (it can differ from that of the curvature scalar by a divergence,
+leg 51e); the other signature; other numbers of dimensions.
 -/
 
 namespace Einstein1916.Hamilton

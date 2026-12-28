@@ -615,7 +615,7 @@ Namespace `Einstein1916.Naeherung`, 33 statements.
 
 ## Hamiltonsches Prinzip und allgemeine Relativitätstheorie (Sitzungsberichte 1916)
 
-Namespace `Einstein1916.Hamilton`, 20 statements.
+Namespace `Einstein1916.Hamilton`, 21 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -639,6 +639,7 @@ Namespace `Einstein1916.Hamilton`, 20 statements.
 | 51 | `EqHamiltonCurvature` | `eqHamiltonCurvature` (Proofs51e.lean) | Statements51e.lean | (1), (6), (7), (8), pp. 1111–1113, with the `𝔊` of p. 1113 and a term with `lam` added, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des … |
 | 51 | `EqScalarUnique` | `eqScalarUnique` (Proofs51f.lean) | Statements51f.lean | p. 1113: "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein muß; denn es gibt keine andere Invariante … |
 | 51 | `EqInvariantAction` | `eqInvariantAction` (Proofs51g.lean) | Statements51g.lean | (1), (6), (7), (8), pp. 1111–1113, with p. 1113, "Ferner folgt, daß G (bis auf einen konstanten Faktor) gleich dem Skalar des Riemannschen Tensors der Krümmung sein … |
+| 51 | `EqInvariantActionAll` | `eqInvariantActionAll` (Proofs51h.lean) | Statements51h.lean | For every invariant `G = Glin a r` of p. 1113 there are constants `c`, `d`, with `d = 0` if `G` is 0 for the constant field diag(−1, −1, −1, 1), such that (i) … |
 
 ## Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie (Sitzungsberichte 1917)
 
