@@ -113,6 +113,7 @@ import EinsteinFormal.Lichtquanten1905.Proofs64c
 import EinsteinFormal.Brownsche1905.Proofs65
 import EinsteinFormal.Brownsche1905.Proofs65b
 import EinsteinFormal.Brownsche1905.Proofs65c
+import EinsteinFormal.Brownsche1905.Proofs65d
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.EPR1935.Proofs69b
 import EinsteinFormal.EPR1935.Proofs69c

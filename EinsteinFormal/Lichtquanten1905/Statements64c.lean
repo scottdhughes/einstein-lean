@@ -22,7 +22,8 @@ statements use `−57` and the member with `T`.
 Not stated here: § 1, the derivation of the coefficient `(R/N)(8π/L³)`; that `1/N` gram is the mass of a hydrogen atom, and the agreement of the value with
 those found in other ways (p. 137); that the points move, and that the probability of p. 142 refers to a
 moment picked at random ("in einem zufällig herausgegriffenen Zeitmoment"): the statement has the positions at one moment; `S − S₀ = (R/N) lg W`
-itself (p. 141; the step to the logarithm is in leg 64b); the law of the osmotic pressure, which the print calls "gleichlautend".
+itself (p. 141; the step to the logarithm is in leg 64b); the law of the osmotic pressure, which the print calls
+"gleichlautend" (`Brownsche1905` leg 65d).
 -/
 
 namespace Einstein1905.Lichtquanten
