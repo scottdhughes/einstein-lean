@@ -10,8 +10,9 @@ A. Einstein and N. Rosen, *The Particle Problem in the General Theory of Relativ
 The paper replaces `R_kl = 0`, (3), by (3a), `R*_kl = g² R_kl = 0`, with `g` the determinant of the `g_μν`, and says that "this amounts to introducing in
 place of the `g^μν` the cofactors `[g_μν]` of the `g_μν` in `g`" (p. 74). So `R*_kl` is written here with the cofactors, and nothing is divided by `g`:
 
-* `chrStar g μ ν σ`: `g Γ^σ_μν`, the Christoffel symbol with the cofactors in place of the `g^σα`.
-* `ricciStar g x μ ν`: `R*_μν`. At a point where `g ≠ 0` it is `g² R_μν` (`EqClearedRicci1935`); at a point where `g = 0` it is still defined.
+* `chrStar g μ ν σ`: the Christoffel symbol `Γ^σ_μν` with the cofactors in place of the `g^σα`; it is `g Γ^σ_μν` where `g ≠ 0`.
+* `ricciStar g x μ ν`: `R*_μν`. Where `g ≠ 0` it is `g² R_μν`, if the second derivatives of the `g_μν` are continuous (`EqClearedRicci1935`); it is defined
+  where `g = 0` too.
 * `metricJet g x`: the values at `x` of the `g_μν` and of their first and second derivatives.
 * `gHom α`: the metric (1), `ds² = −dx₁² − dx₂² − dx₃² + α² x₁² dx₄²`; `homMap α`: the transformation of note 1, p. 74.
 -/
@@ -25,11 +26,13 @@ open EinsteinFormal.Core
 def MetricC2At {n : ℕ} (g : MetricField n) (x : Point n) : Prop :=
   ∀ μ ν : Fin n, ContDiffAt ℝ 2 (fun z => g z μ ν) x
 
-/-- `g Γ^σ_μν = Σ_α [g_σα] [μν, α]`, with the cofactors `[g_σα]` of the `g_σα` in the determinant `g`. -/
+/-- `Σ_α adj(G)_σα [μν, α]`, where `adj(G)` is the adjugate of the matrix `G = (g_μν)`: for symmetric `g_μν` its entries are the cofactors `[g_σα]`. It is
+`g Γ^σ_μν` where `g ≠ 0`. -/
 noncomputable def chrStar {n : ℕ} (g : MetricField n) (μ ν σ : Fin n) (x : Point n) : ℝ :=
   ∑ α : Fin n, (g x).adjugate σ α * christoffel1 g μ ν α x
 
-/-- `g² ∂_c (f/g)`, written without a denominator: `g ∂_c f − f ∂_c g`, with the determinant `g`. -/
+/-- `g ∂_c f − f ∂_c g`, with the determinant `g`: the numerator of the quotient rule for `∂_c (f/g)`. It is `g² ∂_c (f/g)` where `f` and `g` are
+differentiable and `g ≠ 0`. -/
 noncomputable def clearedDeriv {n : ℕ} (g : MetricField n) (f : Point n → ℝ) (c : Fin n) (x : Point n) : ℝ :=
   (g x).det * pderiv f c x - f x * pderiv (fun z => (g z).det) c x
 

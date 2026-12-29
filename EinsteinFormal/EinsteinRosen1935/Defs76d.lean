@@ -74,10 +74,11 @@ noncomputable def gCharge0 (ε : ℝ) : MetricField 4 :=
 /-- The potential of (8a), p. 77: `φ₄ = ε/(u² + ε²/2)^½`. -/
 noncomputable def potCharge0 (ε : ℝ) : Point 4 → Fin 4 → ℝ := potStatic fun u => ε / Real.sqrt (u ^ 2 + ε ^ 2 / 2)
 
-/-- The positive zero `m + (m² + ε²/2)^½` of `1 − 2m/r − ε²/2r²`. -/
+/-- `r₀ = m + (m² + ε²/2)^½`: for `ε ≠ 0` the positive zero of `1 − 2m/r − ε²/2r²`. -/
 noncomputable def rCharge (m ε : ℝ) : ℝ := m + Real.sqrt (m ^ 2 + ε ^ 2 / 2)
 
-/-- The metric (8) in the variable `u` with `r = r₀ + u²`, `r₀ = rCharge m ε`; `r₀ − 2m` is minus the other zero of `1 − 2m/r − ε²/2r²`. -/
+/-- For `ε ≠ 0`, the metric (8) in the variable `u` with `r = r₀ + u²`, `r₀ = rCharge m ε`, continued to `u = 0`. The other zero of `1 − 2m/r − ε²/2r²` is
+`2m − r₀`. -/
 noncomputable def gChargeM (m ε : ℝ) : MetricField 4 :=
   gStatic (fun u => 4 * (rCharge m ε + u ^ 2) ^ 2 / (2 * rCharge m ε - 2 * m + u ^ 2)) (fun u => (rCharge m ε + u ^ 2) ^ 2)
     (fun u => u ^ 2 * (2 * rCharge m ε - 2 * m + u ^ 2) / (rCharge m ε + u ^ 2) ^ 2)

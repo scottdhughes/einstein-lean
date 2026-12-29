@@ -8,7 +8,10 @@
     "Einstein1935.EPR.eqGeneralStarAlgebraTsirelson",
     "Einstein1935.EPR.eqMatrixCHSHTupleAndSingletRecovery",
     "Einstein1935.EPR.eqPlanarMeanWidthAndSharedBitTriangle",
-    "Einstein1935.EPR.eqSquareCutObstructionAndHadamardCAT0"
+    "Einstein1935.EPR.eqSquareCutObstructionAndHadamardCAT0",
+    "Einstein1935.EPR.eqPlaneWave1935",
+    "Einstein1935.EPR.eqNoCommonEigenfunction1935",
+    "Einstein1935.EPR.eqEPRExample1935"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -852,7 +852,7 @@ Namespace `Einstein1927.Lemaitre`, 5 statements.
 
 ## Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? (Phys. Rev. 47, 1935), with Bohm 1951, Bell 1964, CHSH 1969, Tsirelson 1980
 
-Namespace `Einstein1935.EPR`, 7 statements.
+Namespace `Einstein1935.EPR`, 10 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -863,6 +863,9 @@ Namespace `Einstein1935.EPR`, 7 statements.
 | 69 | `EqMatrixCHSHTupleAndSingletRecovery` | `eqMatrixCHSHTupleAndSingletRecovery` (Proofs69b.lean) | Statements69b.lean | Two-qubit `Matrix (Fin 4) (Fin 4) ℝ` instantiation of Mathlib's `IsCHSHTuple`, Loewner-state positivity of `vecExpectLinear ψ`, the `2 √2` bound for all real unit … |
 | 69 | `EqPlanarMeanWidthAndSharedBitTriangle` | `eqPlanarMeanWidthAndSharedBitTriangle` (Proofs69c.lean) | Statements69c.lean | Unprinted: Cauchy half-perimeter angular average `(1 / 4) ∫_0^{2π} projSpan(θ) dθ` (`π / 2` times the `(1 / (2 π)) ∫_0^{2π}` directional mean width) for 2 points ( … |
 | 69 | `EqSquareCutObstructionAndHadamardCAT0` | `eqSquareCutObstructionAndHadamardCAT0` (Proofs69c.lean) | Statements69c.lean | Unprinted: Arithmetic comparison `2 √2 &lt; 3`, metric axioms and unit-square four-point violation (`8 > 4`) for the planar `ℓ¹` metric `hammingSquareDist`, and … |
+| 69 | `EqPlaneWave1935` | `eqPlaneWave1935` (Proofs69d.lean) | Statements69d.lean | p. 778: a particle in the state (2), `ψ = e^{(2πi/h) p₀ x}`, for `h > 0`. 1. (4): `(h/2πi) ∂ψ/∂x = p₀ ψ`. 2. (5): `x ψ ≠ a ψ` as functions of `x`, for every number `a`. … |
+| 69 | `EqNoCommonEigenfunction1935` | `eqNoCommonEigenfunction1935` (Proofs69d.lean) | Statements69d.lean | p. 778: "if the operators corresponding to two physical quantities, say `A` and `B`, do not commute, that is, if `AB ≠ BA`, then the precise knowledge of one of them … |
+| 69 | `EqEPRExample1935` | `eqEPRExample1935` (Proofs69d.lean) | Statements69d.lean | pp. 779–780: the two particles with `Ψ(x₁, x₂) = ∫ e^{(2πi/h)(x₁ − x₂ + x₀) p} dp`, (9), for `h > 0`. `f(x₁)` and `g(x₂)` are arbitrary Schwartz functions; `Ψ`, `φ_x` … |
 
 ## Kinematics and World-Structure (Robertson 1935–1936; Walker 1937), with luminosity and angular-diameter distances
 
@@ -877,7 +880,7 @@ Namespace `Einstein1935.FLRW`, 4 statements.
 
 ## The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935), with a light-cone lemma in Kruskal coordinates
 
-Namespace `Einstein1935.EinsteinRosen`, 4 statements.
+Namespace `Einstein1935.EinsteinRosen`, 10 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -885,6 +888,12 @@ Namespace `Einstein1935.EinsteinRosen`, 4 statements.
 | 76 | `EqEinsteinRosenVacuumAndThroat` | `eqEinsteinRosenVacuumAndThroat` (Proofs76.lean) | Statements76.lean | Vacuum Einstein field equations and throat flare-out for the Einstein–Rosen bridge (`erChart α x`, `0 &lt; α`): (1) all 16 components `ricci (gER α) x μ ν = 0`, … |
 | 76 | `EqEinsteinRosenKruskalNonTraversable` | `eqEinsteinRosenKruskalNonTraversable` (Proofs76.lean) | Statements76.lean | Global Kruskal–Szekeres pullback (collapsing the `t`-direction at the throat `u = 0`) and a light-cone lemma in the setting of Fuller–Wheeler (1962) non-traversability: … |
 | 76 | `EqEinsteinRosenThroatDegeneracyAndSliceEmbedding` | `eqEinsteinRosenThroatDegeneracyAndSliceEmbedding` (Proofs76b.lean) | Statements76b.lean | Exact Jacobian determinant, throat non-injectivity, and fixed-time 3D slice injectivity for `erKruskalMap`: clarifies that the 4D bridge map collapses the time direction … |
+| 76 | `EqClearedRicci1935` | `eqClearedRicci1935` (Proofs76c.lean) | Statements76c.lean | § 1 (p. 74): "in `g² R_kl` there is no longer any denominator", for metrics with continuous second derivatives, in any number `n` of dimensions. 1. `R*_kl` is one … |
+| 76 | `EqHomogeneousField1935` | `eqHomogeneousField1935` (Proofs76c.lean) | Statements76c.lean | § 1 (pp. 74–75): the metric (1), `ds² = −dx₁² − dx₂² − dx₃² + α² x₁² dx₄²`, for `α ≠ 0`. 1. `g` vanishes for `x₁ = 0`. Unprinted: `g = −α² x₁²`, which vanishes only … |
+| 76 | `EqBridgeField1935` | `eqBridgeField1935` (Proofs76c.lean) | Statements76c.lean | § 2 (p. 75): the bridge (5a), here with `α = 2m`. 1. For `m > 0` the `g_μν` of (5a) "are regular functions for all values of the variables", and (3a), `R*_kl = 0`, is … |
+| 76 | `EqElectricEnergyTensor1935` | `eqElectricEnergyTensor1935` (Proofs76d.lean) | Statements76d.lean | § 3 (pp. 76–77): the tensor (7), `T_ik = ¼ g_ik φ_αβ φ^αβ − φ_iα φ_k^α`, and the equations (9). 1. "`T₄⁴` is positive for the case of the special relativity theory": … |
+| 76 | `EqChargedSolution1935` | `eqChargedSolution1935` (Proofs76d.lean) | Statements76d.lean | § 3 (p. 77): the solution (8), `φ₄ = ε/r`, `ds² = −dr²/(1 − 2m/r − ε²/2r²) − r²(dθ² + sin²θ dφ²) + (1 − 2m/r − ε²/2r²) dt²`. 1. It satisfies (6), and (4) with "the … |
+| 76 | `EqChargedBridge1935` | `eqChargedBridge1935` (Proofs76d.lean) | Statements76d.lean | § 3 (p. 77): the charged bridges, for `ε ≠ 0`. 1. "If in Eq. (8) (with `m = 0`) one replaces `r` by the variable `u` according to the equation `u² = r² − ε²/2`", one … |
 
 ## Static Solutions of Einstein's Field Equations for Spheres of Fluid & On Massive Neutron Cores (Phys. Rev. 55, 1939), with Buchdahl's 1959 bound under supplied hypotheses
 

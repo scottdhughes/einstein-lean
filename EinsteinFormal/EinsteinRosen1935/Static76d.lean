@@ -53,6 +53,10 @@ lemma field_eq {n : ℕ} {g : MetricField n} (φ : Point n → Fin n → ℝ) {x
   rw [fieldStar, star_eq hg hd, fieldProd_adj, fieldSq_adj]
   field_simp
 
+/-- The potentials are twice continuously differentiable at `x`. -/
+def PotentialC2At {n : ℕ} (φ : Point n → Fin n → ℝ) (x : Point n) : Prop :=
+  ∀ μ : Fin n, ContDiffAt ℝ 2 (fun z => φ z μ) x
+
 lemma c1_field {n : ℕ} {φ : Point n → Fin n → ℝ} {x : Point n} (hφ : PotentialC2At φ x) (μ ν : Fin n) :
     ContDiffAt ℝ 1 (fun z => fieldTensor φ z μ ν) x := by
   have h := (diff_pderiv (hφ μ) ν).sub (diff_pderiv (hφ ν) μ)

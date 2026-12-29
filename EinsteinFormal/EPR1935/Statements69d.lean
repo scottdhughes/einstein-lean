@@ -22,7 +22,7 @@ open MeasureTheory Complex SchwartzMap
 /-- p. 778: a particle in the state (2), `ψ = e^{(2πi/h) p₀ x}`, for `h > 0`.
 
 1. (4): `(h/2πi) ∂ψ/∂x = p₀ ψ`.
-2. (5): `x ψ ≠ a ψ`, for every number `a`.
+2. (5): `x ψ ≠ a ψ` as functions of `x`, for every number `a`.
 3. (6): `P(a, b) = ∫_a^b ψ̄ ψ dx = b − a`. -/
 def EqPlaneWave1935 : Prop :=
   ∀ h : ℝ, 0 < h →
@@ -46,7 +46,7 @@ def EqNoCommonEigenfunction1935 : Prop :=
     (∀ x : ℝ, TemperedDistribution.delta x ≠ 0 ∧ positionDist (TemperedDistribution.delta x) = (x : ℂ) • TemperedDistribution.delta x) ∧
     (∀ (T : 𝓢'(ℝ, ℂ)) (a b : ℂ), momentumDist h T = a • T → positionDist T = b • T → T = 0)
 
-/-- pp. 779–780: the two particles with `Ψ(x₁, x₂) = ∫ e^{(2πi/h)(x₁ − x₂ + x₀) p} dp`, (9), for `h > 0`. `f(x₁)` and `g(x₂)` are arbitrary rapidly decreasing
+/-- pp. 779–780: the two particles with `Ψ(x₁, x₂) = ∫ e^{(2πi/h)(x₁ − x₂ + x₀) p} dp`, (9), for `h > 0`. `f(x₁)` and `g(x₂)` are arbitrary Schwartz
 functions; `Ψ`, `φ_x` and the δ-functions are integrated against them (see `Defs69d`), and the integrals over `p` then converge.
 
 1. (10)–(12): the integrand of (9) is `ψ_p(x₂) u_p(x₁)` with `u_p(x₁) = e^{(2πi/h) p x₁}` and `ψ_p(x₂) = e^{−(2πi/h)(x₂ − x₀) p}`, and

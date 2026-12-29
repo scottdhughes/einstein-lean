@@ -43,6 +43,36 @@ docstring and in the scope section of the [README](README.md).
 | `v2.14.0` | 747 + 16 | `Brownsche1905` leg `65d` (three statements: the osmotic pressure from the molecular theory of heat, § 2; one of them unprinted), `Hamilton1916` leg `51h` (one, unprinted: the field equations for every invariant of p. 1113, a constant one included). No earlier statement changed. The benchmark files are exported again as `v2.14.0`. See below. |
 | `v2.15.0` | 751 + 16 | `Brownsche1905` leg `65e` (four statements: the equilibrium condition (1) of § 3 from the variation of the free energy, and the diffusion coefficient from this and (2); two of them unprinted). No earlier statement changed. The benchmark files are exported again as `v2.15.0`. See below. |
 | `v2.16.0` | 756 + 16 | `Brownsche1905` legs `65f` (four statements: the diffusion equation of § 4 from the law φ(Δ) of the displacements; one of them unprinted) and `65g` (one: the diffusion from one point, with the uniqueness of the solution, p. 558). No earlier statement changed. The benchmark files are exported again as `v2.16.0`. See below. |
+| `v2.17.0` | 765 + 16 | `EinsteinRosen1935` legs `76c` (three statements: the field equations without denominators (3a), also where g = 0) and `76d` (three: the combined field of § 3 and the charged bridge), `EPR1935` leg `69d` (three: the wave functions of the 1935 paper). No earlier statement changed. The benchmark files are exported again as `v2.17.0`. See below. |
+
+## `v2.17.0`
+
+The equations of two papers of 1935: Einstein and Rosen on the particle problem, and Einstein, Podolsky and Rosen on quantum mechanics.
+
+- `EinsteinRosen1935` leg `76c` has the field equations without denominators, (3a), R\*_kl = g²R_kl = 0 (pp. 74–75).
+  - `EqClearedRicci1935` (p. 74): for metrics with continuous second derivatives R\*_kl is one polynomial in the g_μν and their first and second derivatives, and
+    R\*_kl = g²R_kl where g ≠ 0. Unprinted: if g = 0 at a point, points with g ≠ 0 lie in every neighbourhood of it, and R_kl = 0 at all such points near it, then
+    R\*_kl = 0 there too. Unprinted: (3a) is a condition where g = 0 as well; ds² = −dx₁² − dx₂² − dx₃² + x₁dx₄² has g = 0 and R\*₁₁ ≠ 0 at x₁ = 0.
+  - `EqHomogeneousField1935` (pp. 74–75): the metric (1), ds² = −dx₁² − dx₂² − dx₃² + α²x₁²dx₄² with α ≠ 0, satisfies (2) and (3) for x₁ ≠ 0 and (3a) at every point; the
+    transformation of note 1.
+  - `EqBridgeField1935` (p. 75): the bridge (5a) with m > 0 satisfies (3a) at every point, also for u = 0. The sentence that no bridge corresponds to a negative mass is
+    stated for the substitution u² = r − 2m only.
+- `EinsteinRosen1935` leg `76d` has the combined field of § 3 (pp. 76–77).
+  - `EqElectricEnergyTensor1935`: for the tensor (7), T₄⁴ is half the sum of the squares of the six φ_ik in the special theory of relativity, and T_α^α = 0; and the left sides of (9) are g² times those of the equations with
+    denominators where g ≠ 0.
+  - `EqChargedSolution1935`: the solution (8) satisfies (6), and (4) with the negative of (7), where r ≠ 0, g₄₄ ≠ 0 and sin θ ≠ 0. Note 4: with (7) itself, +ε² stands in place of −ε².
+    That no solution free from singularities can then be obtained is stated only for 2m² < ε², where g₄₄ has no zero for r > 0 and tends to infinity for r → 0.
+  - `EqChargedBridge1935`: for ε ≠ 0 the substitution u² = r² − ε²/2 gives (8a), which satisfies (9) at every point, also for u = 0. Unprinted: for every real m,
+    r = r₀ + u² with r₀ = m + (m² + ε²/2)^½ gives such a bridge.
+- `EPR1935` leg `69d` has the wave functions of the 1935 paper, for h > 0. The criterion of reality, the condition of completeness, the change of the state by a measurement and the
+  conclusion of the paper are not formalized, and the general expansions (7), (8) are not stated.
+  - `EqPlaneWave1935` (p. 778): (4), (5) and (6) for the state (2).
+  - `EqNoCommonEigenfunction1935` (p. 778): that the precise knowledge of one of two quantities precludes that of the other if AB ≠ BA is stated for momentum and coordinate only. The
+    states are tempered distributions, which the print does not say: the functions (2) and δ(x₁ − x) are eigenfunctions of the one and of the other, and only 0 is one of both.
+  - `EqEPRExample1935` (pp. 779–780): (9)–(18). The integrals over p in (9) and (16) do not converge as they stand; they are read as linear forms on rapidly decreasing functions, which
+    the print does not say.
+- The nine statements were compared with the two papers when they were added, and their docstrings say which clauses are not printed. The 147 entries of the errata record are unchanged.
+- Benchmark: 774 targets (9 new), and the same 147 findings and 88 passages.
 
 ## `v2.16.0`
 

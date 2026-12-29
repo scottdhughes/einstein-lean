@@ -5,7 +5,13 @@
     "Einstein1935.EinsteinRosen.eqEinsteinRosenBridgeMetric",
     "Einstein1935.EinsteinRosen.eqEinsteinRosenVacuumAndThroat",
     "Einstein1935.EinsteinRosen.eqEinsteinRosenKruskalNonTraversable",
-    "Einstein1935.EinsteinRosen.eqEinsteinRosenThroatDegeneracyAndSliceEmbedding"
+    "Einstein1935.EinsteinRosen.eqEinsteinRosenThroatDegeneracyAndSliceEmbedding",
+    "Einstein1935.EinsteinRosen.eqClearedRicci1935",
+    "Einstein1935.EinsteinRosen.eqHomogeneousField1935",
+    "Einstein1935.EinsteinRosen.eqBridgeField1935",
+    "Einstein1935.EinsteinRosen.eqElectricEnergyTensor1935",
+    "Einstein1935.EinsteinRosen.eqChargedSolution1935",
+    "Einstein1935.EinsteinRosen.eqChargedBridge1935"
   ],
   "definition_names": [],
   "permitted_axioms": [

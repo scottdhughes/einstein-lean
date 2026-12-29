@@ -13,7 +13,7 @@ A. Einstein, B. Podolsky and N. Rosen, *Can Quantum-Mechanical Description of Ph
 * `eprState h x₀ f g`, `eprPhi h x₀ x g`: `Ψ` of (9) and `φ_x` of (16), integrated against test functions. The integrands of (9) and (16) have absolute
   value `1`, so that the integrals over `p` do not converge as they stand; they are read here, as is usual for the δ-function of (14) and (16), as linear
   forms on rapidly decreasing functions, with the integral over `p` taken last. This reading is not in the print.
-* `momentumDist h`, `positionDist`: the operators (3) and (17) on tempered distributions, among which both the functions (10) and the δ-functions (14) are found.
+* `momentumDist h`, `positionDist`: the operators (3) and (17) on tempered distributions, among which are the functions (10) and the δ-functions (14).
 -/
 
 namespace Einstein1935.EPR

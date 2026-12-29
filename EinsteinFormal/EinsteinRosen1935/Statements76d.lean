@@ -16,14 +16,10 @@ namespace Einstein1935.EinsteinRosen
 open Matrix Filter Topology
 open EinsteinFormal.Core
 
-/-- The potentials are twice continuously differentiable at `x`. -/
-def PotentialC2At {n : ℕ} (φ : Point n → Fin n → ℝ) (x : Point n) : Prop :=
-  ∀ μ : Fin n, ContDiffAt ℝ 2 (fun z => φ z μ) x
-
 /-- § 3 (pp. 76–77): the tensor (7), `T_ik = ¼ g_ik φ_αβ φ^αβ − φ_iα φ_k^α`, and the equations (9).
 
-1. "`T₄⁴` is positive for the case of the special relativity theory": there it is half the sum of the squares of the six components `φ_ik`, `i < k` (the
-   value is unprinted).
+1. "`T₄⁴` is positive for the case of the special relativity theory": there it is half the sum of the squares of the six components `φ_ik`, `i < k`, so
+   positive unless they are all `0` (the value is unprinted).
 2. "`T_α^α` is zero", for every symmetric `g_ik` with `g ≠ 0`, in four dimensions.
 3. The left sides of (9) are `g²` times those of (6) and of `R_ik + φ_iα φ_k^α − ¼ g_ik φ_αβ φ^αβ = 0` where `g ≠ 0`, for metrics with continuous second
    derivatives. They are written here with the cofactors of the `g_μν` and have no denominators, as in (3a). -/
