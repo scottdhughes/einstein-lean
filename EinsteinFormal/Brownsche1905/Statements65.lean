@@ -9,7 +9,7 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
 
 * `EqStokesEinstein1905`: § 3 (pp. 554–555) dynamic equilibrium between the osmotic force balance (1) and the
   diffusion balance (2) determines `D = (R T / N) / (6 π k P)`, at one point `x` where `∂ν/∂x ≠ 0` (a hypothesis
-  the print does not state: it divides tacitly). The converse direction is unprinted.
+  the print does not state). The converse direction is unprinted.
 * `EqDiffusionKernel1905`: § 4 (p. 558) Einstein's Gaussian density `brownianDensity n D x t` is a classical
   solution of the 1D diffusion PDE `∂f/∂t = D ∂²f/∂x²` for all `D > 0`, `t > 0`, `x ∈ ℝ`. The print calls it the
   solution of (1) with its conditions at `t = 0`; neither that initial condition nor uniqueness is stated here.

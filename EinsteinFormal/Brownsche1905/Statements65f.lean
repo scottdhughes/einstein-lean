@@ -45,7 +45,7 @@ def EqJumpStep1905 : Prop :=
 /-- § 4 (p. 557): let `φ(Δ) = 0` for `|Δ| > δ`.
 
 1. `∫ Δᵏ φ(Δ) dΔ = 0` for odd `k`: "verschwindet wegen `φ(x) = φ(−x)` das zweite, vierte etc. Glied".
-2. `∫ Δ^(2j+2) φ(Δ) dΔ ≤ δ² ∫ Δ^(2j) φ(Δ) dΔ`: of the integrals that are left, each is at most `δ²` times the one before.
+2. Unprinted: `∫ Δ^(2j+2) φ(Δ) dΔ ≤ δ² ∫ Δ^(2j) φ(Δ) dΔ`: of the integrals that are left, each is at most `δ²` times the one before.
 3. Let `g(x+Δ) = Σ (Δᵏ/k!) g⁽ᵏ⁾(x)` for `|Δ| < r`, with some `r > δ`. Then `∫ g(x+Δ) φ(Δ) dΔ` is the sum of the series integrated term by
    term, and of its first, third, fifth etc. terms alone. -/
 def EqJumpExpansion1905 : Prop :=
@@ -61,12 +61,12 @@ def EqJumpExpansion1905 : Prop :=
 
 1. For one `τ > 0`, and `φ(Δ) = 0` for `|Δ| > δ`: let `f(x, ·)` be `C²` at the times from `t` to `t + τ`, with `|∂²f/∂t²| ≤ A` there, and
    `f(·, t)` be `C⁴` at the points from `x − δ` to `x + δ`, with `|∂⁴f/∂x⁴| ≤ B` there. Then, at `x` and `t`,
-   `|∂f/∂t − D ∂²f/∂x²| ≤ A τ/2 + B D δ²/12`, with `D = (1/τ) ∫ (Δ²/2) φ(Δ) dΔ`.
+   `|∂f/∂t − D ∂²f/∂x²| ≤ A τ/2 + B D δ²/12`, with `D = (1/τ) ∫ (Δ²/2) φ(Δ) dΔ`. The bound is unprinted.
 2. For laws `φ_τ` with `∫ Δ² φ_τ(Δ) dΔ` finite, let `(1/τ) ∫ (Δ²/2) φ_τ(Δ) dΔ → D` for `τ → 0`, and let `(1/τ) ∫ Δ² φ_τ(Δ) dΔ`, taken over
    `|Δ| > δ`, tend to `0` for each `δ > 0`. Let `f(·, t)` be measurable, bounded, and `C²` at `x`, and `f(x, ·)` differentiable at `t`. If
-   `f(x, t+τ) = ∫ f(x+Δ, t) φ_τ(Δ) dΔ` for all small `τ > 0`, then (1) holds at `x` and `t`.
-3. Unprinted: `φ_τ(Δ) = e^{−Δ²/(4Dτ)}/√(4πDτ)` meets the conditions in 2 with this `D`, and `f(x, t) = (n/√(4πDt)) e^{−x²/(4Dt)}` satisfies
-   `f(x, t+τ) = ∫ f(x+Δ, t) φ_τ(Δ) dΔ` for all `t, τ > 0`. -/
+   `f(x, t+τ) = ∫ f(x+Δ, t) φ_τ(Δ) dΔ` for all small `τ > 0`, then (1) holds at `x` and `t`. The print has one `τ`, "sehr klein", and no limit.
+3. Unprinted: for `D > 0`, `φ_τ(Δ) = e^{−Δ²/(4Dτ)}/√(4πDτ)` meets the conditions on the laws in 2 with this `D`, and
+   `f(x, t) = (n/√(4πDt)) e^{−x²/(4Dt)}` satisfies `f(x, t+τ) = ∫ f(x+Δ, t) φ_τ(Δ) dΔ` for all `t, τ > 0`. -/
 def EqDiffusionFromJumps1905 : Prop :=
   (∀ (f : ℝ → ℝ → ℝ) (φ : ℝ → ℝ) (x t τ δ A B : ℝ), JumpLaw φ → 0 < τ → 0 < δ → (∀ Δ, δ < |Δ| → φ Δ = 0) →
     (∀ s ∈ Set.Icc t (t + τ), ContDiffAt ℝ 2 (f x) s ∧ |iteratedDeriv 2 (f x) s| ≤ A) →

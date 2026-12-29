@@ -10,9 +10,9 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 /-!
 # Proofs: diffusion from one point (1905), leg 65g
 
-The characteristic function of `f(·, t)` satisfies `∂/∂t = −D k²` (test functions `cos kx`, `sin kx`, cut off far out). So `f(·, t) dx / n` is the
-convolution of one probability measure `ν` with the normal distribution of variance `2Dt`. As `f(x, t) → 0` at each `x ≠ 0`, the distribution function of `ν`
-has the derivative `0` there, and `ν` is the unit mass at `0`.
+The characteristic function `C(k, t)` of `f(·, t) dx / n` satisfies `∂C/∂t = −D k² C` (test functions `cos kx`, `sin kx`, cut off far out). So
+`f(·, t) dx / n` is the convolution of one probability measure `ν` with the normal distribution of variance `2Dt`. As `f(x, t) → 0` for `t → 0` at each
+`x ≠ 0`, the distribution function of `ν` has the derivative `0` there, and `ν` is the unit mass at `0`.
 -/
 
 namespace Einstein1905.Brownsche

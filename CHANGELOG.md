@@ -56,8 +56,8 @@ docstring and in the scope section of the [README](README.md).
     |Δ| > δ, the two sides of (1) differ by at most Aτ/2 + BDδ²/12, where A bounds |∂²f/∂t²| from t to t + τ and B bounds |∂⁴f/∂x⁴| from x − δ to x + δ; this bound is unprinted.
     For laws φ_τ with ∫Δ²φ_τ(Δ)dΔ finite, (1) holds exactly at x and t if the equation for f(x, t + τ) holds for all small τ > 0 and, for τ → 0,
     (1/τ)∫(Δ²/2)φ_τ(Δ)dΔ → D and the part of (1/τ)∫Δ²φ_τ(Δ)dΔ from |Δ| > δ tends to 0 for each δ > 0; f(·, t) is measurable, bounded, and twice continuously
-    differentiable at x, and f(x, ·) is differentiable at t. The print has one τ, «sehr klein». Unprinted: the normal density with the variance 2Dτ
-    is such a φ_τ, and with it the f(x, t) of p. 558 satisfies the equation for f(x, t + τ) for all t, τ > 0.
+    differentiable at x, and f(x, ·) is differentiable at t. The print has one τ, «sehr klein». Unprinted: for D > 0, the normal density
+    with the mean 0 and the variance 2Dτ is such a φ_τ, and with it the f(x, t) of p. 558 satisfies the equation for f(x, t + τ) for all t, τ > 0.
   - `EqManyJumps1905` (unprinted): for independent displacements with the same law φ, ∫Δ²φ(Δ)dΔ finite, D > 0 and the mean square of the sum of m of them is 2D·mτ,
     without use of (1). For m → ∞, with φ and τ fixed, the sum divided by √(mτ) has in the limit the normal distribution with the variance 2D.
 - `Brownsche1905` leg `65g`, `EqPointSource1905` (p. 558), has the problem of the diffusion from one point, for n > 0 and D > 0. The conditions «für x ≷ 0 und t = 0» are read as

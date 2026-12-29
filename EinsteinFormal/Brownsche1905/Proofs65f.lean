@@ -510,7 +510,7 @@ theorem jump_step_exists (n : ℝ) (f φ : ℝ → ℝ) (hn : 0 < n) (hf0 : ∀ 
     Prod.fst, Prod.snd, inferInstance, measurable_fst.aemeasurable, measurable_snd.aemeasurable, ?_, by simp, by simp⟩
   exact indepFun_prod (X := id) (Y := id) measurable_id measurable_id
 
-/-- The conditions of `EqManyJumps1905` can be met for every law `φ`: there are independent displacements with this law. -/
+/-- For every law `φ` there are independent displacements `J 0, J 1, …`, each with the density `φ`. -/
 theorem jumps_exist (φ : ℝ → ℝ) (hφ : JumpLaw φ) :
     ∃ (S : Type) (_ : MeasurableSpace S) (μ : Measure S) (J : ℕ → S → ℝ), IsProbabilityMeasure μ ∧ (∀ i, AEMeasurable (J i) μ) ∧ iIndepFun J μ ∧
       ∀ i, μ.map (J i) = volume.withDensity (fun Δ => ENNReal.ofReal (φ Δ)) := by

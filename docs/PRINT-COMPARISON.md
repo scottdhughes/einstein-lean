@@ -145,7 +145,7 @@ Paper compared: Einstein, Annalen der Physik 17, 549–560. The print numbers tw
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| (⟹) at a point x with ν′(x) ≠ 0: Kν = d/dx[(RT/N)ν] and νK/(6πkP) = D·ν′ imply D = (RT/N)/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | The print computes D = (RT/N)·1/(6πkP) «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2)» (p. 555); the statement takes (1), p. 554, in its «oder» form. The print divides by ∂ν/∂x tacitly; the statement adds ∂ν/∂x ≠ 0 at x. |
+| (⟹) at a point x with ν′(x) ≠ 0: Kν = d/dx[(RT/N)ν] and νK/(6πkP) = D·ν′ imply D = (RT/N)/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | The print computes D = (RT/N)·1/(6πkP) «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2)» (p. 555); the statement takes (1), p. 554, in its «oder» form. That ∂ν/∂x ≠ 0 at x is added. |
 | (⟸) with Kν = d/dx[(RT/N)ν], D = (RT/N)/(6πkP) implies νK/(6πkP) = D·ν′ | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the equilibrium condition, «Da dynamisches Gleichgewicht herrschen soll, so muß sein»; the converse is not printed. |
 
 ### `EqDiffusionKernel1905` (`Statements65.lean`)
@@ -267,7 +267,7 @@ The number of particles in a set is taken as n > 0 times the probability for one
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| for φ(Δ) = φ(−Δ), and X and J independent: the number of particles in a set B at the time t + τ is ∫_B (∫ f(x + Δ, t)φ(Δ)dΔ) dx | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Aus der Definition der Funktion φ(Δ) ergibt sich leicht die Anzahl der Teilchen», for the planes x and x + dx. That the displacement of a particle is independent of its place is added; p. 556 has the motions of different particles, and of one particle in different times, independent of each other. |
+| for φ(Δ) = φ(−Δ), and X and J independent: the number of particles in a set B at the time t + τ is ∫_B (∫ f(x + Δ, t)φ(Δ)dΔ) dx | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Aus der Definition der Funktion φ(Δ) ergibt sich leicht die Anzahl der Teilchen», for the planes x and x + dx. That the displacement of a particle is independent of its place is added; p. 556 has the motions of different particles independent of each other, and those of one particle in different time intervals, if these are not too small. |
 | without φ(Δ) = φ(−Δ), the same with f(x − Δ, t) in place of f(x + Δ, t) | p. 557 | unnumbered (§ 4) | NOT IN PRINT | nearest: the display of the row above; φ(Δ) = φ(−Δ) is a condition of p. 556. |
 
 ### `EqJumpExpansion1905` (`Statements65f.lean`)
