@@ -47,7 +47,7 @@ docstring and in the scope section of the [README](README.md).
 ## `v2.16.0`
 
 - `Brownsche1905` leg `65f` has the argument of § 4, pp. 556–558. The displacements Δ in the time τ have a law φ ≥ 0 with ∫φ(Δ)dΔ = 1 and φ(Δ) = φ(−Δ).
-  - `EqJumpStep1905` (p. 557): if the displacement of a particle is independent of its place, the number of particles in a set B at the time t + τ is
+  - `EqJumpStep1905` (p. 557): if the displacement of a particle is independent of its place, the number of particles in a measurable set B at the time t + τ is
     ∫_B (∫f(x + Δ, t)φ(Δ)dΔ) dx, where the number is n times the probability for one particle. Unprinted: without φ(Δ) = φ(−Δ), f(x − Δ, t) stands in place of f(x + Δ, t).
   - `EqJumpExpansion1905` (p. 557): let φ(Δ) = 0 for |Δ| > δ. The integrals ∫Δᵏφ(Δ)dΔ are 0 for odd k. If g(x + Δ) is the sum of its Taylor series at x for
     |Δ| < r, with some r > δ, the series may be integrated term by term against φ, and the first, third, fifth etc. terms alone give ∫g(x + Δ)φ(Δ)dΔ.

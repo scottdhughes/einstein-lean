@@ -267,7 +267,7 @@ The number of particles in a set is taken as n > 0 times the probability for one
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| for φ(Δ) = φ(−Δ), and X and J independent: the number of particles in a set B at the time t + τ is ∫_B (∫ f(x + Δ, t)φ(Δ)dΔ) dx | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Aus der Definition der Funktion φ(Δ) ergibt sich leicht die Anzahl der Teilchen», for the planes x and x + dx. That the displacement of a particle is independent of its place is added; p. 556 has the motions of different particles independent of each other, and those of one particle in different time intervals, if these are not too small. |
+| for φ(Δ) = φ(−Δ), and X and J independent: the number of particles in a measurable set B at the time t + τ is ∫_B (∫ f(x + Δ, t)φ(Δ)dΔ) dx | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Aus der Definition der Funktion φ(Δ) ergibt sich leicht die Anzahl der Teilchen», for the planes x and x + dx. That the displacement of a particle is independent of its place is added; p. 556 has the motions of different particles independent of each other, and those of one particle in different time intervals, if these are not too small. |
 | without φ(Δ) = φ(−Δ), the same with f(x − Δ, t) in place of f(x + Δ, t) | p. 557 | unnumbered (§ 4) | NOT IN PRINT | nearest: the display of the row above; φ(Δ) = φ(−Δ) is a condition of p. 556. |
 
 ### `EqJumpExpansion1905` (`Statements65f.lean`)
