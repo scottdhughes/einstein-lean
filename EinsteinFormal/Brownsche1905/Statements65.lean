@@ -20,9 +20,10 @@ Strictly proof-isolated statement file (imports only `Defs65`). Each statement i
 
 Leg 65b has the root of the mean square of the total displacement, `λ_x√3` (p. 559). Leg 65c has the numbers of p. 559 and `N` from
 `λ_x` (p. 560). Leg 65d has the argument of § 2 for the osmotic pressure of suspended particles (pp. 551–553), with the entropy as supplied there.
+Leg 65e has the variation of the free energy that gives (1) (p. 554), and `D` from it and (2).
 
-Not stated in these four legs: § 3, the variation of the free energy that gives (1) (p. 554); § 4, the diffusion equation from the law `φ(Δ)` of the displacements in the
-time `τ`, and the displacements counted for each particle from its own starting point (pp. 556–558).
+Not stated in these five legs: § 4, the diffusion equation from the law `φ(Δ)` of the displacements in the time `τ`, and the displacements
+counted for each particle from its own starting point (pp. 556–558).
 
 The print does not use the names van 't Hoff, Stokes, Fick or Stokes–Einstein (for the drag of a
 sphere its footnote on p. 555 cites G. Kirchhoff, *Vorlesungen über Mechanik*, 26. Vorlesung § 4).
