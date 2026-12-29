@@ -8,6 +8,7 @@ A. Einstein, B. Podolsky and N. Rosen, *Can Quantum-Mechanical Description of Ph
 777–780. Each statement is a `Prop`, proved in `Proofs69d`:
 
 * `EqPlaneWave1935`: the state (2) of one particle, (4)–(6), p. 778.
+* `EqNoCommonEigenfunction1935`: momentum and coordinate have no common eigenfunction, p. 778.
 * `EqEPRExample1935`: the example of two particles, (9)–(18), pp. 779–780.
 
 Only the equations are stated. The criterion of reality, the condition of completeness, the change of the state by a measurement and the conclusion of the
@@ -22,16 +23,28 @@ open MeasureTheory Complex SchwartzMap
 
 1. (4): `(h/2πi) ∂ψ/∂x = p₀ ψ`.
 2. (5): `x ψ ≠ a ψ`, for every number `a`.
-3. (6): `P(a, b) = ∫_a^b ψ̄ ψ dx = b − a`.
-4. "if the operators corresponding to two physical quantities, say `A` and `B`, do not commute … then the precise knowledge of one of them precludes such a
-   knowledge of the other", read for the operators (3) and (5) of momentum and coordinate: no differentiable function other than `0` is an eigenfunction of
-   both. -/
+3. (6): `P(a, b) = ∫_a^b ψ̄ ψ dx = b − a`. -/
 def EqPlaneWave1935 : Prop :=
   ∀ h : ℝ, 0 < h →
     (∀ p₀ x : ℝ, momentumOp h (planeWave h p₀) x = p₀ * planeWave h p₀ x) ∧
     (∀ (p₀ : ℝ) (a : ℂ), positionOp (planeWave h p₀) ≠ fun x => a * planeWave h p₀ x) ∧
-    (∀ p₀ a b : ℝ, ∫ x in a..b, (starRingEnd ℂ) (planeWave h p₀ x) * planeWave h p₀ x = ((b - a : ℝ) : ℂ)) ∧
-    (∀ ψ : ℝ → ℂ, Differentiable ℝ ψ → ∀ a b : ℂ, (∀ x, momentumOp h ψ x = a * ψ x) → (∀ x, positionOp ψ x = b * ψ x) → ∀ x, ψ x = 0)
+    (∀ p₀ a b : ℝ, ∫ x in a..b, (starRingEnd ℂ) (planeWave h p₀ x) * planeWave h p₀ x = ((b - a : ℝ) : ℂ))
+
+/-- p. 778: "if the operators corresponding to two physical quantities, say `A` and `B`, do not commute, that is, if `AB ≠ BA`, then the precise knowledge
+of one of them precludes such a knowledge of the other". This is stated for the momentum (3) and the coordinate (5) of a particle, for `h > 0`, with (1),
+`Aψ = aψ`, for the precise knowledge of `A`; other pairs of operators are not treated. The states are tempered distributions, so that each of the two operators
+has eigenfunctions; this setting is not in the print.
+
+1. (18), p. 780: `pq − qp = h/2πi`, on all tempered distributions.
+2. The functions `e^{(2πi/h) p₀ x}`, (2), are eigenfunctions of the momentum for the eigenvalues `p₀`, and different from `0`.
+3. The functions `δ(x₁ − x)`, (14), p. 780, are eigenfunctions of the coordinate for the eigenvalues `x`, and different from `0`.
+4. No state other than `0` is an eigenfunction of both. -/
+def EqNoCommonEigenfunction1935 : Prop :=
+  ∀ h : ℝ, 0 < h →
+    (∀ T : 𝓢'(ℝ, ℂ), momentumDist h (positionDist T) - positionDist (momentumDist h T) = (h / (2 * Real.pi * I) : ℂ) • T) ∧
+    (∀ p₀ : ℝ, ∃ T : 𝓢'(ℝ, ℂ), T ≠ 0 ∧ (∀ g : 𝓢(ℝ, ℂ), T g = ∫ x : ℝ, planeWave h p₀ x * g x) ∧ momentumDist h T = (p₀ : ℂ) • T) ∧
+    (∀ x : ℝ, TemperedDistribution.delta x ≠ 0 ∧ positionDist (TemperedDistribution.delta x) = (x : ℂ) • TemperedDistribution.delta x) ∧
+    (∀ (T : 𝓢'(ℝ, ℂ)) (a b : ℂ), momentumDist h T = a • T → positionDist T = b • T → T = 0)
 
 /-- pp. 779–780: the two particles with `Ψ(x₁, x₂) = ∫ e^{(2πi/h)(x₁ − x₂ + x₀) p} dp`, (9), for `h > 0`. `f(x₁)` and `g(x₂)` are arbitrary rapidly decreasing
 functions; `Ψ`, `φ_x` and the δ-functions are integrated against them (see `Defs69d`), and the integrals over `p` then converge.

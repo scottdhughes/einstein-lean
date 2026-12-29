@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import Mathlib.Analysis.Distribution.TemperedDistribution
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
@@ -13,11 +13,12 @@ A. Einstein, B. Podolsky and N. Rosen, *Can Quantum-Mechanical Description of Ph
 * `eprState h x₀ f g`, `eprPhi h x₀ x g`: `Ψ` of (9) and `φ_x` of (16), integrated against test functions. The integrands of (9) and (16) have absolute
   value `1`, so that the integrals over `p` do not converge as they stand; they are read here, as is usual for the δ-function of (14) and (16), as linear
   forms on rapidly decreasing functions, with the integral over `p` taken last. This reading is not in the print.
+* `momentumDist h`, `positionDist`: the operators (3) and (17) on tempered distributions, among which both the functions (10) and the δ-functions (14) are found.
 -/
 
 namespace Einstein1935.EPR
 
-open MeasureTheory Complex
+open MeasureTheory Complex SchwartzMap
 
 /-- `e^{(2πi/h) p x}`, (2), p. 778, and (10), p. 779. -/
 noncomputable def planeWave (h p x : ℝ) : ℂ := exp (2 * Real.pi * I / h * p * x)
@@ -41,5 +42,13 @@ noncomputable def eprState (h x₀ : ℝ) (f g : ℝ → ℂ) : ℂ :=
 /-- `φ_x(x₂)`, the first integral of (16), p. 780, integrated against `g(x₂)`. -/
 noncomputable def eprPhi (h x₀ x : ℝ) (g : ℝ → ℂ) : ℂ :=
   ∫ p : ℝ, ∫ x₂ : ℝ, eprKernel h x₀ p x x₂ * g x₂
+
+/-- `(h/2πi) ∂/∂x` on tempered distributions. -/
+noncomputable def momentumDist (h : ℝ) : 𝓢'(ℝ, ℂ) →L[ℂ] 𝓢'(ℝ, ℂ) :=
+  (h / (2 * Real.pi * I) : ℂ) • TemperedDistribution.derivCLM ℂ
+
+/-- Multiplication by `x` on tempered distributions. -/
+noncomputable def positionDist : 𝓢'(ℝ, ℂ) →L[ℂ] 𝓢'(ℝ, ℂ) :=
+  TemperedDistribution.smulLeftCLM ℂ fun x : ℝ => (x : ℂ)
 
 end Einstein1935.EPR

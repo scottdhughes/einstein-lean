@@ -35,7 +35,7 @@ def EqClearedRicci1935 : Prop :=
 
 /-- § 1 (pp. 74–75): the metric (1), `ds² = −dx₁² − dx₂² − dx₃² + α² x₁² dx₄²`, for `α ≠ 0`.
 
-1. `g = −α² x₁²` (the value is unprinted); it vanishes for `x₁ = 0`, and only there.
+1. `g` vanishes for `x₁ = 0`. Unprinted: `g = −α² x₁²`, which vanishes only there.
 2. For `x₁ ≠ 0`, `R^i_klm = 0`, (2), and `R_kl = 0`, (3).
 3. (3a), `R*_kl = 0`, holds "at all finite points", `x₁ = 0` included.
 4. The `g_ik` at `(x₁, x₂, x₃, x₄)` and `(−x₁, x₂, x₃, x₄)` are equal.
@@ -57,7 +57,7 @@ def EqHomogeneousField1935 : Prop :=
    independent variables": also for `u = 0`, where `g₄₄` and `g` vanish, and on the axis `sin θ = 0`.
 2. "no 'bridge' is possible that corresponds to a particle of negative mass", read for the substitution `u² = r − 2m` of (5a): for `m < 0`, `g₄₄` of (5)
    is greater than `1` for every `r > 0`, so that it is nowhere `0`, and `g₄₄` of (5a), `u²/(u² + 2m)`, tends to infinity in absolute value where
-   `u² = −2m`, that is `r = 0`. -/
+   `u² = −2m`, that is `r = 0`. Other changes of the variables are not treated. -/
 def EqBridgeField1935 : Prop :=
   (∀ α : ℝ, 0 < α → ∀ x : Point 4,
     (∀ μ ν : Fin 4, ContDiffAt ℝ ⊤ (fun z => gER α z μ ν) x) ∧

@@ -44,8 +44,8 @@ def EqElectricEnergyTensor1935 : Prop :=
    `sin θ ≠ 0`. This holds for all real `m` and `ε`: they "are independent constants of integration".
 2. Note 4: with "the usual sign for `T_ik`", that is with (7) itself in (4), "the solution would involve `+ε²` instead of `−ε²`".
 3. Note 4 adds that then no "solution free from singularities" is obtained "by making a coordinate transformation". This is read here for `2m² < ε²`, which
-   includes the case `m = 0` of (8a): `1 − 2m/r + ε²/2r²` has no zero for `r > 0`, so that there is no `r` at which `g` could vanish as in (8a), and it tends
-   to infinity for `r → 0`. -/
+   includes the case `m = 0` of (8a): `1 − 2m/r + ε²/2r²` has no zero for `r > 0`, so that there is no `r` at which `g₄₄` could vanish as in (8a), and it
+   tends to infinity for `r → 0`. The statement about all coordinate transformations is not formalized. -/
 def EqChargedSolution1935 : Prop :=
   (∀ (m ε : ℝ) (x : Point 4), x 0 ≠ 0 → chargeFactor m (ε ^ 2) (x 0) ≠ 0 → Real.sin (x 1) ≠ 0 →
     (∀ μ : Fin 4, maxwellDiv (gCharge m (ε ^ 2)) (potCharge ε) x μ = 0) ∧

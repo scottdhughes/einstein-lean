@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 # Proofs for Einstein, Podolsky & Rosen (1935): the wave functions of the paper, leg 69d
 
 * `eqPlaneWave1935`
+* `eqNoCommonEigenfunction1935`
 * `eqEPRExample1935`
 -/
 
@@ -52,7 +53,7 @@ private lemma commutator (h : ℝ) (ψ : ℝ → ℂ) (x : ℝ) (hψ : Different
 
 theorem eqPlaneWave1935 : EqPlaneWave1935 := by
   intro h hh
-  refine ⟨momentum_plane hh.ne', fun p₀ a heq => ?_, fun p₀ a b => ?_, fun ψ hψ a b h1 h2 x => ?_⟩
+  refine ⟨momentum_plane hh.ne', fun p₀ a heq => ?_, fun p₀ a b => ?_⟩
   · have hv : ∀ x : ℝ, (x : ℂ) = a := fun x => mul_right_cancel₀ (exp_ne_zero _) (congrFun heq x)
     have := (hv 0).trans (hv 1).symm
     norm_num at this
@@ -64,16 +65,6 @@ theorem eqPlaneWave1935 : EqPlaneWave1935 := by
       rw [Complex.conj_mul', hn]; norm_num
     simp only [e, intervalIntegral.integral_const]
     simp
-  · have hc := commutator h ψ x (hψ x)
-    have hq : positionOp ψ = fun x => b * ψ x := funext h2
-    have hm : momentumOp h (positionOp ψ) x = b * momentumOp h ψ x := by
-      rw [hq]; simp only [momentumOp, deriv_const_mul_field]; ring
-    rw [hm, positionOp, h1] at hc
-    have h3 := h2 x
-    rw [positionOp] at h3
-    have h4 : (h / (2 * Real.pi * I) : ℂ) * ψ x = 0 := by rw [← hc]; linear_combination -a * h3
-    exact (mul_eq_zero.1 h4).resolve_left (div_ne_zero (by exact_mod_cast hh.ne') pi_ne)
-
 /-! ## The two particles -/
 
 private lemma inner_g {h : ℝ} (hh : h ≠ 0) (x₀ x p : ℝ) (g : 𝓢(ℝ, ℂ)) :
@@ -167,5 +158,85 @@ theorem eqEPRExample1935 : EqEPRExample1935 := by
     rw [← hk, phi_eq hh, phi_eq hh, hk, positionOp]
     push_cast
     ring
+
+/-! ## Momentum and coordinate on tempered distributions -/
+
+private lemma xg_apply (g : 𝓢(ℝ, ℂ)) (y : ℝ) : SchwartzMap.smulLeftCLM ℂ (fun y : ℝ => (y : ℂ)) g y = y * g y :=
+  SchwartzMap.smulLeftCLM_apply_apply Complex.hasTemperateGrowth_ofReal g y
+
+private lemma deriv_xg (g : 𝓢(ℝ, ℂ)) :
+    SchwartzMap.derivCLM ℂ ℂ (SchwartzMap.smulLeftCLM ℂ (fun y : ℝ => (y : ℂ)) g)
+      = g + SchwartzMap.smulLeftCLM ℂ (fun y : ℝ => (y : ℂ)) (SchwartzMap.derivCLM ℂ ℂ g) := by
+  ext y
+  have hf : ((SchwartzMap.smulLeftCLM ℂ (fun y : ℝ => (y : ℂ)) g : 𝓢(ℝ, ℂ)) : ℝ → ℂ) = fun y : ℝ => (y : ℂ) * g y := funext (xg_apply g)
+  have h1 : HasDerivAt (fun y : ℝ => (y : ℂ) * g y) (1 * g y + y * deriv g y) y :=
+    (Complex.ofRealCLM.hasDerivAt (x := y)).mul (g.hasDerivAt y)
+  rw [SchwartzMap.derivCLM_apply, hf, h1.deriv, _root_.add_apply, xg_apply, SchwartzMap.derivCLM_apply, one_mul]
+
+private lemma momentumDist_apply (h : ℝ) (T : 𝓢'(ℝ, ℂ)) (g : 𝓢(ℝ, ℂ)) :
+    momentumDist h T g = (h / (2 * Real.pi * I) : ℂ) * T (-SchwartzMap.derivCLM ℂ ℂ g) := rfl
+
+private lemma positionDist_apply (T : 𝓢'(ℝ, ℂ)) (g : 𝓢(ℝ, ℂ)) :
+    positionDist T g = T (SchwartzMap.smulLeftCLM ℂ (fun y : ℝ => (y : ℂ)) g) := rfl
+
+private lemma commutator_dist (h : ℝ) (T : 𝓢'(ℝ, ℂ)) :
+    momentumDist h (positionDist T) - positionDist (momentumDist h T) = (h / (2 * Real.pi * I) : ℂ) • T := by
+  ext g
+  change momentumDist h (positionDist T) g - positionDist (momentumDist h T) g = (h / (2 * Real.pi * I) : ℂ) * T g
+  rw [momentumDist_apply, positionDist_apply, positionDist_apply, momentumDist_apply, deriv_xg]
+  simp only [map_neg, map_add]
+  ring
+
+private lemma delta_ne (x : ℝ) : (TemperedDistribution.delta x : 𝓢'(ℝ, ℂ)) ≠ 0 := by
+  obtain ⟨f, hf1, hf2, hf3⟩ : ∃ f : ℝ → ℂ, HasCompactSupport f ∧ ContDiff ℝ (⊤ : ℕ∞) f ∧ f x = 1 := by
+    let b : ContDiffBump x := ⟨1, 2, one_pos, one_lt_two⟩
+    refine ⟨fun y => ((b y : ℝ) : ℂ), ?_, Complex.ofRealCLM.contDiff.comp b.contDiff, ?_⟩
+    · exact b.hasCompactSupport.comp_left (g := fun r : ℝ => (r : ℂ)) Complex.ofReal_zero
+    · simp [b.one_of_mem_closedBall (Metric.mem_closedBall_self b.rIn_pos.le)]
+  intro h0
+  have h1 : TemperedDistribution.delta x (hf1.toSchwartzMap hf2) = 0 := by rw [h0]; rfl
+  rw [TemperedDistribution.delta_apply] at h1
+  have h2 : (hf1.toSchwartzMap hf2) x = f x := rfl
+  rw [h2, hf3] at h1
+  exact one_ne_zero h1
+
+theorem eqNoCommonEigenfunction1935 : EqNoCommonEigenfunction1935 := by
+  intro h hh
+  have hc : (h : ℂ) ≠ 0 := by exact_mod_cast hh.ne'
+  refine ⟨commutator_dist h, fun p₀ => ⟨𝓕 (TemperedDistribution.delta (-(p₀ / h))), ?_, ?_, ?_⟩, fun x => ⟨delta_ne x, ?_⟩,
+    fun T a b ha hb => ?_⟩
+  · intro h0
+    apply delta_ne (-(p₀ / h))
+    have h1 := congrArg (fun T : 𝓢'(ℝ, ℂ) => 𝓕⁻ T) h0
+    simp only [FourierTransform.fourierInv_fourier_eq] at h1
+    rw [h1]
+    ext g
+    rw [TemperedDistribution.fourierInv_apply]; rfl
+  · intro g
+    rw [TemperedDistribution.fourier_apply, TemperedDistribution.delta_apply, SchwartzMap.fourier_coe, Real.fourier_real_eq_integral_exp_smul]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
+    simp only [smul_eq_mul, planeWave]
+    congr 2
+    push_cast
+    field_simp
+  · ext g
+    change momentumDist h (𝓕 (TemperedDistribution.delta (-(p₀ / h)))) g = (p₀ : ℂ) * (𝓕 (TemperedDistribution.delta (-(p₀ / h)))) g
+    rw [momentumDist_apply]
+    simp only [TemperedDistribution.fourier_apply, TemperedDistribution.delta_apply, map_neg]
+    have h1 : 𝓕 (SchwartzMap.derivCLM ℂ ℂ g) (-(p₀ / h)) = (2 * Real.pi * I * ((-(p₀ / h) : ℝ) : ℂ)) • 𝓕 g (-(p₀ / h)) := by
+      rw [SchwartzMap.fourier_coe, SchwartzMap.fourier_coe,
+        show ((SchwartzMap.derivCLM ℂ ℂ g : 𝓢(ℝ, ℂ)) : ℝ → ℂ) = deriv g from funext (SchwartzMap.derivCLM_apply ℂ g)]
+      exact congrFun (Real.fourier_deriv g.integrable g.differentiable
+        (by simpa [funext (SchwartzMap.derivCLM_apply ℂ g)] using (SchwartzMap.derivCLM ℂ ℂ g).integrable)) _
+    have hp := pi_ne
+    rw [h1, smul_eq_mul]
+    push_cast
+    field_simp
+  · ext g
+    change positionDist (TemperedDistribution.delta x) g = (x : ℂ) * TemperedDistribution.delta x g
+    rw [positionDist_apply, TemperedDistribution.delta_apply, TemperedDistribution.delta_apply, xg_apply]
+  · have h1 := commutator_dist h T
+    rw [hb, ha, map_smul, map_smul, ha, hb, smul_comm, sub_self] at h1
+    exact (smul_eq_zero.1 h1.symm).resolve_left (div_ne_zero hc pi_ne)
 
 end Einstein1935.EPR
