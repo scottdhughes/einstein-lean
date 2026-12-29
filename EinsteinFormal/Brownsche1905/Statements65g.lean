@@ -12,8 +12,8 @@ suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560. The statem
 
 `f(x, t) dx` is the number of particles whose X-coordinate has grown by an amount between `x` and `x + dx` from the time `0` to the time `t`; `n` is the
 number of all particles. The print has (1), `∂f/∂t = D ∂²f/∂x²`, and "für `x ≷ 0` und `t = 0`" the conditions `f(x, t) = 0` and `∫ f(x, t) dx = n`.
-They are read here as follows: `f(x, t)` tends to `0` for `t → 0` at each `x ≠ 0`, and `∫ f(x, t) dx = n` for every `t > 0`. That `f ≥ 0`, as a number of
-particles, is used too. With the conditions read in this way it cannot be left out: this is the last part of the statement.
+They are read here as follows: `f(x, t)` tends to `0` for `t → 0` at each `x ≠ 0`, and `∫ f(x, t) dx = n` for every `t > 0`. That `f ≥ 0` is
+used too: `f(x, t) dx` is a number of particles. With the conditions read in this way it cannot be left out: this is the last part of the statement.
 -/
 
 namespace Einstein1905.Brownsche

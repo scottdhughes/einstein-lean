@@ -316,8 +316,8 @@ Here n > 0 and D > 0. The conditions of p. 558 «für x ≷ 0 und t = 0» are re
 | ∫f(x, t)dx = n for every t > 0, for this f | p. 558 | unnumbered (§ 4) | SAME | Printed as a condition on f, next to «t = 0». |
 | f(x, t) → 0 for t → 0 at each x ≠ 0, for this f | p. 558 | unnumbered (§ 4) | SAME | «für x ≷ 0 und t = 0 f(x, t) = 0», read as a limit. |
 | f ≥ 0 for t > 0, for this f | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: f(x, t)dx is «die Anzahl der Teilchen». |
-| every f ≥ 0 that meets these conditions, with ∂f/∂t continuous for t > 0, is this f for all x and all t > 0 | p. 558 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Das Problem … ist nun mathematisch vollkommen bestimmt; seine Lösung ist:». That the derivatives in (1) exist and that ∂f/∂t is continuous is added. f ≥ 0 is not written; f is a number of particles. |
-| without f ≥ 0, with the conditions read in this way, there is another solution | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the sentence of the row above, for a number of particles. |
+| every f ≥ 0 that meets these conditions, with ∂f/∂t continuous for t > 0, is this f for all x and all t > 0 | p. 558 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Das Problem … ist nun mathematisch vollkommen bestimmt; seine Lösung ist:». That the derivatives in (1) exist and that ∂f/∂t is continuous is added. f ≥ 0 is not written; it is implicit, since f(x, t)dx is a number of particles. |
+| without f ≥ 0, with the conditions read in this way, there is another solution | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the sentence of the row above, where f(x, t)dx is a number of particles. |
 
 **Printed results no statement covers:**
 
