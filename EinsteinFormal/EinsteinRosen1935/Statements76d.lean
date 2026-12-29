@@ -63,8 +63,8 @@ def EqChargedSolution1935 : Prop :=
 2. The solution (8a), `φ₄ = ε/(u² + ε²/2)^½`, `ds² = −du² − (u² + ε²/2)(dθ² + sin²θ dφ²) + [2u²/(2u² + ε²)] dt²`, "is free from singularities for all
    finite points": the `g_μν` and `φ₄` are regular functions and (9) holds at every point, also for `u = 0`, where `g₄₄` and `g` vanish.
 3. "for the removal of the singularity it is not necessary to take the ponderable mass `m` positive": for every real `m`, (8) has a bridge. The print gives
-   the case `m = 0` only; the substitution used here, `r = r₀ + u²` with `r₀ = m + (m² + ε²/2)^½`, is unprinted. It gives regular functions, `r₀ > 0`, and (9) at
-   every point, also for `u = 0`, where `g₄₄` and `g` vanish. -/
+   the case `m = 0` only; the substitution used here, `r = r₀ + u²` with `r₀ = m + (m² + ε²/2)^½ > 0`, is unprinted. It gives regular functions and (9) at every
+   point, also for `u = 0`, where `g₄₄` and `g` vanish. -/
 def EqChargedBridge1935 : Prop :=
   ∀ ε : ℝ, ε ≠ 0 →
     (∀ x : Point 4, x 0 ≠ 0 →

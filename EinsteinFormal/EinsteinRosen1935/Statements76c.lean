@@ -56,8 +56,8 @@ def EqHomogeneousField1935 : Prop :=
 1. For `m > 0` the `g_μν` of (5a) "are regular functions for all values of the variables", and (3a), `R*_kl = 0`, is "satisfied for all values of the
    independent variables": also for `u = 0`, where `g₄₄` and `g` vanish, and on the axis `sin θ = 0`.
 2. "no 'bridge' is possible that corresponds to a particle of negative mass", read for the substitution `u² = r − 2m` of (5a): for `m < 0`, `g₄₄` of (5)
-   is greater than `1` for every `r > 0`, so that it is nowhere `0`, and `g₄₄` of (5a), `u²/(u² + 2m)`, tends to infinity in absolute value where `u² = −2m`, that is
-   `r = 0`. -/
+   is greater than `1` for every `r > 0`, so that it is nowhere `0`, and `g₄₄` of (5a), `u²/(u² + 2m)`, tends to infinity in absolute value where
+   `u² = −2m`, that is `r = 0`. -/
 def EqBridgeField1935 : Prop :=
   (∀ α : ℝ, 0 < α → ∀ x : Point 4,
     (∀ μ ν : Fin 4, ContDiffAt ℝ ⊤ (fun z => gER α z μ ν) x) ∧

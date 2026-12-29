@@ -120,6 +120,7 @@ import EinsteinFormal.Brownsche1905.Proofs65g
 import EinsteinFormal.EPR1935.Proofs69
 import EinsteinFormal.EPR1935.Proofs69b
 import EinsteinFormal.EPR1935.Proofs69c
+import EinsteinFormal.EPR1935.Proofs69d
 import EinsteinFormal.OppenheimerSnyder1939.Proofs68
 import EinsteinFormal.Kerr1963.Proofs67
 import EinsteinFormal.Penrose1965.Proofs70
@@ -133,6 +134,8 @@ import EinsteinFormal.TOV1939.Proofs75b
 import EinsteinFormal.Hawking1975.Proofs73
 import EinsteinFormal.EinsteinRosen1935.Proofs76
 import EinsteinFormal.EinsteinRosen1935.Proofs76b
+import EinsteinFormal.EinsteinRosen1935.Proofs76c
+import EinsteinFormal.EinsteinRosen1935.Proofs76d
 import EinsteinFormal.ADM1959.Proofs77
 import EinsteinFormal.WeylPenrose1963.Proofs78
 import EinsteinFormal.WeylPenrose1963.Proofs78b

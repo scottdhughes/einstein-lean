@@ -263,14 +263,14 @@ lemma SData.dchr (h : SData A B C A1 B1 C1 A2 B2 C2 x) (μ ν σ c : Fin 4) :
   rw [pderiv_congr_nhds hev, pderiv_two x c hp hq]
 
 /-- The Ricci tensor of `gStatic A B C`, as a function of the values of `A`, `B`, `C` and their derivatives. -/
-noncomputable def ricS (A A1 A2 B B1 B2 C C1 C2 t : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+noncomputable def ricS (A A1 B B1 B2 C C1 C2 t : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   let R1 := -1 + B2 / (2 * A) + B1 * C1 / (4 * A * C) - A1 * B1 / (4 * A ^ 2)
   Matrix.diagonal ![C2 / (2 * C) - C1 ^ 2 / (4 * C ^ 2) + B2 / B - B1 ^ 2 / (2 * B ^ 2) - A1 * C1 / (4 * A * C) - A1 * B1 / (2 * A * B),
     R1, Real.sin t ^ 2 * R1,
     -(C2 / (2 * A)) + C1 ^ 2 / (4 * A * C) - B1 * C1 / (2 * A * B) + A1 * C1 / (4 * A ^ 2)]
 
 lemma SData.ricci_eq (h : SData A B C A1 B1 C1 A2 B2 C2 x) (i k : Fin 4) :
-    ricci (gStatic A B C) x i k = ricS (A (x 0)) (A1 (x 0)) A2 (B (x 0)) (B1 (x 0)) B2 (C (x 0)) (C1 (x 0)) C2 (x 1) i k := by
+    ricci (gStatic A B C) x i k = ricS (A (x 0)) (A1 (x 0)) (B (x 0)) (B1 (x 0)) B2 (C (x 0)) (C1 (x 0)) C2 (x 1) i k := by
   have hA := h.hA
   have hB := h.hB
   have hC := h.hC
