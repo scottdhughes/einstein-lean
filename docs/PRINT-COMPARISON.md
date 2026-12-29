@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 53 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
+Each clause of the 57 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -214,12 +214,57 @@ The energy and the conditions of the problem may depend on the position of the w
 | (⟹) if J is constant, then J has a derivative and −∂F/∂V∗ = (RT/N)ν for all V∗ of the interval | p. 553 | unnumbered (§ 2) | NOT IN PRINT | nearest: the display for p, in the setting of `EqOsmotic1905`. |
 | (⟸) if J has a derivative and −∂F/∂V∗ = (RT/N)ν for all V∗ of the interval, then J is constant | p. 553 | unnumbered (§ 2) | NOT IN PRINT | as the row above. |
 
+### `EqForceBalance1905` (`Statements65e.lean`)
+
+K and ν are continuous from x = 0 to x = l in the four statements of `Statements65e.lean`; the print says nothing of this, and the rows do not repeat it. A virtual displacement is a continuously differentiable δx that is zero at the planes x = 0 and x = l. The print has «für eine beliebige virtuelle Verrückung δx der suspendierten Substanz» and does not say that δx is zero there.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for every continuously differentiable δx, zero at the planes or not: ∫₀ˡ R(ν/N)(∂δx/∂x) dx = (R/N)(ν(l)δx(l) − ν(0)δx(0)) − (R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the display of the next row, which has no term from the planes. |
+| for every virtual displacement, ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | HYPOTHESIS NOT IN PRINT | «δS = ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx». That δx is zero at the planes is added. |
+| if δF = 0 for every smooth δx that vanishes near the planes, ν has a derivative at every x between them | p. 554 | (1) | NOT IN PRINT | nearest: the print writes ∂ν/∂x in (1). |
+| if δF = 0 for every smooth δx that vanishes near the planes, −Kν + (RT/N)∂ν/∂x = 0 at every x between them | p. 554 | (1) | SAME | «Die gesuchte Gleichgewichtsbedingung ist also: (1) −Kν + (RT/N)∂ν/∂x = 0», from δF = δE − TδS = 0 for every virtual displacement. δE and the first form of δS are taken as printed. The statement uses δF = 0 for a part of the virtual displacements only. |
+| under the same condition, Kν − ∂p/∂x = 0 with p = (RT/N)ν | p. 554 | second form of (1) | SAME | «oder Kν − ∂p/∂x = 0». |
+| if (1) holds at every x between the planes, δF = 0 for every virtual displacement | p. 554 | (1) | NOT IN PRINT | nearest: (1) as «Die gesuchte Gleichgewichtsbedingung», found from δF = 0; the converse is not written. |
+| (⟹) if δF = 0 for every continuously differentiable δx, zero at the planes or not, then ν = 0 from x = 0 to x = l | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «für eine beliebige virtuelle Verrückung». |
+| (⟸) if ν = 0 from x = 0 to x = l, then δF = 0 for all these δx | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
+
+### `EqDiffusionForce1905` (`Statements65e.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) δF = 0 for every virtual displacement, and νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes, with K and ν not zero everywhere between them: D = (RT/N)·1/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen.» That K and ν are not zero everywhere is added; the print divides by ∂ν/∂x tacitly. |
+| (⟸) under the same conditions on δF, K and ν, D = (RT/N)·1/(6πkP) implies νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the condition of the dynamic equilibrium; the converse is not printed. |
+
+### `EqDisplacedColumn1905` (`Statements65e.lean`)
+
+The print gives δE and δS with the words «Man hat dann» (p. 554) and writes no E, S or F for the substance. The statement takes E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx, and moves the substance at x to x + ε δx.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for every virtual displacement the displaced substance has a density for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the «virtuelle Verrückung δx der suspendierten Substanz». |
+| between any two displaced planes there are as many particles as before, for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
+| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553). |
+| dE/dε = −∫₀ˡ Kν δx dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δE = −∫₀ˡ Kν δx dx», without an expression for E. |
+| dS/dε = ∫₀ˡ R(ν/N)(∂δx/∂x) dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the first form of δS, without an expression for S. |
+| dF/dε = δE − TδS at ε = 0, for F = E − TS | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δF = δE − TδS = 0». |
+
+### `EqColumnMinimum1905` (`Statements65e.lean`)
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| (⟹) if δF = 0 for every virtual displacement, then ν(x) = ν(0) exp((N/(RT))∫₀ˣ K) | p. 554 | (1) | NOT IN PRINT | nearest: (1), which the print does not integrate. |
+| (⟸) if ν(x) = ν(0) exp((N/(RT))∫₀ˣ K), then δF = 0 for every virtual displacement | p. 554 | (1) | NOT IN PRINT | as the row above. |
+| (⟹) if δF = 0 for every virtual displacement, the free energy of ν ≥ 0 is the least among the continuous densities ≥ 0 with the same number of particles | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: in equilibrium «verschwindet» the variation of the free energy; a minimum is not mentioned. |
+| (⟸) if the free energy of ν ≥ 0 is the least among them, then δF = 0 for every virtual displacement | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
+| if δF = 0 for every virtual displacement, no other of these densities has the same free energy | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
+
 **Printed results no statement covers:**
 
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
 - p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
 - p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; the closing sentence of § 2, that dissolved molecules and suspended bodies of equal number behave quite alike with regard to osmotic pressure at great dilution (in the statements the number n is the only property of the particles in p; the dilution does not occur).
-- p. 554: δF = δE − TδS = 0, δE = −∫₀ˡ Kν δx dx, δS = −(R/N)∫₀ˡ (∂ν/∂x) δx dx, and the derivation of (1) from them (the statements take (1) as a hypothesis).
+- p. 554: that in thermodynamic equilibrium the variation of the free energy vanishes, and that δE and the first form of δS are the variations of the energy and the entropy (`EqForceBalance1905` takes these as given; the energy and the entropy in `EqDisplacedColumn1905` are not in the print).
 - pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
 - p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
@@ -922,7 +967,7 @@ Clauses by verdict and directory.
 | Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lichtquanten1905 | 8 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 | 33 |
-| Brownsche1905 | 8 | 12 | 0 | 2 | 1 | 0 | 0 | 5 | 11 | 0 | 31 |
+| Brownsche1905 | 12 | 14 | 0 | 2 | 1 | 0 | 0 | 7 | 28 | 0 | 52 |
 | Schwarzschild1916 | 11 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 | 62 |
 | ReissnerNordstrom1916 | 3 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 | 33 |
 | Friedmann1922 | 8 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 | 25 |
@@ -930,4 +975,4 @@ Clauses by verdict and directory.
 | FLRW1935 | 4 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 | 36 |
-| **Total** | **53** | **78** | **23** | **20** | **14** | **7** | **3** | **16** | **133** | **4** | **298** |
+| **Total** | **57** | **80** | **23** | **20** | **14** | **7** | **3** | **18** | **150** | **4** | **319** |

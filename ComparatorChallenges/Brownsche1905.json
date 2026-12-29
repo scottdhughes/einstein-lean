@@ -9,7 +9,11 @@
     "Einstein1905.Brownsche.eqAvogadroBrownian1905",
     "Einstein1905.Brownsche.eqEqualCells1905",
     "Einstein1905.Brownsche.eqOsmotic1905",
-    "Einstein1905.Brownsche.eqOsmoticWall1905"
+    "Einstein1905.Brownsche.eqOsmoticWall1905",
+    "Einstein1905.Brownsche.eqForceBalance1905",
+    "Einstein1905.Brownsche.eqDiffusionForce1905",
+    "Einstein1905.Brownsche.eqDisplacedColumn1905",
+    "Einstein1905.Brownsche.eqColumnMinimum1905"
   ],
   "definition_names": [],
   "permitted_axioms": [

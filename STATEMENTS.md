@@ -23,7 +23,7 @@ Namespace `Einstein1905.Lichtquanten`, 8 statements.
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Brownsche`, 8 statements.
+Namespace `Einstein1905.Brownsche`, 12 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -35,6 +35,10 @@ Namespace `Einstein1905.Brownsche`, 8 statements.
 | 65 | `EqEqualCells1905` | `eqEqualCells1905` (Proofs65d.lean) | Statements65d.lean | § 2 (p. 553). `P` is the probability of the states: for a set of states, the integral over those of them that count in `B`, divided by `B`; the print has this for `dB`, … |
 | 65 | `EqOsmotic1905` | `eqOsmotic1905` (Proofs65d.lean) | Statements65d.lean | § 2 (pp. 551–553). First part: with `S = Ē/T + 2ϰ lg ∫ e^{−E/(2ϰT)} dp₁ … dp_l` and `2ϰN = R`, `Ē − TS` is the printed `F = −(R/N) T lg ∫ e^{−EN/(RT)} dp₁ … dp_l` (the … |
 | 65 | `EqOsmoticWall1905` | `eqOsmoticWall1905` (Proofs65d.lean) | Statements65d.lean | Unprinted. Here the conditions `G w` and the energy `E w` may depend on the position of the wall, given by the size `w` of `V*`, `v₁ &lt; w &lt; v₂`. For each `w`, … |
+| 65 | `EqForceBalance1905` | `eqForceBalance1905` (Proofs65e.lean) | Statements65e.lean | § 3 (p. 554): the equilibrium condition (1), `−Kν + (RT/N)∂ν/∂x = 0`, from `δF = 0` for every virtual displacement. In five parts; in the first two `ν` has a derivative … |
+| 65 | `EqDiffusionForce1905` | `eqDiffusionForce1905` (Proofs65e.lean) | Statements65e.lean | § 3 (pp. 554–555): "Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen." Here from … |
+| 65 | `EqDisplacedColumn1905` | `eqDisplacedColumn1905` (Proofs65e.lean) | Statements65e.lean | Unprinted; the print gives `δE` and `δS` with the words "Man hat dann" (p. 554). For every virtual displacement `δx` there are such densities `μ ε` of the displaced … |
+| 65 | `EqColumnMinimum1905` | `eqColumnMinimum1905` (Proofs65e.lean) | Statements65e.lean | Unprinted. For a continuous `ν ≥ 0` the following are equivalent: * `δF = 0` for every virtual displacement; * `ν(x) = ν(0) exp((N/(RT))∫₀ˣ K)` for all `x` from `0` to … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 

@@ -41,7 +41,8 @@ noncomputable def entropyVariation (R N l : ℝ) (ν δx : ℝ → ℝ) : ℝ :=
 noncomputable def freeEnergyVariation (R T N l : ℝ) (K ν δx : ℝ → ℝ) : ℝ :=
   energyVariation l K ν δx - T * entropyVariation R N l ν δx
 
-/-- § 3 (p. 554), in five parts.
+/-- § 3 (p. 554): the equilibrium condition (1), `−Kν + (RT/N)∂ν/∂x = 0`, from `δF = 0` for every virtual displacement. In five parts; in the first two `ν`
+has a derivative at every `x` between the planes, and the derivative is integrable.
 
 1. For every continuously differentiable `δx`, zero at the planes or not, `δS = (R/N)(ν(l)δx(l) − ν(0)δx(0)) − (R/N)∫₀ˡ (∂ν/∂x) δx dx`.
 2. For every virtual displacement the two printed forms agree: `δS = ∫₀ˡ R (ν/N) (∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx`.
