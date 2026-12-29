@@ -1,5 +1,5 @@
 import EinsteinFormal.Brownsche1905.Statements65g
-import EinsteinFormal.Brownsche1905.Proofs65
+import EinsteinFormal.Brownsche1905.Proofs65f
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Measure.LevyConvergence
@@ -441,11 +441,6 @@ private lemma unique_solution (hn : 0 < n) (hD : 0 < D) (H : PointSource n D f) 
 
 /-! ### Two solutions: `(1 + c x/t)` times the normal density -/
 
-private lemma density_pdf {x t : ℝ} (hD : 0 < D) (ht : 0 < t) : brownianDensity n D x t = n * gaussianPDFReal 0 (2 * D * t).toNNReal x := by
-  rw [gaussianPDFReal, Real.coe_toNNReal _ (by positivity), brownianDensity, show 2 * Real.pi * (2 * D * t) = 4 * Real.pi * D * t by ring,
-    show 2 * (2 * D * t) = 4 * D * t by ring, sub_zero]
-  ring
-
 private lemma density_dx (x t : ℝ) : HasDerivAt (fun y => brownianDensity n D y t) (-(2 * x) / (4 * D * t) * brownianDensity n D x t) x := by
   have h : HasDerivAt (fun y : ℝ => -(y ^ 2) / (4 * D * t)) (-(2 * x) / (4 * D * t)) x := by
     simpa using ((hasDerivAt_pow 2 x).neg).div_const (4 * D * t)
@@ -519,9 +514,9 @@ private lemma tilt_total (hD : 0 < D) (c : ℝ) {t : ℝ} (ht : 0 < t) : Integra
   have hv : (2 * D * t).toNNReal ≠ 0 := by simpa using by positivity
   have hb : 0 < 1 / (4 * D * t) := by positivity
   have i0 : Integrable fun x => brownianDensity n D x t := by
-    simp_rw [density_pdf (n := n) hD ht]; exact (integrable_gaussianPDFReal _ _).const_mul n
+    simp_rw [normal_pdf (n := n) hD ht]; exact (integrable_gaussianPDFReal _ _).const_mul n
   have e0 : ∫ x, brownianDensity n D x t = n := by
-    simp_rw [density_pdf (n := n) hD ht]; rw [integral_const_mul, integral_gaussianPDFReal_eq_one _ hv, mul_one]
+    simp_rw [normal_pdf (n := n) hD ht]; rw [integral_const_mul, integral_gaussianPDFReal_eq_one _ hv, mul_one]
   have i1 : Integrable fun x => c / t * (x * brownianDensity n D x t) := by
     refine (((integrable_mul_exp_neg_mul_sq hb).const_mul (n / √(4 * Real.pi * D * t))).congr (Eventually.of_forall fun x => ?_)).const_mul (c / t)
     simp only [brownianDensity]

@@ -1,6 +1,6 @@
 # Statements compared with the printed papers
 
-Each clause of the 57 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
+Each clause of the 62 statements in the nine directories below was compared with the printed pages of the papers that the introduction of its section names. A clause is a conjunct of a statement, or one direction of an equivalence. A clause counts as printed only when a page of those papers states it in words or in a display; a clause that adds a value, a rate or a formula to printed words is rated STRONGER. Counted as notation: other names, units and signature, a nonzero factor, moving a term, a change of chart, the reversal of time, and reading the components off a printed line element. Einstein's field equations with the Ricci tensor and with the Einstein tensor count as one system. Jacobians, inverses and the values of determinants are not counted as notation. A printed general formula taken at one point or at one value of a parameter gives a SPECIAL CASE. What a paper lays down for every metric, as a definition or a convention (a symmetrical metric tensor, a negative determinant), is not counted as a statement about the metric of the clause; the note names it. A clause that follows from the printed text only by a derivation is rated NOT IN PRINT, and its note gives the nearest printed passage. Page numbers are the printed page numbers of the journal or book.
 
 Verdicts:
 
@@ -261,6 +261,64 @@ Here ν ≥ 0 from x = 0 to x = l.
 | (⟸) if the free energy of ν is the least among them, then δF = 0 for every virtual displacement | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
 | if δF = 0 for every virtual displacement, no other of these densities has the same free energy | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
 
+### `EqJumpStep1905` (`Statements65f.lean`)
+
+The number of particles in a set is taken as n > 0 times the probability for one particle. The place X at the time t has the density f(x, t)/n, the displacement J in the time τ the density φ, and f and φ are measurable.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for φ(Δ) = φ(−Δ), and X and J independent: the number of particles in a set B at the time t + τ is ∫_B (∫ f(x + Δ, t)φ(Δ)dΔ) dx | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Aus der Definition der Funktion φ(Δ) ergibt sich leicht die Anzahl der Teilchen», for the planes x and x + dx. That the displacement of a particle is independent of its place is added; p. 556 has the motions of different particles, and of one particle in different times, independent of each other. |
+| without φ(Δ) = φ(−Δ), the same with f(x − Δ, t) in place of f(x + Δ, t) | p. 557 | unnumbered (§ 4) | NOT IN PRINT | nearest: the display of the row above; φ(Δ) = φ(−Δ) is a condition of p. 556. |
+
+### `EqJumpExpansion1905` (`Statements65f.lean`)
+
+Here φ ≥ 0, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ), and φ(Δ) = 0 for \|Δ\| > δ, with some δ > 0. The print has φ different from zero «nur für sehr kleine Werte von Δ» (p. 556).
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| ∫Δᵏφ(Δ)dΔ = 0 for every odd k | p. 557 | unnumbered (§ 4) | SAME | «Auf der rechten Seite verschwindet wegen φ(x) = φ(−x) das zweite, vierte etc. Glied». |
+| ∫Δ^(2j+2)φ(Δ)dΔ ≤ δ²∫Δ^(2j)φ(Δ)dΔ for j = 0, 1, 2, … | p. 557 | unnumbered (§ 4) | NOT IN PRINT | nearest: of the first, third, fifth etc. terms «jedes folgende gegen das vorhergehende sehr klein ist». The terms contain the derivatives of f too; the clause has the integrals only. |
+| if g(x + Δ) is the sum of its Taylor series at x for \|Δ\| < r, with some r > δ, then ∫g(x + Δ)φ(Δ)dΔ is the sum of the series integrated term by term | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Diese Entwicklung können wir unter dem Integral vornehmen, da zu letzterem nur sehr kleine Werte von Δ etwas beitragen.» The print writes the expansion «in inf.» and gives no condition for it. |
+| under the same condition, it is the sum of the first, third, fifth etc. terms alone | p. 557 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | as the row above, with the sentence of the first row. |
+
+### `EqDiffusionFromJumps1905` (`Statements65f.lean`)
+
+A law φ is one with φ ≥ 0, ∫φ(Δ)dΔ = 1 and φ(Δ) = φ(−Δ).
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| for one τ > 0, and φ(Δ) = 0 for \|Δ\| > δ: \|∂f/∂t − D ∂²f/∂x²\| ≤ Aτ/2 + BDδ²/12 at x and t, with D = (1/τ)∫(Δ²/2)φ(Δ)dΔ, if f(x, t + τ) = ∫f(x + Δ, t)φ(Δ)dΔ, f(x, ·) is twice continuously differentiable with \|∂²f/∂t²\| ≤ A from t to t + τ, and f(·, t) four times with \|∂⁴f/∂x⁴\| ≤ B from x − δ to x + δ | pp. 557–558 | (1) of § 4 | NOT IN PRINT | nearest: «da τ sehr klein ist», for f(x, t + τ) = f(x, t) + τ ∂f/∂t, and «indem wir … nur das erste und dritte Glied der rechten Seite berücksichtigen»; the print gives no bound. |
+| for laws φ_τ with ∫Δ²φ_τ(Δ)dΔ finite: ∂f/∂t = D ∂²f/∂x² at x and t, if f(x, t + τ) = ∫f(x + Δ, t)φ_τ(Δ)dΔ for all small τ > 0 and, for τ → 0, (1/τ)∫(Δ²/2)φ_τ(Δ)dΔ → D and (1/τ)∫Δ²φ_τ(Δ)dΔ over \|Δ\| > δ tends to 0 for each δ > 0 | p. 558 | (1) of § 4 | HYPOTHESIS NOT IN PRINT | The print has (1) from the same equation with one τ, «sehr klein», and D = (1/τ)∫(Δ²/2)φ(Δ)dΔ. That there is a law for each small τ, with these limits, and that f(·, t) is measurable, bounded and twice continuously differentiable at x and f(x, ·) differentiable at t, is added. |
+| φ_τ(Δ) = exp(−Δ²/(4Dτ))/√(4πDτ), D > 0, is such a law for every τ > 0 | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the solution f(x, t) of p. 558, which has this form. |
+| ∫Δ²φ_τ(Δ)dΔ is finite for this φ_τ | p. 559 | unnumbered (§ 4) | NOT IN PRINT | nearest: λ_x = √(x̄²) = √(2Dt). |
+| (1/τ)∫(Δ²/2)φ_τ(Δ)dΔ = D for this φ_τ | p. 559 | unnumbered (§ 4) | NOT IN PRINT | as the row above. |
+| (1/τ)∫Δ²φ_τ(Δ)dΔ over \|Δ\| > δ tends to 0 for τ → 0, for this φ_τ and each δ > 0 | p. 556 | unnumbered (§ 4) | NOT IN PRINT | nearest: φ is different from zero «nur für sehr kleine Werte von Δ». |
+| f(x, t) = (n/√(4πDt))·exp(−x²/(4Dt)) satisfies f(x, t + τ) = ∫f(x + Δ, t)φ_τ(Δ)dΔ with this φ_τ for all t, τ > 0 | pp. 557–558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the equation for f(x, t + τ), p. 557, and the solution of (1), p. 558. |
+
+### `EqManyJumps1905` (`Statements65f.lean`)
+
+The displacements of one particle in successive times τ > 0 are independent and have the same law φ, with ∫Δ²φ(Δ)dΔ finite; D = (1/τ)∫(Δ²/2)φ(Δ)dΔ.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| D > 0 | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the definition of D. |
+| the mean square of the sum of m displacements is 2D·mτ | p. 559 | unnumbered (§ 4) | NOT IN PRINT | nearest: λ_x = √(x̄²) = √(2Dt), found from the solution of (1). |
+| for m → ∞, with φ and τ fixed, the mean of each bounded continuous function of the sum of m displacements divided by √(mτ) tends to its mean with the density exp(−x²/(4D))/√(4πD) | pp. 558–559 | unnumbered (§ 4) | NOT IN PRINT | nearest: «Die Häufigkeitsverteilung der in einer beliebigen Zeit t erfolgten Lagenänderungen ist also dieselbe wie die der zufälligen Fehler». |
+
+### `EqPointSource1905` (`Statements65g.lean`)
+
+Here n > 0 and D > 0. The conditions of p. 558 «für x ≷ 0 und t = 0» are read as follows: f(x, t) → 0 for t → 0 at each x ≠ 0, and ∫f(x, t)dx = n for every t > 0.
+
+| Clause | Page | Display | Verdict | Note |
+|---|---|---|---|---|
+| f = (n/√(4πDt))·exp(−x²/(4Dt)) has the derivatives in (1) and satisfies (1) for t > 0 | p. 558 | (1) of § 4; unnumbered | SAME | «seine Lösung ist:», with this f. |
+| ∂f/∂t is continuous for t > 0, for this f | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the display of f. |
+| ∫f(x, t)dx = n for every t > 0, for this f | p. 558 | unnumbered (§ 4) | SAME | Printed as a condition on f, next to «t = 0». |
+| f(x, t) → 0 for t → 0 at each x ≠ 0, for this f | p. 558 | unnumbered (§ 4) | SAME | «für x ≷ 0 und t = 0 f(x, t) = 0», read as a limit. |
+| f ≥ 0 for t > 0, for this f | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: f(x, t)dx is «die Anzahl der Teilchen». |
+| every f ≥ 0 that meets these conditions, with ∂f/∂t continuous for t > 0, is this f for all x and all t > 0 | p. 558 | unnumbered (§ 4) | HYPOTHESIS NOT IN PRINT | «Das Problem … ist nun mathematisch vollkommen bestimmt; seine Lösung ist:». That the derivatives in (1) exist and that ∂f/∂t is continuous is added. f ≥ 0 is not written; f is a number of particles. |
+| without f ≥ 0, with the conditions read in this way, there is another solution | p. 558 | unnumbered (§ 4) | NOT IN PRINT | nearest: the sentence of the row above, for a number of particles. |
+
 **Printed results no statement covers:**
 
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
@@ -268,8 +326,9 @@ Here ν ≥ 0 from x = 0 to x = l.
 - p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; the closing sentence of § 2, that dissolved molecules and suspended bodies of equal number behave quite alike with regard to osmotic pressure at great dilution (in the statements the number n is the only property of the particles in p; the dilution does not occur).
 - p. 554: that in thermodynamic equilibrium the variation of the free energy vanishes, and that the energy and the entropy of the substance have the variations δE and δS (`EqForceBalance1905` takes these as given; `EqDisplacedColumn1905` derives δE and the first form of δS from an energy and an entropy that are not in the print).
 - p. 555: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x, each by itself (the statements have them in (2) only).
-- pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
-- p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
+- p. 556 (§ 4): that the particles move independently of each other, that the motions of one particle in different times are independent if the times are not too small, and that the displacements in the time τ have a law, dn = nφ(Δ)dΔ (the statements take φ as given).
+- p. 557: that of the first, third, fifth etc. terms each is very small against the one before (`EqJumpExpansion1905` has a bound for the integrals in them only).
+- p. 558: that f(x, t), counted for each particle from its place at t = 0, changes according to (1) too, and that the interaction of the diffusing particles is neglected (`EqPointSource1905` takes (1) as a condition).
 
 ## Schwarzschild1916
 
@@ -969,7 +1028,7 @@ Clauses by verdict and directory.
 | Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lichtquanten1905 | 8 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 | 33 |
-| Brownsche1905 | 12 | 12 | 0 | 4 | 1 | 0 | 0 | 7 | 28 | 0 | 52 |
+| Brownsche1905 | 17 | 16 | 0 | 4 | 1 | 0 | 0 | 12 | 42 | 0 | 75 |
 | Schwarzschild1916 | 11 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 | 62 |
 | ReissnerNordstrom1916 | 3 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 | 33 |
 | Friedmann1922 | 8 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 | 25 |
@@ -977,4 +1036,4 @@ Clauses by verdict and directory.
 | FLRW1935 | 4 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 | 36 |
-| **Total** | **57** | **78** | **23** | **22** | **14** | **7** | **3** | **18** | **150** | **4** | **319** |
+| **Total** | **62** | **82** | **23** | **22** | **14** | **7** | **3** | **23** | **164** | **4** | **342** |

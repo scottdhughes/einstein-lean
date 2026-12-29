@@ -465,7 +465,7 @@ p. 1113, for fields of the signature of diag(−1, −1, −1, 1) and an invaria
 at which the first derivatives of the g_μν vanish, and 1, added in `v2.14.0`, goes beyond the print: the field equations for the
 invariants of p. 1113 of 1916, a constant one included. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 99 statements of the eighteen further directories are outside this record; for 57 of them,
+Einstein's 1922 remark, the 104 statements of the eighteen further directories are outside this record; for 62 of them,
 in nine directories, the comparison with the prints is in
 [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 39 more, in eight directories, it is in their docstrings (four of
 them added in `v2.1.0` and compared in `v2.1.1`, six added and compared in `v2.3.0`), and the three statements of `KerrNewman1965` were not compared.

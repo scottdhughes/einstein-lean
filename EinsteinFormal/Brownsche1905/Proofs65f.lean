@@ -333,7 +333,8 @@ private lemma limit_step (f : ℝ → ℝ → ℝ) (φ : ℝ → ℝ → ℝ) (x
 
 /-! ### The normal density as the law of the displacements -/
 
-private lemma normal_pdf {n D x t : ℝ} (hD : 0 < D) (ht : 0 < t) : brownianDensity n D x t = n * gaussianPDFReal 0 (2 * D * t).toNNReal x := by
+/-- `brownianDensity n D x t` is `n` times the density of the normal distribution with the mean `0` and the variance `2Dt`. -/
+lemma normal_pdf {n D x t : ℝ} (hD : 0 < D) (ht : 0 < t) : brownianDensity n D x t = n * gaussianPDFReal 0 (2 * D * t).toNNReal x := by
   rw [gaussianPDFReal, Real.coe_toNNReal _ (by positivity), brownianDensity, show 2 * Real.pi * (2 * D * t) = 4 * Real.pi * D * t by ring,
     show 2 * (2 * D * t) = 4 * D * t by ring, sub_zero]
   ring
@@ -420,6 +421,10 @@ theorem eqDiffusionFromJumps1905 : EqDiffusionFromJumps1905 :=
 
 /-! ### Many displacements -/
 
+private lemma law_prob {φ : ℝ → ℝ} (hφ : JumpLaw φ) : IsProbabilityMeasure (volume.withDensity fun Δ => ENNReal.ofReal (φ Δ)) := ⟨by
+  rw [withDensity_apply _ .univ, Measure.restrict_univ, ← ofReal_integral_eq_lintegral_ofReal hφ.2.1 (Eventually.of_forall hφ.1), hφ.2.2.1,
+    ENNReal.ofReal_one]⟩
+
 private lemma jumpD_pos {φ : ℝ → ℝ} {τ : ℝ} (hφ : JumpLaw φ) (h2 : Integrable fun Δ => Δ ^ 2 * φ Δ) (hτ : 0 < τ) : 0 < jumpD φ τ := by
   have hn : 0 ≤ᵐ[volume] fun Δ => Δ ^ 2 * φ Δ := Eventually.of_forall fun Δ => mul_nonneg (sq_nonneg _) (hφ.1 Δ)
   have h0 : 0 ≤ ∫ Δ, Δ ^ 2 * φ Δ := integral_nonneg_of_ae hn
@@ -493,13 +498,23 @@ theorem eqManyJumps1905 : EqManyJumps1905 := by
     · refine integral_congr_ae (Eventually.of_forall fun x => ?_)
       simp only [normal_pdf (n := 1) hD one_pos, smul_eq_mul]; ring
 
+/-- The conditions of `EqJumpStep1905` can be met for every `f ≥ 0` with `∫ f(x) dx = n > 0` and every law `φ`, both measurable. -/
+theorem jump_step_exists (n : ℝ) (f φ : ℝ → ℝ) (hn : 0 < n) (hf0 : ∀ x, 0 ≤ f x) (hf : Integrable f) (hfn : ∫ x, f x = n) (hφ : JumpLaw φ) :
+    ∃ (S : Type) (_ : MeasurableSpace S) (μ : Measure S) (X J : S → ℝ), IsProbabilityMeasure μ ∧ AEMeasurable X μ ∧ AEMeasurable J μ ∧ IndepFun X J μ ∧
+      μ.map X = volume.withDensity (fun x => ENNReal.ofReal (f x / n)) ∧ μ.map J = volume.withDensity (fun Δ => ENNReal.ofReal (φ Δ)) := by
+  have p1 : IsProbabilityMeasure (volume.withDensity fun x => ENNReal.ofReal (f x / n)) := ⟨by
+    rw [withDensity_apply _ .univ, Measure.restrict_univ, ← ofReal_integral_eq_lintegral_ofReal (hf.div_const n)
+      (Eventually.of_forall fun x => div_nonneg (hf0 x) hn.le), integral_div, hfn, div_self hn.ne', ENNReal.ofReal_one]⟩
+  have p2 := law_prob hφ
+  refine ⟨ℝ × ℝ, inferInstance, (volume.withDensity fun x => ENNReal.ofReal (f x / n)).prod (volume.withDensity fun Δ => ENNReal.ofReal (φ Δ)),
+    Prod.fst, Prod.snd, inferInstance, measurable_fst.aemeasurable, measurable_snd.aemeasurable, ?_, by simp, by simp⟩
+  exact indepFun_prod (X := id) (Y := id) measurable_id measurable_id
+
 /-- The conditions of `EqManyJumps1905` can be met for every law `φ`: there are independent displacements with this law. -/
 theorem jumps_exist (φ : ℝ → ℝ) (hφ : JumpLaw φ) :
     ∃ (S : Type) (_ : MeasurableSpace S) (μ : Measure S) (J : ℕ → S → ℝ), IsProbabilityMeasure μ ∧ (∀ i, AEMeasurable (J i) μ) ∧ iIndepFun J μ ∧
       ∀ i, μ.map (J i) = volume.withDensity (fun Δ => ENNReal.ofReal (φ Δ)) := by
-  have : IsProbabilityMeasure (volume.withDensity fun Δ => ENNReal.ofReal (φ Δ)) := ⟨by
-    rw [withDensity_apply _ .univ, Measure.restrict_univ, ← ofReal_integral_eq_lintegral_ofReal hφ.2.1 (Eventually.of_forall hφ.1), hφ.2.2.1,
-      ENNReal.ofReal_one]⟩
+  have := law_prob hφ
   obtain ⟨S, m, μ, J, hJ, hl, hi, hp⟩ := exists_iid ℕ (volume.withDensity fun Δ => ENNReal.ofReal (φ Δ))
   exact ⟨S, m, μ, J, hp, fun i => (hJ i).aemeasurable, hi, fun i => (hl i).map_eq⟩
 

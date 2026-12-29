@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.15.0"
+RELEASE_VERSION = "2.16.0"
 
 PAPERS_META = [
     {
@@ -43,7 +43,7 @@ PAPERS_META = [
         "date_sort": "1905-05-11",
         "citation": "Annalen der Physik 17 (1905), 549–560",
         "dir": "Brownsche1905",
-        "release": "v1.4 + v2.12 + v2.13 + v2.14 + v2.15",
+        "release": "v1.4 + v2.12 + v2.13 + v2.14 + v2.15 + v2.16",
         "errata_heading": "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (1905)",
         "topic": "Quantum & Statistical",
     },

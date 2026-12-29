@@ -13,7 +13,12 @@
     "Einstein1905.Brownsche.eqForceBalance1905",
     "Einstein1905.Brownsche.eqDiffusionForce1905",
     "Einstein1905.Brownsche.eqDisplacedColumn1905",
-    "Einstein1905.Brownsche.eqColumnMinimum1905"
+    "Einstein1905.Brownsche.eqColumnMinimum1905",
+    "Einstein1905.Brownsche.eqJumpStep1905",
+    "Einstein1905.Brownsche.eqJumpExpansion1905",
+    "Einstein1905.Brownsche.eqDiffusionFromJumps1905",
+    "Einstein1905.Brownsche.eqManyJumps1905",
+    "Einstein1905.Brownsche.eqPointSource1905"
   ],
   "definition_names": [],
   "permitted_axioms": [

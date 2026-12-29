@@ -42,6 +42,30 @@ docstring and in the scope section of the [README](README.md).
 | `v2.13.0` | 743 + 16 | `Nov1915` leg `80h` (two statements, unprinted: √−g to the third order at a point where the first derivatives of the g_μν vanish), `Lichtquanten1905` leg `64c` (two: N from the constants of Planck's formula, the gas law), `Brownsche1905` leg `65c` (one: N from λ_x). No earlier statement changed. The benchmark files are exported again as `v2.13.0`. See below. |
 | `v2.14.0` | 747 + 16 | `Brownsche1905` leg `65d` (three statements: the osmotic pressure from the molecular theory of heat, § 2; one of them unprinted), `Hamilton1916` leg `51h` (one, unprinted: the field equations for every invariant of p. 1113, a constant one included). No earlier statement changed. The benchmark files are exported again as `v2.14.0`. See below. |
 | `v2.15.0` | 751 + 16 | `Brownsche1905` leg `65e` (four statements: the equilibrium condition (1) of § 3 from the variation of the free energy, and the diffusion coefficient from this and (2); two of them unprinted). No earlier statement changed. The benchmark files are exported again as `v2.15.0`. See below. |
+| `v2.16.0` | 756 + 16 | `Brownsche1905` legs `65f` (four statements: the diffusion equation of § 4 from the law φ(Δ) of the displacements; one of them unprinted) and `65g` (one: the diffusion from one point, with the uniqueness of the solution, p. 558). No earlier statement changed. The benchmark files are exported again as `v2.16.0`. See below. |
+
+## `v2.16.0`
+
+- `Brownsche1905` leg `65f` has the argument of § 4, pp. 556–558. The displacements Δ in the time τ have a law φ ≥ 0 with ∫φ(Δ)dΔ = 1 and φ(Δ) = φ(−Δ).
+  - `EqJumpStep1905` (p. 557): if the displacement of a particle is independent of its place, the number of particles in a set B at the time t + τ is
+    ∫_B (∫f(x + Δ, t)φ(Δ)dΔ) dx, where the number is n times the probability for one particle. Unprinted: without φ(Δ) = φ(−Δ), f(x − Δ, t) stands in place of f(x + Δ, t).
+  - `EqJumpExpansion1905` (p. 557): let φ(Δ) = 0 for |Δ| > δ. The integrals ∫Δᵏφ(Δ)dΔ are 0 for odd k. If g(x + Δ) is the sum of its Taylor series at x for
+    |Δ| < r, with some r > δ, the series may be integrated term by term against φ, and the first, third, fifth etc. terms alone give ∫g(x + Δ)φ(Δ)dΔ.
+    Unprinted: ∫Δ^(2j+2)φ(Δ)dΔ ≤ δ²∫Δ^(2j)φ(Δ)dΔ.
+  - `EqDiffusionFromJumps1905` (pp. 557–558): from f(x, t + τ) = ∫f(x + Δ, t)φ(Δ)dΔ to (1), ∂f/∂t = D ∂²f/∂x², with D = (1/τ)∫(Δ²/2)φ(Δ)dΔ. For one τ, and φ(Δ) = 0 for
+    |Δ| > δ, the two sides of (1) differ by at most Aτ/2 + BDδ²/12, where A bounds |∂²f/∂t²| from t to t + τ and B bounds |∂⁴f/∂x⁴| from x − δ to x + δ; this bound is unprinted.
+    For laws φ_τ with ∫Δ²φ_τ(Δ)dΔ finite, (1) holds exactly at x and t if the equation for f(x, t + τ) holds for all small τ > 0 and, for τ → 0,
+    (1/τ)∫(Δ²/2)φ_τ(Δ)dΔ → D and the part of (1/τ)∫Δ²φ_τ(Δ)dΔ from |Δ| > δ tends to 0 for each δ > 0; f(·, t) is measurable, bounded, and twice continuously
+    differentiable at x, and f(x, ·) is differentiable at t. The print has one τ, «sehr klein». Unprinted: the normal density with the variance 2Dτ
+    is such a φ_τ, and with it the f(x, t) of p. 558 satisfies the equation for f(x, t + τ) for all t, τ > 0.
+  - `EqManyJumps1905` (unprinted): for independent displacements with the same law φ, ∫Δ²φ(Δ)dΔ finite, D > 0 and the mean square of the sum of m of them is 2D·mτ,
+    without use of (1). For m → ∞, with φ and τ fixed, the sum divided by √(mτ) has in the limit the normal distribution with the variance 2D.
+- `Brownsche1905` leg `65g`, `EqPointSource1905` (p. 558), has the problem of the diffusion from one point, for n > 0 and D > 0. The conditions «für x ≷ 0 und t = 0» are read as
+  f(x, t) → 0 for t → 0 at each x ≠ 0, and ∫f(x, t)dx = n for every t > 0. The printed f(x, t) = (n/√(4πD))·exp(−x²/(4Dt))/√t meets them and (1), and it is the only f ≥ 0
+  with ∂f/∂t continuous for t > 0 that does. Unprinted: with the conditions read in this way f ≥ 0 cannot be left out, since (1 + x/t) times the printed f meets them and (1) too.
+- [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the five statements of legs `65f` and `65g`, twenty-three clauses, fourteen of them not in the print. The 147 entries of the
+  errata record are unchanged.
+- Benchmark: 765 targets (5 new), and the same 147 findings and 88 passages.
 
 ## `v2.15.0`
 

@@ -12,8 +12,8 @@ suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560. The statem
 
 `f(x, t) dx` is the number of particles whose X-coordinate has grown by an amount between `x` and `x + dx` from the time `0` to the time `t`; `n` is the
 number of all particles. The print has (1), `∂f/∂t = D ∂²f/∂x²`, and "für `x ≷ 0` und `t = 0`" the conditions `f(x, t) = 0` and `∫ f(x, t) dx = n`.
-They are read here as follows: `f(x, t)` tends to `0` for `t → 0` at each `x ≠ 0`, and `∫ f(x, t) dx = n` for every `t > 0`. (A function that is `0` for
-`x ≠ 0` has the integral `0`.) That `f ≥ 0`, as a number of particles, is used, and is needed: this is the last part of the statement.
+They are read here as follows: `f(x, t)` tends to `0` for `t → 0` at each `x ≠ 0`, and `∫ f(x, t) dx = n` for every `t > 0`. That `f ≥ 0`, as a number of
+particles, is used too. With the conditions read in this way it cannot be left out: this is the last part of the statement.
 -/
 
 namespace Einstein1905.Brownsche
@@ -33,7 +33,7 @@ def PointSource (n D : ℝ) (f : ℝ → ℝ → ℝ) : Prop :=
 
 1. `f(x, t) = (n/√(4πDt)) e^{−x²/(4Dt)}` meets the conditions, and is not negative;
 2. it is the only `f ≥ 0` that meets them: the problem is "mathematisch vollkommen bestimmt";
-3. unprinted: without `f ≥ 0` it is not the only one. -/
+3. unprinted: with the conditions read as in `PointSource`, and without `f ≥ 0`, it is not the only one. The proof takes `(1 + x/t)` times the `f` of 1. -/
 def EqPointSource1905 : Prop :=
   ∀ n D : ℝ, 0 < n → 0 < D →
     (PointSource n D (brownianDensity n D) ∧ ∀ x t, 0 < t → 0 ≤ brownianDensity n D x t) ∧

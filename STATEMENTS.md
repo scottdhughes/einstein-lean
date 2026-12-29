@@ -23,7 +23,7 @@ Namespace `Einstein1905.Lichtquanten`, 8 statements.
 
 ## Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen (Annalen der Physik 17, 1905)
 
-Namespace `Einstein1905.Brownsche`, 12 statements.
+Namespace `Einstein1905.Brownsche`, 17 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -39,6 +39,11 @@ Namespace `Einstein1905.Brownsche`, 12 statements.
 | 65 | `EqDiffusionForce1905` | `eqDiffusionForce1905` (Proofs65e.lean) | Statements65e.lean | § 3 (pp. 554–555): "Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen." Here from … |
 | 65 | `EqDisplacedColumn1905` | `eqDisplacedColumn1905` (Proofs65e.lean) | Statements65e.lean | Unprinted; the print gives `δE` and `δS` with the words "Man hat dann" (p. 554). For every virtual displacement `δx` there are such densities `μ ε` of the displaced … |
 | 65 | `EqColumnMinimum1905` | `eqColumnMinimum1905` (Proofs65e.lean) | Statements65e.lean | Unprinted. For a continuous `ν ≥ 0` the following are equivalent: * `δF = 0` for every virtual displacement; * `ν(x) = ν(0) exp((N/(RT))∫₀ˣ K)` for all `x` from `0` to … |
+| 65 | `EqJumpStep1905` | `eqJumpStep1905` (Proofs65f.lean) | Statements65f.lean | § 4 (p. 557): the coordinate `X` of a particle at the time `t` is distributed with the density `f(x)/n`, its displacement `J` in the time `τ` with the density `φ`, and … |
+| 65 | `EqJumpExpansion1905` | `eqJumpExpansion1905` (Proofs65f.lean) | Statements65f.lean | § 4 (p. 557): let `φ(Δ) = 0` for `\|Δ\| > δ`. 1. `∫ Δᵏ φ(Δ) dΔ = 0` for odd `k`: "verschwindet wegen `φ(x) = φ(−x)` das zweite, vierte etc. Glied". 2. … |
+| 65 | `EqDiffusionFromJumps1905` | `eqDiffusionFromJumps1905` (Proofs65f.lean) | Statements65f.lean | § 4 (pp. 557–558): equation (1), `∂f/∂t = D ∂²f/∂x²`, from `f(x, t+τ) = ∫ f(x+Δ, t) φ(Δ) dΔ`. 1. For one `τ > 0`, and `φ(Δ) = 0` for `\|Δ\| > δ`: let `f(x, ·)` be `C²` … |
+| 65 | `EqManyJumps1905` | `eqManyJumps1905` (Proofs65f.lean) | Statements65f.lean | Unprinted, for § 4 (pp. 556–559): `J 0, J 1, …` are the displacements of one particle in successive times `τ > 0`, independent, each with the same law `φ`, … |
+| 65 | `EqPointSource1905` | `eqPointSource1905` (Proofs65g.lean) | Statements65g.lean | § 4 (p. 558): for `n > 0` and `D > 0`, 1. `f(x, t) = (n/√(4πDt)) e^{−x²/(4Dt)}` meets the conditions, and is not negative; 2. it is the only `f ≥ 0` that meets them: the … |
 
 ## Zur Elektrodynamik bewegter Körper (Annalen der Physik 17, 1905)
 
