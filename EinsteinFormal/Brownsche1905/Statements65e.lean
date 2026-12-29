@@ -98,7 +98,7 @@ displaced substance for all small `ε`, and for all such `μ`:
 
 * between any two displaced planes there are as many particles as before, for all small `ε`;
 * `S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx` for all small `ε`. The term `−(RT/N) n lg V*` of `F` in § 2 (p. 553), applied to each
-  layer with `ν dx` for `n` and with `V*` changed in the ratio `1 + ε ∂δx/∂x`, gives the change `−T(S(ε) − S(0))` of `F`;
+  layer with `ν dx` for `n` and with `V*` changed in the ratio `1 + ε ∂δx/∂x`, gives the part `−T(S(ε) − S(0))` of the change of `F`;
 * at `ε = 0` the derivatives of `E`, `S` and `F` with respect to `ε` are the printed `δE`, the first printed form of `δS`,
   and `δE − TδS`. -/
 def EqDisplacedColumn1905 : Prop :=

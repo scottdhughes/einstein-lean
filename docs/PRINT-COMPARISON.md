@@ -244,7 +244,7 @@ The print gives δE and δS with the words «Man hat dann» (p. 554), and in § 
 |---|---|---|---|---|
 | for every virtual displacement the displaced substance has a density for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the «virtuelle Verrückung δx der suspendierten Substanz». |
 | between any two displaced planes there are as many particles as before, for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
-| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553); applied to each layer, it gives the change −T(S(ε) − S(0)) of F. |
+| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553); applied to each layer, it gives the part −T(S(ε) − S(0)) of the change of F. |
 | dE/dε = −∫₀ˡ Kν δx dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δE = −∫₀ˡ Kν δx dx», without an expression for E. |
 | dS/dε = ∫₀ˡ R(ν/N)(∂δx/∂x) dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the first form of δS, without an expression for S. |
 | dF/dε = δE − TδS at ε = 0, for F = E − TS | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δF = δE − TδS = 0». |
@@ -267,7 +267,7 @@ Here ν ≥ 0 from x = 0 to x = l.
 - p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
 - p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; the closing sentence of § 2, that dissolved molecules and suspended bodies of equal number behave quite alike with regard to osmotic pressure at great dilution (in the statements the number n is the only property of the particles in p; the dilution does not occur).
 - p. 554: that in thermodynamic equilibrium the variation of the free energy vanishes, and that the energy and the entropy of the substance have the variations δE and δS (`EqForceBalance1905` takes these as given; `EqDisplacedColumn1905` derives δE and the first form of δS from an energy and an entropy that are not in the print).
-- pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x, each by itself (the statements have them in (2) only).
+- p. 555: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x, each by itself (the statements have them in (2) only).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
 - p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
 
