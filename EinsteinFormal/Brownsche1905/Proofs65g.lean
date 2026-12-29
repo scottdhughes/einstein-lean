@@ -300,7 +300,8 @@ private lemma exists_start (hn : 0 < n) (hD : 0 < D) (H : PointSource n D f) (h0
 
 private lemma pdf_le (v : ℝ≥0) (z : ℝ) : gaussianPDFReal 0 v z ≤ (√(2 * Real.pi * v))⁻¹ := by
   rw [gaussianPDFReal]
-  exact mul_le_of_le_one_right (by positivity) (Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg (z - 0)]) (by positivity)))
+  exact mul_le_of_le_one_right (by positivity)
+    (Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (by nlinarith [sq_nonneg (z - 0)]) (by positivity)))
 
 private lemma conv_gaussian (ν : Measure ℝ) [IsProbabilityMeasure ν] {v : ℝ≥0} (hv : v ≠ 0) :
     ν ∗ gaussianReal 0 v = volume.withDensity fun x => ENNReal.ofReal (∫ y, gaussianPDFReal 0 v (x - y) ∂ν) := by
@@ -315,7 +316,8 @@ private lemma conv_gaussian (ν : Measure ℝ) [IsProbabilityMeasure ν] {v : �
       = ∫⁻ y, (∫⁻ x, B.indicator 1 x * ENNReal.ofReal (gaussianPDFReal 0 v (x - y))) ∂ν := by
         refine lintegral_congr fun y => ?_
         have hy1 : Measurable fun z => B.indicator (1 : ℝ → ℝ≥0∞) (y + z) := (measurable_one.indicator hB).comp (measurable_const_add y)
-        rw [lintegral_withDensity_eq_lintegral_mul _ (measurable_gaussianPDF 0 v) hy1, ← lintegral_add_right_eq_self (μ := volume) (fun x => B.indicator 1 x * ENNReal.ofReal (gaussianPDFReal 0 v (x - y))) y]
+        rw [lintegral_withDensity_eq_lintegral_mul _ (measurable_gaussianPDF 0 v) hy1,
+          ← lintegral_add_right_eq_self (μ := volume) (fun x => B.indicator 1 x * ENNReal.ofReal (gaussianPDFReal 0 v (x - y))) y]
         refine lintegral_congr fun z => ?_
         simp only [Pi.mul_apply, gaussianPDF, add_sub_cancel_right]
         rw [mul_comm, add_comm z y]
@@ -375,7 +377,8 @@ private lemma start_eq_dirac (hn : 0 < n) (hD : 0 < D) (H : PointSource n D f) (
       rw [hd]
       calc (√Real.pi * r)⁻¹ * Real.exp (-1) * ν.real (Icc (x - r) (x + r)) = ∫ y in Icc (x - r) (x + r), (√Real.pi * r)⁻¹ * Real.exp (-1) ∂ν := by
             rw [setIntegral_const, smul_eq_mul, mul_comm]
-        _ ≤ ∫ y in Icc (x - r) (x + r), gaussianPDFReal 0 v (x - y) ∂ν := setIntegral_mono_on (integrableOn_const (by finiteness)) hint.integrableOn measurableSet_Icc low
+        _ ≤ ∫ y in Icc (x - r) (x + r), gaussianPDFReal 0 v (x - y) ∂ν :=
+            setIntegral_mono_on (integrableOn_const (by finiteness)) hint.integrableOn measurableSet_Icc low
         _ ≤ ∫ y, gaussianPDFReal 0 v (x - y) ∂ν := setIntegral_le_integral hint (Eventually.of_forall fun y => gaussianPDFReal_nonneg _ _ _)
     have h2 := mul_le_mul_of_nonneg_left h1 (show 0 ≤ √Real.pi * Real.exp 1 by positivity)
     calc r⁻¹ * ν.real (Icc (x - r) (x + r)) = √Real.pi * Real.exp 1 * ((√Real.pi * r)⁻¹ * Real.exp (-1) * ν.real (Icc (x - r) (x + r))) := by
