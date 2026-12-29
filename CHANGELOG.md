@@ -55,9 +55,9 @@ docstring and in the scope section of the [README](README.md).
     unprinted: δF = 0 for every continuously differentiable δx, zero at the planes or not, if and only if ν = 0 from x = 0 to x = l, so that there are no particles.
   - `EqDiffusionForce1905` (pp. 554–555): let δF = 0 for every virtual displacement, let K ≠ 0 at some x between the planes and ν ≠ 0 at some x between them. Then (2) holds at
     every x between the planes if and only if D = (RT/N) · 1/(6πkP). `EqStokesEinstein1905` of leg `65` has (1) as a hypothesis, at one point with ∂ν/∂x ≠ 0.
-  - `EqDisplacedColumn1905` (unprinted): the printed δE and δS are the derivatives, at ε = 0, of E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx when the substance
-    at x is moved to x + ε δx(x). For small ε, S changes by (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx, which is what the term n lg V∗ of F in § 2 gives,
-    as a part of −TS, if it is applied to each layer.
+  - `EqDisplacedColumn1905` (unprinted): the printed δE and the first printed form of δS are the derivatives, at ε = 0, of E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx (with 0 lg 0 = 0) when the
+    substance at x is moved to x + ε δx(x) and every layer keeps its particles. For small ε, S changes by (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx. The term
+    −(RT/N) n lg V∗ of F in § 2, applied to each layer, gives the same change of S at fixed T.
   - `EqColumnMinimum1905` (unprinted): for a continuous ν ≥ 0, δF = 0 for every virtual displacement if and only if ν(x) = ν(0) exp((N/(RT))∫₀ˣ K) for all x from
     0 to l, and if and only if F = E − TS is the least among all continuous densities ≥ 0 with the same number of particles. No other of them then has this F.
 - [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the four statements of leg `65e`, twenty-one clauses, seventeen of them not in the print. The 147 entries of the

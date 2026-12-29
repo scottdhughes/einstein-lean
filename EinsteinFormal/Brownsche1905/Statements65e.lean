@@ -11,7 +11,8 @@ suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560. Each state
 
 * `EqForceBalance1905`: § 3 (p. 554), the two forms of `δS`, and the equilibrium condition (1) from `δF = δE − TδS = 0`.
 * `EqDiffusionForce1905`: § 3 (pp. 554–555), the diffusion coefficient from `δF = 0` and (2).
-* `EqDisplacedColumn1905`: unprinted. The printed `δE` and `δS` are the first variations of the energy and the entropy of the displaced substance.
+* `EqDisplacedColumn1905`: unprinted. The printed `δE` and the first printed form of `δS` are the first variations of the energy and the entropy of the
+  displaced substance.
 * `EqColumnMinimum1905`: unprinted. For `ν ≥ 0`, `δF = 0` for every virtual displacement if and only if no continuous density `≥ 0` with the same number of
   particles has a smaller free energy.
 
@@ -88,17 +89,18 @@ noncomputable def columnEntropy (R N l : ℝ) (ν : ℝ → ℝ) : ℝ := -(R / 
 /-- Unprinted. The free energy `F = E − TS` of the substance, without the parts that do not depend on the distribution. -/
 noncomputable def columnFreeEnergy (R T N l : ℝ) (K ν : ℝ → ℝ) : ℝ := columnEnergy l K ν - T * columnEntropy R N l ν
 
-/-- Unprinted. `μ` is the number of particles per unit volume when the substance at `x` has been moved to `x + ε δx(x)`. The layer `dx` becomes
-`(1 + ε ∂δx/∂x) dx` and keeps its particles. -/
+/-- Unprinted. `μ` is the number of particles per unit volume when the substance at `x` has been moved to `x + ε δx(x)`: the layer `dx` becomes
+`(1 + ε ∂δx/∂x) dx` and keeps its particles, `μ(x + ε δx(x)) (1 + ε ∂δx/∂x) = ν(x)`. (On p. 555 `μ` is the mass of a particle.) -/
 def Displaced (l ε : ℝ) (ν δx μ : ℝ → ℝ) : Prop := ∀ x ∈ Icc 0 l, μ (x + ε * δx x) * (1 + ε * deriv δx x) = ν x
 
 /-- Unprinted; the print gives `δE` and `δS` with the words "Man hat dann" (p. 554). For every virtual displacement `δx` there are such densities `μ ε` of the
 displaced substance for all small `ε`, and for all such `μ`:
 
 * between any two displaced planes there are as many particles as before, for all small `ε`;
-* `S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx` for all small `ε`. This is what the term `n lg V*` of `F = −(RT/N){lg J + n lg V*}` in § 2
-  (p. 553) gives as a part of `−TS`, at fixed `T`, if it is applied to each layer, with `ν dx` for `n`, and `V*` growing in the ratio `1 + ε ∂δx/∂x`;
-* at `ε = 0` the derivatives of `E`, `S` and `F` with respect to `ε` are the printed `δE`, `δS` and `δF`. -/
+* `S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx` for all small `ε`. The term `−(RT/N) n lg V*` of `F` in § 2 (p. 553), applied to each
+  layer with `ν dx` for `n` and with `V*` changed in the ratio `1 + ε ∂δx/∂x`, gives the change `−T(S(ε) − S(0))` of `F`;
+* at `ε = 0` the derivatives of `E`, `S` and `F` with respect to `ε` are the printed `δE`, the first printed form of `δS`,
+  and `δE − TδS`. -/
 def EqDisplacedColumn1905 : Prop :=
   ∀ (R T N l : ℝ) (K ν δx : ℝ → ℝ), 0 < R → 0 < T → 0 < N → 0 < l → ContinuousOn K (Icc 0 l) → ContinuousOn ν (Icc 0 l) →
     VirtualDisplacement l δx →

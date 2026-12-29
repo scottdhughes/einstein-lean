@@ -233,18 +233,18 @@ K and ν are continuous from x = 0 to x = l in the four statements of `Statement
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| (⟹) δF = 0 for every virtual displacement, and νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes, with K ≠ 0 at some x between them and ν ≠ 0 at some x between them: D = (RT/N)·1/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen.» The conditions K ≠ 0 and ν ≠ 0 at some x are added; the print divides by ∂ν/∂x tacitly. |
+| (⟹) δF = 0 for every virtual displacement, and νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes, with K ≠ 0 at some x between them and ν ≠ 0 at some x between them: D = (RT/N)·1/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen.» That K ≠ 0 at some x and ν ≠ 0 at some x, which need not be the same, is added. |
 | (⟸) under the same conditions on δF, K and ν, D = (RT/N)·1/(6πkP) implies νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the condition of the dynamic equilibrium; the converse is not printed. |
 
 ### `EqDisplacedColumn1905` (`Statements65e.lean`)
 
-The print gives δE and δS with the words «Man hat dann» (p. 554), and in § 3 it writes no E, S or F as an expression in ν(x). The statement takes E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx, and moves the substance at x to x + ε δx(x). A density μ of the displaced substance is one with μ(x + ε δx(x))·(1 + ε ∂δx/∂x) = ν(x) for all x from 0 to l; the rows after the first hold for every family of such densities, one for each small ε.
+The print gives δE and δS with the words «Man hat dann» (p. 554), and in § 3 it writes no E, S or F as an expression in ν(x). The statement takes E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx, with 0 lg 0 = 0, and moves the substance at x to x + ε δx(x). A density μ of the displaced substance is one with μ(x + ε δx(x))·(1 + ε ∂δx/∂x) = ν(x) for all x from 0 to l; the rows after the first hold for every family of such densities, one for each small ε.
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | for every virtual displacement the displaced substance has a density for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the «virtuelle Verrückung δx der suspendierten Substanz». |
 | between any two displaced planes there are as many particles as before, for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
-| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553), which gives this as a part of −TS if it is applied to each layer. |
+| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553); applied to each layer, it gives the change −T(S(ε) − S(0)) of F. |
 | dE/dε = −∫₀ˡ Kν δx dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δE = −∫₀ˡ Kν δx dx», without an expression for E. |
 | dS/dε = ∫₀ˡ R(ν/N)(∂δx/∂x) dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the first form of δS, without an expression for S. |
 | dF/dε = δE − TδS at ε = 0, for F = E − TS | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δF = δE − TδS = 0». |
@@ -266,8 +266,8 @@ Here ν ≥ 0 from x = 0 to x = l.
 - p. 550: pV∗ = RTz (van 't Hoff's law, not named in the print), and that classical thermodynamics gives no reason to expect a force of suspended bodies on the wall.
 - p. 551 (§ 2): S = Ē/T + 2ϰ lg∫exp(−E/(2ϰT)) dp₁…dp_l, for state variables with ∂p_ν/∂t = φ_ν(p₁…p_l) and Σ∂φ_ν/∂p_ν = 0, from the papers of 1902 and 1903 (the statement takes S as a hypothesis).
 - p. 553: dB/dB′ = J/J′, as a step; that dB/B is the probability of the cells at a moment picked at random, from the paper of 1903; that independent motions, a homogeneous liquid and the absence of forces make the probabilities of equal cells equal, the independence being an approximation; the closing sentence of § 2, that dissolved molecules and suspended bodies of equal number behave quite alike with regard to osmotic pressure at great dilution (in the statements the number n is the only property of the particles in p; the dilution does not occur).
-- p. 554: that in thermodynamic equilibrium the variation of the free energy vanishes, and that δE and the first form of δS are the variations of the energy and the entropy (`EqForceBalance1905` takes these as given; the energy and the entropy in `EqDisplacedColumn1905` are not in the print).
-- pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x; D depends only on universal constants, T, the viscosity k and the particle size P (prose).
+- p. 554: that in thermodynamic equilibrium the variation of the free energy vanishes, and that the energy and the entropy of the substance have the variations δE and δS (`EqForceBalance1905` takes these as given; `EqDisplacedColumn1905` derives δE and the first form of δS from an energy and an entropy that are not in the print).
+- pp. 555–556: the drift flux νK/(6πkP) and the diffusion flux −D ∂ν/∂x, each by itself (the statements have them in (2) only).
 - pp. 556–558 (§ 4): the jump law, dn = nφ(Δ)dΔ, ∫φ(Δ)dΔ = 1, φ(Δ) = φ(−Δ); f(x, t + τ) = ∫f(x + Δ)φ(Δ)dΔ and its expansions; (1/τ)∫(Δ²/2)φ(Δ)dΔ = D; the derivation of (1) from the jump law.
 - p. 558: the initial condition f(x, t) = 0 for x ≷ 0 at t = 0, and the claim that the problem is «mathematisch vollkommen bestimmt».
 
