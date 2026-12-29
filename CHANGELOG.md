@@ -58,19 +58,21 @@ The equations of two papers of 1935: Einstein and Rosen on the particle problem,
   - `EqBridgeField1935` (p. 75): the bridge (5a) with m > 0 satisfies (3a) at every point, also for u = 0. The sentence that no bridge corresponds to a negative mass is
     stated for the substitution u² = r − 2m only.
 - `EinsteinRosen1935` leg `76d` has the combined field of § 3 (pp. 76–77).
-  - `EqElectricEnergyTensor1935`: for the tensor (7), T₄⁴ is half the sum of the squares of the six φ_ik in the special theory of relativity, and T_α^α = 0; and the left sides of (9) are g² times those of the equations with
-    denominators where g ≠ 0.
+  - `EqElectricEnergyTensor1935`: in the special theory of relativity T₄⁴ of (7) is half the sum of the squares of the six φ_ik, i < k. For symmetric g_ik with g ≠ 0, in
+    four dimensions, T_α^α = 0. For metrics with continuous second derivatives and g ≠ 0, the left sides of (9) are g² times those of the equations with denominators.
   - `EqChargedSolution1935`: the solution (8) satisfies (6), and (4) with the negative of (7), where r ≠ 0, g₄₄ ≠ 0 and sin θ ≠ 0. Note 4: with (7) itself, +ε² stands in place of −ε².
-    That no solution free from singularities can then be obtained is stated only for 2m² < ε², where g₄₄ has no zero for r > 0 and tends to infinity for r → 0.
-  - `EqChargedBridge1935`: for ε ≠ 0 the substitution u² = r² − ε²/2 gives (8a), which satisfies (9) at every point, also for u = 0. Unprinted: for every real m,
-    r = r₀ + u² with r₀ = m + (m² + ε²/2)^½ gives such a bridge.
+    The note adds that then no solution free from singularities is obtained by a transformation of the coordinates. This is not formalized; the statement has
+    g₄₄ > 0 for r > 0 and g₄₄ → ∞ for r → 0, if 2m² < ε².
+  - `EqChargedBridge1935`, for ε ≠ 0: with m = 0 and r = (u² + ε²/2)^½, (8) becomes (8a) for u ≠ 0, and (8a) satisfies (9) at every point, also for u = 0. Unprinted: for
+    every real m, r = r₀ + u² with r₀ = m + (m² + ε²/2)^½ gives such a bridge.
 - `EPR1935` leg `69d` has the wave functions of the 1935 paper, for h > 0. The criterion of reality, the condition of completeness, the change of the state by a measurement and the
   conclusion of the paper are not formalized, and the general expansions (7), (8) are not stated.
   - `EqPlaneWave1935` (p. 778): (4), (5) and (6) for the state (2).
   - `EqNoCommonEigenfunction1935` (p. 778): that the precise knowledge of one of two quantities precludes that of the other if AB ≠ BA is stated for momentum and coordinate only. The
-    states are tempered distributions, which the print does not say: the functions (2) and δ(x₁ − x) are eigenfunctions of the one and of the other, and only 0 is one of both.
-  - `EqEPRExample1935` (pp. 779–780): (9)–(18). The integrals over p in (9) and (16) do not converge as they stand; they are read as linear forms on rapidly decreasing functions, which
-    the print does not say.
+    states are tempered distributions, which the print does not say. The functions (2) are eigenfunctions of the momentum, the functions δ(x₁ − x) of the coordinate, and no
+    distribution other than 0 satisfies both eigenvalue equations.
+  - `EqEPRExample1935` (pp. 779–780): (9)–(18). The integrals over p in (9) and (16) do not converge as they stand; (9) is integrated against products f(x₁)g(x₂) of Schwartz
+    functions and (16) against g(x₂), which the print does not say.
 - The nine statements were compared with the two papers when they were added, and their docstrings say which clauses are not printed. The 147 entries of the errata record are unchanged.
 - Benchmark: 774 targets (9 new), and the same 147 findings and 88 passages.
 
