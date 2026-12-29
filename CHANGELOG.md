@@ -41,21 +41,23 @@ docstring and in the scope section of the [README](README.md).
 | `v2.12.0` | 738 + 16 | `Elektrodynamik1905` leg `13b` (one statement: a moving body of any shape), `Lichtquanten1905` leg `64b` (two: Boltzmann's logarithm, the mean energy quantum), `Brownsche1905` leg `65b` (one: the root of the mean square of the total displacement), `Hamilton1916` leg `51g` (one: the field equations (7), (8) for the invariants of p. 1113). File headers name more of what is left out. No earlier statement changed. The benchmark files are exported again as `v2.12.0`. See below. |
 | `v2.13.0` | 743 + 16 | `Nov1915` leg `80h` (two statements, unprinted: √−g to the third order at a point where the first derivatives of the g_μν vanish), `Lichtquanten1905` leg `64c` (two: N from the constants of Planck's formula, the gas law), `Brownsche1905` leg `65c` (one: N from λ_x). No earlier statement changed. The benchmark files are exported again as `v2.13.0`. See below. |
 | `v2.14.0` | 747 + 16 | `Brownsche1905` leg `65d` (three statements: the osmotic pressure from the molecular theory of heat, § 2; one of them unprinted), `Hamilton1916` leg `51h` (one, unprinted: the field equations for every invariant of p. 1113, a constant one included). No earlier statement changed. The benchmark files are exported again as `v2.14.0`. See below. |
-| `v2.15.0` | 751 + 16 | `Brownsche1905` leg `65e` (four statements: the equilibrium condition (1) of § 3 from the variation of the free energy, and the diffusion coefficient from it; two of them unprinted). No earlier statement changed. The benchmark files are exported again as `v2.15.0`. See below. |
+| `v2.15.0` | 751 + 16 | `Brownsche1905` leg `65e` (four statements: the equilibrium condition (1) of § 3 from the variation of the free energy, and the diffusion coefficient from this and (2); two of them unprinted). No earlier statement changed. The benchmark files are exported again as `v2.15.0`. See below. |
 
 ## `v2.15.0`
 
 - `Brownsche1905` leg `65e` has the argument of § 3, p. 554, for the equilibrium of particles under a force K(x) between the planes x = 0 and x = l. K and the
   number ν of particles per unit volume are continuous. A virtual displacement δx is continuously differentiable and zero at the two planes; the print does
   not say that it is zero there.
-  - `EqForceBalance1905` (p. 554): the two printed forms of δS agree for every virtual displacement. If δF = δE − TδS = 0 for every virtual displacement,
+  - `EqForceBalance1905` (p. 554): if ν has a derivative at every x between the planes, and ∂ν/∂x is integrable, the two printed forms of δS agree for every
+    virtual displacement. If δF = δE − TδS = 0 for every virtual displacement,
     then ν has a derivative and (1) holds at every x between the planes: −Kν + (RT/N)∂ν/∂x = 0, or Kν − ∂p/∂x = 0 with p = (RT/N)ν. It is enough that
-    δF = 0 for every smooth δx that vanishes near the planes. The converse is proved too; it is unprinted. Also unprinted: δF = 0 for every continuously
-    differentiable δx, zero at the planes or not, if and only if there are no particles.
-  - `EqDiffusionForce1905` (pp. 554–555): let δF = 0 for every virtual displacement, and let neither K nor ν be zero everywhere between the planes. Then (2) holds at
+    δF = 0 for every smooth δx that vanishes near the planes. The converse, for a ν that has a derivative, is proved too; it is unprinted. Also
+    unprinted: δF = 0 for every continuously differentiable δx, zero at the planes or not, if and only if ν = 0 from x = 0 to x = l, so that there are no particles.
+  - `EqDiffusionForce1905` (pp. 554–555): let δF = 0 for every virtual displacement, let K ≠ 0 at some x between the planes and ν ≠ 0 at some x between them. Then (2) holds at
     every x between the planes if and only if D = (RT/N) · 1/(6πkP). `EqStokesEinstein1905` of leg `65` has (1) as a hypothesis, at one point with ∂ν/∂x ≠ 0.
   - `EqDisplacedColumn1905` (unprinted): the printed δE and δS are the derivatives, at ε = 0, of E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx when the substance
-    at x is moved to x + ε δx(x). S changes by (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx, which is what the term n lg V∗ of § 2 gives layer by layer.
+    at x is moved to x + ε δx(x). For small ε, S changes by (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx, which is what the term n lg V∗ of F in § 2 gives,
+    as a part of −TS, if it is applied to each layer.
   - `EqColumnMinimum1905` (unprinted): for a continuous ν ≥ 0, δF = 0 for every virtual displacement if and only if ν(x) = ν(0) exp((N/(RT))∫₀ˣ K) for all x from
     0 to l, and if and only if F = E − TS is the least among all continuous densities ≥ 0 with the same number of particles. No other of them then has this F.
 - [`docs/PRINT-COMPARISON.md`](docs/PRINT-COMPARISON.md): the four statements of leg `65e`, twenty-one clauses, seventeen of them not in the print. The 147 entries of the

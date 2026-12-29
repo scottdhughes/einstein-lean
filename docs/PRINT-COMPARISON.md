@@ -216,16 +216,16 @@ The energy and the conditions of the problem may depend on the position of the w
 
 ### `EqForceBalance1905` (`Statements65e.lean`)
 
-K and ν are continuous from x = 0 to x = l in the four statements of `Statements65e.lean`; the print says nothing of this, and the rows do not repeat it. A virtual displacement is a continuously differentiable δx that is zero at the planes x = 0 and x = l. The print has «für eine beliebige virtuelle Verrückung δx der suspendierten Substanz» and does not say that δx is zero there.
+K and ν are continuous from x = 0 to x = l in the four statements of `Statements65e.lean`; the print says nothing of this, and the rows do not repeat it. A virtual displacement is a continuously differentiable δx that is zero at the planes x = 0 and x = l. The print has «für eine beliebige virtuelle Verrückung δx der suspendierten Substanz» and does not say that δx is zero there. That ν ≥ 0 is supposed in `EqColumnMinimum1905` only.
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| for every continuously differentiable δx, zero at the planes or not: ∫₀ˡ R(ν/N)(∂δx/∂x) dx = (R/N)(ν(l)δx(l) − ν(0)δx(0)) − (R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the display of the next row, which has no term from the planes. |
-| for every virtual displacement, ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | HYPOTHESIS NOT IN PRINT | «δS = ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx». That δx is zero at the planes is added. |
+| if ν has a derivative at every x between the planes, and ∂ν/∂x is integrable: for every continuously differentiable δx, zero at the planes or not, ∫₀ˡ R(ν/N)(∂δx/∂x) dx = (R/N)(ν(l)δx(l) − ν(0)δx(0)) − (R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the display of the next row, which has no term from the planes. |
+| under the same conditions on ν, for every virtual displacement ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx | p. 554 | unnumbered (§ 3) | HYPOTHESIS NOT IN PRINT | «δS = ∫₀ˡ R(ν/N)(∂δx/∂x) dx = −(R/N)∫₀ˡ (∂ν/∂x) δx dx». That δx is zero at the planes, and that ∂ν/∂x exists between them and is integrable, is added. |
 | if δF = 0 for every smooth δx that vanishes near the planes, ν has a derivative at every x between them | p. 554 | (1) | NOT IN PRINT | nearest: the print writes ∂ν/∂x in (1). |
-| if δF = 0 for every smooth δx that vanishes near the planes, −Kν + (RT/N)∂ν/∂x = 0 at every x between them | p. 554 | (1) | SAME | «Die gesuchte Gleichgewichtsbedingung ist also: (1) −Kν + (RT/N)∂ν/∂x = 0», from δF = δE − TδS = 0 for every virtual displacement. δE and the first form of δS are taken as printed. The statement uses δF = 0 for a part of the virtual displacements only. |
-| under the same condition, Kν − ∂p/∂x = 0 with p = (RT/N)ν | p. 554 | second form of (1) | SAME | «oder Kν − ∂p/∂x = 0». |
-| if (1) holds at every x between the planes, δF = 0 for every virtual displacement | p. 554 | (1) | NOT IN PRINT | nearest: (1) as «Die gesuchte Gleichgewichtsbedingung», found from δF = 0; the converse is not written. |
+| if δF = 0 for every smooth δx that vanishes near the planes, −Kν + (RT/N)∂ν/∂x = 0 at every x between them | p. 554 | (1) | GENERALIZATION | «Die gesuchte Gleichgewichtsbedingung ist also: (1) −Kν + (RT/N)∂ν/∂x = 0», from δF = δE − TδS = 0 for every virtual displacement. δE and the first form of δS are taken as printed. The statement uses δF = 0 for a part of the virtual displacements only. |
+| under the same condition, Kν − ∂p/∂x = 0 with p = (RT/N)ν | p. 554 | second form of (1) | GENERALIZATION | «oder Kν − ∂p/∂x = 0»; as the row above. |
+| if ν has a derivative and (1) holds at every x between the planes, δF = 0 for every virtual displacement | p. 554 | (1) | NOT IN PRINT | nearest: (1) as «Die gesuchte Gleichgewichtsbedingung», found from δF = 0; the converse is not written. |
 | (⟹) if δF = 0 for every continuously differentiable δx, zero at the planes or not, then ν = 0 from x = 0 to x = l | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «für eine beliebige virtuelle Verrückung». |
 | (⟸) if ν = 0 from x = 0 to x = l, then δF = 0 for all these δx | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
 
@@ -233,30 +233,32 @@ K and ν are continuous from x = 0 to x = l in the four statements of `Statement
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
-| (⟹) δF = 0 for every virtual displacement, and νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes, with K and ν not zero everywhere between them: D = (RT/N)·1/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen.» That K and ν are not zero everywhere is added; the print divides by ∂ν/∂x tacitly. |
+| (⟹) δF = 0 for every virtual displacement, and νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes, with K ≠ 0 at some x between them and ν ≠ 0 at some x between them: D = (RT/N)·1/(6πkP) | pp. 554–555 | (1), (2) | HYPOTHESIS NOT IN PRINT | «Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten berechnen.» The conditions K ≠ 0 and ν ≠ 0 at some x are added; the print divides by ∂ν/∂x tacitly. |
 | (⟸) under the same conditions on δF, K and ν, D = (RT/N)·1/(6πkP) implies νK/(6πkP) − D ∂ν/∂x = 0 at every x between the planes | p. 555 | (2) | NOT IN PRINT | nearest: p. 555, (2) as the condition of the dynamic equilibrium; the converse is not printed. |
 
 ### `EqDisplacedColumn1905` (`Statements65e.lean`)
 
-The print gives δE and δS with the words «Man hat dann» (p. 554) and writes no E, S or F for the substance. The statement takes E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx, and moves the substance at x to x + ε δx.
+The print gives δE and δS with the words «Man hat dann» (p. 554), and in § 3 it writes no E, S or F as an expression in ν(x). The statement takes E = −∫₀ˡ (∫₀ˣ K) ν dx and S = −(R/N)∫₀ˡ ν lg ν dx, and moves the substance at x to x + ε δx(x). A density μ of the displaced substance is one with μ(x + ε δx(x))·(1 + ε ∂δx/∂x) = ν(x) for all x from 0 to l; the rows after the first hold for every family of such densities, one for each small ε.
 
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | for every virtual displacement the displaced substance has a density for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the «virtuelle Verrückung δx der suspendierten Substanz». |
 | between any two displaced planes there are as many particles as before, for all small ε | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
-| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553). |
+| S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx for all small ε | pp. 553, 554 | unnumbered (§§ 2, 3) | NOT IN PRINT | nearest: the term n lg V∗ in F = −(RT/N){lg J + n lg V∗} (p. 553), which gives this as a part of −TS if it is applied to each layer. |
 | dE/dε = −∫₀ˡ Kν δx dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δE = −∫₀ˡ Kν δx dx», without an expression for E. |
 | dS/dε = ∫₀ˡ R(ν/N)(∂δx/∂x) dx at ε = 0 | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: the first form of δS, without an expression for S. |
 | dF/dε = δE − TδS at ε = 0, for F = E − TS | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: «δF = δE − TδS = 0». |
 
 ### `EqColumnMinimum1905` (`Statements65e.lean`)
 
+Here ν ≥ 0 from x = 0 to x = l.
+
 | Clause | Page | Display | Verdict | Note |
 |---|---|---|---|---|
 | (⟹) if δF = 0 for every virtual displacement, then ν(x) = ν(0) exp((N/(RT))∫₀ˣ K) | p. 554 | (1) | NOT IN PRINT | nearest: (1), which the print does not integrate. |
 | (⟸) if ν(x) = ν(0) exp((N/(RT))∫₀ˣ K), then δF = 0 for every virtual displacement | p. 554 | (1) | NOT IN PRINT | as the row above. |
-| (⟹) if δF = 0 for every virtual displacement, the free energy of ν ≥ 0 is the least among the continuous densities ≥ 0 with the same number of particles | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: in equilibrium «verschwindet» the variation of the free energy; a minimum is not mentioned. |
-| (⟸) if the free energy of ν ≥ 0 is the least among them, then δF = 0 for every virtual displacement | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
+| (⟹) if δF = 0 for every virtual displacement, the free energy of ν is the least among the continuous densities ≥ 0 with the same number of particles | p. 554 | unnumbered (§ 3) | NOT IN PRINT | nearest: in equilibrium «verschwindet» the variation of the free energy; a minimum is not mentioned. |
+| (⟸) if the free energy of ν is the least among them, then δF = 0 for every virtual displacement | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
 | if δF = 0 for every virtual displacement, no other of these densities has the same free energy | p. 554 | unnumbered (§ 3) | NOT IN PRINT | as the row above. |
 
 **Printed results no statement covers:**
@@ -967,7 +969,7 @@ Clauses by verdict and directory.
 | Directory | Props | SAME | SPECIAL CASE | GENERALIZATION | WEAKER | STRONGER | DIFFERS | HYPOTHESIS NOT IN PRINT | NOT IN PRINT | PRINT WRONG | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lichtquanten1905 | 8 | 12 | 0 | 0 | 2 | 1 | 0 | 7 | 9 | 2 | 33 |
-| Brownsche1905 | 12 | 14 | 0 | 2 | 1 | 0 | 0 | 7 | 28 | 0 | 52 |
+| Brownsche1905 | 12 | 12 | 0 | 4 | 1 | 0 | 0 | 7 | 28 | 0 | 52 |
 | Schwarzschild1916 | 11 | 20 | 2 | 14 | 5 | 2 | 0 | 1 | 18 | 0 | 62 |
 | ReissnerNordstrom1916 | 3 | 5 | 10 | 1 | 2 | 0 | 0 | 3 | 12 | 0 | 33 |
 | Friedmann1922 | 8 | 7 | 5 | 0 | 1 | 1 | 0 | 0 | 9 | 2 | 25 |
@@ -975,4 +977,4 @@ Clauses by verdict and directory.
 | FLRW1935 | 4 | 6 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 0 | 31 |
 | OppenheimerSnyder1939 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 31 | 0 | 33 |
 | Hawking1975 | 3 | 8 | 2 | 0 | 2 | 3 | 0 | 0 | 21 | 0 | 36 |
-| **Total** | **57** | **80** | **23** | **20** | **14** | **7** | **3** | **18** | **150** | **4** | **319** |
+| **Total** | **57** | **78** | **23** | **22** | **14** | **7** | **3** | **18** | **150** | **4** | **319** |

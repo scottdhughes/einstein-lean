@@ -12,11 +12,12 @@ suspendierten Teilchen*, Annalen der Physik **17** (1905), 549–560. Each state
 * `EqForceBalance1905`: § 3 (p. 554), the two forms of `δS`, and the equilibrium condition (1) from `δF = δE − TδS = 0`.
 * `EqDiffusionForce1905`: § 3 (pp. 554–555), the diffusion coefficient from `δF = 0` and (2).
 * `EqDisplacedColumn1905`: unprinted. The printed `δE` and `δS` are the first variations of the energy and the entropy of the displaced substance.
-* `EqColumnMinimum1905`: unprinted. `δF = 0` for every virtual displacement if and only if the free energy is least for the given number of particles.
+* `EqColumnMinimum1905`: unprinted. For `ν ≥ 0`, `δF = 0` for every virtual displacement if and only if no continuous density `≥ 0` with the same number of
+  particles has a smaller free energy.
 
 The liquid has the cross-section 1 at right angles to the X axis and lies between the planes `x = 0` and `x = l`; `ν` is the number of particles per unit
 volume, `K` the force on one particle, which depends on the place and not on the time (p. 554). `K` and `ν` are continuous on `0 ≤ x ≤ l` here; the print
-says nothing of this.
+says nothing of this. That `ν ≥ 0` is supposed in the last statement only.
 
 A virtual displacement `δx` vanishes here at the two planes, which the substance does not pass. The print says "für eine beliebige virtuelle Verrückung `δx`
 der suspendierten Substanz" and does not write this condition; its second form of `δS` is the first one integrated by parts, without a term from the two
@@ -49,9 +50,9 @@ has a derivative at every `x` between the planes, and the derivative is integrab
 3. "Die gesuchte Gleichgewichtsbedingung ist also": if `δF = 0` for every smooth `δx` that vanishes near the planes (these are some of the virtual
   displacements), then at every `x` between the planes `ν` has a derivative and (1) holds, `−Kν + (RT/N)∂ν/∂x = 0`, "oder" `Kν − ∂p/∂x = 0`, with
   the osmotic pressure `p = (RT/N)ν`. That `ν` has a derivative is not a hypothesis.
-4. If (1) holds at every `x` between the planes, `δF = 0` for every virtual displacement.
-5. Unprinted: `δF = 0` for every continuously differentiable `δx`, without the condition at the planes, if and only if `ν = 0` everywhere: there are
-  no particles. -/
+4. If `ν` has a derivative and (1) holds at every `x` between the planes, `δF = 0` for every virtual displacement.
+5. Unprinted: `δF = 0` for every continuously differentiable `δx`, without the condition at the planes, if and only if `ν = 0` for all `x` from
+  `0` to `l`: there are no particles. -/
 def EqForceBalance1905 : Prop :=
   ∀ (R T N l : ℝ) (K ν : ℝ → ℝ), 0 < R → 0 < T → 0 < N → 0 < l → ContinuousOn K (Icc 0 l) → ContinuousOn ν (Icc 0 l) →
     ((∀ x ∈ Ioo 0 l, DifferentiableAt ℝ ν x) → IntervalIntegrable (deriv ν) volume 0 l →
@@ -67,10 +68,10 @@ def EqForceBalance1905 : Prop :=
     ((∀ δx : ℝ → ℝ, ContDiff ℝ 1 δx → freeEnergyVariation R T N l K ν δx = 0) ↔ ∀ x ∈ Icc 0 l, ν x = 0)
 
 /-- § 3 (pp. 554–555): "Aus den beiden für das dynamische Gleichgewicht gefundenen Bedingungen (1) und (2) kann man den Diffusionskoeffizienten
-berechnen." Here from `δF = 0` for every virtual displacement in place of (1): if the force is not zero everywhere between the planes, and `ν` is not zero
-everywhere, then (2), `νK/(6πkP) − D ∂ν/∂x = 0`, holds at every `x` between the planes if and only if `D = (RT/N) · 1/(6πkP)`. The print does not state the
-two conditions. They take the place of `∂ν/∂x ≠ 0` at one point in `EqStokesEinstein1905`. If `K = 0` everywhere, `ν` is constant and (2) holds for every
-`D`. The converse, from `D` to (2), is unprinted. -/
+berechnen." Here from `δF = 0` for every virtual displacement in place of (1): if `K ≠ 0` at some `x` between the planes and `ν ≠ 0` at some `x` between
+them, then (2), `νK/(6πkP) − D ∂ν/∂x = 0`, holds at every `x` between the planes if and only if `D = (RT/N) · 1/(6πkP)`. The print does not state the
+two conditions. They take the place of `∂ν/∂x ≠ 0` at one point in `EqStokesEinstein1905`. If `K = 0` everywhere, `δF = 0` makes `ν` constant, and (2)
+holds for every `D`. The converse, from `D` to (2), is unprinted. -/
 def EqDiffusionForce1905 : Prop :=
   ∀ (R T N l k P D : ℝ) (K ν : ℝ → ℝ), 0 < R → 0 < T → 0 < N → 0 < l → 0 < k → 0 < P →
     ContinuousOn K (Icc 0 l) → ContinuousOn ν (Icc 0 l) → (∃ x ∈ Ioo 0 l, K x ≠ 0) → (∃ x ∈ Ioo 0 l, ν x ≠ 0) →
@@ -80,7 +81,8 @@ def EqDiffusionForce1905 : Prop :=
 /-- Unprinted. The energy of the substance under the force: `−∫₀ˣ K` for a particle at `x`, which is the work done against the force from `0` to `x`. -/
 noncomputable def columnEnergy (l : ℝ) (K ν : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..l, -(∫ y in (0 : ℝ)..x, K y) * ν x
 
-/-- Unprinted. The part `−(R/N)∫₀ˡ ν lg ν dx` of the entropy that depends on how the particles are distributed. -/
+/-- Unprinted. The part `−(R/N)∫₀ˡ ν lg ν dx` of the entropy that depends on how the particles are distributed, with
+`0 lg 0 = 0`. (For a negative number, which is not a density, Mathlib's logarithm is that of the absolute value.) -/
 noncomputable def columnEntropy (R N l : ℝ) (ν : ℝ → ℝ) : ℝ := -(R / N) * ∫ x in (0 : ℝ)..l, ν x * Real.log (ν x)
 
 /-- Unprinted. The free energy `F = E − TS` of the substance, without the parts that do not depend on the distribution. -/
@@ -95,7 +97,7 @@ displaced substance for all small `ε`, and for all such `μ`:
 
 * between any two displaced planes there are as many particles as before, for all small `ε`;
 * `S(ε) − S(0) = (R/N)∫₀ˡ ν lg(1 + ε ∂δx/∂x) dx` for all small `ε`. This is what the term `n lg V*` of `F = −(RT/N){lg J + n lg V*}` in § 2
-  (p. 553) gives if it is applied to each layer, with `ν dx` for `n`, and `V*` growing in the ratio `1 + ε ∂δx/∂x`;
+  (p. 553) gives as a part of `−TS`, at fixed `T`, if it is applied to each layer, with `ν dx` for `n`, and `V*` growing in the ratio `1 + ε ∂δx/∂x`;
 * at `ε = 0` the derivatives of `E`, `S` and `F` with respect to `ε` are the printed `δE`, `δS` and `δF`. -/
 def EqDisplacedColumn1905 : Prop :=
   ∀ (R T N l : ℝ) (K ν δx : ℝ → ℝ), 0 < R → 0 < T → 0 < N → 0 < l → ContinuousOn K (Icc 0 l) → ContinuousOn ν (Icc 0 l) →
