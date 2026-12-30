@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.18.0"
+RELEASE_VERSION = "2.19.0"
 
 PAPERS_META = [
     {
@@ -134,7 +134,7 @@ PAPERS_META = [
         "date_sort": "1915-11-25",
         "citation": "Sitzungsberichte 1915, 844–847 (25 Nov 1915)",
         "dir": "Nov1915",
-        "release": "v1.0 + v2.3 + v2.7 + v2.10 + v2.11 + v2.13",
+        "release": "v1.0 + v2.3 + v2.7 + v2.10 + v2.11 + v2.13 + v2.19",
         "errata_heading": "Die Feldgleichungen der Gravitation (25 November 1915)",
         "topic": "Field Equations",
     },
@@ -1074,8 +1074,10 @@ def load_corpus(root: str = ROOT) -> dict:
     core_loc = sum(m["loc"] for m in core_modules)
     core_files = len(core_modules)
     core_decls = sum(len(m["declarations"]) for m in core_modules)
-    # Library files outside the papers and the listed Core modules: the modern supplement and the proof tactic.
-    other = [os.path.join(root, "EinsteinFormal", "Core", "ArithCongr.lean")]
+    # Library files outside the papers and the listed Core modules: the other Core modules and the modern supplement.
+    listed = {os.path.basename(m["file"]) for m in CORE_FILES}
+    cpath = os.path.join(root, "EinsteinFormal", "Core")
+    other = [os.path.join(cpath, f) for f in sorted(os.listdir(cpath)) if f.endswith(".lean") and f not in listed]
     for d in SUPPLEMENT_DIRS:
         dpath = os.path.join(root, "EinsteinFormal", d)
         other += [os.path.join(dpath, f) for f in sorted(os.listdir(dpath)) if f.endswith(".lean")]

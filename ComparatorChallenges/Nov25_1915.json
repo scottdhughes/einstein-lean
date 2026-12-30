@@ -27,7 +27,15 @@
     "Einstein1915.Nov25.coordScalar",
     "Einstein1915.Nov25.coordHarmonicPoint",
     "Einstein1915.Nov25.coordThird",
-    "Einstein1915.Nov25.coordThirdFlat"
+    "Einstein1915.Nov25.coordThirdFlat",
+    "Einstein1915.Nov25.chartStage",
+    "Einstein1915.Nov25.chartStageApprox",
+    "Einstein1915.Nov25.chartStageFour",
+    "Einstein1915.Nov25.confJet",
+    "Einstein1915.Nov25.chartRare",
+    "Einstein1915.Nov25.chartIffNot",
+    "Einstein1915.Nov25.fieldNone",
+    "Einstein1915.Nov25.chartExact"
   ],
   "definition_names": [],
   "permitted_axioms": [

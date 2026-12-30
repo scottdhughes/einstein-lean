@@ -45,6 +45,49 @@ docstring and in the scope section of the [README](README.md).
 | `v2.16.0` | 756 + 16 | `Brownsche1905` legs `65f` (four statements: the diffusion equation of § 4 from the law φ(Δ) of the displacements; one of them unprinted) and `65g` (one: the diffusion from one point, with the uniqueness of the solution, p. 558). No earlier statement changed. The benchmark files are exported again as `v2.16.0`. See below. |
 | `v2.17.0` | 765 + 16 | `EinsteinRosen1935` legs `76c` (three statements: the field equations without denominators (3a), also where g = 0) and `76d` (three: the combined field of § 3 and the charged bridge), `EPR1935` leg `69d` (three: the wave functions of the 1935 paper). No earlier statement changed. The benchmark files are exported again as `v2.17.0`. See below. |
 | `v2.18.0` | 766 + 16 | `EinsteinRosen1935` leg `76e` (one statement, unprinted: for which m and ε the solution of note 4, with the usual sign of T_ik, has a bridge at a zero of g₄₄). No earlier statement changed. The benchmark files are exported again as `v2.18.0`. See below. |
+| `v2.19.0` | 774 + 16 | For each m ≥ 4, `Nov1915` leg `80i` (three statements, unprinted) gives a condition on polynomials that suffices for `ChartIff m`, defined below. Leg `80j` (five, unprinted) shows that for every m ≥ 23 there are metrics for which G and its first derivatives vanish at a point and the coordinates of `Chart m`, defined below, do not exist there. Twelve modules in `EinsteinFormal/Core/`. No earlier statement changed. The benchmark files are exported again as `v2.19.0`. See below. |
+
+## `v2.19.0`
+
+Eight statements, all unprinted, that continue `Nov1915` leg `80h`. Write η = diag(−1, −1, −1, 1) and G = Σ_μν g^{μν} G_μν, the curvature scalar.
+`Chart m` asks for new coordinates around a point (one-to-one, of class C^{m+1}, with a Jacobian determinant that is not 0) for which the following holds at
+this point: g_μν = η, the first derivatives of the g_μν vanish, √−g is constant to the order m, and Σ_μν g^{μν} Γ^α_μν = 0 to the order m − 1. `ChartIff m`
+says: for every metric of class C^m on an open set, with g_μν = g_νμ and g < 0 there, and every point of the set at which it has the signature of η, these
+coordinates exist if and only if G and its first derivatives vanish at the point.
+
+- `Nov1915` leg `80i`, a criterion. B^{μν} is a constant symmetric array of the signature of η or of −η (`Sig B`). A field V = (V¹, …, V⁴) of real polynomials in four
+  variables is residual if it has no terms of degree less than 3, Σ_i ∂_i V^i = 0, and Σ_ij B^{ij} ∂_i∂_j V^k = 0 for every k. `pairing B V W` = Σ_ijkl B^{ij} ∂_i∂_l V^k ∂_j∂_k W^l.
+  - `ChartStage`: let n ≥ 2. If for some such B there is a residual V such that (a) `pairing B V V` has no terms of the degrees 2, …, n, and (b) for every polynomial p
+    there is a residual W with `pairing B V W` = p in these degrees, then `ChartIff (n + 2)` holds.
+  - `ChartStageApprox`: let n ≥ 2, and let π be a linear map from the polynomials to a complete real normed space Y such that π p = 0 only if p has no terms of the
+    degrees 2, …, n. Write Q(V, W) = π(`pairing B V W`). Let V₀ be a residual field, S a linear map from Y to the residual fields, and r, ε, K, R real numbers,
+    ε, K, R ≥ 0, with ‖Q(V₀, V₀)‖ ≤ r, ‖y − 2Q(V₀, S y)‖ ≤ ε‖y‖ and ‖Q(S y, S z)‖ ≤ K‖y‖‖z‖ for all y, z in Y. If r + εR + KR² ≤ R and ε + 2KR < 1, then
+    `ChartIff (n + 2)` holds.
+  - `ChartStageFour`: `ChartIff 4`, with no hypothesis on polynomials.
+- `Nov1915` leg `80j`, a limit. `confG c` is the metric e^{2u} η, u the polynomial with terms of the degrees 4, …, 23 only and the 17515 coefficients c.
+  - `ConfJet`: for every c the g_μν have derivatives of every order and g < 0 everywhere, and at the origin g_μν = η, and the first derivatives of the g_μν, G and the first
+    derivatives of G vanish.
+  - `ChartRare`: for every m ≥ 23 the c for which the coordinates of `Chart m` exist at the origin form a set of Lebesgue measure 0 in ℝ^17515.
+  - `ChartIffNot`: so `ChartIff m` is false for every m ≥ 23. `FieldNone`: so for n ≥ 21 no residual field, for any B with `Sig B`, satisfies both (a) and (b).
+  - `ChartExact`: some metrics do have the coordinates of `Chart m` at the origin for every m. Two are named: the constant metric η, which is `confG 0`, and the plane wave
+    ds² = dx₄² − dx₁² − dx₂² − dx₃² + (x₁² − x₂²)(dx₃ − dx₄)², which is not in the family and whose Riemann tensor is not 0 at the origin.
+- What Lean proves and what it does not. `ChartStage` and `ChartStageApprox` are proved for every n ≥ 2 as implications: their conditions are hypotheses. A field that satisfies (a) and (b)
+  is given in this library for n = 2 only, that is for m = 4, and no numbers r, ε, K, R are given in it for any n. For n = 20, that is for m = 22, such numbers
+  come from a separate computation in exact integers and fractions outside Lean. That certificate is verified separately, it is not part of the repository, and no statement or proof here uses
+  it. For m = 5, …, 22 no theorem here states `ChartIff m` or its negation.
+- Several lemmas in `EinsteinFormal/Core/` can be used on their own, among them:
+  - `QuadraticFixedPoint`, `exists_zero_of_approx_right_inverse`: let Q be a symmetric bilinear map from a real vector space U to a complete real normed space Y, v₀ in U, and S a linear map from Y
+    to U, with r, ε, K, R and the inequalities as in `ChartStageApprox`. Then there is a v = v₀ + S y with ‖y‖ ≤ R and Q(v, v) = 0, and every z in Y is Q(v, S w) for some w in Y.
+  - `WaveLift`, for symmetric arrays G and B with BG = 1, in three or more variables (finitely many) over a field of characteristic 0; □ = Σ_ij B^{ij} ∂_i∂_j. `proj` is a projection of the
+    homogeneous fields W of a given degree onto those with Σ_i ∂_i W^i = 0 and □W^k = 0 for every k (`dv_proj`, `box_proj`, `proj_eq_self`). `exists_dv_box_iff`: for w homogeneous of degree n + 1
+    and T^k homogeneous of degree n, a field U, homogeneous of degree n + 2, with Σ_i ∂_i U^i = w and □U^k = T^k for every k exists if and only if □w = Σ_k ∂_k T^k.
+  - `ChartPolynomial`, `exists_chart_polynomial`: from a residual field with (a) and (b), a polynomial change of the four coordinates with a prescribed Jacobian determinant to the order n + 2 and a
+    prescribed second-order equation to the order n + 1, under conditions on the lowest terms of the data that the docstring lists.
+  - `FlatJet`, `exists_taylor`: for a real function f of finitely many real variables that is of class C^n at x, a polynomial p of degree at most n such that f(y) − p(y − x) and all its partial
+    derivatives up to the order n vanish at x.
+  - `PolyImage`, `volume_zero_of_adjoin`: if on a set T in ℝ^d all d coordinates are polynomials in the same k real functions on T, and k < d, then T has Lebesgue measure 0.
+- The 147 entries of the errata record are unchanged.
+- Benchmark: 783 targets (8 new), and the same 147 findings and 88 passages.
 
 ## `v2.18.0`
 

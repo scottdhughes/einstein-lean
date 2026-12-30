@@ -252,7 +252,7 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 29 statements.
+Namespace `Einstein1915.Nov25`, 34 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -285,6 +285,11 @@ Namespace `Einstein1915.Nov25`, 29 statements.
 | 80 | `ChartStage` | `chartStage` (Proofs80i.lean) | Statements80i.lean | Unprinted: let n ≥ 2, let B satisfy `Sig B`, and let V be a residual field of polynomials for B such that (a) `pairing B V V` has no terms of the degrees 2, …, n and (b) … |
 | 80 | `ChartStageApprox` | `chartStageApprox` (Proofs80i.lean) | Statements80i.lean | Unprinted: let n ≥ 2 and let B satisfy `Sig B`. Let Y be a complete real normed space and π a linear map from the polynomials to Y such that π p = 0 only if p has no … |
 | 80 | `ChartStageFour` | `chartStageFour` (Proofs80i.lean) | Statements80i.lean | Unprinted: for every metric of class C⁴ on an open U and every x in U at which the g_μν have the signature of diag(−1, −1, −1, 1): new coordinates in which the first … |
+| 80 | `ConfJet` | `confJet` (Proofs80j.lean) | Statements80j.lean | Unprinted: for every choice c of the coefficients: the g_μν of `confG c` have derivatives of every order everywhere, g_μν = g_νμ and det g &lt; 0 everywhere; and at the … |
+| 80 | `ChartRare` | `chartRare` (Proofs80j.lean) | Statements80j.lean | Unprinted: for every m ≥ 23, the set of the coefficients c for which the coordinates of `Chart m` exist around the origin for the metric `confG c` has Lebesgue measure 0 … |
+| 80 | `ChartIffNot` | `chartIffNot` (Proofs80j.lean) | Statements80j.lean | Unprinted: for every m ≥ 23 it is false that, for every metric of class C^m on an open U and every x in U at which the g_μν have the signature of diag(−1, −1, −1, 1), … |
+| 80 | `FieldNone` | `fieldNone` (Proofs80j.lean) | Statements80j.lean | Unprinted: let n ≥ 21, let B satisfy `Sig B`, and let V be a residual field of polynomials for B such that `pairing B V V` has no terms of the degrees 2, …, n. Then … |
+| 80 | `ChartExact` | `chartExact` (Proofs80j.lean) | Statements80j.lean | Unprinted: for every m the coordinates of `Chart m` exist around the origin for the constant metric diag(−1, −1, −1, 1) and for the metric `waveG`, whose curvature … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 

@@ -23,13 +23,13 @@ Three examples:
 
 | Part | Size | What it is |
 |---|---|---|
-| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 652 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 50 were added later (see *How to read a statement*, below). |
+| [Fifteen papers of Einstein, 1905–1918](#the-fifteen-papers-compared-with-the-first-prints) | 660 statements, and the 9 theorems of the *E = mc²* paper | The main part, about three quarters of the code. 602 of the statements come from a comparison, equation by equation, with the papers as first printed; 58 were added later (see *How to read a statement*, below). |
 | [Eighteen further works, 1905–1975](#the-eighteen-further-works) | 114 statements | Selected results on later topics: Schwarzschild, Friedmann, Lemaître, Bell and CHSH, Oppenheimer–Snyder, Kerr, Hawking and others. Often narrower than the famous theorem of the work. |
-| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 766. |
-| `EinsteinFormal/Core/` | 6 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds. |
+| [Modern supplement](#modern-supplement-the-initial-singularity-of-robertsonwalker-universes) | 16 statements | The initial singularity of Robertson–Walker universes. From no historical paper, and not counted among the 774. |
+| `EinsteinFormal/Core/` | 18 modules | Christoffel symbols, curvature and the Einstein tensor computed from a metric in coordinates, and a bridge to Mathlib's manifolds; and, in twelve modules, lemmas on polynomial changes of coordinates. |
 | [EinsteinBench](benchmark/README.md) | 3 tracks | A benchmark made from the library: prove a statement, or judge whether a printed claim holds. |
 
-Each of the 766 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
+Each of the 774 statements and each of the 16 of the supplement is proved by exactly one theorem, with no `sorry` and only
 Lean's three standard axioms.
 
 **How to read a statement of the fifteen papers.** Its docstring as a rule names the page, quotes the German where
@@ -68,7 +68,17 @@ arrays of derivatives any values that have the symmetry of such derivatives and 
 diag(−1, −1, −1, 1) there are coordinates in which the first derivatives of the g_μν vanish at the point, √−g is constant to the third
 order and Σ_μν g^{μν} Γ^α_μν = 0 to the second, if and only if G and its first derivatives vanish at the point. One more was added in
 `v2.14.0`: `Hamilton1916` leg `51h` (unprinted), which extends the last statement to c = 0: the variational principle holds if and only if field
-equations hold that are not divided by c. For c = 0 the first of them is ½ d √−g g_μν = ∂𝔐/∂g^{μν}, d being the constant.
+equations hold that are not divided by c. For c = 0 the first of them is ½ d √−g g_μν = ∂𝔐/∂g^{μν}, d being the constant. Eight more were added in `v2.19.0`, all unprinted, on the
+coordinates of `Chart m`, defined in [`CHANGELOG.md`](CHANGELOG.md) under `v2.19.0`: new coordinates around a point, one-to-one and of class C^{m+1}, with a Jacobian
+determinant that is not 0, such that at the point g_μν = diag(−1, −1, −1, 1), the first derivatives of the g_μν vanish, √−g is constant to the order m, and
+Σ_μν g^{μν} Γ^α_μν = 0 to the order m − 1. The question is whether, for every metric of class C^m with this signature at the point, such coordinates exist
+if and only if the curvature scalar G and its first derivatives vanish there. `Nov1915` leg `80i` (three statements) gives, for each m ≥ 4, a condition on
+polynomials that suffices for a yes: one field of polynomials with two properties, or a field and a linear map that have them approximately, within
+stated bounds. Such a field is given here for m = 4 only. Leg `80j` (five) shows that the answer is no for every m ≥ 23: in a family of metrics with 17515 real
+coefficients, for all of which G and its first derivatives vanish at the origin, the coordinates exist at the origin only for a set of coefficients of measure 0.
+This is no statement about each single metric: the constant metric, which belongs to the family, and a plane wave with a Riemann tensor that is not 0, which does not,
+have them at the origin for every m. For the orders from 5 to 22 this library proves neither answer; the bounds known for the order 22 come from a separate computation outside Lean, which
+is not part of this repository and which no statement here uses.
 
 **What it is not.**
 
@@ -91,7 +101,7 @@ equations hold that are not divided by c. For c = 0 the first of them is ½ d �
 | *Zur allgemeinen Relativitätstheorie* (4 November 1915), Sitzungsberichte 1915, 778–786 | `Nov1915` | `Einstein1915.Nov4` | 36 |
 | *Zur allgemeinen Relativitätstheorie, Nachtrag* (11 November 1915), 799–801 | `Nov1915` | `Einstein1915.Nov11` | 7 |
 | *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie* (18 November 1915), 831–839 | `Nov1915` | `Einstein1915.Nov18` | 41 |
-| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 26 |
+| *Die Feldgleichungen der Gravitation* (25 November 1915), 844–847 | `Nov1915` | `Einstein1915.Nov25` | 34 |
 | *Die Grundlage der allgemeinen Relativitätstheorie*, Annalen der Physik 49 (1916), 769–822 | `Grundlage1916` | `Einstein1916.Grundlage` | 267 |
 | *Näherungsweise Integration der Feldgleichungen der Gravitation*, Sitzungsberichte 1916, 688–696 | `Naeherung1916` | `Einstein1916.Naeherung` | 33 |
 | *Hamiltonsches Prinzip und allgemeine Relativitätstheorie*, Sitzungsberichte 1916, 1111–1116 † | `Hamilton1916` | `Einstein1916.Hamilton` | 21 |
@@ -255,11 +265,12 @@ marks a further file of the same leg. To read a result, open the statement in th
 the `Proofs` file with the same number. [`STATEMENTS.md`](STATEMENTS.md) lists every statement with its theorem, file
 and the start of its docstring.
 
-`EinsteinFormal/Core/` holds six modules, five of them used by the later directories: coordinate curvature
+`EinsteinFormal/Core/` holds 18 modules. Five hold general tools for the later directories: coordinate curvature
 (`CoordinateGR`), linearized gravity (`LinearizedGR`), a bridge to the definitions of the fifteen papers
 (`PaperBridge`), a bridge to Mathlib's manifolds (`ManifoldBridge`), and conversions between index orders and
-signature conventions, with the behaviour of curvature under a change of coordinates (`Interop`); the sixth, `ArithCongr`, is a small
-tactic used in proofs. The library has no dependency other than Mathlib.
+signature conventions, with the behaviour of curvature under a change of coordinates (`Interop`); a sixth, `ArithCongr`, is a small
+tactic used in proofs. The other twelve were written for `Nov1915` legs `80i` and `80j` and import nothing from the directories of the papers. Several lemmas
+in them can be used on their own; [`CHANGELOG.md`](CHANGELOG.md) lists some under `v2.19.0`. The library has no dependency other than Mathlib.
 
 ## Building and checking
 
@@ -275,7 +286,7 @@ python3 scripts/lean_audit.py --lean
 
 `scripts/lean_audit.py` (Python 3 standard library only) checks, from the text of the files, that each statement has
 exactly one theorem declared for it and that `STATEMENTS.md` is up to date. With `--lean` it also runs `lake build`,
-has Lean check each of the 782 theorems against its statement (`example : X := x`), and runs
+has Lean check each of the 790 theorems against its statement (`example : X := x`), and runs
 [`scripts/Axioms.lean`](scripts/Axioms.lean), which collects the axioms of every declaration in the library. The
 result is that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; there is no `sorry`.
 
@@ -283,7 +294,7 @@ result is that every declaration depends only on `propext`, `Classical.choice` a
 reaches every `.lean` module under `EinsteinFormal/`, checks source hygiene outside comments and strings, typechecks
 the zero-`Proofs*` external bridge [`bridges/InteropAndCHSHBridge.lean`](bridges/InteropAndCHSHBridge.lean) through
 `CoreM`, verifies [`ComparatorChallenges/`](ComparatorChallenges/README.md) and [`formalization.yaml`](formalization.yaml)
-(`v0.4`), and (when the external checkers are installed) checks the 775 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
+(`v0.4`), and (when the external checkers are installed) checks the 783 theorems and the 16 of the supplement through Lean `v4.37.1` (`CoreM`
 `Prop` type pairing + `scripts/Axioms.lean`), Rust `nanoda-check` (`nanoda_bin 0.4.31`), and Rocq-extracted OCaml
 `con-leche --verified` (plus missing-name, malformed-NDJSON, and schema-valid ill-typed NDJSON kernel mutants), and
 replays 8 theorems across 6 modules through Lean's own kernel in Wolfram `LeanLink` `KernelCheck`, with positive and bad-proof
@@ -360,8 +371,8 @@ Three of the entries:
   with their Lean text, the errata and deviations, and the dependencies between directories. It is published at
   <https://scottdhughes.github.io/einstein-lean/>; to build it locally run
   `python3 scripts/build_site.py --out _site --verify`.
-- **EinsteinBench (`v2.18.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
-  the 775 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
+- **EinsteinBench (`v2.19.0`).** [`benchmark/`](benchmark/README.md) exports three sets of records from the library:
+  the 783 statements and theorems as proving targets; the 147 entries of the record as refereeing items; and 88
   short passages for blind refereeing (44 controls and 44 with a planted or recorded defect). The 88 passages are
   English paraphrases written for the benchmark from 13 of the works (1905–1922). They are not quotations of the
   prints. The directory also holds a schema, a grader that checks submitted proofs with Lean

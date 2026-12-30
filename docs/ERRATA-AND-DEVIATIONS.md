@@ -449,9 +449,9 @@ value at which it fails.
 
 ## Scope
 
-Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 652
+Stated in Lean for the fifteen papers: the displayed equations and the prose claims named in the docstrings, 660
 statements (listed in [`STATEMENTS.md`](../STATEMENTS.md)) plus the theorems of
-[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 652, 602 come from the comparison
+[`EinsteinFormal/Traegheit1905.lean`](../EinsteinFormal/Traegheit1905.lean). Of the 660, 602 come from the comparison
 with the prints, 19 were added later and go, wholly or in part, beyond the print, 9, added in `v2.3.0`, state further claims
 of the papers of November 1915, all but one of them made in words, 5, added in `v2.4.0`, state claims that two
 papers of 1916 and 1918 make in words, 7 were added in `v2.7.0`: 4 on the joint variation of p. 1112 f. of 1916 and on the
@@ -462,13 +462,16 @@ print: the scalar G in coordinates with √−g constant to the second order at 
 the print: coordinates with √−g constant to the second order and Σ_β ∂g^{αβ}/∂x_β = 0 at a point, 2 were added in `v2.12.0`: the dimensions of a moving body of any
 shape (p. 903 of 1905), and the field equations (7), (8) of 1916 for the invariants of
 p. 1113, for fields of the signature of diag(−1, −1, −1, 1) and an invariant that is not constant, 2, added in `v2.13.0`, go beyond the print: √−g to the third order at a point
-at which the first derivatives of the g_μν vanish, and 1, added in `v2.14.0`, goes beyond the print: the field equations for the
-invariants of p. 1113 of 1916, a constant one included. Not stated: the physics the equations are meant to
+at which the first derivatives of the g_μν vanish, 1, added in `v2.14.0`, goes beyond the print: the field equations for the
+invariants of p. 1113 of 1916, a constant one included, and 8, added in `v2.19.0`, go beyond the print: coordinates with √−g constant and
+Σ_μν g^{μν} Γ^α_μν = 0 at a point to higher orders. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
 Einstein's 1922 remark, the 114 statements of the eighteen further directories are outside this record; for 62 of them,
 in nine directories, the comparison with the prints is in
 [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 39 more, in eight directories, it is in their docstrings (four of
-them added in `v2.1.0` and compared in `v2.1.1`, six added and compared in `v2.3.0`), and the three statements of `KerrNewman1965` were not compared.
+them added in `v2.1.0` and compared in `v2.1.1`, six added and compared in `v2.3.0`), for nine
+in `EinsteinRosen1935` and `EPR1935`, added and compared in `v2.17.0`, it is in their docstrings too, the three statements of `KerrNewman1965` were not
+compared, and `EqUsualSignBridge1935`, added in `v2.18.0`, is unprinted.
 
 ## Changes since release v1.0
 
