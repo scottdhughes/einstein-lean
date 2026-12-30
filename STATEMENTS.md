@@ -252,7 +252,7 @@ Namespace `Einstein1915.Nov18`, 41 statements.
 
 ## Die Feldgleichungen der Gravitation (25 November 1915)
 
-Namespace `Einstein1915.Nov25`, 26 statements.
+Namespace `Einstein1915.Nov25`, 29 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -282,6 +282,9 @@ Namespace `Einstein1915.Nov25`, 26 statements.
 | 80 | `CoordHarmonicPoint` | `coordHarmonicPoint` (Proofs80g.lean) | Statements80g.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C² on an open U, a point x of U at which the g_μν have the signature of diag(−1, −1, −1, 1), and every … |
 | 80 | `CoordThird` | `coordThird` (Proofs80h.lean) | Statements80h.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U and a point x of U. (i) Take any new coordinates x' around x: x = φ(x') on an open V with … |
 | 80 | `CoordThirdFlat` | `coordThirdFlat` (Proofs80h.lean) | Statements80h.lean | Unprinted: for a metric (symmetric g_μν, det g &lt; 0) of class C³ on an open U and a point x of U at which the g_μν have the signature of diag(−1, −1, −1, 1), the … |
+| 80 | `ChartStage` | `chartStage` (Proofs80i.lean) | Statements80i.lean | Unprinted: let n ≥ 2, let B satisfy `Sig B`, and let V be a residual field of polynomials for B such that (a) `pairing B V V` has no terms of the degrees 2, …, n and (b) … |
+| 80 | `ChartStageApprox` | `chartStageApprox` (Proofs80i.lean) | Statements80i.lean | Unprinted: let n ≥ 2 and let B satisfy `Sig B`. Let Y be a complete real normed space and π a linear map from the polynomials to Y such that π p = 0 only if p has no … |
+| 80 | `ChartStageFour` | `chartStageFour` (Proofs80i.lean) | Statements80i.lean | Unprinted: for every metric of class C⁴ on an open U and every x in U at which the g_μν have the signature of diag(−1, −1, −1, 1): new coordinates in which the first … |
 
 ## Über das Gravitationsfeld eines Massenpunktes & einer Kugel aus inkompressibler Flüssigkeit (Schwarzschild, Sitzungsberichte 1916), with Eddington–Finkelstein and Kruskal–Szekeres coordinates
 
