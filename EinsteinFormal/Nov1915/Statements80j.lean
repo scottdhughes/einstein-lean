@@ -3,21 +3,21 @@ import EinsteinFormal.Nov1915.Defs80j
 /-!
 # Statements: where √−g constant and Σ_μν g^{μν} Γ^α_μν zero to a higher order at a point ends, leg 80j
 
-Unprinted. Leg 80i reduces, for each order m ≥ 4, the existence of the coordinates of `Chart m` for all metrics at once to a question about
-polynomials. This leg shows that from m = 23 on the answer is no: the vanishing of G and of its first derivatives at the point is no longer
-sufficient.
+Unprinted. Leg 80i has, for each order m ≥ 4, a condition on polynomials that is sufficient for `ChartIff m`. This leg shows that `ChartIff m` is
+false for every m ≥ 23: the vanishing of G and of its first derivatives at the point is then not sufficient for every metric.
 
-`ConfJet`: the metrics g_μν = e^{2u_c} diag(−1, −1, −1, 1) of `confG`, one for each choice c of 17515 real coefficients, meet every condition of
-`ChartIff` at the origin; their g_μν are diag(−1, −1, −1, 1) there, and the first derivatives of the g_μν, G and the first derivatives of G
-vanish there. `ChartRare`: for m ≥ 23 the coordinates of `Chart m` exist at the origin only for a set of coefficients c of Lebesgue measure 0.
+`ConfJet`: the metrics g_μν = e^{2u_c} diag(−1, −1, −1, 1) of `confG`, one for each choice c of 17515 real coefficients, meet the hypotheses of
+`ChartIff` and its condition on G at the origin; their g_μν are diag(−1, −1, −1, 1) there, and the first derivatives of the g_μν, G and the
+first derivatives of G vanish there. `ChartRare`: for m ≥ 23 the coordinates of `Chart m` exist at the origin only for a set of coefficients c
+of Lebesgue measure 0.
 `ChartIffNot`: so `ChartIff m` is false for every m ≥ 23. `FieldNone`: so the two hypotheses on the residual field in `ChartStage` cannot both
 be met for any n ≥ 21.
 
 `ChartExact`: some metrics have the coordinates of `Chart m` for every m: the constant one, and one with a curvature component that is not 0.
 
-Not stated here: that almost all metrics in a family larger than `confG` lack the coordinates; anything for a single metric named in advance;
-for which m between 5 and 22 `ChartIff m` holds; coordinates in which the conditions hold to every order at once; anything in a neighbourhood
-of the point.
+Not stated here: that almost all metrics in a family larger than `confG` lack the coordinates; a particular c for which they do not exist; for
+which m between 5 and 22 `ChartIff m` holds; that one choice of coordinates meets the conditions of `Chart m` for every m at once; that these
+conditions, which concern one point, are met at every point of a neighbourhood.
 -/
 
 namespace Einstein1915.Nov25

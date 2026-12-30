@@ -4,9 +4,10 @@ import EinsteinFormal.Core.ChartWave
 /-!
 # The coefficients of the volume are polynomials in fewer numbers
 
-`f`, `u` families of polynomials with `f = x + O(3)`, `u = O(2)` and the equations of `EinsteinFormal.Core.ChartWave` up to degree 22. If an algebra `A`
-contains the coefficients of `fᵃ` of the degrees 3, …, 19 with `x₄`-exponent 0 or 1 and those of `u` of the degrees `18 + n`, `n = 1, …, 5`, with
-`x₄`-exponent less than `2 n`, it contains all coefficients of `u` of degree at most 23 (`kn_volume`).
+Let `s 3 ≠ 0`, and let `f`, `u` be polynomials depending on a parameter, `f = x + O(3)`, `u = O(2)`, such that up to degree 22
+`□fᵃ + 2 Σ sⱼ ∂ⱼu ∂ⱼfᵃ = 0` and `D (4 D ∂ⱼu − ∂ⱼD) = 0`, `D = det (∂ⱼfⁱ)`, for all `a`, `j`. If an algebra `A` of functions of the parameter contains the
+coefficients of `fᵃ` of the degrees 3, …, 19 with `x₄`-exponent 0 or 1 and those of `u` of the degrees `18 + n`, `n = 1, …, 5`, with `x₄`-exponent
+less than `2 n`, it contains all coefficients of `u` of degree at most 23 (`kn_volume`).
 -/
 
 namespace EinsteinCore.Wave

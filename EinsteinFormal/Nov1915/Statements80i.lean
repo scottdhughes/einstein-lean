@@ -5,7 +5,7 @@ import EinsteinFormal.Nov1915.Defs80i
 
 Unprinted. Leg 80h has coordinates in which the first derivatives of the g_μν vanish at a point, √−g is constant there to the third order
 and Σ_μν g^{μν} Γ^α_μν = 0 to the second: they exist just where G and its first derivatives vanish (`CoordThirdFlat`). This leg asks for √−g to
-the order m and the sum to the order m − 1 (`Chart m`) and reduces the question for all metrics at once to one question about polynomials.
+the order m and the sum to the order m − 1 (`Chart m`) and gives, for each m ≥ 4, a condition on polynomials that suffices for `ChartIff m`.
 
 The polynomials. B^{μν} is a constant symmetric array of the signature named (`Sig`). A field V = (V^1, …, V^4) of polynomials in four variables
 is residual (`Residual B V`) if it has no terms of degree less than 3, Σ_i ∂_i V^i = 0, and Σ_ij B^{ij} ∂_i∂_j V^k = 0 for every k. For two
@@ -15,14 +15,17 @@ fields, `pairing B V W` = Σ_ijkl B^{ij} ∂_i∂_l V^k ∂_j∂_k W^l.
 polynomial agrees in the degrees 2, …, n with `pairing B V W` for some residual W, then for every metric of class C^{n+2} the coordinates of
 `Chart (n + 2)` exist just where G and its first derivatives vanish (`ChartIff (n + 2)`).
 
-`ChartStageApprox`: the same from an approximate V₀ and an approximate right inverse S of 2 `pairing B V₀`, with four numbers r, ε, K, R that
-satisfy r + εR + KR² ≤ R and ε + 2KR < 1. The norm on the space Y of the values is free; π is any linear map to Y that loses nothing in the
-degrees 2, …, n.
+`ChartStageApprox`: let n ≥ 2, let B satisfy `Sig B`, let Y be a complete real normed space and π a linear map from the polynomials to Y with
+π p = 0 only for p without terms of the degrees 2, …, n, and write Q(V, W) = π(`pairing B V W`). Let V₀ be a residual field and S a linear map
+from Y to the residual fields that is approximately a right inverse of W ↦ 2Q(V₀, W). Then `ChartIff (n + 2)` holds if there are real numbers
+r, ε, K, R with ε, K, R ≥ 0, ‖Q(V₀, V₀)‖ ≤ r, ‖y − 2Q(V₀, S y)‖ ≤ ε‖y‖ and ‖Q(S y, S z)‖ ≤ K‖y‖‖z‖ for all y, z in Y, r + εR + KR² ≤ R and
+ε + 2KR < 1.
 
 `ChartStageFour`: the coordinates of `Chart 4`, with no hypothesis on polynomials.
 
 In this package the hypotheses of `ChartStage` are proved for n = 2 only (that is `ChartStageFour`); by leg 80j no V meets both of them for
-any n ≥ 21. Not stated here: that they can be met for any n from 3 to 20; anything in a neighbourhood of the point; other signatures.
+any n ≥ 21. Not stated here: that they can be met for any n from 3 to 20; that the conditions of `Chart m`, which concern one point, are met at
+every point of a neighbourhood; other signatures.
 -/
 
 namespace Einstein1915.Nov25

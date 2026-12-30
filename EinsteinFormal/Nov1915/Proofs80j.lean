@@ -1,5 +1,6 @@
 import EinsteinFormal.Core.ChartEliminate
 import EinsteinFormal.Nov1915.Bridge80j
+import EinsteinFormal.Nov1915.Exact80j
 import EinsteinFormal.Nov1915.Statements80j
 
 /-!
@@ -8,7 +9,7 @@ import EinsteinFormal.Nov1915.Statements80j
 `chartRare`: the coordinates of `Chart 23` give four polynomials f¹, …, f⁴ (`chart_poly`); every coefficient of u is then a polynomial in 11424
 coefficients of the fᵃ and 6070 coefficients of u (`kn_volume`), 17494 numbers in all (`card_dat`), while u has 17515 coefficients
 (`card_expo`); so the coefficients c lie in the image of ℝ^17494 under a polynomial map to ℝ^17515, which has measure 0
-(`volume_zero_of_adjoin`).
+(`volume_zero_of_adjoin`). `chartExact`: the given coordinates themselves meet the conditions (`Exact80j.lean`).
 -/
 
 namespace Einstein1915.Nov25
@@ -160,5 +161,21 @@ theorem fieldNone : FieldNone := by
   by_contra hc
   push Not at hc
   exact chartIffNot (n + 2) (by omega) (chartStage n B V (by omega) hB hV ha fun p => hc p)
+
+theorem chartExact : ChartExact := by
+  refine ⟨chart_flat, chart_self ?_ (fun μ ν c => ?_) wave_det wave_conG, ?_⟩
+  · ext i j; rw [waveG_apply]; simp
+  · rw [wave_pd]; simp
+  · have h2 : ∀ a b c d, pd2 (fun w => waveG w a b) c d 0
+        = 2 * ((if d = 0 then 1 else 0) * (if c = 0 then 1 else 0) - (if d = 1 then 1 else 0) * (if c = 1 then 1 else 0)) * (lw a * lw b) := fun a b c d => by
+      have p : ∀ i : Fin 4, HasFDerivAt (fun w : Pt => w i) (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i) 0 := fun i => hasFDerivAt_apply i 0
+      rw [pd2, show pd (fun w => waveG w a b) c = _ from funext fun y => wave_pd a b c y]
+      have h := ((((p 0).mul_const (if c = 0 then (1 : ℝ) else 0)).fun_sub
+        ((p 1).mul_const (if c = 1 then (1 : ℝ) else 0))).const_mul 2).mul_const (lw a * lw b)
+      rw [pd, h.fderiv]
+      fin_cases c <;> fin_cases d <;> simp [mul_comm]
+    have h1 : ∀ a b c, br waveG a b c 0 = 0 := fun a b c => by simp [br, wave_pd]
+    simp only [riem, h2, h1]
+    simp
 
 end Einstein1915.Nov25

@@ -9,7 +9,7 @@ without terms of degree below 23)
   `□fⁱ + 2 Σ sⱼ ∂ⱼu ∂ⱼfⁱ = 0`  and  `tr(M⁻¹ ∂ⱼM) = 4 ∂ⱼu`,
 
 then up to degree 21 `6 □u + 8 Σ sⱼ (∂ⱼu)² + Σ sⱼ tr(M⁻¹ ∂ⱼM M⁻¹ ∂ⱼM) = 0` (`wave_volume`). The inverse `M⁻¹` is any matrix `N` of polynomials with
-`N M = M N = 1` up to degree 23. `trace_of_det`: the second equation from `D (4 D ∂ⱼu − ∂ⱼD) = 0`, `D = det M`, through Jacobi's formula
+`N M = M N = 1` up to degree 22. `trace_of_det`: the second equation from `D (4 D ∂ⱼu − ∂ⱼD) = 0`, `D = det M`, through Jacobi's formula
 (`pderiv_det`).
 -/
 

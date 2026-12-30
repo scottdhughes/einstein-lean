@@ -1,8 +1,8 @@
 import EinsteinFormal.Nov1915.Proofs80i
-import EinsteinFormal.Nov1915.Statements80j
+import EinsteinFormal.Nov1915.Defs80j
 
 /-!
-# Proofs: metrics with the coordinates of `Chart m` for every m, leg 80j
+# Lemmas for leg 80j: metrics with the coordinates of `Chart m` for every m
 
 If the given coordinates themselves meet the conditions, they are coordinates of `Chart m` (`chart_self`). This holds for the constant metric
 and for `waveG`, whose determinant is −1 and whose Σ_μν g^{μν} Γ^α_μν is 0 everywhere.
@@ -73,21 +73,5 @@ theorem wave_det (x : Pt) : (waveG x).det = -1 := by
 theorem wave_conG (α : Fin 4) (y : Pt) : conG waveG α y = 0 := by
   simp only [conG, Γ, chr, br, wave_pd, wave_inv, Fin.sum_univ_four]
   fin_cases α <;> simp [waveI] <;> ring
-
-theorem chartExact : ChartExact := by
-  refine ⟨chart_flat, chart_self ?_ (fun μ ν c => ?_) wave_det wave_conG, ?_⟩
-  · ext i j; rw [waveG_apply]; simp
-  · rw [wave_pd]; simp
-  · have h2 : ∀ a b c d, pd2 (fun w => waveG w a b) c d 0
-        = 2 * ((if d = 0 then 1 else 0) * (if c = 0 then 1 else 0) - (if d = 1 then 1 else 0) * (if c = 1 then 1 else 0)) * (lw a * lw b) := fun a b c d => by
-      have p : ∀ i : Fin 4, HasFDerivAt (fun w : Pt => w i) (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) i) 0 := fun i => hasFDerivAt_apply i 0
-      rw [pd2, show pd (fun w => waveG w a b) c = _ from funext fun y => wave_pd a b c y]
-      have h := ((((p 0).mul_const (if c = 0 then (1 : ℝ) else 0)).fun_sub
-        ((p 1).mul_const (if c = 1 then (1 : ℝ) else 0))).const_mul 2).mul_const (lw a * lw b)
-      rw [pd, h.fderiv]
-      fin_cases c <;> fin_cases d <;> simp [mul_comm]
-    have h1 : ∀ a b c, br waveG a b c 0 = 0 := fun a b c => by simp [br, wave_pd]
-    simp only [riem, h2, h1]
-    simp
 
 end Einstein1915.Nov25

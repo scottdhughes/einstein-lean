@@ -63,7 +63,7 @@ theorem card_expo : expo.card = 17515 := by
 
 attribute [irreducible] expo
 
-/-- Exponents of degree `d` with a fixed last entry `e`, by their first three entries. -/
+/-- For `e ≤ d`: the exponents of degree `d` with the last entry `e`, by their first three entries. -/
 abbrev Lay (d e : ℕ) := (Finset.finsuppAntidiag (Finset.univ : Finset (Fin 3)) (d - e) : Finset (Fin 3 →₀ ℕ))
 
 /-- The exponent (m₁, m₂, m₃, e). -/
