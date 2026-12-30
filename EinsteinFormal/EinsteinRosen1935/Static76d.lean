@@ -1,4 +1,5 @@
 import EinsteinFormal.EinsteinRosen1935.Statements76d
+import EinsteinFormal.EinsteinRosen1935.Defs76e
 import EinsteinFormal.EinsteinRosen1935.Cleared76c
 import Mathlib.Topology.Instances.Matrix
 
@@ -47,11 +48,21 @@ lemma fieldSq_adj {n : ℕ} (g : MetricField n) (F : Matrix (Fin n) (Fin n) ℝ)
   refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => ?_
   rw [← inv_pow]; ring
 
+lemma fieldStarSign_one {n : ℕ} (g : MetricField n) (φ : Point n → Fin n → ℝ) (x : Point n) (i k : Fin n) :
+    fieldStarSign 1 g φ x i k = fieldStar g φ x i k := by
+  rw [fieldStarSign, fieldStar]; ring
+
+lemma fieldSign_eq {n : ℕ} (κ : ℝ) {g : MetricField n} (φ : Point n → Fin n → ℝ) {x : Point n} (hg : MetricC2At g x) (hd : (g x).det ≠ 0)
+    (i k : Fin n) : fieldStarSign κ g φ x i k = (g x).det ^ 2 * (ricci g x i k - κ * emTensor g φ x i k) := by
+  rw [fieldStarSign, star_eq hg hd, emTensor, fieldProd_adj, fieldSq_adj]
+  field_simp
+  ring
+
 lemma field_eq {n : ℕ} {g : MetricField n} (φ : Point n → Fin n → ℝ) {x : Point n} (hg : MetricC2At g x) (hd : (g x).det ≠ 0)
     (i k : Fin n) : fieldStar g φ x i k = (g x).det ^ 2 * (ricci g x i k + fieldProd (invMetric g x) (fieldTensor φ x) i k
       - 1 / 4 * g x i k * fieldSq (invMetric g x) (fieldTensor φ x)) := by
-  rw [fieldStar, star_eq hg hd, fieldProd_adj, fieldSq_adj]
-  field_simp
+  rw [← fieldStarSign_one, fieldSign_eq 1 φ hg hd, emTensor]
+  ring
 
 /-- The potentials are twice continuously differentiable at `x`. -/
 def PotentialC2At {n : ℕ} (φ : Point n → Fin n → ℝ) (x : Point n) : Prop :=
@@ -66,8 +77,8 @@ lemma cont_pderiv {n : ℕ} {f : Point n → ℝ} {x : Point n} (hf : ContDiffAt
   have h : ContDiffAt ℝ 0 (fderiv ℝ f) x := hf.fderiv_right (by norm_num)
   exact (h.clm_apply contDiffAt_const).continuousAt
 
-lemma cont_star {n : ℕ} {g : MetricField n} {φ : Point n → Fin n → ℝ} {x : Point n} (hg : MetricC2At g x) (hφ : PotentialC2At φ x) :
-    (∀ μ, ContinuousAt (fun z => maxwellStar g φ z μ) x) ∧ ∀ i k, ContinuousAt (fun z => fieldStar g φ z i k) x := by
+lemma cont_star {n : ℕ} (κ : ℝ) {g : MetricField n} {φ : Point n → Fin n → ℝ} {x : Point n} (hg : MetricC2At g x) (hφ : PotentialC2At φ x) :
+    (∀ μ, ContinuousAt (fun z => maxwellStar g φ z μ) x) ∧ ∀ i k, ContinuousAt (fun z => fieldStarSign κ g φ z i k) x := by
   have hF : ∀ μ ν, ContinuousAt (fun z => fieldTensor φ z μ ν) x := fun μ ν => (c1_field hφ μ ν).continuousAt
   have hdF : ∀ μ ν c, ContinuousAt (pderiv (fun y => fieldTensor φ y μ ν) c) x := fun μ ν c => cont_pderiv (c1_field hφ μ ν) c
   have hgc : ContinuousAt g x := continuousAt_pi.2 fun i => continuousAt_pi.2 fun k => (hg i k).continuousAt
@@ -85,18 +96,20 @@ lemma cont_star {n : ℕ} {g : MetricField n} {φ : Point n → Fin n → ℝ} {
     · exact tendsto_finsetSum _ fun τ _ => (hchr σ μ τ).mul (hF τ ν)
     · exact tendsto_finsetSum _ fun τ _ => (hchr σ ν τ).mul (hF μ τ)
   · intro i k
-    unfold fieldStar fieldProd fieldSq
-    refine Tendsto.sub (Tendsto.add (hric i k) (hdet.mul ?_)) (Tendsto.mul (Tendsto.mul tendsto_const_nhds (hge i k)) ?_)
+    unfold fieldStarSign fieldProd fieldSq
+    refine Tendsto.add (hric i k) (Tendsto.mul tendsto_const_nhds
+      (Tendsto.sub (hdet.mul ?_) (Tendsto.mul (Tendsto.mul tendsto_const_nhds (hge i k)) ?_)))
     · exact tendsto_finsetSum _ fun α _ => tendsto_finsetSum _ fun β _ => ((hF i α).mul (hF k β)).mul (hadj α β)
     · exact tendsto_finsetSum _ fun α _ => tendsto_finsetSum _ fun β _ => tendsto_finsetSum _ fun γ _ => tendsto_finsetSum _ fun δ _ =>
         (((hF α β).mul (hF γ δ)).mul (hadj α γ)).mul (hadj β δ)
 
-/-- If (6) and the gravitational equations hold near `x` where `g ≠ 0`, and there are such points in every neighbourhood of `x`, then (9) holds at `x`. -/
-lemma star_zero_em {n : ℕ} {g : MetricField n} {φ : Point n → Fin n → ℝ} {x : Point n} (hg : MetricC2At g x) (hφ : PotentialC2At φ x)
-    (heq : ∀ᶠ z in 𝓝 x, (g z).det ≠ 0 → (∀ μ, maxwellDiv g φ z μ = 0) ∧ ∀ i k, ricci g z i k = emTensor g φ z i k)
+/-- If (6) and `R_ik = κ T_ik` hold near `x` where `g ≠ 0`, and there are such points in every neighbourhood of `x`, then the equations without
+denominators hold at `x`. -/
+lemma star_zero_em {n : ℕ} (κ : ℝ) {g : MetricField n} {φ : Point n → Fin n → ℝ} {x : Point n} (hg : MetricC2At g x) (hφ : PotentialC2At φ x)
+    (heq : ∀ᶠ z in 𝓝 x, (g z).det ≠ 0 → (∀ μ, maxwellDiv g φ z μ = 0) ∧ ∀ i k, ricci g z i k = κ * emTensor g φ z i k)
     (hdet : ∃ᶠ z in 𝓝 x, (g z).det ≠ 0) :
-    (∀ μ, maxwellStar g φ x μ = 0) ∧ ∀ i k, fieldStar g φ x i k = 0 := by
-  obtain ⟨h1, h2⟩ := cont_star hg hφ
+    (∀ μ, maxwellStar g φ x μ = 0) ∧ ∀ i k, fieldStarSign κ g φ x i k = 0 := by
+  obtain ⟨h1, h2⟩ := cont_star κ hg hφ
   have hfr := hdet.and_eventually (heq.and (c2_near hg))
   constructor
   · intro μ
@@ -104,8 +117,7 @@ lemma star_zero_em {n : ℕ} {g : MetricField n} {φ : Point n → Fin n → ℝ
     rw [Set.mem_singleton_iff, maxwell_eq g φ hz.1, (hz.2.1 hz.1).1 μ, mul_zero]
   · intro i k
     refine (isClosed_singleton (x := (0 : ℝ))).mem_of_frequently_of_tendsto (hfr.mono fun z hz => ?_) (h2 i k).tendsto
-    rw [Set.mem_singleton_iff, field_eq φ hz.2.2 hz.1, (hz.2.1 hz.1).2 i k, emTensor]
-    ring
+    rw [Set.mem_singleton_iff, fieldSign_eq κ φ hz.2.2 hz.1, (hz.2.1 hz.1).2 i k, sub_self, mul_zero]
 
 /-! ## 2. The static spherically symmetric metric -/
 

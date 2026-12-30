@@ -136,6 +136,7 @@ import EinsteinFormal.EinsteinRosen1935.Proofs76
 import EinsteinFormal.EinsteinRosen1935.Proofs76b
 import EinsteinFormal.EinsteinRosen1935.Proofs76c
 import EinsteinFormal.EinsteinRosen1935.Proofs76d
+import EinsteinFormal.EinsteinRosen1935.Proofs76e
 import EinsteinFormal.ADM1959.Proofs77
 import EinsteinFormal.WeylPenrose1963.Proofs78
 import EinsteinFormal.WeylPenrose1963.Proofs78b
