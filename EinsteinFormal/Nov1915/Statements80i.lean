@@ -21,8 +21,8 @@ degrees 2, …, n.
 
 `ChartStageFour`: the coordinates of `Chart 4`, with no hypothesis on polynomials.
 
-In this package the hypotheses of `ChartStage` are proved for n = 2 only (that is `ChartStageFour`). Not stated here: that they hold for any n
-greater than 2, or that they hold for every n; anything in a neighbourhood of the point; other signatures.
+In this package the hypotheses of `ChartStage` are proved for n = 2 only (that is `ChartStageFour`); by leg 80j no V meets both of them for
+any n ≥ 21. Not stated here: that they can be met for any n from 3 to 20; anything in a neighbourhood of the point; other signatures.
 -/
 
 namespace Einstein1915.Nov25
