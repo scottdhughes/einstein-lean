@@ -7,7 +7,7 @@ selected results in modern notation. Apart from that claim they have no entries 
 were compared clause by clause with the printed papers, six in release v2.0.2, two in v2.0.4 and one in v2.0.5, and
 all nine again in v2.0.7; that comparison is in [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), not here, and lists no
 misprints. For eight more this was done in release v2.0.6 and again in v2.0.8 (for the four statements added to
-`EPR1935` leg `69c` and `Hawking1974` leg `71b` in v2.1.0, in v2.1.1; for the nine added to `EinsteinRosen1935` and `EPR1935` in v2.17.0, in that release), with the result in the docstrings. The
+`EPR1935` leg `69c` and `Hawking1974` leg `71b` in v2.1.0, in v2.1.1; for the nine added to `EinsteinRosen1935` and `EPR1935` in v2.17.0, in that release; the one added to `EinsteinRosen1935` in v2.18.0 is unprinted), with the result in the docstrings. The
 statements of `KerrNewman1965` were not compared with the print. The [README](../README.md) says for each of the eighteen what is stated and what is not.
 
 An **erratum** is
@@ -465,7 +465,7 @@ p. 1113, for fields of the signature of diag(−1, −1, −1, 1) and an invaria
 at which the first derivatives of the g_μν vanish, and 1, added in `v2.14.0`, goes beyond the print: the field equations for the
 invariants of p. 1113 of 1916, a constant one included. Not stated: the physics the equations are meant to
 describe (Lean proves the mathematics only), and the entries marked "not stated in Lean" above. Apart from the entry on
-Einstein's 1922 remark, the 113 statements of the eighteen further directories are outside this record; for 62 of them,
+Einstein's 1922 remark, the 114 statements of the eighteen further directories are outside this record; for 62 of them,
 in nine directories, the comparison with the prints is in
 [`PRINT-COMPARISON.md`](PRINT-COMPARISON.md), for 39 more, in eight directories, it is in their docstrings (four of
 them added in `v2.1.0` and compared in `v2.1.1`, six added and compared in `v2.3.0`), and the three statements of `KerrNewman1965` were not compared.

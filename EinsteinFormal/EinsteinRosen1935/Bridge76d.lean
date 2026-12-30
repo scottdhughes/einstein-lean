@@ -65,7 +65,7 @@ lemma d_shift (k u : ℝ) : HasDerivAt (fun u : ℝ => k + u ^ 2) (2 * u) u := b
 lemma pot_radial (P ρ : ℝ → ℝ) (x : Point 4) : potStatic P (radialMap ρ x) = potStatic (fun u => P (ρ u)) x := by
   funext i; fin_cases i <;> simp [potStatic, radialMap]
 
-/-- The metric and potential with `r = a + u²`, where `a` and `a − b` are the zeros of `1 − 2m/r − κε²/2r²`, `κε² = 2ab − 2a²`: (6) and
+/-- The metric and potential of `1 − 2m/r − κε²/2r²` with `r = a + u²`, for `a, b > 0`, `m = a − b/2` and `κε² = 2ab − 2a²`: (6) and
 `R_ik = κ T_ik` hold where `u ≠ 0` and `sin θ ≠ 0`. -/
 lemma eqs_seam {a b κ ε : ℝ} (ha : 0 < a) (hb : 0 < b) (hE : κ * ε ^ 2 = 2 * a * b - 2 * a ^ 2) (z : Point 4) (hu : z 0 ≠ 0)
     (hs : Real.sin (z 1) ≠ 0) :

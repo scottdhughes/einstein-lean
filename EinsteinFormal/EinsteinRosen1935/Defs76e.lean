@@ -8,8 +8,8 @@ Coordinates, signature and potential as in `Defs76d`. All definitions of this fi
 
 * `fieldStarSign κ`: `g² (R_ik − κ T_ik)` with the tensor (7), written with the cofactors. For `κ = 1` it is `fieldStar`, the left side of (9); for
   `κ = −1` it belongs to "the usual sign for `T_ik`".
-* `rOuter m ε`: the larger zero of `1 − 2m/r + ε²/2r²`; `gChargeOuter m ε`, `potChargeOuter m ε`: the solution of note 4 in the variable `u` with
-  `r = rOuter m ε + u²`.
+* `rOuter m ε`: for `m > 0` and `ε² < 2m²` the largest zero of `1 − 2m/r + ε²/2r²`; `gChargeOuter m ε`, `potChargeOuter m ε`: the solution of note 4 in
+  the variable `u` with `r = rOuter m ε + u²`.
 -/
 
 namespace Einstein1935.EinsteinRosen
@@ -22,7 +22,7 @@ noncomputable def fieldStarSign {n : ℕ} (κ : ℝ) (g : MetricField n) (φ : P
   ricciStar g x i k + κ * ((g x).det * fieldProd (g x).adjugate (fieldTensor φ x) i k
     - 1 / 4 * g x i k * fieldSq (g x).adjugate (fieldTensor φ x))
 
-/-- `r₊ = m + (m² − ε²/2)^½`: for `m > 0` and `ε² < 2m²` the larger zero of `1 − 2m/r + ε²/2r²`. The other zero is `2m − r₊`. -/
+/-- `r₊ = m + (m² − ε²/2)^½`: for `m > 0` and `ε² < 2m²` the largest zero of `1 − 2m/r + ε²/2r²`. For `ε ≠ 0` there is one more, `2m − r₊`. -/
 noncomputable def rOuter (m ε : ℝ) : ℝ := m + Real.sqrt (m ^ 2 - ε ^ 2 / 2)
 
 /-- For `m > 0` and `ε² < 2m²`, the metric of note 4 in the variable `u` with `r = r₊ + u²`, `r₊ = rOuter m ε`, continued to `u = 0`. -/

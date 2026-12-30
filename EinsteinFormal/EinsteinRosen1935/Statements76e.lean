@@ -21,7 +21,7 @@ open EinsteinFormal.Core
    It is written with the cofactors, without denominators.
 2. For `m > 0` and `ε² < 2m²` there is a bridge. `r₊ = m + (m² − ε²/2)^½` is a positive zero of `f`, and `r = r₊ + u²` gives regular functions
    `g_μν` and `φ₄`. They satisfy the equations without denominators, those for `φ_μ` in (9) and `g² (R_ik + T_ik) = 0`, at every point, also for
-   `u = 0`, where `g₄₄` and `g` vanish. The other zero of `f`, `2m − r₊`, is not treated.
+   `u = 0`, where `g₄₄` and `g` vanish. For `ε ≠ 0` the smaller zero of `f`, `2m − r₊`, is not treated.
 3. For `m ≤ 0` (every `ε`) and for `2m² < ε²` (every `m`), `f` has no zero for `r > 0`.
 4. For `m > 0` and `ε² = 2m²`, where `f = (1 − m/r)²`, there is no such bridge. Let `r = ρ(u)` be differentiable near `u = 0`, with `f = 0` at
    `u = 0`, and let `A` be continuous at `u = 0` with `A = ρ′²/f`, the new `−g₁₁`, at the points near `u = 0` with `f ≠ 0`. Then `ρ(u) = m` for all

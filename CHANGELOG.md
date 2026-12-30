@@ -44,6 +44,21 @@ docstring and in the scope section of the [README](README.md).
 | `v2.15.0` | 751 + 16 | `Brownsche1905` leg `65e` (four statements: the equilibrium condition (1) of § 3 from the variation of the free energy, and the diffusion coefficient from this and (2); two of them unprinted). No earlier statement changed. The benchmark files are exported again as `v2.15.0`. See below. |
 | `v2.16.0` | 756 + 16 | `Brownsche1905` legs `65f` (four statements: the diffusion equation of § 4 from the law φ(Δ) of the displacements; one of them unprinted) and `65g` (one: the diffusion from one point, with the uniqueness of the solution, p. 558). No earlier statement changed. The benchmark files are exported again as `v2.16.0`. See below. |
 | `v2.17.0` | 765 + 16 | `EinsteinRosen1935` legs `76c` (three statements: the field equations without denominators (3a), also where g = 0) and `76d` (three: the combined field of § 3 and the charged bridge), `EPR1935` leg `69d` (three: the wave functions of the 1935 paper). No earlier statement changed. The benchmark files are exported again as `v2.17.0`. See below. |
+| `v2.18.0` | 766 + 16 | `EinsteinRosen1935` leg `76e` (one statement, unprinted: for which m and ε the solution of note 4, with the usual sign of T_ik, has a bridge at a zero of g₄₄). No earlier statement changed. The benchmark files are exported again as `v2.18.0`. See below. |
+
+## `v2.18.0`
+
+One statement on note 4 of the paper of Einstein and Rosen (1935), p. 77. With "the usual sign for T_ik", that is with (7) itself in (4), the solution is φ₄ = ε/r,
+ds² = −dr²/f − r²(dθ² + sin²θ dφ²) + f dt² with f = 1 − 2m/r + ε²/2r².
+
+- `EinsteinRosen1935` leg `76e`, `EqUsualSignBridge1935`. All clauses are unprinted.
+  - For m > 0 and ε² < 2m², r = r₊ + u² with r₊ = m + (m² − ε²/2)^½ gives a bridge: the g_μν and φ₄ are regular functions of u and θ, and the field equations with this
+    sign, written without denominators, hold at every point, also for u = 0, where g₄₄ and g vanish.
+  - For m ≤ 0, and for ε² > 2m², f has no zero for r > 0.
+  - For m > 0 and ε² = 2m², f has a double zero at r = m, and there is no such bridge: if r = ρ(u) is differentiable near u = 0, f = 0 at u = 0, and the new g₁₁ is
+    continuous at u = 0, then ρ is constant near u = 0.
+  - Only changes of r alone are treated, and only places where g₄₄ = 0. Other coordinate transformations are not treated.
+- The bridge lemmas that the proofs of legs `76d` and `76e` share are in `Bridge76d.lean` and hold for both signs. The statements of leg `76d` are the same.
 
 ## `v2.17.0`
 

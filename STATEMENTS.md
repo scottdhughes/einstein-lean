@@ -880,7 +880,7 @@ Namespace `Einstein1935.FLRW`, 4 statements.
 
 ## The Particle Problem in the General Theory of Relativity (Einstein & Rosen, Phys. Rev. 48, 1935), with a light-cone lemma in Kruskal coordinates
 
-Namespace `Einstein1935.EinsteinRosen`, 10 statements.
+Namespace `Einstein1935.EinsteinRosen`, 11 statements.
 
 | Leg | Statement | Theorem | File | Docstring (start) |
 |---|---|---|---|---|
@@ -894,6 +894,7 @@ Namespace `Einstein1935.EinsteinRosen`, 10 statements.
 | 76 | `EqElectricEnergyTensor1935` | `eqElectricEnergyTensor1935` (Proofs76d.lean) | Statements76d.lean | § 3 (pp. 76–77): the tensor (7), `T_ik = ¼ g_ik φ_αβ φ^αβ − φ_iα φ_k^α`, and the equations (9). 1. "`T₄⁴` is positive for the case of the special relativity theory": … |
 | 76 | `EqChargedSolution1935` | `eqChargedSolution1935` (Proofs76d.lean) | Statements76d.lean | § 3 (p. 77): the solution (8), `φ₄ = ε/r`, `ds² = −dr²/(1 − 2m/r − ε²/2r²) − r²(dθ² + sin²θ dφ²) + (1 − 2m/r − ε²/2r²) dt²`. 1. It satisfies (6), and (4) with "the … |
 | 76 | `EqChargedBridge1935` | `eqChargedBridge1935` (Proofs76d.lean) | Statements76d.lean | § 3 (p. 77): the charged bridges, for `ε ≠ 0`. 1. "If in Eq. (8) (with `m = 0`) one replaces `r` by the variable `u` according to the equation `u² = r² − ε²/2`", one … |
+| 76 | `EqUsualSignBridge1935` | `eqUsualSignBridge1935` (Proofs76e.lean) | Statements76e.lean | § 3, note 4 (p. 77), "the usual sign for `T_ik`": the solution `φ₄ = ε/r`, `ds² = −dr²/f − r²(dθ² + sin²θ dφ²) + f dt²` with `f = 1 − 2m/r + ε²/2r²`, and bridges at a … |
 
 ## Static Solutions of Einstein's Field Equations for Spheres of Fluid & On Massive Neutron Cores (Phys. Rev. 55, 1939), with Buchdahl's 1959 bound under supplied hypotheses
 

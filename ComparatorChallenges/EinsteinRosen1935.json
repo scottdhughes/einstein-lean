@@ -11,7 +11,8 @@
     "Einstein1935.EinsteinRosen.eqBridgeField1935",
     "Einstein1935.EinsteinRosen.eqElectricEnergyTensor1935",
     "Einstein1935.EinsteinRosen.eqChargedSolution1935",
-    "Einstein1935.EinsteinRosen.eqChargedBridge1935"
+    "Einstein1935.EinsteinRosen.eqChargedBridge1935",
+    "Einstein1935.EinsteinRosen.eqUsualSignBridge1935"
   ],
   "definition_names": [],
   "permitted_axioms": [

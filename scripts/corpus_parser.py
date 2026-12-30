@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/scottdhughes/einstein-lean"
-RELEASE_VERSION = "2.17.0"
+RELEASE_VERSION = "2.18.0"
 
 PAPERS_META = [
     {
@@ -316,7 +316,7 @@ PAPERS_META = [
         "date_sort": "1935-07-01",
         "citation": "Phys. Rev. 48 (1935), 73–77; Kruskal, Phys. Rev. 119 (1960), 1743–1745; Fuller & Wheeler, Phys. Rev. 128 (1962), 919–929",
         "dir": "EinsteinRosen1935",
-        "release": "v1.9 + v2.0 + v2.17",
+        "release": "v1.9 + v2.0 + v2.17–v2.18",
         "errata_heading": "The Particle Problem in the General Theory of Relativity (Einstein & Rosen, 1935)",
         "topic": "Exact Solutions",
     },
