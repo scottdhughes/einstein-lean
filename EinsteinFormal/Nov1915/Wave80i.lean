@@ -4,8 +4,11 @@ import EinsteinFormal.Core.ChartAlgebra
 /-!
 # Lemmas for leg 80i: residual fields
 
-A factor c ≠ 0 of B^{μν} changes nothing (`residual_smul`, `pairing_smul`); an approximate V₀ gives an exact V (`exists_exact`); and four
-plane waves for which the hypotheses hold with n = 2 (`witness_two`).
+Multiplying B by c ≠ 0 keeps a field residual, multiplies `pairing` by c, and so keeps the vanishing of `pairing B V V` in the degrees 2, …, n
+and `PairingOnto` (`Residual.smul`, `pairing_smul`, `pairingOnto_smul`). For symmetric B, a residual V₀ and an approximate right inverse S with
+values in the residual fields, under all the hypotheses of `exists_exact`, including `hπ`, give a residual V whose `pairing B V V` vanishes in
+the degrees 2, …, n and which satisfies `PairingOnto`. For B = diag(−1, −1, −1, 1) the sum `V4` of four plane waves is residual and has these
+two properties for n = 2 (`V4_residual`, `V4_pairing`, `V4_onto`).
 -/
 
 namespace EinsteinCore.Wave

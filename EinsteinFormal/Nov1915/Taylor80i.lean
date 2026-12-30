@@ -2,10 +2,11 @@ import EinsteinFormal.Core.ChartPolynomial
 import EinsteinFormal.Nov1915.Alg80i
 
 /-!
-# Lemmas for leg 80i: the Taylor polynomials of √−g, the g^{μν} and Σ_μν g^{μν} Γ^α_μν
+# Lemmas for leg 80i: the Taylor polynomials of √(det g/det g(x)), the g^{μν} and −conG
 
-`exists_jets`: for a metric of class C^{n+2} whose first derivatives vanish at x and for which G and its first derivatives vanish there,
-the Taylor polynomials satisfy the hypotheses of `EinsteinCore.Wave.exists_chart_polynomial`.
+`exists_jets`: for n ≥ 2 and a metric of class C^{n+2} on an open U containing x, whose first derivatives vanish at x and for which G and its
+first derivatives vanish there, the Taylor polynomials at x of √(det g/det g(x)), of the inverse matrix of g and of −conG meet the conditions on σ, b and H in
+`EinsteinCore.Wave.exists_chart_polynomial`. (`conG g α` is −Σ_μν g^{μν} `chr`, so −conG is the sum of g^{μν} with the symbols `chr`.)
 -/
 
 namespace Einstein1915.Nov25

@@ -25,7 +25,7 @@ theorem jac_id (y : Pt) : jac (fun z => z) y = 1 := by
 theorem gpull_congr {g : Pt → Matrix (Fin 4) (Fin 4) ℝ} {φ ψ : Pt → Pt} {y : Pt} (e : φ =ᶠ[𝓝 y] ψ) : gpull g φ y = gpull g ψ y := by
   rw [gpull, gpull, jac_congr e, e.self_of_nhds]
 
-/-- A map of class C^N with det ≠ 0 at x has an inverse φ near x, of class C^N on an open set W. -/
+/-- For N ≥ 1, a map Φ of class C^N whose derivative at x is invertible has an inverse φ near x, of class C^N on an open set W around Φ x. -/
 theorem exists_inverse {Φ : Pt → Pt} {x : Pt} {N : ℕ} (hN : N ≠ 0) (hΦ : ContDiff ℝ N Φ) (hJ : (jac Φ x).det ≠ 0) {S : Set Pt}
     (hS : S ∈ 𝓝 x) :
     ∃ (W : Set Pt) (φ : Pt → Pt), IsOpen W ∧ Φ x ∈ W ∧ φ (Φ x) = x ∧ (∀ z ∈ W, φ z ∈ S) ∧ (∀ z ∈ W, Φ (φ z) = z) ∧

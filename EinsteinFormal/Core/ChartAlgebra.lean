@@ -4,13 +4,14 @@ import EinsteinFormal.Core.WaveLift
 # Volume and wave-harmonic coordinates to finite order: the algebra
 
 Four variables, `B` a symmetric invertible real matrix, `□ = Σ Bⁱʲ ∂ᵢ∂ⱼ`. For polynomials `σ`, `bʲᵏ`, `Hˡ` (the Taylor polynomials of
-`√(det g/det g(0))`, of the inverse metric and of `gʲᵏΓˡⱼₖ` in a chart with `dg(0) = 0`) the file solves
+`√(det g/det g(0))`, of the inverse metric and of `gʲᵏΓˡⱼₖ`, `Γ` the usual Christoffel symbols, in a chart with `dg(0) = 0`, and
+`B = b(0)`) this file prepares, and `EinsteinFormal.Core.ChartPolynomial` completes, the solution of
 
   `det(∂F) − σ = 0` up to degree `n + 2`,   `Σ bʲᵏ ∂ⱼ∂ₖFⁱ − Σ Hˡ ∂ₗFⁱ = 0` up to degree `n + 1`
 
-by a polynomial map `F = id + O(3)`, if the two lowest compatibility conditions `div H₁ = □σ₂`, `div H₂ = □σ₃` hold and there is a field `V`
-with `div V = 0`, `□V = 0` such that `⟨V, V⟩` vanishes in degrees `2, …, n` and `W ↦ ⟨V, W⟩` reaches every polynomial in these degrees
-(`exists_chart_polynomial`). Here `⟨V, W⟩ = Σ Bⁱʲ ∂ᵢ∂ₗVᵏ ∂ⱼ∂ₖWˡ` (`pairing`).
+by a polynomial map `F = id + O(3)`, if the two lowest compatibility conditions `div H₁ = □σ₂`, `div H₂ = □σ₃` hold and there is a residual
+field `V` (no terms of degree below 3, `div V = 0`, `□V = 0`) such that `⟨V, V⟩` vanishes in the degrees `2, …, n` and `W ↦ ⟨V, W⟩` takes the
+residual fields `W` onto the polynomials in these degrees (`exists_chart_polynomial`). Here `⟨V, W⟩ = Σ Bⁱʲ ∂ᵢ∂ₗVᵏ ∂ⱼ∂ₖWˡ` (`pairing`).
 -/
 
 namespace EinsteinCore.Wave
